@@ -2,8 +2,8 @@ name: board-deadman
 
 # 外部死手：完全脱离本机 VM 的定时探活。
 # 判据只有一个：线上看板 data.json 的时间戳 now 落后当前（UTC+8）多少秒。
-# 超过 STALE_SEC 或在重试后仍取不到 → 开 Issue（GitHub 会发邮件通知仓库所有者）；
-# 恢复正常 → 自动关闭 Issue 并写明恢复时刻。
+# 超过 STALE_SEC 或在重试后仍取不到 → 开 Issue（GitHub 会发邮件通知仓库所有者）+ 工作流置红；
+# 恢复正常 → 自动关闭 Issue。每轮把结果写进 last_probe.json 并提交，作为外部审计账本。
 on:
   schedule:
     - cron: "*/10 * * * *"   # GitHub 实际可能有数分钟排队延迟
@@ -11,7 +11,7 @@ on:
 
 permissions:
   issues: write
-  contents: read
+  contents: write
 
 concurrency:
   group: board-deadman
@@ -27,12 +27,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
       - name: 探活并处置
+        id: probe
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 - <<'PY'
           import json, os, subprocess, time, urllib.request, datetime
 
@@ -63,10 +67,24 @@ jobs:
                   err = f"{type(e).__name__}: {e}"
                   time.sleep(8)
 
-          # 确保标签存在（已存在会报错，忽略）
+          cst_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S")
+          stale = (age is None) or (age > STALE)
+
+          rec = {
+              "ts_cst": cst_str,
+              "now_field": now_field,
+              "age_sec": age,
+              "stale": stale,
+              "stale_threshold_sec": STALE,
+              "fetch_error": err,
+              "board": BOARD,
+          }
+          ws = os.environ.get("GITHUB_WORKSPACE", ".")
+          open(os.path.join(ws, "last_probe.json"), "w", encoding="utf-8").write(
+              json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
+
           gh("label", "create", LABEL, "--color", "B60205",
              "--description", "看板快照陈旧自动告警", "-R", REPO)
-
           opened = gh("issue", "list", "--label", LABEL, "--state", "open",
                       "--json", "number,title", "-R", REPO, "--limit", "5")
           try:
@@ -74,38 +92,51 @@ jobs:
           except Exception:
               open_issues = []
 
-          stale = (age is None) or (age > STALE)
-          cst_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S CST")
-
           if stale:
               title = f"看板快照陈旧：{age} 秒" if age is not None else "看板快照抓取失败（外部死手）"
               body = "\n".join([
                   "## 外部死手告警",
                   "",
-                  f"- 检查时刻：`{cst_str}`",
+                  f"- 检查时刻：`{cst_str}`（UTC+8）",
                   f"- 线上 `now`：`{now_field or 'N/A'}`",
                   f"- 落后：`{age if age is not None else 'N/A'}` 秒（阈值 {STALE}）",
                   f"- 抓取异常：`{err or '无'}`",
                   "",
                   "### 这说明什么",
-                  "本机定时发布链路可能已停（实例重建 / cron 丢失 / 发布令牌过期），或线上快照不再刷新。",
-                  "外部触点（豆包定时任务 :05 / :23 / :43）应在一个相位内自愈；若本 Issue 持续存在，说明外部触点也没救回来，需要人工介入。",
+                  "本机定时发布链路可能已停（实例重建 / cron 丢失 / 发布令牌过期），线上快照不再刷新。",
+                  "外部触点（豆包定时任务 :05 / :23 / :43）应在一个相位内自愈；若本 Issue 一直存在，说明外部触点也没救回来，需要人工介入。",
                   "",
                   f"探活目标：{BOARD}",
+                  "探活记录：`last_probe.json`",
               ])
               if open_issues:
                   gh("issue", "comment", str(open_issues[0]["number"]), "--body",
                      f"仍陈旧：age={age}s（{cst_str}）", "-R", REPO)
-                  print("已有未关闭告警，本轮只追加评论，不重复开单。")
-                  raise SystemExit(1)
-              r = gh("issue", "create", "--title", title, "--body", body,
-                     "--label", LABEL, "-R", REPO)
-              print(r.stdout.strip() or r.stderr.strip())
+                  print(f"STALE age={age}s，已有告警 #{open_issues[0]['number']}，追加评论。")
+              else:
+                  r = gh("issue", "create", "--title", title, "--body", body,
+                         "--label", LABEL, "-R", REPO)
+                  print(f"STALE age={age}s，已开告警：{r.stdout.strip() or r.stderr.strip()}")
               raise SystemExit(1)
           else:
-              print(f"健康：age={age}s，now={now_field}")
+              print(f"HEALTHY age={age}s now={now_field}")
               for it in open_issues:
                   gh("issue", "close", str(it["number"]), "--reason", "completed",
                      "--comment", f"已恢复正常：age={age}s（{cst_str}）", "-R", REPO)
                   print(f"已关闭 #{it['number']}")
           PY
+
+      - name: 提交探活账本
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "kb-watchdog"
+          git config user.email "kb-watchdog@users.noreply.github.com"
+          git add last_probe.json
+          if git diff --cached --quiet; then echo "无变化，跳过提交"; exit 0; fi
+          TS="$(python3 -c "import json;print(json.load(open('last_probe.json'))['ts_cst'])")"
+          git commit -m "probe: ${TS}"
+          git push origin HEAD:main || echo "提交失败（可能并发），不影响告警结果"
