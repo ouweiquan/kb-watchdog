@@ -1,0 +1,111 @@
+name: board-deadman
+
+# 外部死手：完全脱离本机 VM 的定时探活。
+# 判据只有一个：线上看板 data.json 的时间戳 now 落后当前（UTC+8）多少秒。
+# 超过 STALE_SEC 或在重试后仍取不到 → 开 Issue（GitHub 会发邮件通知仓库所有者）；
+# 恢复正常 → 自动关闭 Issue 并写明恢复时刻。
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # GitHub 实际可能有数分钟排队延迟
+  workflow_dispatch:          # 支持手动触发验收
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: board-deadman
+  cancel-in-progress: true
+
+env:
+  BOARD_URL: https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json
+  STALE_SEC: "900"
+  LABEL: deadman-alert
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 探活并处置
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time, urllib.request, datetime
+
+          BOARD = os.environ["BOARD_URL"]
+          STALE = int(os.environ["STALE_SEC"])
+          LABEL = os.environ["LABEL"]
+          REPO = os.environ["GH_REPO"]
+
+          def gh(*args):
+              return subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
+
+          def fetch_age():
+              url = f"{BOARD}?t={int(time.time())}"
+              req = urllib.request.Request(url, headers={"User-Agent": "kb-watchdog"})
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  d = json.load(r)
+              now_field = d.get("now", "")
+              t = datetime.datetime.strptime(now_field, "%Y-%m-%d %H:%M:%S")
+              cst = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+              return int((cst - t).total_seconds()), now_field
+
+          age, now_field, err = None, "", ""
+          for attempt in range(3):
+              try:
+                  age, now_field = fetch_age()
+                  break
+              except Exception as e:
+                  err = f"{type(e).__name__}: {e}"
+                  time.sleep(8)
+
+          # 确保标签存在（已存在会报错，忽略）
+          gh("label", "create", LABEL, "--color", "B60205",
+             "--description", "看板快照陈旧自动告警", "-R", REPO)
+
+          opened = gh("issue", "list", "--label", LABEL, "--state", "open",
+                      "--json", "number,title", "-R", REPO, "--limit", "5")
+          try:
+              open_issues = json.loads(opened.stdout or "[]")
+          except Exception:
+              open_issues = []
+
+          stale = (age is None) or (age > STALE)
+          cst_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S CST")
+
+          if stale:
+              title = f"看板快照陈旧：{age} 秒" if age is not None else "看板快照抓取失败（外部死手）"
+              body = "\n".join([
+                  "## 外部死手告警",
+                  "",
+                  f"- 检查时刻：`{cst_str}`",
+                  f"- 线上 `now`：`{now_field or 'N/A'}`",
+                  f"- 落后：`{age if age is not None else 'N/A'}` 秒（阈值 {STALE}）",
+                  f"- 抓取异常：`{err or '无'}`",
+                  "",
+                  "### 这说明什么",
+                  "本机定时发布链路可能已停（实例重建 / cron 丢失 / 发布令牌过期），或线上快照不再刷新。",
+                  "外部触点（豆包定时任务 :05 / :23 / :43）应在一个相位内自愈；若本 Issue 持续存在，说明外部触点也没救回来，需要人工介入。",
+                  "",
+                  f"探活目标：{BOARD}",
+              ])
+              if open_issues:
+                  gh("issue", "comment", str(open_issues[0]["number"]), "--body",
+                     f"仍陈旧：age={age}s（{cst_str}）", "-R", REPO)
+                  print("已有未关闭告警，本轮只追加评论，不重复开单。")
+                  raise SystemExit(1)
+              r = gh("issue", "create", "--title", title, "--body", body,
+                     "--label", LABEL, "-R", REPO)
+              print(r.stdout.strip() or r.stderr.strip())
+              raise SystemExit(1)
+          else:
+              print(f"健康：age={age}s，now={now_field}")
+              for it in open_issues:
+                  gh("issue", "close", str(it["number"]), "--reason", "completed",
+                     "--comment", f"已恢复正常：age={age}s（{cst_str}）", "-R", REPO)
+                  print(f"已关闭 #{it['number']}")
+          PY
