@@ -1,6 +1,8 @@
 {
-  "ts_cst": "2026-12-08 18:14:00",
-  "source": "seed-57",
-  "note": "第七次触发：基座对齐后回归",
-  "expect": "PASS/DUP"
+  "ts_cst": "2026-12-08 18:14",
+  "source": "seed-13",
+  "online_now": "2026-12-08 18:13:35",
+  "online_lag_sec": 29,
+  "ledger_last": "2026-12-08 18:05",
+  "crontab_lines": 19
 }
