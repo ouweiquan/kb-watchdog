@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-08 17:28",
-  "source": "seed-13",
-  "online_now": "2026-12-08 17:22:03",
-  "online_lag_sec": 220,
-  "ledger_last": "2026-12-08 17:15",
-  "crontab_lines": 19,
-  "note": "第三次触发：验证 v2.1 口径（首见不算陈旧、快照阈值600s）"
+  "ts_cst": "2026-12-08 17:30",
+  "source": "seed-05",
+  "online_now": "2026-12-08 17:29:05",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-08 17:20",
+  "crontab_lines": 19
 }
