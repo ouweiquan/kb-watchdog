@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-08 13:26:00",
-  "source": "main-agent",
-  "online_now": "2026-12-08 13:18:02",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-08 13:15",
+  "ts_cst": "2026-12-08 13:35:56",
+  "source": "seed-33",
+  "online_now": "2026-12-08 13:33:56",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-08 13:30",
   "crontab_lines": 17,
-  "note": "外部触点每轮碰一次；本文件 >45 分钟不动 = 外部链路也停了",
-  "cadence": "agent-touch realtime; schedule 10min fallback"
+  "note": "外部触点:33轮；>45分钟不动=外部链路也停"
 }
