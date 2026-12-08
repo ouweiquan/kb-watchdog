@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-08 21:36:32",
-  "source": "seed-33",
-  "online_now": "2026-12-08 21:35:17",
-  "online_lag_sec": 46,
-  "ledger_last": "2026-12-08 21:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-08 21:43:53",
+  "source": "seed-43",
+  "online_now": "2026-12-08 21:41:03",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-08 21:35",
+  "crontab_lines": 19,
+  "note": "触点:43；实例21:39重启致crontab全丢已activate;线上121s未stale未发布"
 }
