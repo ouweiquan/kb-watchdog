@@ -1,9 +1,6 @@
 {
-  "ts_cst": "2026-12-08 17:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-08 17:50:45",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-08 17:45",
-  "crontab_lines": 19,
-  "note": "触点:53；实例17:50重启致crontab全丢已activate；凭据已刷新，online 179s未stale未发布"
+  "ts_cst": "2026-12-08 18:06:00",
+  "source": "seed-54",
+  "note": "第四次触发：验证 v2.2 外部判据（纪元洪水/指纹冻结/跳号留痕）",
+  "expect": "PASS 且 last_probe.hb_version=2.2"
 }
