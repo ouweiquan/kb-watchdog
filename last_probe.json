@@ -1,18 +1,18 @@
 {
-  "ts_cst": "2026-12-08 20:44:25",
-  "now_field": "2026-12-08 20:42:03",
-  "age_sec": 140,
+  "ts_cst": "2026-12-08 20:55:57",
+  "now_field": "2026-12-08 20:53:03",
+  "age_sec": 171,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "PASS",
   "hb_reasons": [
-    "seq 1->10"
+    "seq 10->24"
   ],
   "hb_boot": "bce532b1e873",
-  "hb_seq": 10,
-  "hb_age_sec": 140,
+  "hb_seq": 24,
+  "hb_age_sec": 173,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
   "hb_stale": false,
