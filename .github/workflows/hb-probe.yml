@@ -1,10 +1,12 @@
 name: hb-probe
 
-# 被动心跳探针（v2）：只要有人往 heartbeat.json 写一笔（外部触点约每 10 分钟一次），
-# 这里就立刻跑一次真实探活并落 last_probe.json。
-# v2 新增：读 node.json 做“连续性”校验，并且**自己记一本水位 node_seen.json**。
-#   为什么：v1 只读 data.json 的 now 判龄，任何人复制一份旧 data.json 改个时间就骗得过；
-#   连续性必须由“看过上一眼的第三方”来判，本地自述不算数。
+# 被动心跳探针（v2.1）：heartbeat.json 一写就立刻跑一次真实探活并落 last_probe.json。
+# v2 新增连续性校验 + 外部自记水位 node_seen.json：连续性必须由“看过上一眼的第三方”判，
+# 本地自述不算数。
+# v2.1 修两个口径：
+#   1) 这里读到的 node.json 是“发布快照”，龄 = 发布间隔(200s) + 平台部署(~3min)，
+#      用本地那套 480s 太紧，会因发布节奏误报；改 600s，仍能抓真停摆。
+#   2) “首次见到(NOBASE)”不等于“陈旧”，单独标 hb_nobase，不污染 hb_stale。
 on:
   push:
     branches: [main]
@@ -37,7 +39,7 @@ jobs:
           BOARD = BASE + "/data.json"
           NODE  = BASE + "/node.json"
           SEEN  = "node_seen.json"
-          MAX_AGE = 480        # 心跳新鲜度阈值（与本地判定器同口径）
+          MAX_AGE = 600        # 发布快照的龄（含发布间隔+平台部署），不是心跳实时龄
           DEFER_AGE = 900      # data.json 落后阈值
 
           def now_cst():
@@ -56,7 +58,6 @@ jobs:
                       time.sleep(4)
               return None, last
 
-          # ---- 1) 看板新鲜度（v1 原有口径，保留）----
           d, err_data = grab(BOARD)
           age = now_field = None
           if d:
@@ -67,12 +68,10 @@ jobs:
               except Exception as e:
                   err_data = "parse now: %s" % e
 
-          # ---- 2) 心跳连续性（v2 新增）----
           hb, err_node = grab(NODE)
-          verdict, reasons = "NOBASE", []
-          if hb is None:
-              verdict, reasons = "NOHB", [err_node[:120] or "node.json 抓不到"]
-          else:
+          hb_age = None
+          verdict, reasons = "NOHB", [err_node[:120] or "node.json 抓不到"]
+          if hb is not None:
               miss = [k for k in ("ts", "boot_id", "boot_seq", "seq", "fingerprint")
                       if hb.get(k) in (None, "")]
               if miss:
@@ -84,8 +83,7 @@ jobs:
                       hb_age = int((datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds())
                   except Exception as e:
                       hb_age = None
-                      reasons.append("ts 不可解析: %s" % e)
-                  prev = None
+                      reasons = ["ts 不可解析: %s" % e]
                   try:
                       prev = json.load(open(SEEN, encoding="utf-8"))
                   except Exception:
@@ -95,38 +93,34 @@ jobs:
                       verdict = "MALFORMED"
                   elif hb_age > MAX_AGE:
                       verdict = "STALE"
-                      reasons.append("心跳 %ds 未更新（>%ds）" % (hb_age, MAX_AGE))
-                  elif prev is None:
+                      reasons = ["心跳 %ds 未更新（>%ds）" % (hb_age, MAX_AGE)]
+                  elif not prev or "boot_id" not in prev:
                       verdict = "NOBASE"
-                      reasons.append("外部首次见到，已立基座，下次起强校验")
+                      reasons = ["外部首次见到，已立基座，下次起强校验"]
                   else:
                       try:
                           p_bid, p_bseq, p_seq = prev["boot_id"], int(prev["boot_seq"]), int(prev["seq"])
                       except Exception:
                           p_bid = None
                       if p_bid is None:
-                          verdict = "NOBASE"
-                          reasons.append("外部基座损坏，重建")
+                          verdict, reasons = "NOBASE", ["外部基座损坏，重建"]
                       elif hb["boot_id"] == p_bid:
                           cur = int(hb["seq"])
                           if cur == p_seq and hb["ts"] == prev.get("ts"):
-                              verdict = "PASS"
-                              reasons.append("同一份，未出新拍")
+                              verdict, reasons = "PASS", ["同一份，未出新拍"]
                           elif cur > p_seq:
-                              verdict = "PASS"
-                              reasons.append("seq %d->%d" % (p_seq, cur))
+                              verdict, reasons = "PASS", ["seq %d->%d" % (p_seq, cur)]
                           else:
                               verdict = "REPLAY"
-                              reasons.append("seq 未前进 %d<=%d（复制旧文件改时间戳的典型特征）" % (cur, p_seq))
+                              reasons = ["seq 未前进 %d<=%d（复制旧文件改时间戳的典型特征）" % (cur, p_seq)]
                       else:
                           if int(hb["boot_seq"]) < p_bseq:
                               verdict = "REPLAY"
-                              reasons.append("boot_seq 倒退 %d->%d" % (p_bseq, int(hb["boot_seq"])))
+                              reasons = ["boot_seq 倒退 %d->%d" % (p_bseq, int(hb["boot_seq"]))]
                           else:
-                              verdict = "PASS"
-                              reasons.append("换纪元 #%d（本地重启/落盘重置）" % int(hb["boot_seq"]))
+                              verdict, reasons = "PASS", ["换纪元 #%d（本地重启/落盘重置）" % int(hb["boot_seq"])]
 
-                  # 只有判过 PASS 才推进水位：判死的那份不许污染证据
+                  # 只有判过 PASS / NOBASE 才推进水位：被判死的怪东西不许污染证据
                   if verdict in ("PASS", "NOBASE"):
                       with open(SEEN, "w", encoding="utf-8") as f:
                           json.dump({k: hb.get(k) for k in
@@ -138,12 +132,14 @@ jobs:
                  "stale_threshold_sec": DEFER_AGE, "fetch_error": err_data, "board": BOARD,
                  "hb_verdict": verdict, "hb_reasons": reasons,
                  "hb_boot": (hb or {}).get("boot_id"), "hb_seq": (hb or {}).get("seq"),
-                 "hb_age_sec": locals().get("hb_age"),
-                 "hb_stale": verdict in ("STALE", "NOBASE", "NOHB", "MALFORMED"),
+                 "hb_age_sec": hb_age, "hb_max_age_sec": MAX_AGE,
+                 "hb_stale": verdict in ("STALE", "NOHB", "MALFORMED"),
+                 "hb_nobase": verdict == "NOBASE",
+                 "hb_bad": verdict in ("STALE", "NOHB", "MALFORMED", "REPLAY"),
                  "trigger": "heartbeat-push", "rechecked": False}
           open("last_probe.json", "w", encoding="utf-8").write(
               json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
-          print("age=%s node=%s boot=%s seq=%s" % (age, verdict, rec["hb_boot"], rec["hb_seq"]))
+          print("age=%s node=%s boot=%s seq=%s %s" % (age, verdict, rec["hb_boot"], rec["hb_seq"], reasons))
           PY
 
       - name: 提交账本
