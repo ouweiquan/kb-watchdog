@@ -1,7 +1,7 @@
 {
-  "ts_cst": "2026-12-08 15:15:39",
-  "now_field": "2026-12-08 15:14:03",
-  "age_sec": 96,
+  "ts_cst": "2026-12-08 15:20:17",
+  "now_field": "2026-12-08 15:19:04",
+  "age_sec": 73,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
