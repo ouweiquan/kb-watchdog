@@ -1,1 +1,1 @@
-{"boot_id": "b4bd072dff34", "boot_seq": 11, "seq": 1, "ts": "2026-12-08T10:08:05Z", "fingerprint": "9c2f3aae3cdb364d", "ledger_lines": 22200, "epoch_events": [], "_note": "红队测试后清账：假时间戳已清，基座对齐当前线上"}
+{"boot_id": "b4bd072dff34", "boot_seq": 11, "seq": 1, "ts": "2026-12-08T10:06:53Z", "fingerprint": "9c2f3aae3cdb364d", "ledger_lines": 22200, "epoch_events": [], "_note": "清账：基座改为线上真实值（人工猜 ts 造成一次假阳性）"}
