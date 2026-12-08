@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-08 13:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-08 13:42:12",
-  "online_lag_sec": 659,
-  "ledger_last": "2026-12-08 13:45",
+  "ts_cst": "2026-12-08 13:55:40",
+  "source": "seed-43",
+  "online_now": "2026-12-08 13:55:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-08 13:50",
   "crontab_lines": 19,
-  "note": "外部触点:53轮；轮内实例13:49重启致crontab全丢已activate修复；线上stale待下轮web_once自追"
+  "note": "外部触点:43轮；实例13:51重启致crontab全丢已activate修复；deploy_auth_stale已刷新令牌重发release finished，lag=0"
 }
