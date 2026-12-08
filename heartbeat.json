@@ -1,6 +1,6 @@
 {
-  "ts_cst": "2026-12-08 18:12:00",
-  "source": "seed-56",
-  "note": "第六次触发：红队测试清账后回归验证",
-  "expect": "PASS / DUP_NO_NEW"
+  "ts_cst": "2026-12-08 18:14:00",
+  "source": "seed-57",
+  "note": "第七次触发：基座对齐后回归",
+  "expect": "PASS/DUP"
 }
