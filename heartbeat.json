@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-08 13:55:40",
-  "source": "seed-43",
-  "online_now": "2026-12-08 13:55:03",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-08 13:50",
-  "crontab_lines": 19,
-  "note": "外部触点:43轮；实例13:51重启致crontab全丢已activate修复；deploy_auth_stale已刷新令牌重发release finished，lag=0"
+  "ts_cst": "2026-12-08 14:01:10",
+  "source": "main-agent",
+  "online_now": "2026-12-08 13:57:03",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-08 13:55",
+  "crontab_lines": 21,
+  "note": "hb-probe 上线：心跳一提交即触发真实探活，不再等 GitHub schedule"
 }
