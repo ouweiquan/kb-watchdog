@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 01:56:00",
-  "source": "seed-53",
-  "online_now": "2026-12-09 01:53:03",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-09 01:45",
+  "ts_cst": "2026-12-09 02:14",
+  "source": "seed-13",
+  "online_now": "2026-12-09 02:13:30",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-09 02:05",
   "crontab_lines": 19,
-  "note": "触点:53；01:39重启致crontab全丢+线上659s stale=1，activate后redeploy 7716992407535930640 finished，lag→120s"
+  "note": "01:56:08实例回收就crontab全丢+数据422s；activate后web_once追平；根因=ByteFaaS沙箱FAST_SHUTDOWN=True,非OOM(oom_kill=0,峰836M/4G)"
 }
