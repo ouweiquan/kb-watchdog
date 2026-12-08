@@ -1,12 +1,12 @@
 name: hb-probe
 
-# 被动心跳探针（v2.1）：heartbeat.json 一写就立刻跑一次真实探活并落 last_probe.json。
-# v2 新增连续性校验 + 外部自记水位 node_seen.json：连续性必须由“看过上一眼的第三方”判，
-# 本地自述不算数。
-# v2.1 修两个口径：
-#   1) 这里读到的 node.json 是“发布快照”，龄 = 发布间隔(200s) + 平台部署(~3min)，
-#      用本地那套 480s 太紧，会因发布节奏误报；改 600s，仍能抓真停摆。
-#   2) “首次见到(NOBASE)”不等于“陈旧”，单独标 hb_nobase，不污染 hb_stale。
+# 被动心跳探针（v2.2）：heartbeat.json 一写就立刻跑一次真实探活并落 last_probe.json。
+# v2   : 连续性交给“看过上一眼的第三方”判，本地自述不算数。
+# v2.1 : 口径校正——读到的是发布快照（发布间隔200s+部署~3min），龄改 600s；NOBASE 单列。
+# v2.2 : 与本地判定器同构，补三条原本外部看不见的伪造特征：
+#        1) 纪元洪水——换纪元本身正常，但短窗内反复换是重写历史的典型手法（1800s / 5 次）
+#        2) 指纹冻结——台账行数增长而 fingerprint 不动，说明数字是编的
+#        3) 跳号留痕——boot_seq 一跳好几位不算错，但要写进理由供人复盘
 on:
   push:
     branches: [main]
@@ -41,6 +41,8 @@ jobs:
           SEEN  = "node_seen.json"
           MAX_AGE = 600        # 发布快照的龄（含发布间隔+平台部署），不是心跳实时龄
           DEFER_AGE = 900      # data.json 落后阈值
+          EPOCH_WIN = 1800     # 纪元洪水观察窗（秒）
+          EPOCH_MAX = 5        # 窗内允许的换纪元以上判可疑
 
           def now_cst():
               return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)
@@ -70,6 +72,7 @@ jobs:
 
           hb, err_node = grab(NODE)
           hb_age = None
+          epoch_flood = False
           verdict, reasons = "NOHB", [err_node[:120] or "node.json 抓不到"]
           if hb is not None:
               miss = [k for k in ("ts", "boot_id", "boot_seq", "seq", "fingerprint")
@@ -89,6 +92,11 @@ jobs:
                   except Exception:
                       prev = None
 
+                  epochs = []
+                  if isinstance(prev, dict):
+                      epochs = [x for x in (prev.get("epoch_events") or [])
+                                if isinstance(x, (int, float)) and time.time() - x <= EPOCH_WIN]
+
                   if hb_age is None:
                       verdict = "MALFORMED"
                   elif hb_age > MAX_AGE:
@@ -99,32 +107,60 @@ jobs:
                       reasons = ["外部首次见到，已立基座，下次起强校验"]
                   else:
                       try:
-                          p_bid, p_bseq, p_seq = prev["boot_id"], int(prev["boot_seq"]), int(prev["seq"])
+                          p_bid = prev["boot_id"]
+                          p_bseq = int(prev["boot_seq"])
+                          p_seq = int(prev["seq"])
                       except Exception:
                           p_bid = None
                       if p_bid is None:
                           verdict, reasons = "NOBASE", ["外部基座损坏，重建"]
                       elif hb["boot_id"] == p_bid:
                           cur = int(hb["seq"])
+                          pll, cll = prev.get("ledger_lines"), hb.get("ledger_lines")
+                          pf, cf = prev.get("fingerprint"), hb.get("fingerprint")
                           if cur == p_seq and hb["ts"] == prev.get("ts"):
                               verdict, reasons = "PASS", ["同一份，未出新拍"]
                           elif cur > p_seq:
-                              verdict, reasons = "PASS", ["seq %d->%d" % (p_seq, cur)]
+                              if (isinstance(pll, int) and isinstance(cll, int)
+                                      and cll > pll and pf and cf and cf == pf):
+                                  verdict = "REPLAY"
+                                  reasons = ["指纹冻结：台账 %d->%d 行，fingerprint 却未变" % (pll, cll)]
+                              else:
+                                  verdict, reasons = "PASS", ["seq %d->%d" % (p_seq, cur)]
                           else:
                               verdict = "REPLAY"
                               reasons = ["seq 未前进 %d<=%d（复制旧文件改时间戳的典型特征）" % (cur, p_seq)]
                       else:
-                          if int(hb["boot_seq"]) < p_bseq:
+                          nb = int(hb["boot_seq"])
+                          if nb < p_bseq:
                               verdict = "REPLAY"
-                              reasons = ["boot_seq 倒退 %d->%d" % (p_bseq, int(hb["boot_seq"]))]
+                              reasons = ["boot_seq 倒退 %d->%d" % (p_bseq, nb)]
                           else:
-                              verdict, reasons = "PASS", ["换纪元 #%d（本地重启/落盘重置）" % int(hb["boot_seq"])]
+                              epochs.append(time.time())
+                              if len(epochs) > EPOCH_MAX:
+                                  epoch_flood = True
+                                  verdict = "REPLAY"
+                                  reasons = ["纪元洪水：%ds 内换纪元 %d 次（阈值 %d）" % (
+                                      EPOCH_WIN, len(epochs), EPOCH_MAX)]
+                              else:
+                                  notes = ["换纪元 #%d" % nb]
+                                  if nb > p_bseq + 1:
+                                      notes.append("boot_seq 跳号 %d->%d" % (p_bseq, nb))
+                                  verdict, reasons = "PASS", notes
 
                   # 只有判过 PASS / NOBASE 才推进水位：被判死的怪东西不许污染证据
                   if verdict in ("PASS", "NOBASE"):
+                      keep = {k: hb.get(k) for k in
+                              ("boot_id", "boot_seq", "seq", "ts", "fingerprint", "ledger_lines")}
+                      keep["epoch_events"] = epochs
                       with open(SEEN, "w", encoding="utf-8") as f:
-                          json.dump({k: hb.get(k) for k in
-                                     ("boot_id", "boot_seq", "seq", "ts", "fingerprint")}, f, ensure_ascii=False)
+                          json.dump(keep, f, ensure_ascii=False)
+                  elif isinstance(prev, dict) and prev.get("epoch_events"):
+                      # 判死也保留历史轨迹，便于复盘“它到底想干什么”
+                      old = dict(prev)
+                      old["epoch_events"] = epochs
+                      with open(SEEN, "w", encoding="utf-8") as f:
+                          json.dump(old, f, ensure_ascii=False)
 
           rec = {"ts_cst": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
                  "now_field": now_field, "age_sec": age,
@@ -133,21 +169,26 @@ jobs:
                  "hb_verdict": verdict, "hb_reasons": reasons,
                  "hb_boot": (hb or {}).get("boot_id"), "hb_seq": (hb or {}).get("seq"),
                  "hb_age_sec": hb_age, "hb_max_age_sec": MAX_AGE,
+                 "hb_version": "2.2",
                  "hb_stale": verdict in ("STALE", "NOHB", "MALFORMED"),
                  "hb_nobase": verdict == "NOBASE",
+                 "hb_epoch_flood": epoch_flood,
                  "hb_bad": verdict in ("STALE", "NOHB", "MALFORMED", "REPLAY"),
                  "trigger": "heartbeat-push", "rechecked": False}
           open("last_probe.json", "w", encoding="utf-8").write(
               json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
           print("age=%s node=%s boot=%s seq=%s %s" % (age, verdict, rec["hb_boot"], rec["hb_seq"], reasons))
+          if rec["hb_bad"]:
+              raise SystemExit(3)
           PY
 
       - name: 提交账本
+        if: always()
         run: |
           set -uo pipefail
           git config user.name "kb-watchdog"
           git config user.email "kb-watchdog@users.noreply.github.com"
-          git add last_probe.json node_seen.json
+          git add last_probe.json node_seen.json || true
           if git diff --cached --quiet; then echo "无变化"; exit 0; fi
           git commit -m "probe(hb) update last_probe.json + node_seen.json"
           git push origin HEAD:main || echo "提交失败（并发），不影响结论"
