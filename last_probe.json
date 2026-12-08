@@ -1,24 +1,24 @@
 {
-  "ts_cst": "2026-12-08 18:05:35",
-  "now_field": "2026-12-08 18:02:03",
-  "age_sec": 210,
+  "ts_cst": "2026-12-08 18:10:30",
+  "now_field": "2026-12-08 18:06:59",
+  "age_sec": 165,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
-  "hb_verdict": "PASS",
+  "hb_verdict": "REPLAY",
   "hb_reasons": [
-    "换纪元 #9"
+    "纪元洪水：1800s 内换纪元 6 次（阈值 5）"
   ],
-  "hb_boot": "bb793f68cba7",
-  "hb_seq": 29,
-  "hb_age_sec": 210,
+  "hb_boot": "b4bd072dff34",
+  "hb_seq": 1,
+  "hb_age_sec": 217,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
   "hb_stale": false,
   "hb_nobase": false,
-  "hb_epoch_flood": false,
-  "hb_bad": false,
+  "hb_epoch_flood": true,
+  "hb_bad": true,
   "trigger": "heartbeat-push",
   "rechecked": false
 }
