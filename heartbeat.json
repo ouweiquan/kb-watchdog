@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 03:43:50",
-  "source": "seed-43",
-  "online_now": "2026-12-09 03:41:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-09 03:35",
+  "ts_cst": "2026-12-09 03:56:00",
+  "source": "seed-53",
+  "online_now": "2026-12-09 03:53:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-09 03:50",
   "crontab_lines": 19,
-  "note": "触点:43；实例03:14重启致crontab全丢(空窗29分)已activate;线上119s未stale未发布"
+  "note": "触点:53；03:15后crontab又空+线上719s stale=1，activate后redeploy 7717023156615400440 finished，lag→120s；台账回5分"
 }
