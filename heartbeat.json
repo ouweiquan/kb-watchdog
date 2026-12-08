@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-08 17:14",
+  "ts_cst": "2026-12-08 17:24",
   "source": "seed-13",
-  "online_now": "2026-12-08 17:11:27",
-  "online_lag_sec": 96,
-  "ledger_last": "2026-12-08 17:05",
-  "crontab_lines": 19
+  "online_now": "2026-12-08 17:20:03",
+  "online_lag_sec": 105,
+  "ledger_last": "2026-12-08 17:15",
+  "crontab_lines": 19,
+  "note": "node.json 已上线，本笔用于触发 hb-probe v2 连续性校验"
 }
