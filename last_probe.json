@@ -1,18 +1,18 @@
 {
-  "ts_cst": "2026-12-08 17:53:51",
+  "ts_cst": "2026-12-08 17:54:40",
   "now_field": "2026-12-08 17:50:04",
-  "age_sec": 226,
+  "age_sec": 248,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "PASS",
   "hb_reasons": [
-    "换纪元 #8（本地重启/落盘重置）"
+    "同一份，未出新拍"
   ],
   "hb_boot": "b194001a9319",
   "hb_seq": 2,
-  "hb_age_sec": 226,
+  "hb_age_sec": 275,
   "hb_max_age_sec": 600,
   "hb_stale": false,
   "hb_nobase": false,
