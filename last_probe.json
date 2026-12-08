@@ -1,19 +1,19 @@
 {
-  "ts_cst": "2026-12-08 17:24:16",
+  "ts_cst": "2026-12-08 17:25:45",
   "now_field": "2026-12-08 17:22:03",
-  "age_sec": 131,
+  "age_sec": 220,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
-  "hb_verdict": "NOBASE",
+  "hb_verdict": "PASS",
   "hb_reasons": [
-    "外部首次见到，已立基座，下次起强校验"
+    "同一份，未出新拍"
   ],
   "hb_boot": "bcb68f16b96c",
   "hb_seq": 39,
-  "hb_age_sec": 132,
-  "hb_stale": true,
+  "hb_age_sec": 221,
+  "hb_stale": false,
   "trigger": "heartbeat-push",
   "rechecked": false
 }
