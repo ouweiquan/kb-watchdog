@@ -1,0 +1,68 @@
+name: hb-probe
+
+# 被动心跳探针：只要有人往 heartbeat.json 写一笔（外部触点约每 10 分钟一次），
+# 这里就立刻跑一次真实探活并落 last_probe.json。
+# 动机：GitHub schedule 实测排队十几分钟甚至不跑，靠它当“外部证人”会长期空窗；push 触发是秒级。
+on:
+  push:
+    branches: [main]
+    paths:
+      - heartbeat.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hb-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
+      - name: 探活并落账
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import json, time, urllib.request, datetime
+          BOARD = "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json"
+          def now_cst():
+              return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)
+          err = ""; age = None; now_field = ""
+          for _ in range(3):
+              try:
+                  req = urllib.request.Request(BOARD + "?t=%d" % int(time.time()),
+                          headers={"User-Agent": "hb-probe", "Cache-Control": "no-cache"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      d = json.load(r)
+                  t = datetime.datetime.strptime(d.get("now", ""), "%Y-%m-%d %H:%M:%S")
+                  now_field = d.get("now", "")
+                  age = int((now_cst().replace(tzinfo=None) - t).total_seconds())
+                  break
+              except Exception as e:
+                  err = "%s: %s" % (type(e).__name__, e)
+                  time.sleep(5)
+          rec = {"ts_cst": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
+                 "now_field": now_field, "age_sec": age,
+                 "stale": (age is None or age > 900),
+                 "stale_threshold_sec": 900, "fetch_error": err, "board": BOARD,
+                 "trigger": "heartbeat-push", "rechecked": False}
+          open("last_probe.json", "w", encoding="utf-8").write(
+              json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
+          print("age=%s now=%s" % (age, now_field))
+          PY
+
+      - name: 提交账本
+        run: |
+          set -uo pipefail
+          git config user.name "kb-watchdog"
+          git config user.email "kb-watchdog@users.noreply.github.com"
+          git add last_probe.json
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "probe(hb) update last_probe.json"
+          git push origin HEAD:main || echo "提交失败（并发），不影响结论"
