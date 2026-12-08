@@ -1,23 +1,23 @@
 {
-  "ts_cst": "2026-12-08 18:10:30",
+  "ts_cst": "2026-12-08 18:11:53",
   "now_field": "2026-12-08 18:06:59",
-  "age_sec": 165,
+  "age_sec": 292,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "REPLAY",
   "hb_reasons": [
-    "纪元洪水：1800s 内换纪元 6 次（阈值 5）"
+    "seq 未前进 1<=1（复制旧文件改时间戳的典型特征）"
   ],
   "hb_boot": "b4bd072dff34",
   "hb_seq": 1,
-  "hb_age_sec": 217,
+  "hb_age_sec": 300,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
   "hb_stale": false,
   "hb_nobase": false,
-  "hb_epoch_flood": true,
+  "hb_epoch_flood": false,
   "hb_bad": true,
   "trigger": "heartbeat-push",
   "rechecked": false
