@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # GitHub 实际可能排队数分钟
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/board-deadman.yml"   # 改工作流即自检一次
 
 permissions:
   issues: write
