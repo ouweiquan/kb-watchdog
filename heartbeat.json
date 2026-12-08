@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 00:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-09 00:52:38",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-09 00:45",
+  "ts_cst": "2026-12-09 01:13",
+  "source": "seed-13",
+  "online_now": "2026-12-09 01:13:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-09 01:05",
   "crontab_lines": 19,
-  "note": "触点:53；00:38重启致crontab全丢已activate；1小时内第4次重启；凭据已刷新，online 61s未stale未发布"
+  "note": "01:01:59重启就crontab全丢已activate；重启间隔缩至23min疑崩溃循环"
 }
