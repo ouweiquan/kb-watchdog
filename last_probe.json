@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-08 16:53:47",
+  "ts_cst": "2026-12-08 16:54:18",
   "now_field": "2026-12-08 16:52:04",
-  "age_sec": 103,
+  "age_sec": 134,
   "stale": false,
   "stale_threshold_sec": 900,
-  "fetch_error": "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "trigger": "heartbeat-push",
   "rechecked": false
