@@ -1,10 +1,11 @@
 {
-  "ts_cst": "2026-12-08 15:46:33",
-  "now_field": "2026-12-08 15:23:03",
-  "age_sec": 1410,
-  "stale": true,
+  "ts_cst": "2026-12-08 15:48:56",
+  "now_field": "2026-12-08 15:47:37",
+  "age_sec": 79,
+  "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
-  "rechecked": true
+  "trigger": "heartbeat-push",
+  "rechecked": false
 }
