@@ -1,18 +1,18 @@
 {
-  "ts_cst": "2026-12-09 00:15:20",
-  "now_field": null,
-  "age_sec": null,
-  "stale": true,
+  "ts_cst": "2026-12-09 00:35:13",
+  "now_field": "2026-12-09 00:30:05",
+  "age_sec": 303,
+  "stale": false,
   "stale_threshold_sec": 900,
-  "fetch_error": "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "fetch_error": "",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "PASS",
   "hb_reasons": [
-    "同一份，未出新拍"
+    "换纪元 #21"
   ],
-  "hb_boot": "b370a7085b68",
-  "hb_seq": 185,
-  "hb_age_sec": 193,
+  "hb_boot": "bc36519a19bb",
+  "hb_seq": 4,
+  "hb_age_sec": 304,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
   "hb_stale": false,
