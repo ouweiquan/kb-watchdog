@@ -1,8 +1,10 @@
 name: hb-probe
 
-# 被动心跳探针：只要有人往 heartbeat.json 写一笔（外部触点约每 10 分钟一次），
+# 被动心跳探针（v2）：只要有人往 heartbeat.json 写一笔（外部触点约每 10 分钟一次），
 # 这里就立刻跑一次真实探活并落 last_probe.json。
-# 动机：GitHub schedule 实测排队十几分钟甚至不跑，靠它当“外部证人”会长期空窗；push 触发是秒级。
+# v2 新增：读 node.json 做“连续性”校验，并且**自己记一本水位 node_seen.json**。
+#   为什么：v1 只读 data.json 的 now 判龄，任何人复制一份旧 data.json 改个时间就骗得过；
+#   连续性必须由“看过上一眼的第三方”来判，本地自述不算数。
 on:
   push:
     branches: [main]
@@ -29,32 +31,119 @@ jobs:
         run: |
           set -uo pipefail
           python3 - <<'PY'
-          import json, time, urllib.request, datetime
-          BOARD = "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json"
+          import json, os, time, urllib.request, datetime
+
+          BASE = "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx"
+          BOARD = BASE + "/data.json"
+          NODE  = BASE + "/node.json"
+          SEEN  = "node_seen.json"
+          MAX_AGE = 480        # 心跳新鲜度阈值（与本地判定器同口径）
+          DEFER_AGE = 900      # data.json 落后阈值
+
           def now_cst():
               return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)
-          err = ""; age = None; now_field = ""
-          for _ in range(3):
+
+          def grab(url, tries=3):
+              last = ""
+              for _ in range(tries):
+                  try:
+                      req = urllib.request.Request(url + "?t=%d" % int(time.time()),
+                              headers={"User-Agent": "hb-probe", "Cache-Control": "no-cache"})
+                      with urllib.request.urlopen(req, timeout=20) as r:
+                          return json.load(r), ""
+                  except Exception as e:
+                      last = "%s: %s" % (type(e).__name__, e)
+                      time.sleep(4)
+              return None, last
+
+          # ---- 1) 看板新鲜度（v1 原有口径，保留）----
+          d, err_data = grab(BOARD)
+          age = now_field = None
+          if d:
               try:
-                  req = urllib.request.Request(BOARD + "?t=%d" % int(time.time()),
-                          headers={"User-Agent": "hb-probe", "Cache-Control": "no-cache"})
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      d = json.load(r)
-                  t = datetime.datetime.strptime(d.get("now", ""), "%Y-%m-%d %H:%M:%S")
                   now_field = d.get("now", "")
+                  t = datetime.datetime.strptime(now_field, "%Y-%m-%d %H:%M:%S")
                   age = int((now_cst().replace(tzinfo=None) - t).total_seconds())
-                  break
               except Exception as e:
-                  err = "%s: %s" % (type(e).__name__, e)
-                  time.sleep(5)
+                  err_data = "parse now: %s" % e
+
+          # ---- 2) 心跳连续性（v2 新增）----
+          hb, err_node = grab(NODE)
+          verdict, reasons = "NOBASE", []
+          if hb is None:
+              verdict, reasons = "NOHB", [err_node[:120] or "node.json 抓不到"]
+          else:
+              miss = [k for k in ("ts", "boot_id", "boot_seq", "seq", "fingerprint")
+                      if hb.get(k) in (None, "")]
+              if miss:
+                  verdict, reasons = "MALFORMED", ["missing:" + ",".join(miss)]
+              else:
+                  try:
+                      ts = datetime.datetime.strptime(hb["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                          tzinfo=datetime.timezone.utc)
+                      hb_age = int((datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds())
+                  except Exception as e:
+                      hb_age = None
+                      reasons.append("ts 不可解析: %s" % e)
+                  prev = None
+                  try:
+                      prev = json.load(open(SEEN, encoding="utf-8"))
+                  except Exception:
+                      prev = None
+
+                  if hb_age is None:
+                      verdict = "MALFORMED"
+                  elif hb_age > MAX_AGE:
+                      verdict = "STALE"
+                      reasons.append("心跳 %ds 未更新（>%ds）" % (hb_age, MAX_AGE))
+                  elif prev is None:
+                      verdict = "NOBASE"
+                      reasons.append("外部首次见到，已立基座，下次起强校验")
+                  else:
+                      try:
+                          p_bid, p_bseq, p_seq = prev["boot_id"], int(prev["boot_seq"]), int(prev["seq"])
+                      except Exception:
+                          p_bid = None
+                      if p_bid is None:
+                          verdict = "NOBASE"
+                          reasons.append("外部基座损坏，重建")
+                      elif hb["boot_id"] == p_bid:
+                          cur = int(hb["seq"])
+                          if cur == p_seq and hb["ts"] == prev.get("ts"):
+                              verdict = "PASS"
+                              reasons.append("同一份，未出新拍")
+                          elif cur > p_seq:
+                              verdict = "PASS"
+                              reasons.append("seq %d->%d" % (p_seq, cur))
+                          else:
+                              verdict = "REPLAY"
+                              reasons.append("seq 未前进 %d<=%d（复制旧文件改时间戳的典型特征）" % (cur, p_seq))
+                      else:
+                          if int(hb["boot_seq"]) < p_bseq:
+                              verdict = "REPLAY"
+                              reasons.append("boot_seq 倒退 %d->%d" % (p_bseq, int(hb["boot_seq"])))
+                          else:
+                              verdict = "PASS"
+                              reasons.append("换纪元 #%d（本地重启/落盘重置）" % int(hb["boot_seq"]))
+
+                  # 只有判过 PASS 才推进水位：判死的那份不许污染证据
+                  if verdict in ("PASS", "NOBASE"):
+                      with open(SEEN, "w", encoding="utf-8") as f:
+                          json.dump({k: hb.get(k) for k in
+                                     ("boot_id", "boot_seq", "seq", "ts", "fingerprint")}, f, ensure_ascii=False)
+
           rec = {"ts_cst": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
                  "now_field": now_field, "age_sec": age,
-                 "stale": (age is None or age > 900),
-                 "stale_threshold_sec": 900, "fetch_error": err, "board": BOARD,
+                 "stale": (age is None or age > DEFER_AGE),
+                 "stale_threshold_sec": DEFER_AGE, "fetch_error": err_data, "board": BOARD,
+                 "hb_verdict": verdict, "hb_reasons": reasons,
+                 "hb_boot": (hb or {}).get("boot_id"), "hb_seq": (hb or {}).get("seq"),
+                 "hb_age_sec": locals().get("hb_age"),
+                 "hb_stale": verdict in ("STALE", "NOBASE", "NOHB", "MALFORMED"),
                  "trigger": "heartbeat-push", "rechecked": False}
           open("last_probe.json", "w", encoding="utf-8").write(
               json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
-          print("age=%s now=%s" % (age, now_field))
+          print("age=%s node=%s boot=%s seq=%s" % (age, verdict, rec["hb_boot"], rec["hb_seq"]))
           PY
 
       - name: 提交账本
@@ -62,7 +151,7 @@ jobs:
           set -uo pipefail
           git config user.name "kb-watchdog"
           git config user.email "kb-watchdog@users.noreply.github.com"
-          git add last_probe.json
+          git add last_probe.json node_seen.json
           if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "probe(hb) update last_probe.json"
+          git commit -m "probe(hb) update last_probe.json + node_seen.json"
           git push origin HEAD:main || echo "提交失败（并发），不影响结论"
