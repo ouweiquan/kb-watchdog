@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 02:14",
-  "source": "seed-13",
+  "ts_cst": "2026-12-09 02:15",
+  "source": "seed-05",
   "online_now": "2026-12-09 02:13:30",
   "online_lag_sec": 33,
   "ledger_last": "2026-12-09 02:05",
-  "crontab_lines": 19,
-  "note": "01:56:08实例回收就crontab全丢+数据422s；activate后web_once追平；根因=ByteFaaS沙箱FAST_SHUTDOWN=True,非OOM(oom_kill=0,峰836M/4G)"
+  "crontab_lines": 19
 }
