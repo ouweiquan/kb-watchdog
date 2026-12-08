@@ -1,6 +1,6 @@
 {
-  "ts_cst": "2026-12-08 18:06:00",
-  "source": "seed-54",
-  "note": "第四次触发：验证 v2.2 外部判据（纪元洪水/指纹冻结/跳号留痕）",
-  "expect": "PASS 且 last_probe.hb_version=2.2"
+  "ts_cst": "2026-12-08 18:10:00",
+  "source": "seed-55",
+  "note": "第五次触发：洪水测试——预置4次+本次第5次换纪元",
+  "expect": "REPLAY 纪元洪水"
 }
