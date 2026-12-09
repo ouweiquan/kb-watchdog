@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 19:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-09 19:52:03",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-09 19:45",
+  "ts_cst": "2026-12-09 20:10",
+  "source": "seed-05",
+  "online_now": "2026-12-09 19:55:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-09 19:50",
   "crontab_lines": 19,
-  "note": "19:49:55重启crontab整表丢(a/b类),activate(pid1134);c类未命中;lag 60->108->120s<300未发布"
+  "note": "binance超时,采集全轮取数失败,台账止步19:50快照884s;online lag 0为假健康"
 }
