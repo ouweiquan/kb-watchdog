@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 20:54:30",
-  "source": "seed-53",
-  "online_now": "2026-12-09 20:52:03",
-  "online_lag_sec": 94,
-  "ledger_last": "2026-12-09 20:45",
+  "ts_cst": "2026-12-09 21:14",
+  "source": "seed-13",
+  "online_now": "2026-12-09 21:12:05",
+  "online_lag_sec": 98,
+  "ledger_last": "2026-12-09 21:05",
   "crontab_lines": 19,
-  "note": "20:50:08重启crontab整表丢(a/b类),activate(pid1007);c类未命中;lag 60->94s<300未发布"
+  "note": "21:10:35重启crontab全失(a/b类),activate哨兵pid1452;快照21:13:43刷新;lag98<300未发布;昨轮digest/tak2空值修复持续生效"
 }
