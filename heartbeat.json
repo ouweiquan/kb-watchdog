@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 06:56:00",
-  "source": "seed-53",
-  "online_now": "2026-12-10 06:53:36",
-  "online_lag_sec": 87,
-  "ledger_last": "2026-12-10 06:50",
+  "ts_cst": "2026-12-10 07:15",
+  "source": "seed-13",
+  "online_now": "2026-12-10 07:15:04",
+  "online_lag_sec": 14,
+  "ledger_last": "2026-12-10 07:10",
   "crontab_lines": 19,
-  "note": "06:29:41重启后crontab0/守护0/哨兵0/stale661s;activate(pid997)后仍693s;redeploy遇400002553(自身并发)按规程release-list跟至finished 7717440676199353361,lag 693→87s;空窗17min;cron清零第7轮"
+  "note": "07:05:39重启致crontab/daemon/哨兵全失+快照504s/台账14分;activate pid988一次全解,台账自补07:00->07:10,线上自追241->14s未发布"
 }
