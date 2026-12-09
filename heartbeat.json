@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 08:14",
-  "source": "seed-13",
+  "ts_cst": "2026-12-09 08:17:30",
+  "source": "seed-53",
   "online_now": "2026-12-09 08:13:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-09 08:05",
+  "online_lag_sec": 204,
+  "ledger_last": "2026-12-09 08:10",
   "crontab_lines": 19,
-  "note": "08:07:34重启(crontab丢/cron停/哨兵停)a+b命中，data仅8s;activate(pid980)后线上360s stale触发redeploy自建release成功，lag→0"
+  "note": "08:12:07再重启致crontab又空(cron/哨兵停)已activate pid1005;线上204s未stale故未发布;实际触发08:16非:53"
 }
