@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 22:43:54",
-  "source": "seed-43",
-  "online_now": "2026-12-09 22:43:15",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-09 22:35",
+  "ts_cst": "2026-12-09 22:56:30",
+  "source": "seed-53",
+  "online_now": "2026-12-09 22:53:34",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-09 22:50",
   "crontab_lines": 19,
-  "note": "22:38:35重启(连续两轮38-39分);仅b命中;activate(pid1004)后lag 61->97s未stale,未发布"
+  "note": "22:49:17重启crontab整表丢+线上691s stale;activate(pid1007)后仍stale→redeploy 7717317547389406513(v1005/42文件/2.94MB),lag 691→89s"
 }
