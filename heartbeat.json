@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-09 18:38:45",
-  "source": "seed-33",
-  "online_now": "2026-12-09 18:37:04",
+  "ts_cst": "2026-12-09 18:43:56",
+  "source": "seed-43",
+  "online_now": "2026-12-09 18:43:12",
   "online_lag_sec": 59,
-  "ledger_last": "2026-12-09 18:30",
-  "crontab_lines": 19
+  "ledger_last": "2026-12-09 18:35",
+  "crontab_lines": 19,
+  "note": "18:39:30重启;仅b命中(crontab0/cron停/哨兵停);activate(pid1138)后ok,lag93s未stale未发布"
 }
