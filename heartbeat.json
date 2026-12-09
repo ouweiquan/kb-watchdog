@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 21:44:15",
-  "source": "seed-43",
-  "online_now": "2026-12-09 21:43:14",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-09 21:35",
+  "ts_cst": "2026-12-09 21:56:30",
+  "source": "seed-53",
+  "online_now": "2026-12-09 21:53:39",
+  "online_lag_sec": 84,
+  "ledger_last": "2026-12-09 21:50",
   "crontab_lines": 19,
-  "note": "21:39:14重启;仅b命中;activate(pid1024)后lag 60->117s未stale,未发布"
+  "note": "21:48:32重启crontab整表丢+线上696s stale;activate(pid998)后仍stale→redeploy 7717302161524821196;包体狂胀至42文件/2.94MB,已定位元凶=web/下31个index.html.bak*(8.6MB)"
 }
