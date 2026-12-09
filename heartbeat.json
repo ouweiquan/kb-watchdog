@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 22:18",
-  "source": "seed-05",
-  "online_now": "2026-12-09 22:15:04",
-  "online_lag_sec": 148,
-  "ledger_last": "2026-12-09 22:10",
-  "crontab_lines": 19,
-  "note": "22:12:47二次重启crontab/cron/sentinel全失,activate修复pid990;lag148<300 stale0未发布(上轮:13已发7717307592)"
+  "ts_cst": "2026-12-09 22:36:35",
+  "source": "seed-33",
+  "online_now": "2026-12-09 22:34:04",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-09 22:30",
+  "crontab_lines": 19
 }
