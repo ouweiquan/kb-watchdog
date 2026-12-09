@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-10 01:35:50",
-  "source": "seed-33",
-  "online_now": "2026-12-10 01:33:27",
-  "online_lag_sec": 36,
-  "ledger_last": "2026-12-10 01:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-10 01:43:50",
+  "source": "seed-43",
+  "online_now": "2026-12-10 01:43:09",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-10 01:35",
+  "crontab_lines": 19,
+  "note": "01:25:22重启,uptime1065s空窗17.75min创高;仅b命中;activate(pid1004)后lag91s未stale;recent_reboot=false仍crontab空,窗口缺陷实证"
 }
