@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 22:56:30",
-  "source": "seed-53",
-  "online_now": "2026-12-09 22:53:34",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-09 22:50",
+  "ts_cst": "2026-12-09 23:12",
+  "source": "seed-05",
+  "online_now": "2026-12-09 23:11:42",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-09 23:05",
   "crontab_lines": 19,
-  "note": "22:49:17重启crontab整表丢+线上691s stale;activate(pid1007)后仍stale→redeploy 7717317547389406513(v1005/42文件/2.94MB),lag 691→89s"
+  "note": "23:04:45重启crontab/cron/sentinel全失+快照301s/台账11分(b+c类),activate全解pid992;lag240->17未发布;23:05一轮binance超时后已自愈"
 }
