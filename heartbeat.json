@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 14:14",
-  "source": "seed-13",
-  "online_now": "2026-12-09 14:11:17",
-  "online_lag_sec": 162,
-  "ledger_last": "2026-12-09 14:05",
-  "crontab_lines": 19,
-  "note": "14:10:56重启(距上轮61分,但:53相位另记13:52:05重启→回收节奏转密)crontab/cron/哨兵全丢,data 15s/台账8分仅a+b;activate(pid973含即时刷新)本地now→14:13:59;线上lag162s stale=0未过阈值,靠cron自复发"
+  "ts_cst": "2026-12-09 14:15",
+  "source": "seed-05",
+  "online_now": "2026-12-09 14:15:19",
+  "online_lag_sec": 242,
+  "ledger_last": "2026-12-09 14:10",
+  "crontab_lines": 19
 }
