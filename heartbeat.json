@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-09 16:54",
-  "source": "seed-05",
-  "online_now": "2026-12-09 16:54:04",
+  "ts_cst": "2026-12-09 16:55:30",
+  "source": "seed-53",
+  "online_now": "2026-12-09 16:54:10",
   "online_lag_sec": 39,
   "ledger_last": "2026-12-09 16:45",
-  "crontab_lines": 19
+  "crontab_lines": 19,
+  "note": "16:50:26重启crontab全丢;a/b+c类全命中(台账13分/data188s/线上481s),activate一并解掉,台账回8->9分;复核lag 39s未重复发布"
 }
