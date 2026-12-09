@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 01:14",
-  "source": "seed-13",
-  "online_now": "2026-12-10 01:13:33",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-10 01:05",
-  "crontab_lines": 19,
-  "note": "00:56:43重启(recent_reboot=false但crontab/daemon/哨兵全失)+快照430s;activate哨兵pid997+快照01:13:52刷新,线上自追至33s未发布;台账8分"
+  "ts_cst": "2026-12-10 01:35:50",
+  "source": "seed-33",
+  "online_now": "2026-12-10 01:33:27",
+  "online_lag_sec": 36,
+  "ledger_last": "2026-12-10 01:30",
+  "crontab_lines": 19
 }
