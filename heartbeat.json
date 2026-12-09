@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 14:54:30",
-  "source": "seed-53",
-  "online_now": "2026-12-09 14:53:04",
-  "online_lag_sec": 30,
-  "ledger_last": "2026-12-09 14:45",
+  "ts_cst": "2026-12-09 15:13",
+  "source": "seed-13",
+  "online_now": "2026-12-09 15:13:15",
+  "online_lag_sec": 29,
+  "ledger_last": "2026-12-09 15:05",
   "crontab_lines": 19,
-  "note": "14:51:18重启crontab全丢已activate(pid998);体检361s stale但因:43相位release 7717193803207625912在14:53:04落地,复核lag30s,未重复发布"
+  "note": "15:10:58重启(距上轮14:10:56整60分)crontab/cron/哨兵全丢,data 10s/台账8分仅a+b;activate(pid1005含即时刷新)now→15:13:44;线上lag29s,重启后cron已自行复发,不发布"
 }
