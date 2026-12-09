@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-09 08:58",
-  "source": "seed-05",
-  "online_now": "2026-12-09 08:53:41",
-  "online_lag_sec": 203,
-  "ledger_last": "2026-12-09 08:50",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-09 09:15",
+  "source": "seed-13",
+  "online_now": "2026-12-09 09:14:52",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-09 09:10",
+  "crontab_lines": 19,
+  "note": "09:12:20重启(crontab丢)a+b命中,data仅15s;activate含即时刷新生效(36s),线上768s stale后redeploy自建release 7717106621020982284 finished，lag→0"
 }
