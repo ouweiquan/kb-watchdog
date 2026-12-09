@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 03:16",
-  "source": "seed-05",
-  "online_now": "2026-12-10 03:13:12",
-  "online_lag_sec": 111,
-  "ledger_last": "2026-12-10 03:05",
-  "crontab_lines": 19,
-  "note": "03:00:06重启(a+b+d类):crontab/daemon/哨兵全失+lag600 stale=1+deploy_auth_stale;activate pid1073,刷.env后redeploy 7717384178198957061 finished,lag 669->111s"
+  "ts_cst": "2026-12-10 03:35:58",
+  "source": "seed-33",
+  "online_now": "2026-12-10 03:33:40",
+  "online_lag_sec": 83,
+  "ledger_last": "2026-12-10 03:30",
+  "crontab_lines": 19
 }
