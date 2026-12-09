@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 20:22",
-  "source": "seed-13",
-  "online_now": "2026-12-09 20:21:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-09 20:15",
-  "crontab_lines": 19,
-  "note": "a+b+c全命中真停摆:根因=digest.abs(None)+tak2.备注None两个空值bug叠加api.binance.com直连被墓;已备份修复两处+build补回4根,run_node全绿(台账差0分),cron自发发布7717278237987491073 lag0"
+  "ts_cst": "2026-12-09 20:37:10",
+  "source": "seed-33",
+  "online_now": "2026-12-09 20:34:54",
+  "online_lag_sec": 69,
+  "ledger_last": "2026-12-09 20:30",
+  "crontab_lines": 19
 }
