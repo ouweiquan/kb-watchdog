@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 01:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-10 01:53:34",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-10 01:50",
+  "ts_cst": "2026-12-10 02:14",
+  "source": "seed-13",
+  "online_now": "2026-12-10 02:14:00",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-10 02:05",
   "crontab_lines": 19,
-  "note": "关键发现: :43于01:44已装19条并复核ok,本轮01:53再见crontab0且实例未重启(/tmp存有11月文件→重启不吃/tmp);推论root可写层随sandbox回滚,cron结构性不可用;本轮activate+redeploy 7717363735064890297 lag 691→89"
+  "note": "01:44:29层回滚致crontab/daemon/哨兵全失+快照383s/台账13分(a+b+c);activate pid988一次全解,台账自补02:00->02:05证采集未停,线上300->17s未发布"
 }
