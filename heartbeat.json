@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 19:16",
-  "source": "seed-13",
-  "online_now": "2026-12-09 19:12:14",
-  "online_lag_sec": 220,
-  "ledger_last": "2026-12-09 19:10",
-  "crontab_lines": 19,
-  "note": "19:12:24重启(距上轮18:07:32约65分)crontab/cron/哨兵全丢,data 22s/台账5分仅a+b;activate(pid997含即时刷新)now→19:15:54;线上19:12:14 lag220s stale=0未过阈值,不发布"
+  "ts_cst": "2026-12-09 19:37:10",
+  "source": "seed-33",
+  "online_now": "2026-12-09 19:34:50",
+  "online_lag_sec": 133,
+  "ledger_last": "2026-12-09 19:30",
+  "crontab_lines": 19
 }
