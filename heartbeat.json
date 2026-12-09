@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 14:53:52",
-  "source": "seed-43",
+  "ts_cst": "2026-12-09 14:54:30",
+  "source": "seed-53",
   "online_now": "2026-12-09 14:53:04",
   "online_lag_sec": 30,
   "ledger_last": "2026-12-09 14:45",
   "crontab_lines": 19,
-  "note": "14:48:28重启crit;activate后lag 263->300->361 stale=1命中d;redeploy release7717193803207625912 finished,lag=30s"
+  "note": "14:51:18重启crontab全丢已activate(pid998);体检361s stale但因:43相位release 7717193803207625912在14:53:04落地,复核lag30s,未重复发布"
 }
