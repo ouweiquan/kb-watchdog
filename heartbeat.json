@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 06:14",
-  "source": "seed-13",
+  "ts_cst": "2026-12-10 06:17",
+  "source": "seed-05",
   "online_now": "2026-12-10 06:13:38",
-  "online_lag_sec": 14,
-  "ledger_last": "2026-12-10 06:05",
+  "online_lag_sec": 182,
+  "ledger_last": "2026-12-10 06:10",
   "crontab_lines": 19,
-  "note": "06:00:00重启致crontab/daemon/哨兵全失+快照425s/台账13分;activate pid990一次全解,台账自补06:00->06:05,线上自追240->14s未发布"
+  "note": "06:02:13重启(b类):crontab/daemon/哨兵全失;activate pid996重装,复核ok(data7s/台账6分);lag98->182s<300未发布"
 }
