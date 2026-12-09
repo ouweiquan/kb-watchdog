@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-09 19:37:10",
-  "source": "seed-33",
-  "online_now": "2026-12-09 19:34:50",
-  "online_lag_sec": 133,
-  "ledger_last": "2026-12-09 19:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-09 19:46:56",
+  "source": "seed-43",
+  "online_now": "2026-12-09 19:46:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-09 19:35",
+  "crontab_lines": 19,
+  "note": "19:40:39重启;activate后lag 180->252->300->360s stale1且auth_flag陈旧;刷新.env+redeploy 7717269318510431417 finished,lag0s"
 }
