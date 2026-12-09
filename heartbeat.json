@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 07:15",
-  "source": "seed-13",
-  "online_now": "2026-12-10 07:15:04",
-  "online_lag_sec": 14,
-  "ledger_last": "2026-12-10 07:10",
+  "ts_cst": "2026-12-10 07:27",
+  "source": "seed-05",
+  "online_now": "2026-12-10 07:25:51",
+  "online_lag_sec": 42,
+  "ledger_last": "2026-12-10 07:20",
   "crontab_lines": 19,
-  "note": "07:05:39重启致crontab/daemon/哨兵全失+快照504s/台账14分;activate pid988一次全解,台账自补07:00->07:10,线上自追241->14s未发布"
+  "note": "07:14:38重启(b+d类):activate pid992后lag300->347 stale=1;刷.env后redeploy被400002553阻(发布任务已存在,release-list全finished),等并发发布7717449323793222679落地后自愈,复核lag 0(实拉线上now 07:25:51 lag42s)"
 }
