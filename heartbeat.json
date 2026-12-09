@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 01:43:50",
-  "source": "seed-43",
-  "online_now": "2026-12-10 01:43:09",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-10 01:35",
+  "ts_cst": "2026-12-10 01:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-10 01:53:34",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-10 01:50",
   "crontab_lines": 19,
-  "note": "01:25:22重启,uptime1065s空窗17.75min创高;仅b命中;activate(pid1004)后lag91s未stale;recent_reboot=false仍crontab空,窗口缺陷实证"
+  "note": "关键发现: :43于01:44已装19条并复核ok,本轮01:53再见crontab0且实例未重启(/tmp存有11月文件→重启不吃/tmp);推论root可写层随sandbox回滚,cron结构性不可用;本轮activate+redeploy 7717363735064890297 lag 691→89"
 }
