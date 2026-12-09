@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-10 04:35:50",
-  "source": "seed-33",
-  "online_now": "2026-12-10 04:33:21",
-  "online_lag_sec": 102,
-  "ledger_last": "2026-12-10 04:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-10 04:43:47",
+  "source": "seed-43",
+  "online_now": "2026-12-10 04:43:11",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-10 04:35",
+  "crontab_lines": 19,
+  "note": "04:03:56重启,uptime2353s空窗39.2min第四轮破上限但增速放缓(+5min);仅b命中;activate(pid991)后lag93s未stale;recent_reboot=false四次漏判"
 }
