@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 23:43:52",
-  "source": "seed-43",
-  "online_now": "2026-12-09 23:43:12",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-09 23:35",
+  "ts_cst": "2026-12-09 23:56:30",
+  "source": "seed-53",
+  "online_now": "2026-12-09 23:53:39",
+  "online_lag_sec": 84,
+  "ledger_last": "2026-12-09 23:50",
   "crontab_lines": 19,
-  "note": "23:34:27重启(打破38-39分规律,空窗8min);仅b命中;activate(pid996)后lag 60->94s未stale未发布"
+  "note": "23:45:04重启crontab整表丢+线上696s stale;activate(pid1000)后仍stale→redeploy 7717333011909922043(v1017),lag 696→84s;包体稳定2.94MB印证bak文件才是膨胀源"
 }
