@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-09 22:16",
-  "source": "seed-13",
+  "ts_cst": "2026-12-09 22:18",
+  "source": "seed-05",
   "online_now": "2026-12-09 22:15:04",
-  "online_lag_sec": 0,
+  "online_lag_sec": 148,
   "ledger_last": "2026-12-09 22:10",
   "crontab_lines": 19,
-  "note": "22:06:28重启crontab全失+22:12令牌失效(deploy_auth_stale,lag661 stale=1);activate+刷凭据后首轮发布被DEPLOY_MIN_GAP=200s卡住(距上次103s)非失败,等窗口重发7717307592826309877 finished lag 721->0"
+  "note": "22:12:47二次重启crontab/cron/sentinel全失,activate修复pid990;lag148<300 stale0未发布(上轮:13已发7717307592)"
 }
