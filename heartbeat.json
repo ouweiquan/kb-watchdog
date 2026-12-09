@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 00:14",
-  "source": "seed-13",
-  "online_now": "2026-12-10 00:11:17",
-  "online_lag_sec": 147,
-  "ledger_last": "2026-12-10 00:05",
-  "crontab_lines": 19,
-  "note": "00:05:45重启crontab全失(a/b类,跨日末轮);activate哨兵pid990,快照00:13:48刷新;lag147<300 stale=0未发布;台账TH-261210跨日编号正常"
+  "ts_cst": "2026-12-10 00:35:50",
+  "source": "seed-33",
+  "online_now": "2026-12-10 00:33:27",
+  "online_lag_sec": 96,
+  "ledger_last": "2026-12-10 00:30",
+  "crontab_lines": 19
 }
