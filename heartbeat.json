@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 21:19",
-  "source": "seed-05",
-  "online_now": "2026-12-09 21:17:03",
-  "online_lag_sec": 82,
-  "ledger_last": "2026-12-09 21:10",
-  "crontab_lines": 19,
-  "note": "21:13:40重启后crontab/cron/sentinel全失(:13相位21:14激活仅维持3min),本轮activate修复pid1127;api.binance恢复,lag82<300未发布"
+  "ts_cst": "2026-12-09 21:38:50",
+  "source": "seed-33",
+  "online_now": "2026-12-09 21:36:31",
+  "online_lag_sec": 92,
+  "ledger_last": "2026-12-09 21:30",
+  "crontab_lines": 19
 }
