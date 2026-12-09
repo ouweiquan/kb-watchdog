@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 02:15",
-  "source": "seed-05",
-  "online_now": "2026-12-10 02:14:00",
-  "online_lag_sec": 52,
-  "ledger_last": "2026-12-10 02:05",
-  "crontab_lines": 19,
-  "note": "crontab/daemon/哨兵全失但采集未停(快照4s/台账9分),activate重装pid995;与:13相位pid988两轮激活;lag17->52s<300未发布"
+  "ts_cst": "2026-12-10 02:35:48",
+  "source": "seed-33",
+  "online_now": "2026-12-10 02:33:25",
+  "online_lag_sec": 99,
+  "ledger_last": "2026-12-10 02:30",
+  "crontab_lines": 19
 }
