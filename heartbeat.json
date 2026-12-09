@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-09 23:35:55",
-  "source": "seed-33",
-  "online_now": "2026-12-09 23:33:33",
-  "online_lag_sec": 90,
-  "ledger_last": "2026-12-09 23:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-09 23:43:52",
+  "source": "seed-43",
+  "online_now": "2026-12-09 23:43:12",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-09 23:35",
+  "crontab_lines": 19,
+  "note": "23:34:27重启(打破38-39分规律,空窗8min);仅b命中;activate(pid996)后lag 60->94s未stale未发布"
 }
