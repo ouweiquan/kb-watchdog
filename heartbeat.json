@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-09 08:17:30",
-  "source": "seed-53",
-  "online_now": "2026-12-09 08:13:04",
-  "online_lag_sec": 204,
-  "ledger_last": "2026-12-09 08:10",
-  "crontab_lines": 19,
-  "note": "08:12:07再重启致crontab又空(cron/哨兵停)已activate pid1005;线上204s未stale故未发布;实际触发08:16非:53"
+  "ts_cst": "2026-12-09 08:37:10",
+  "source": "seed-33",
+  "online_now": "2026-12-09 08:34:45",
+  "online_lag_sec": 80,
+  "ledger_last": "2026-12-09 08:30",
+  "crontab_lines": 19
 }
