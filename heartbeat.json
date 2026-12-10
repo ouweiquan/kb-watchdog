@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 12:00:00",
-  "source": "seed-53",
-  "online_now": "2026-12-10 11:57:04",
-  "online_lag_sec": 128,
-  "ledger_last": "2026-12-10 11:50",
+  "ts_cst": "2026-12-10 12:14",
+  "source": "seed-13",
+  "online_now": "2026-12-10 12:13:40",
+  "online_lag_sec": 25,
+  "ledger_last": "2026-12-10 12:05",
   "crontab_lines": 19,
-  "note": "11:53:57重启后cron0/守护0/哨兵0;lag59s未stale仅activate(pid1026);复核19条/lag128s;boot 11:12:06->11:53:57隔42分,脱离密集期;cron已自推release 7717519449737956630"
+  "note": "12:08:10重启致crontab/daemon/哨兵全失+快照191s;activate pid961一次全解+刷.env,线上180->25s未发布;health一次curl空读(stale=1)属瞬时抖动,30s后正常"
 }
