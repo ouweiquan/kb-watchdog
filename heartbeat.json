@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 01:19",
-  "source": "seed-05",
-  "online_now": "2026-12-11 01:13:41",
-  "online_lag_sec": 80,
-  "ledger_last": "2026-12-11 01:10",
+  "ts_cst": "2026-12-11 01:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 01:33:31",
+  "online_lag_sec": 32,
+  "ledger_last": "2026-12-11 01:25",
   "crontab_lines": 19,
-  "note": "修正01:17的误判:/var/spool/cron/crontabs 根本不存在而crontab -l仍能读→此环境crontab非标准后端、读不到≠被清空(revive_node注释已承认)。本次0行为真丢:data376s+台账13分+cron0三重独立证据一致。00:53:13重启后三相位连救三次仍归零;activate后reasons全空"
+  "note": "01:27落令牌病flag(58B,reason=发布鉴权失效待补发,lag301s stale1);abc三命中;刷.env+rm flag+activate pid1018;cron自带web_once 6678轮01:33:57复发成功,lag32s stale0 flag不复现,未手动redeploy"
 }
