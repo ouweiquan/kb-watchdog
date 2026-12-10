@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 05:55:34",
-  "source": "seed-53",
-  "online_now": "2026-12-11 05:54:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-11 05:50",
+  "ts_cst": "2026-12-11 06:17",
+  "source": "seed-05",
+  "online_now": "2026-12-11 06:14:23",
+  "online_lag_sec": 101,
+  "ledger_last": "2026-12-11 06:10",
   "crontab_lines": 19,
-  "note": "05:53初检cron0/daemon0/哨兵0+lag660s/stale1/auth_flag;cron第05:47:09/05:50:08/05:52:09三连99991661(今日第7次);刷.env+activate pid979后等90s,cron第6915轮05:54:08紧急补发自推7717796069070031893 finished,lag60;连续2轮免手动redeploy"
+  "note": "真重启第11次(boot05:59:07);初检四零+快照478s+台账14min,d=241s/stale0未越线;activate解b+c(哨兵pid1009),内web_once自追241→15s未手发;watchdog实活pid907但判0(cron死→watchdog.cron末条停0605),cron出轮后自动转1;二次复核全绿19/1/1/1,lag101s;实拉130s.更正前轮说法:cron内web_once也可发(recent刷.env后~11min内有效,见seed-53 0554自推成功),非绝对不可发"
 }
