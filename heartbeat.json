@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 03:56:50",
-  "source": "seed-53",
-  "online_now": "2026-12-11 03:56:05",
-  "online_lag_sec": 62,
-  "ledger_last": "2026-12-11 03:50",
+  "ts_cst": "2026-12-11 04:15",
+  "source": "seed-05",
+  "online_now": "2026-12-11 04:12:24",
+  "online_lag_sec": 151,
+  "ledger_last": "2026-12-11 04:05",
   "crontab_lines": 19,
-  "note": "03:53初检cron0/daemon0/哨兵0+lag660s/stale1/auth_flag;cron第03:47:09/03:50:08/03:52:08三连99991661(今日第5次);刷.env+activate pid996+redeploy 7717765598860512549 finished,lag62s;同一boot(uptime3657s,recent_reboot=false)内1小时被清2次"
+  "note": "初检三零(watchdog也0)+快照298s+台账12min+线上420s/stale1;activate解bcd(哨兵pid993,台账→0405);watchdog实活pid899(ppid11)但fleet_check判0因watchdog.cron末条停在0407(cron死→--once不跑→无alive输出);cron恢复后2min自动转正至1→见判据耦合cron出轮;实拉151s已在爬(now停041224,同一cron因.env静态令牌死发不动)"
 }
