@@ -1,7 +1,7 @@
 {
-  "ts_cst": "2026-12-11 01:16:27",
+  "ts_cst": "2026-12-11 01:17:11",
   "now_field": "2026-12-11 01:13:41",
-  "age_sec": 163,
+  "age_sec": 208,
   "stale": false,
   "stale_threshold_sec": 900,
   "fetch_error": "",
@@ -12,7 +12,7 @@
   ],
   "hb_boot": "b91ec9410d49",
   "hb_seq": 1,
-  "hb_age_sec": 169,
+  "hb_age_sec": 213,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
   "hb_stale": false,
