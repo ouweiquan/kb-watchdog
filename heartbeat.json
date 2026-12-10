@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 02:17",
-  "source": "seed-05",
-  "online_now": "2026-12-11 02:14:03",
-  "online_lag_sec": 121,
-  "ledger_last": "2026-12-11 02:10",
+  "ts_cst": "2026-12-11 02:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 02:33:24",
+  "online_lag_sec": 100,
+  "ledger_last": "2026-12-11 02:30",
   "crontab_lines": 19,
-  "note": "01:40:05重启第8次;b+c+d三重(lag419s/stale1);activate(pid1061)解bc后d反升839s+deploy_auth_stale;手工发布 7717740136839023809 finished,lag121s/stale0/flag空,实拉147s;注:seed-13同时刻也在此处置(它自追未手发),本轮为重叠双动作、发布幂等无衝突"
+  "note": "01:53:14重启后crontab再清;abc三命中(快照360s/台账13min/lag300s恰在阈值但stale0无flag);刷.env+activate pid1013;revive冷却跳过(心跳25s);cron自追至lag100s stale0未发布"
 }
