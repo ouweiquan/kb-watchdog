@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 05:15",
-  "source": "seed-13",
+  "ts_cst": "2026-12-11 05:16",
+  "source": "seed-05",
   "online_now": "2026-12-11 05:14:15",
   "online_lag_sec": 35,
   "ledger_last": "2026-12-11 05:05",
   "crontab_lines": 19,
-  "note": "cron/守护/哨兵三零(watchdog活,uptime44min,recent_reboot=false=脱重启被清第4次)+线上731s/stale1;activate pid986内web_once自追731→35s未手发,gap53s;台账05:05贴线10分待:23补"
+  "note": "boot03:50:59(uptime83min无重启,cron自行脱离);初检b+c,d=240s未越线;activate解bc后台d升731s+stale1+auth_flag(05:14:09);刷.env+手发release 7717786276691627020 finished→lag35s/stale0/flag空,实拉94s;注:与seed-13同时刻重叠(它activate内web_once自追未手发),发布幂等无衝突,多一版v1372"
 }
