@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-10 08:19:30",
-  "source": "seed-33",
-  "online_now": "2026-12-10 08:15:03",
-  "online_lag_sec": 241,
-  "ledger_last": "2026-12-10 08:10",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-10 08:29:13",
+  "source": "seed-43",
+  "online_now": "2026-12-10 08:29:09",
+  "online_lag_sec": 39,
+  "ledger_last": "2026-12-10 08:20",
+  "crontab_lines": 19,
+  "note": "08:22:40重启,uptime316s;crit(b+d):crontab0 cron停 哨兵停 lag360s stale=1;activate后440s仍stale;redeploy 7717465714005134265 finished;复核lag39s stale0;本轮触发08:27:56,07:43轮缺失"
 }
