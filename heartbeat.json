@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 07:27",
-  "source": "seed-05",
-  "online_now": "2026-12-10 07:25:51",
-  "online_lag_sec": 42,
-  "ledger_last": "2026-12-10 07:20",
+  "ts_cst": "2026-12-10 08:16",
+  "source": "seed-13",
+  "online_now": "2026-12-10 08:15:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-10 08:10",
   "crontab_lines": 19,
-  "note": "07:14:38重启(b+d类):activate pid992后lag300->347 stale=1;刷.env后redeploy被400002553阻(发布任务已存在,release-list全finished),等并发发布7717449323793222679落地后自愈,复核lag 0(实拉线上now 07:25:51 lag42s)"
+  "note": "08:08:19重启致crontab/daemon/哨兵全失+线上停07:31(lag2519s stale=1,期间多轮release finished但打包的是冻在07:31的旧快照);activate pid997修a/b,首轮redeploy被DEPLOY_MIN_GAP拦下,等窗口重发7717462102264450302 finished,lag 2556->0"
 }
