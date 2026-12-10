@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 10:15",
-  "source": "seed-13",
-  "online_now": "2026-12-10 10:14:13",
-  "online_lag_sec": 18,
-  "ledger_last": "2026-12-10 10:05",
+  "ts_cst": "2026-12-10 10:16",
+  "source": "seed-05",
+  "online_now": "2026-12-10 10:14:31",
+  "online_lag_sec": 32,
+  "ledger_last": "2026-12-10 10:10",
   "crontab_lines": 19,
-  "note": "10:11:40重启(cron清零)+线上lag660s stale=1;activate pid982一次全解+刷.env,线上30s内自追660->18s未发布;重启神09:07->10:00->10:11:40已蠕到11min一次"
+  "note": "10:11:28重启136s:b+d双命中(crontab0+线上660s/stale=1):activate pid996+刷.env后仍730s/stale=1,遂redeploy 7717493034262727921(finished);复核ok lag32,实拉data.json now=10:14:31验真;:13相位同分钟报未发布(两相位对同一事件各处置)"
 }
