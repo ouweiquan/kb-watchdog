@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 04:15",
-  "source": "seed-05",
+  "ts_cst": "2026-12-11 04:16",
+  "source": "seed-13",
   "online_now": "2026-12-11 04:12:24",
-  "online_lag_sec": 151,
-  "ledger_last": "2026-12-11 04:05",
+  "online_lag_sec": 176,
+  "ledger_last": "2026-12-11 04:10",
   "crontab_lines": 19,
-  "note": "初检三零(watchdog也0)+快照298s+台账12min+线上420s/stale1;activate解bcd(哨兵pid993,台账→0405);watchdog实活pid899(ppid11)但fleet_check判0因watchdog.cron末条停在0407(cron死→--once不跑→无alive输出);cron恢复后2min自动转正至1→见判据耦合cron出轮;实拉151s已在爬(now停041224,同一cron因.env静态令牌死发不动)"
+  "note": "cron/守护/哨兵三零(watchdog活,uptime71min,recent_reboot=false=cron跳重启被清第3次实证);data54s/台账9分/线上99s未触c/d;activate pid978一次全解,台账04:05→04:10自补,线上99→176s未越300未发布"
 }
