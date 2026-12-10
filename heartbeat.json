@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 12:48:10",
-  "source": "seed-33",
-  "online_now": "2026-12-10 12:47:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 12:40",
+  "ts_cst": "2026-12-10 12:54:30",
+  "source": "seed-53",
+  "online_now": "2026-12-10 12:52:04",
+  "online_lag_sec": 96,
+  "ledger_last": "2026-12-10 12:45",
   "crontab_lines": 19,
-  "note": "12:38:10重启,uptime425s;ab类(crontab0/cron停/哨兵停)+c类未命中;activate(pid999)后lag0/stale0,零手动发布"
+  "note": "12:48:18重启后cron0/守护0/哨兵0;lag60s未stale仅activate(pid1015);复核19条/lag96s;boot间隔14/2.5/27/10min无稳定周期"
 }
