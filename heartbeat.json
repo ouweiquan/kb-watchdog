@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 12:14",
-  "source": "seed-13",
-  "online_now": "2026-12-10 12:13:40",
-  "online_lag_sec": 25,
-  "ledger_last": "2026-12-10 12:05",
+  "ts_cst": "2026-12-10 12:19",
+  "source": "seed-05",
+  "online_now": "2026-12-10 12:18:17",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-10 12:10",
   "crontab_lines": 19,
-  "note": "12:08:10重启致crontab/daemon/哨兵全失+快照191s;activate pid961一次全解+刷.env,线上180->25s未发布;health一次curl空读(stale=1)属瞬时抖动,30s后正常"
+  "note": "12:10:42重启423s(迟到才被探活发现)crontab/daemon/哨兵全失(cron清零第13轮):crit;activate pid984一次全解,复核ok data10s/lag18s未发布;重启间隔32/32/56/59min"
 }
