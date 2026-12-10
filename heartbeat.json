@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 22:55:40",
-  "source": "seed-33",
-  "online_now": "2026-12-10 22:52:04",
-  "online_lag_sec": 179,
+  "ts_cst": "2026-12-10 22:59:23",
+  "source": "seed-53",
+  "online_now": "2026-12-10 22:59:03",
+  "online_lag_sec": 119,
   "ledger_last": "2026-12-10 22:50",
   "crontab_lines": 19,
-  "note": "22:48:15重启;ab类(crontab0/cron停/哨兵停),c未命中;activate 后 19/17+daemon1 恢复;中途平台网络抖动断连一次但activate已生效;lag179s stale0未发布"
+  "note": "22:52:45重启275s;ab类+lag恰300(不>300/stale0);activate(pid1001)后延迟75s复探lac119s→无需redeploy;web_once第6538轮22:57:08自发release 7717689453342887217(v1287)"
 }
