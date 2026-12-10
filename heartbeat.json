@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 06:19",
-  "source": "seed-13",
-  "online_now": "2026-12-11 06:18:04",
-  "online_lag_sec": 35,
-  "ledger_last": "2026-12-11 06:10",
+  "ts_cst": "2026-12-11 06:38:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 06:34:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-11 06:30",
   "crontab_lines": 19,
-  "note": "cron/守护/哨兵三零(watchdog活,uptime17min,recent_reboot=false=脱重启被清第5次)+线上221s;activate pid981一次全解221→35s未发,台账06:10(8分)未触c;触发迟到5min20s"
+  "note": "06:11:02重启后crontab再清;令牌病复发(06:29落flag,lag420s stale1);刷.env+rm flag+activate;复核拉长至150s见线上跳06:34:04 lag120s stale0,cron自追未手发"
 }
