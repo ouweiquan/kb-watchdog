@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 21:17",
-  "source": "seed-13",
-  "online_now": "2026-12-10 21:13:00",
+  "ts_cst": "2026-12-10 21:19",
+  "source": "seed-05",
+  "online_now": "2026-12-10 21:16:19",
   "online_lag_sec": 15,
   "ledger_last": "2026-12-10 21:10",
   "crontab_lines": 19,
-  "note": "21:11:30重启abc全命中(cron/守护/哨兵0+快照690s+台账20分),线上120s<300;activate pid1132一次全解未用revive,台账2055->2110自补3根,快照690->31s,线上120->15s;触发迟到至21:15"
+  "note": "21:07:46重启后crontab/daemon/哨兵全失(首测0),activate一次全解→19/17+daemon1+sentinel1+watchdog1(哨兵1063);我方kb-node.supervisord死于重启,自愈改由平台supervisord(pid11)托管kb-watchdog(pid941,alive(locked)真值);lag15→62,stale0"
 }
