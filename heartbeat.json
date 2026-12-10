@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 16:20",
-  "source": "seed-13",
-  "online_now": "2026-12-10 16:19:03",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 16:10",
+  "ts_cst": "2026-12-10 16:26:30",
+  "source": "seed-53",
+  "online_now": "2026-12-10 16:23:04",
+  "online_lag_sec": 127,
+  "ledger_last": "2026-12-10 16:20",
   "crontab_lines": 19,
-  "note": "16:13:19重启致cron/daemon/哨兵全失+线上360s stale=1(data13s/台账6分未命中);activate pid992后线上仍418s且gap79s<200不可发,等窗口期间cron自发发布lag418->0;触发迟到至16:16(应:13)连续第2轮;注:seed-33记15:25后空窗39分
+  "note": "16:22:18重启后cron0/守护0/哨兵0;lag59s未stale仅activate(pid1081);复核lag127s;相位节拍紊乱:本轮提前29分、15:53轮缺、:33空窗39分"
 }
