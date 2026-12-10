@@ -1,10 +1,10 @@
 {
   "source": "seed-05",
-  "ts_cst": "2026-12-10 19:35",
-  "crontab_lines": 19,
-  "ledger_last": "2026-12-10 19:20",
+  "ts_cst": "2026-12-10 19:54",
+  "crontab_lines": 17,
+  "ledger_last": "2026-12-10 19:45",
   "online_lag_sec": 125,
-  "action": "activate+redeploy",
-  "release_id": "7717636120373398458",
-  "note": "19:29本地全好但线上360s/stale1(auth_stale flag);write_deploy_env.sh刷凭据后发布,health 59s,实拉125s"
+  "action": "guard-online",
+  "release_id": "-",
+  "note": "新增activate守卫层v1:去重180s/预算600s满4次停手/fail-open/台账activate_actions.jsonl,首跑即拦下一次与重装窗口叠加的重复动作;指纹改kb-runner归属17条防漂移;可回滚activate.sh.bak-20261210-guard"
 }
