@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 00:15",
-  "source": "seed-13",
-  "online_now": "2026-12-11 00:13:04",
-  "online_lag_sec": 54,
-  "ledger_last": "2026-12-11 00:05",
+  "ts_cst": "2026-12-11 00:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 00:33:29",
+  "online_lag_sec": 94,
+  "ledger_last": "2026-12-11 00:30",
   "crontab_lines": 19,
-  "note": "00:03:51重启ab命中(cron/守护/哨兵0,watchdog活),data32s/台账8分/线上0s均未触阀;activate pid978一次全解未发布;跨日正常,台账已进TH-261211序列首根00:05;本轮00:13准时"
+  "note": "00:11:03重启后crontab再次清零(recent_reboot已转false但cron/哨兵仍0);abc三命中(快照481s/台账18min);revive判冷却期;activate pid1148后data35s/台账5min,lag94s stale0 flag空未发布"
 }
