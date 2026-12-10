@@ -1,10 +1,10 @@
 {
   "source": "seed-05",
-  "ts_cst": "2026-12-10 20:02",
+  "ts_cst": "2026-12-10 20:06",
   "crontab_lines": 17,
   "ledger_last": "2026-12-10 19:55",
   "online_lag_sec": 116,
-  "action": "redeploy+watchdog-fix",
+  "action": "code-fix",
   "release_id": "7717644161630325786",
-  "note": "watchdog假阴性15天已修:--once拿锁失败只写watchdog.log,而判据看watchdog.cron;补stdout后watchdog 0->1。更正:自启瓶颈非权限(user=sudo ALL NOPASSWD)而是/runtime在overlay写入即蒸发"
+  "note": "watchdog 4分钟震荡根因:supervisord autorestart=true且无exitcodes,锁被占时exit 0被判not expected→无条件重拉;改为退避30s等待接管,验证后清理残留仅存pid2224"
 }
