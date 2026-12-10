@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 09:10:36",
-  "source": "seed-43",
-  "online_now": "2026-12-10 09:09:53",
-  "online_lag_sec": 420,
-  "ledger_last": "2026-12-10 09:05",
+  "ts_cst": "2026-12-10 09:19",
+  "source": "seed-13",
+  "online_now": "2026-12-10 09:18:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-10 09:10",
   "crontab_lines": 19,
-  "note": "09:07:35重启,uptime136s空窗仅2.3min;crit含lag420s stale=1;activate(pid1126)附即时刷新后lag自落16s stale0,未发布;触发09:09:51非整点"
+  "note": "09:11:55重启致crontab/daemon/哨兵全失;activate pid1008修a/b;09:15:09 cron发布撞鉴权失效lag升360,刷.env+清flag后cron自行复发,lag 360->0 未手动redeploy"
 }
