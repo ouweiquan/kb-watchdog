@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 19:45:01",
-  "source": "seed-43",
-  "online_now": "2026-12-10 19:44:57",
-  "online_lag_sec": 360,
-  "ledger_last": "2026-12-10 19:35",
+  "ts_cst": "2026-12-10 20:10",
+  "source": "seed-05",
+  "online_now": "2026-12-10 20:06:42",
+  "online_lag_sec": 179,
+  "ledger_last": "2026-12-10 20:00",
   "crontab_lines": 19,
-  "note": "19:39:56重启218s;b+d命中(lag360s/stale1),activate(pid1000)后反升418s仍stale;刷凭据+redeploy 7717639859929861049(43文件/3.0MB,v1254)finished,复核lag0s;同小时seed-05 19:29亦遇360s+auth_stale"
+  "note": "首次reasons全空:19/17+daemon1+sentinel1+watchdog1(新代码后判据稳定),data34s/台账9分/lag179<300,未动作;本轮仅记录"
 }
