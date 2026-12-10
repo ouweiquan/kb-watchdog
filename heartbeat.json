@@ -1,8 +1,9 @@
 {
-  "ts_cst": "2026-12-10 09:37:05",
-  "source": "seed-33",
-  "online_now": "2026-12-10 09:36:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 09:30",
-  "crontab_lines": 19
+  "ts_cst": "2026-12-10 09:42",
+  "source": "seed-05",
+  "online_now": "2026-12-10 09:42:17",
+  "online_lag_sec": 12,
+  "ledger_last": "2026-12-10 09:35",
+  "crontab_lines": 19,
+  "note": "09:39:02重启159s致crontab/daemon/哨兵全失(cron清零第10轮):crit,初检lag恰300未触d;activate pid1113一次全解,复核ok 19/17 sentinel1 data8s/lag12s;未发布"
 }
