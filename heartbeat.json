@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 20:10",
-  "source": "seed-05",
-  "online_now": "2026-12-10 20:06:42",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-10 20:00",
+  "ts_cst": "2026-12-10 20:16",
+  "source": "seed-13",
+  "online_now": "2026-12-10 20:14:03",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-10 20:10",
   "crontab_lines": 19,
-  "note": "首次reasons全空:19/17+daemon1+sentinel1+watchdog1(新代码后判据稳定),data34s/台账9分/lag179<300,未动作;本轮仅记录"
+  "note": "20:06:17重启cron/daemon/哨兵全失(仅watchdog存活)+线上420s stale=1;activate pid977后线上479s仍stale但gap仅10几秒,等60秒cron自发发479->60s,未手动redeploy未撞DEPLOY_MIN_GAP;本轮准时20:13"
 }
