@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 04:16",
-  "source": "seed-13",
-  "online_now": "2026-12-11 04:12:24",
-  "online_lag_sec": 176,
-  "ledger_last": "2026-12-11 04:10",
+  "ts_cst": "2026-12-11 04:38:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 04:35:37",
+  "online_lag_sec": 87,
+  "ledger_last": "2026-12-11 04:30",
   "crontab_lines": 19,
-  "note": "cron/守护/哨兵三零(watchdog活,uptime71min,recent_reboot=false=cron跳重启被清第3次实证);data54s/台账9分/线上99s未触c/d;activate pid978一次全解,台账04:05→04:10自补,线上99→176s未越300未发布"
+  "note": "03:28:53重启后crontab再清;abc三命中(快照552s/台账15min,为今日最长空窗之一);revive冷却跳过(心跳25s);刷.env+activate pid1041;复核data37s/台账7min,lag87s stale0未发布"
 }
