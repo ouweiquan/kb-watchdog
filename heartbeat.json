@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 10:03:08",
-  "source": "seed-43",
-  "online_now": "2026-12-10 10:02:26",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 09:55",
+  "ts_cst": "2026-12-10 10:15",
+  "source": "seed-13",
+  "online_now": "2026-12-10 10:14:13",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-10 10:05",
   "crontab_lines": 19,
-  "note": "10:00:18重启,uptime126s空窗仅2.1min;仅b命中,lag0未stale;activate(pid1160)后lag49s;重启间隔45min(09:07→10:00),与08:22→09:07同构"
+  "note": "10:11:40重启(cron清零)+线上lag660s stale=1;activate pid982一次全解+刷.env,线上30s内自追660->18s未发布;重启神09:07->10:00->10:11:40已蠕到11min一次"
 }
