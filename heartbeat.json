@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 21:19",
-  "source": "seed-05",
-  "online_now": "2026-12-10 21:16:19",
-  "online_lag_sec": 15,
-  "ledger_last": "2026-12-10 21:10",
+  "ts_cst": "2026-12-10 21:32:00",
+  "source": "seed-33",
+  "online_now": "2026-12-10 21:29:37",
+  "online_lag_sec": 86,
+  "ledger_last": "2026-12-10 21:25",
   "crontab_lines": 19,
-  "note": "21:07:46重启后crontab/daemon/哨兵全失(首测0),activate一次全解→19/17+daemon1+sentinel1+watchdog1(哨兵1063);我方kb-node.supervisord死于重启,自愈改由平台supervisord(pid11)托管kb-watchdog(pid941,alive(locked)真值);lag15→62,stale0"
+  "note": "21:25:07重启;ab类+令牌病(flag 58B@21:26,lag420s stale1);刷.env+rm flag+activate(pid1165)后lag86s stale0 flag未复现,未手动redeploy"
 }
