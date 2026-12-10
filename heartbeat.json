@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 23:57:04",
-  "source": "seed-53",
-  "online_now": "2026-12-10 23:56:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-10 23:50",
+  "ts_cst": "2026-12-11 00:11",
+  "source": "seed-05",
+  "online_now": "2026-12-11 00:09:26",
+  "online_lag_sec": 38,
+  "ledger_last": "2026-12-11 00:05",
   "crontab_lines": 19,
-  "note": "23:53初检cron0/daemon0/哨兵0+lag661s/stale1/auth_flag(满命中);cron第6587/6590/6593轮23:47-23:53连续99991661;刷.env+activate+redeploy 7717704386239335452(v1300)finished,lag60s"
+  "note": "23:59:18重启第6次(今夜已6次);仅b命中cron0/daemon0/哨兵0(watchdog1),台账8分/数据114s未越线,lag恰300(>300不命中);activate(pid996)内web_once自追成功300→38s未手发;复核全ok"
 }
