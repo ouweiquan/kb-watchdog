@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 00:46:18",
-  "source": "seed-43",
-  "online_now": "2026-12-11 00:42:04",
-  "online_lag_sec": 240,
-  "ledger_last": "2026-12-11 00:40",
+  "ts_cst": "2026-12-11 00:56:57",
+  "source": "seed-53",
+  "online_now": "2026-12-11 00:56:03",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-11 00:50",
   "crontab_lines": 19,
-  "note": "00:29:20重启(空窗13min);b命中crontab0/cron0/哨兵0(watchdog1孤活),data仅4s属只丢定时器型;activate pid970后d曾stale1(线上data.json不可读,正是00:42:14发布瞬间),gap仅171s判链路在工作,等60s复采lag240s stale0自愈;未发布"
+  "note": "00:53初检cron0/daemon0/哨兵0+lag659s/stale1/auth_flag满命中;cron第00:47/00:50/00:53三轮99991661;刷.env+activate+redeploy 7717719854320667884 finished,lag59s;同构昨夜23:47闭环"
 }
