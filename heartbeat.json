@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 23:15",
-  "source": "seed-13",
+  "ts_cst": "2026-12-10 23:16",
+  "source": "seed-05",
   "online_now": "2026-12-10 23:13:32",
-  "online_lag_sec": 31,
+  "online_lag_sec": 92,
   "ledger_last": "2026-12-10 23:05",
   "crontab_lines": 19,
-  "note": "23:08:35重启ab命中(cron/守护/哨兵0,watchdog活)+线上360s stale=1(data3s/台账8分未触c);activate pid977后线上360->31s, cron自发发布未手动redeploy;本轮23:13准时"
+  "note": "23:00:52重启第5次仅b命中(数据23s/台账9分/线上120s本健康);activate后75s线上反升360s并落deploy_auth_stale→d命中,write_deploy_env+redeploy 7717693733773151221 finished,lag92s/stale0/flag空;实拉验真109s;今夜重启已5次"
 }
