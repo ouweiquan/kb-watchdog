@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 09:43",
-  "source": "seed-05",
-  "online_now": "2026-12-10 09:42:03",
-  "online_lag_sec": 12,
-  "ledger_last": "2026-12-10 09:35",
+  "ts_cst": "2026-12-10 09:57:00",
+  "source": "seed-53",
+  "online_now": "2026-12-10 09:54:37",
+  "online_lag_sec": 88,
+  "ledger_last": "2026-12-10 09:50",
   "crontab_lines": 19,
-  "note": "09:39:02重启159s致crontab/daemon/哨兵全失(cron清零第10轮):crit,初检lag恰300未触d;activate pid1113一次全解,复核ok 19/17 sentinel1 data8s/lag12s;未发布"
+  "note": "09:51:12重启后crontab0/守护0/哨兵0/stale720s;activate(pid1045)后754s仍stale;redeploy 7717487917459082508(v1150,42文件2.94MB)finished,lag 754→88s;空窗12min(09:42停推);cron清零第10轮"
 }
