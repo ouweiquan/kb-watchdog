@@ -1,0 +1,10 @@
+{
+  "source": "seed-05",
+  "ts_cst": "2026-12-10 19:35",
+  "crontab_lines": 19,
+  "ledger_last": "2026-12-10 19:20",
+  "online_lag_sec": 125,
+  "action": "activate+redeploy",
+  "release_id": "7717636120373398458",
+  "note": "19:29本地全好但线上360s/stale1(auth_stale flag);write_deploy_env.sh刷凭据后发布,health 59s,实拉125s"
+}
