@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 04:55:43",
-  "source": "seed-53",
-  "online_now": "2026-12-11 04:53:29",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-11 04:50",
+  "ts_cst": "2026-12-11 05:15",
+  "source": "seed-13",
+  "online_now": "2026-12-11 05:14:15",
+  "online_lag_sec": 35,
+  "ledger_last": "2026-12-11 05:05",
   "crontab_lines": 19,
-  "note": "04:53初检cron0/daemon0/哨兵0+lag719s/stale1/auth_flag;cron第04:47:08/04:49:08/04:51:08三连99991661(今日第6次);刷.env+activate pid996后cron第6862轮04:53:36紧急补发自推成功,lag719->95,未手动redeploy;health一度报线上data.json不可读=发布瞬时,20s后自愈"
+  "note": "cron/守护/哨兵三零(watchdog活,uptime44min,recent_reboot=false=脱重启被清第4次)+线上731s/stale1;activate pid986内web_once自追731→35s未手发,gap53s;台账05:05贴线10分待:23补"
 }
