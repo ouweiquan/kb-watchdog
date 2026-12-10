@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 08:29:13",
-  "source": "seed-43",
-  "online_now": "2026-12-10 08:29:09",
-  "online_lag_sec": 39,
-  "ledger_last": "2026-12-10 08:20",
+  "ts_cst": "2026-12-10 08:32:00",
+  "source": "seed-53",
+  "online_now": "2026-12-10 08:31:15",
+  "online_lag_sec": 171,
+  "ledger_last": "2026-12-10 08:25",
   "crontab_lines": 19,
-  "note": "08:22:40重启,uptime316s;crit(b+d):crontab0 cron停 哨兵停 lag360s stale=1;activate后440s仍stale;redeploy 7717465714005134265 finished;复核lag39s stale0;本轮触发08:27:56,07:43轮缺失"
+  "note": "触发漂移至08:30(07:53/:53缺失,:43于08:29补位);08:26:02重启,recent_reboot=true(罕见窗口内命中);a+b命中但lag100s未stale;activate(pid1007)后lag171s仍stale0未发布;cron清零第8轮"
 }
