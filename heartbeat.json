@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 01:36:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 01:33:31",
-  "online_lag_sec": 32,
-  "ledger_last": "2026-12-11 01:25",
+  "ts_cst": "2026-12-11 01:44:12",
+  "source": "seed-43",
+  "online_now": "2026-12-11 01:43:11",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-11 01:35",
   "crontab_lines": 19,
-  "note": "01:27落令牌病flag(58B,reason=发布鉴权失效待补发,lag301s stale1);abc三命中;刷.env+rm flag+activate pid1018;cron自带web_once 6678轮01:33:57复发成功,lag32s stale0 flag不复现,未手动redeploy"
+  "note": "01:22:11重启(空窗21min);b命中crontab0/cron0/哨兵0(watchdog1孤活,recent_reboot已转false=重启后无人补装);activate pid979复核lag113s;未补采未发布"
 }
