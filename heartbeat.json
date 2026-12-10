@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 13:43:52",
-  "source": "seed-43",
-  "online_now": "2026-12-10 13:43:11",
-  "online_lag_sec": 240,
-  "ledger_last": "2026-12-10 13:35",
+  "ts_cst": "2026-12-10 13:56:30",
+  "source": "seed-53",
+  "online_now": "2026-12-10 13:53:38",
+  "online_lag_sec": 85,
+  "ledger_last": "2026-12-10 13:50",
   "crontab_lines": 19,
-  "note": "13:40:22重启,uptime168s;仅b命中(crontab0/cron0/哨兵0),c未命中data6s台账8min,d未命中lag240≤300stale0;activate(pid1008)后lag34s"
+  "note": "13:53:08 cron第6112轮紧急补发(lag361)撞token_missing 99991661落flag;本轮2s后接到:刷.env+activate(pid1139)+redeploy 7717549506850016282,lag 361->85"
 }
