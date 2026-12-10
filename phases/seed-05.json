@@ -1,10 +1,10 @@
 {
   "source": "seed-05",
-  "ts_cst": "2026-12-10 19:54",
+  "ts_cst": "2026-12-10 20:02",
   "crontab_lines": 17,
-  "ledger_last": "2026-12-10 19:45",
-  "online_lag_sec": 125,
-  "action": "guard-online",
-  "release_id": "-",
-  "note": "新增activate守卫层v1:去重180s/预算600s满4次停手/fail-open/台账activate_actions.jsonl,首跑即拦下一次与重装窗口叠加的重复动作;指纹改kb-runner归属17条防漂移;可回滚activate.sh.bak-20261210-guard"
+  "ledger_last": "2026-12-10 19:55",
+  "online_lag_sec": 116,
+  "action": "redeploy+watchdog-fix",
+  "release_id": "7717644161630325786",
+  "note": "watchdog假阴性15天已修:--once拿锁失败只写watchdog.log,而判据看watchdog.cron;补stdout后watchdog 0->1。更正:自启瓶颈非权限(user=sudo ALL NOPASSWD)而是/runtime在overlay写入即蒸发"
 }
