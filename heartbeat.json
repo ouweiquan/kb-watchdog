@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 06:38:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 06:34:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-11 06:30",
+  "ts_cst": "2026-12-11 06:43:45",
+  "source": "seed-43",
+  "online_now": "2026-12-11 06:43:14",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-11 06:35",
   "crontab_lines": 19,
-  "note": "06:11:02重启后crontab再清;令牌病复发(06:29落flag,lag420s stale1);刷.env+rm flag+activate;复核拉长至150s见线上跳06:34:04 lag120s stale0,cron自追未手发"
+  "note": "05:42:31重启(空窗60min为今日最长,recent_reboot=false=重启后整小时无人补装);b命中crontab0/cron0/哨兵0,data8s只丢定时器型;activate pid968复核lag88s;未补采未发布"
 }
