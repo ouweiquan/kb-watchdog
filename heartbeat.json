@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 18:55:43",
-  "source": "seed-53",
-  "online_now": "2026-12-10 18:53:40",
-  "online_lag_sec": 83,
-  "ledger_last": "2026-12-10 18:50",
+  "ts_cst": "2026-12-10 19:12",
+  "source": "seed-05",
+  "online_now": "2026-12-10 19:11:16",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-10 19:05",
   "crontab_lines": 19,
-  "note": "18:48:52重启258s;ab+d(lag361/stale1);activate(pid1180)后397s,redeploy 7717626782731799572(v1242)finished,lag83s;包体43文件3.04MB(18:38新增bak-btab)"
+  "note": "19:08:34重启160s;bc全命中(cron/daemon/哨兵0,快照308s,台账11分,线上240s<300);activate pid1126一次全解,台账1900->1905、快照7s、lag17s,c自解未revive,未发布"
 }
