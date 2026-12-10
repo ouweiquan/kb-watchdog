@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 16:42:10",
-  "source": "seed-33",
-  "online_now": "2026-12-10 16:41:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 16:35",
+  "ts_cst": "2026-12-10 16:56:30",
+  "source": "seed-53",
+  "online_now": "2026-12-10 16:53:33",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-10 16:50",
   "crontab_lines": 19,
-  "note": "16:35:55重启;ab类+lag361s/stale1;activate(pid1021)后lag522s,web_once第6227轮16:40:52紧急补发自发release 7717592569204984761;复探lag0 stale0,本相位未手动redeploy"
+  "note": "16:51:29重启;初检lag恰300未触d,activate(pid1002)后复探390/stale1→redeploy 7717595916405328928(v1220,2.94MB)finished,lag91s"
 }
