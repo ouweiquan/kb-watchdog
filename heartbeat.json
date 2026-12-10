@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 07:21",
-  "source": "seed-13",
-  "online_now": "2026-12-11 07:20:14",
-  "online_lag_sec": 14,
-  "ledger_last": "2026-12-11 07:15",
+  "ts_cst": "2026-12-11 07:27",
+  "source": "seed-05",
+  "online_now": "2026-12-11 07:26:05",
+  "online_lag_sec": 68,
+  "ledger_last": "2026-12-11 07:20",
   "crontab_lines": 19,
-  "note": "07:05:49重启四项全中(cron/守护/哨兵/watchdog全0,快照771s,台账19分,线上300恰未越);activate pid1015+revive_node(07:20轮次)双解,台账07:00→07:15自补三根,data6s,线上300→14s;watchdog进程908活字段0(cron耦合)未手发"
+  "note": "重启第12次(boot07:17:48,紧接seed-13处置的07:05:49那场,相隔12min重启极密);初检仅b命中(cron/守护/哨兵0,watchdog1,数据47s,台账6min,线上0s);activate解b(哨兵pid974);复核全绿19/1/1/1,lag68s;实拉86s;注:本轮任务自身触发延遉21min(:05→07:26:54),调度器受扰动"
 }
