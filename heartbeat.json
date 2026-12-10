@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 20:54:04",
-  "source": "seed-53",
-  "online_now": "2026-12-10 20:53:44",
-  "online_lag_sec": 100,
-  "ledger_last": "2026-12-10 20:45",
+  "ts_cst": "2026-12-10 21:17",
+  "source": "seed-13",
+  "online_now": "2026-12-10 21:13:00",
+  "online_lag_sec": 15,
+  "ledger_last": "2026-12-10 21:10",
   "crontab_lines": 19,
-  "note": "20:46:11重启431s;a+b命中cron0/daemon0/哨兵0(watchdog活);d未命中lag59s/stale0→仅activate(pid983),复核19/17/lag100s;未发布"
+  "note": "21:11:30重启abc全命中(cron/守护/哨兵0+快照690s+台账20分),线上120s<300;activate pid1132一次全解未用revive,台账2055->2110自补3根,快照690->31s,线上120->15s;触发迟到至21:15"
 }
