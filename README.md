@@ -41,3 +41,28 @@ PY
 - GitHub 的 schedule 有排队延迟（常见 3~10 分钟），所以它适合「保底告警」，不适合秒级兜底。
 - 阈值与目标地址都在 workflow 的 `env` 里，改一处即可。
 - 工作流在陈旧时会故意置红（SystemExit 1），这样你会同时收到失败邮件与 Issue。
+
+## 2026-12-10 实证补充（三条必须知道的硬事实）
+
+**一、容器内「重启自启」在物理上无解，别再试。**
+
+- 实例 PID1 是 `dumb-init -c -- … exec runtime-agent /opt/bytefaas/run.sh`，属 FaaS 函数实例，不是常规容器。
+- `/opt/bytefaas/` **不可读不可写**（uid=1234，非 root）；无 systemd、无 docker socket。
+- 确实存在 supervisord（PID 12，`-c /etc/mcp-vm/supervisord.conf`，父进程就是 runtime-agent），它的 `[include]` 指向 `/runtime/vm_supervisor/services/*.conf`——这正是标准的开机自启注入点。但该目录 **Permission denied**，写不进去。
+- 结论：凡「换调度器/加常驻进程就能自启」的方案（supercronic / ofelia / systemd-timer）在本环境只能解决「配置放在哪」，解决不了「谁拉起」。supercronic 的唯一实用价值是把每轮 `activate.sh` 的「重装 19 行 crontab」降级成「一条 start」，失败面变小，但不消除空窗。
+
+**二、GitHub 自己的 schedule 也会跳票。**
+
+2026-12-10 19:18:44 之后 `last_probe.json` 静默 16 分钟没有更新，而 workflow 声明是 `*/10`。所以本仓库提供的是「跨基础设施的第二意见」，**不保证准点**，不能当作 20 分钟空窗之外的额外压缩手段。
+
+**三、外部死手阈值(900s) 与内部判据(300s) 相差 3 倍——这是有意为之，也是盲区。**
+
+- 300s 是内部 `fleet_check.sh` 的应急发布线（发布一轮约 3 分钟，再低会误报）。
+- 900s 是外部告警线（跨公网 + GitHub 排队，再低会误报）。
+- 因此 300~900s 区间内的故障，**只有内部触点会处置，外部死手不会吭声**。2026-12-10 19:29 实测 lag=360s 即落在该盲区，外部无告警。复盘时若只看本仓库 Issue，会误以为「从没出过事」。
+
+## 相位独立记录 `phases/<src>.json`
+
+原有 `heartbeat.json` 是三/四个相位轮流覆写的单文件——后写覆盖前写，导致「某个相位是否长期缺席」无法从仓库判断（2026-12-10 15:43–16:25 那次 40 分钟断档就是靠断档者自己写在 note 里才被知道）。
+
+因此新增 `phases/<src>.json`：**每个相位只写自己的文件，互不覆盖**。任何时刻打开 `phases/` 就能看到每个相位最后活跃时刻、实测 lag 与本轮动作。`heartbeat.json` 保留原格式不动（兼容现有工作流与各相位提示词）。
