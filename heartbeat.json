@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 13:56:30",
-  "source": "seed-53",
-  "online_now": "2026-12-10 13:53:38",
-  "online_lag_sec": 85,
-  "ledger_last": "2026-12-10 13:50",
+  "ts_cst": "2026-12-10 14:15",
+  "source": "seed-13",
+  "online_now": "2026-12-10 14:13:48",
+  "online_lag_sec": 24,
+  "ledger_last": "2026-12-10 14:05",
   "crontab_lines": 19,
-  "note": "13:53:08 cron第6112轮紧急补发(lag361)撞token_missing 99991661落flag;本轮2s后接到:刷.env+activate(pid1139)+redeploy 7717549506850016282,lag 361->85"
+  "note": "14:10:04重启致crontab/daemon/哨兵全失+快照437s/台账13分(a+b+c快照类);activate pid1019一次全解,台账14:00->14:05自补证采集未停,线上240->24s未发布"
 }
