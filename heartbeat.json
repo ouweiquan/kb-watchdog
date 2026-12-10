@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 11:12",
-  "source": "seed-05",
-  "online_now": "2026-12-10 11:09:14",
-  "online_lag_sec": 101,
+  "ts_cst": "2026-12-10 11:14",
+  "source": "seed-13",
+  "online_now": "2026-12-10 11:13:04",
+  "online_lag_sec": 34,
   "ledger_last": "2026-12-10 11:05",
   "crontab_lines": 19,
-  "note": "11:07:49重启157s致crontab/daemon/哨兵全失(cron清零第12轮):crit;activate pid1000一次全解,复核ok data7s/lag101s(<300未发布);重启间隔 09:07/09:39/10:11/11:07 趋于32-56min"
+  "note": "11:10:25重启(cron清零)致crontab/daemon/哨兵全失;activate pid1003一次全解+刷.env,线上230->34s未发布;重启间隔 10:11:40->11:10:25 近1h,本轮非密集"
 }
