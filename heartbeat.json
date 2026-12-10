@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 09:19",
-  "source": "seed-13",
-  "online_now": "2026-12-10 09:18:03",
+  "ts_cst": "2026-12-10 09:37:05",
+  "source": "seed-33",
+  "online_now": "2026-12-10 09:36:04",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-10 09:10",
-  "crontab_lines": 19,
-  "note": "09:11:55重启致crontab/daemon/哨兵全失;activate pid1008修a/b;09:15:09 cron发布撞鉴权失效lag升360,刷.env+清flag后cron自行复发,lag 360->0 未手动redeploy"
+  "ledger_last": "2026-12-10 09:30",
+  "crontab_lines": 19
 }
