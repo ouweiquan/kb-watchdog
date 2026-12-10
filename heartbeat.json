@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 02:56:51",
-  "source": "seed-53",
-  "online_now": "2026-12-11 02:56:05",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-11 02:50",
+  "ts_cst": "2026-12-11 03:13",
+  "source": "seed-05",
+  "online_now": "2026-12-11 03:11:49",
+  "online_lag_sec": 15,
+  "ledger_last": "2026-12-11 03:05",
   "crontab_lines": 19,
-  "note": "02:53初检cron0/daemon0/哨兵0+lag660s/stale1/auth_flag;cron第02:47:09/02:50:07/02:52:08三连99991661(今日第4次);刷.env+activate pid1007+redeploy 7717750492952939776 finished,lag61s;uptime1845s recent_reboot=false仍被清"
+  "note": "02:19:34重启第9次;初检三零+快照262s+台账11min+线上360s(stale1,52min空窗今夜最长);:13/:33/:43/:53四相位已多次补装但02:56后再度归零(无新重启,uptime连续,同seed-53所述);activate一次解bcd,web_once自追360→15s未手发;实拉44s.关键:手工activate能用会话活令牌,cron内web_once只能读.env静态令牌(十几分钟即死)故本地自愈必撞99991661——三相位存在的根本理由"
 }
