@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-10 08:42",
-  "source": "seed-05",
-  "online_now": "2026-12-10 08:37:03",
-  "online_lag_sec": 249,
-  "ledger_last": "2026-12-10 08:35",
-  "crontab_lines": 19,
-  "note": "08:37:13重启212s(cron清零第9轮):crit crontab0/daemon0/sentinel0+data100s;activate pid1009一次全解->复核ok 19/17 sentinel1 data7s;online lag 120->249但<300且stale0未发布,待web_once自追"
+  "ts_cst": "2026-12-10 08:56:05",
+  "source": "seed-33",
+  "online_now": "2026-12-10 08:53:43",
+  "online_lag_sec": 81,
+  "ledger_last": "2026-12-10 08:50",
+  "crontab_lines": 19
 }
