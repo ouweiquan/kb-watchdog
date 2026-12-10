@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 18:16",
-  "source": "seed-05",
-  "online_now": "2026-12-10 18:15:04",
-  "online_lag_sec": 77,
-  "ledger_last": "2026-12-10 18:10",
+  "ts_cst": "2026-12-10 18:41:50",
+  "source": "seed-33",
+  "online_now": "2026-12-10 18:39:25",
+  "online_lag_sec": 99,
+  "ledger_last": "2026-12-10 18:35",
   "crontab_lines": 19,
-  "note": "18:08:51重启374s后本轮发现:cron/daemon/哨兵全失(cron清零第18轮);activate pid1143一次全解,复核ok data7s/lag77s(未发布);:13相位18:11:09另一波已各处置"
+  "note": "18:35:41重启;abc三命中(快照779s/台账19min);activate(pid1012)+revive后data25s/台账6min,lag99s stale0未发布;18:16后空窗23min,:23仍缺轮"
 }
