@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 03:43:46",
-  "source": "seed-43",
-  "online_now": "2026-12-11 03:43:14",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-11 03:35",
+  "ts_cst": "2026-12-11 03:56:50",
+  "source": "seed-53",
+  "online_now": "2026-12-11 03:56:05",
+  "online_lag_sec": 62,
+  "ledger_last": "2026-12-11 03:50",
   "crontab_lines": 19,
-  "note": "03:06:19重启(空窗37min,连续第三轮越20min上限);b命中crontab0/cron0/哨兵0(watchdog1孤活),data8s只丢定时器型;activate pid974复核lag88s;未补采未发布"
+  "note": "03:53初检cron0/daemon0/哨兵0+lag660s/stale1/auth_flag;cron第03:47:09/03:50:08/03:52:08三连99991661(今日第5次);刷.env+activate pid996+redeploy 7717765598860512549 finished,lag62s;同一boot(uptime3657s,recent_reboot=false)内1小时被清2次"
 }
