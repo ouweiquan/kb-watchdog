@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 21:32:00",
-  "source": "seed-33",
-  "online_now": "2026-12-10 21:29:37",
-  "online_lag_sec": 86,
-  "ledger_last": "2026-12-10 21:25",
+  "ts_cst": "2026-12-10 21:36:33",
+  "source": "seed-53",
+  "online_now": "2026-12-10 21:36:17",
+  "online_lag_sec": 193,
+  "ledger_last": "2026-12-10 21:30",
   "crontab_lines": 19,
-  "note": "21:25:07重启;ab类+令牌病(flag 58B@21:26,lag420s stale1);刷.env+rm flag+activate(pid1165)后lag86s stale0 flag未复现,未手动redeploy"
+  "note": "21:30:00重启343s;a+b命中cron0/daemon0/哨兵0;c/d未命中(lag119s/stale0)→仅activate(pid989),复核19/17/lag193s;未发布;触发21:35较:53提前18分"
 }
