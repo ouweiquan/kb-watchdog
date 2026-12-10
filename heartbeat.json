@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 19:35",
-  "source": "seed-05",
-  "online_now": "2026-12-10 19:29:04",
-  "online_lag_sec": 125,
-  "ledger_last": "2026-12-10 19:20",
+  "ts_cst": "2026-12-10 19:45:01",
+  "source": "seed-43",
+  "online_now": "2026-12-10 19:44:57",
+  "online_lag_sec": 360,
+  "ledger_last": "2026-12-10 19:35",
   "crontab_lines": 19,
-  "note": "19:29本地全好(cron19/哨兵1/data53s)但线上360s+stale1且auth_stale flag;write_deploy_env.sh刷凭据->redeploy 7717636120373398458 finished,health 59s/实拉125s;新增write_deploy_env.sh统一凭据入口+phases/seed-05.json独立相位记录"
+  "note": "19:39:56重启218s;b+d命中(lag360s/stale1),activate(pid1000)后反升418s仍stale;刷凭据+redeploy 7717639859929861049(43文件/3.0MB,v1254)finished,复核lag0s;同小时seed-05 19:29亦遇360s+auth_stale"
 }
