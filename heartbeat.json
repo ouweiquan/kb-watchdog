@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 17:41:20",
-  "source": "seed-33",
-  "online_now": "2026-12-10 17:38:52",
-  "online_lag_sec": 72,
+  "ts_cst": "2026-12-10 17:43:59",
+  "source": "seed-43",
+  "online_now": "2026-12-10 17:43:19",
+  "online_lag_sec": 251,
   "ledger_last": "2026-12-10 17:35",
   "crontab_lines": 19,
-  "note": "17:34:24重启;abc三命中(快照747s/台账18min);activate(pid1005)+revive后data54s/台账5min,lag72s stale0未发布;17:16后空窗22min,:23缺轮"
+  "note": "17:36:34重启403s;仅b命中crontab0/cron0/哨兵0,data13s/ledger8min/lag251s未越300未触c,d;activate(pid1128)后lag41s;节拍回归整点"
 }
