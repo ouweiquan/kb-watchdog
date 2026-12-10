@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-10 23:43:46",
-  "source": "seed-43",
-  "online_now": "2026-12-10 23:43:13",
+  "ts_cst": "2026-12-10 23:57:04",
+  "source": "seed-53",
+  "online_now": "2026-12-10 23:56:04",
   "online_lag_sec": 60,
-  "ledger_last": "2026-12-10 23:35",
+  "ledger_last": "2026-12-10 23:50",
   "crontab_lines": 19,
-  "note": "23:28:39重启(空窗14min);仅b命中crontab0/cron0/哨兵0(watchdog1孤活),data仅6s属只丢定时器型;activate(pid988)复核ok lag60s→88s stale0;未补采未发布"
+  "note": "23:53初检cron0/daemon0/哨兵0+lag661s/stale1/auth_flag(满命中);cron第6587/6590/6593轮23:47-23:53连续99991661;刷.env+activate+redeploy 7717704386239335452(v1300)finished,lag60s"
 }
