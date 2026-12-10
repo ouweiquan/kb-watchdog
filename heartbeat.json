@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 04:44:25",
-  "source": "seed-43",
-  "online_now": "2026-12-11 04:43:11",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-11 04:35",
+  "ts_cst": "2026-12-11 04:55:43",
+  "source": "seed-53",
+  "online_now": "2026-12-11 04:53:29",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-11 04:50",
   "crontab_lines": 19,
-  "note": ":33于04:38重隶19条仅5分钟后归零(清洗间隔已短于重启周期);instance报boot 03:41:50与上轮03:06:19矛盾,疑快照回滚/挂起;data5s只丢定时器型;activate pid991复核lag162s;未补采未发布"
+  "note": "04:53初检cron0/daemon0/哨兵0+lag719s/stale1/auth_flag;cron第04:47:08/04:49:08/04:51:08三连99991661(今日第6次);刷.env+activate pid996后cron第6862轮04:53:36紧急补发自推成功,lag719->95,未手动redeploy;health一度报线上data.json不可读=发布瞬时,20s后自愈"
 }
