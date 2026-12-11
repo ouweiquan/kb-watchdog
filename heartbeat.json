@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 20:34:46",
-  "source": "seed-53",
-  "online_now": "2026-12-11 20:33:03",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-11 20:30",
+  "ts_cst": "2026-12-11 20:42",
+  "source": "seed-05",
+  "online_now": "2026-12-11 20:37:04",
+  "online_lag_sec": 281,
+  "ledger_last": "2026-12-11 20:35",
   "crontab_lines": 19,
-  "note": "触发20:31:42迟30分(19:53与20:53疑缺);初检crit全中cron0/daemon0/哨兵0+stale1/lag301+flag;20:26:11与20:31:10两次鉴权失效(真失效);刷.env+activate pid990;第7601轮20:33:10自推7718023516809251775 finished,lag420峰值->60;20:26:08轮lag334 gap355证20:20起无人发布"
+  "note": "重启第25次(boot20:37:33);仅b命中(cron/守护/哨兵0,watchdog1)+数据18s/台账6min/online240s stale0健康;activate解b(哨兵pid979);复核19/1/1/1,lag281s stale0无flag未越300不手发,实拉303s略越线但stale0令牌活待下轮追;trigger20:41迟36min"
 }
