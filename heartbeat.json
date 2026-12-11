@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:28",
-  "source": "seed-05",
-  "online_now": "2026-12-11 08:27:04",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-11 08:20",
+  "ts_cst": "2026-03-11 08:49:28",
+  "source": "seed-43",
+  "online_now": "2026-03-11 08:48:29",
+  "online_lag_sec": 420,
+  "ledger_last": "2026-03-11 08:30",
   "crontab_lines": 19,
-  "note": "重启第13次(boot08:18:42);初检b+d命中(cron/守护/哨兵0,watchdog1,线上301s/stale1恰越线),c健康(数据12s/台账7min);activate解b(哨兵pid941)且内web_once自追301→33s使d自解,未手发;复核全绿19/1/1/1,实拉53s.另:seed-53报07:38僵死锁pid4008持锁1844s致fleet停摆30min/lag峰2562s/07:53轮缺失,待核"
+  "note": "08:45:43重启;初检a+b+c+d全命中(crontab0/cron0/哨兵0/watchdog0四零,快照563s/台账18min/lag420s stale1);activate pid1040即时刷新后data6s/台账9min/lag26s stale0,四顶全解未revive未发布"
 }
