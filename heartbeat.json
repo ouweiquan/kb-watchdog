@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 10:15",
-  "source": "seed-13",
-  "online_now": "2026-12-11 10:11:22",
-  "online_lag_sec": 188,
-  "ledger_last": "2026-12-11 10:05",
+  "ts_cst": "2026-12-11 10:44:05",
+  "source": "seed-43",
+  "online_now": "2026-12-11 10:43:12",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-11 10:35",
   "crontab_lines": 19,
-  "note": "10:11:57重启ab命中(cron/守护/哨兵0,watchdog活),data4s/台账9分/线上162s均未触c;activate pid1100一次全解,线上162->188s未越300未发布;重启节拍约67min"
+  "note": "10:40:15重启(空窗2min);b+c双命中(crontab0/cron0/哨兵0/watchdog0,快照1084s/台账28min);activate pid997即时刷新解c;lag180->17s;watchdog复核后仍0;未补采未发布"
 }
