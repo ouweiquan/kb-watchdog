@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 18:28:20",
-  "source": "seed-33",
+  "ts_cst": "2026-12-11 18:31:20",
+  "source": "seed-53",
   "online_now": "2026-12-11 18:27:03",
-  "online_lag_sec": 16,
-  "ledger_last": "2026-12-11 18:20",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-11 18:25",
   "crontab_lines": 19,
-  "note": "18:20:33重启;ab命中(cron/守护/哨兵0,watchdog1),data55s/台账10min/lag121s未越300无flag;刷.env+activate pid1028;复核lag16s stale0未发;本相位迟到52min(17:33轮缺)"
+  "note": "触发18:28:19与:33相位18:28:20几乎同时进场(本相位也迟到35分,17:53与18:53待考);初检仅a+b(cron0/daemon0/哨兵0)lag61/stale0无flag;cron自18:17起稳定复发125s/296s节拍无鉴权失败;activate pid1155;复核lag241s;17:57:05报data2456s(40min)为今日最长数据断档"
 }
