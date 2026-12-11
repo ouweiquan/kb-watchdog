@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 09:21",
-  "source": "seed-05",
-  "online_now": "2026-12-11 09:18:05",
-  "online_lag_sec": 156,
-  "ledger_last": "2026-12-11 09:15",
+  "ts_cst": "2026-12-11 09:39:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 09:35:20",
+  "online_lag_sec": 163,
+  "ledger_last": "2026-12-11 09:30",
   "crontab_lines": 19,
-  "note": "重启第14次(boot09:17:57,uptime143s,紧接seed-13处置的09:04:13那场,相隔13min);仅b命中(cron/守护/哨兵0,watchdog1),c/d健康(数据13s/台账5min/线上120s);activate解b(哨兵pid1112);复核全绿19/1/1/1,lag156s/stale0/无auth_flag;实拉176s;重启密度已压到13-50min"
+  "note": "09:30:21重启;令牌病第6次(09:30落flag,lag541s stale1);刷.env+rm flag+activate pid1060一次全解(哨兵正常拉起,无DEDUP问题);复核data11s lag163s stale0未手发"
 }
