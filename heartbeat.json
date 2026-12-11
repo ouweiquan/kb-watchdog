@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 21:47:16",
-  "source": "seed-43",
-  "online_now": "2026-12-11 21:46:43",
-  "online_lag_sec": 107,
-  "ledger_last": "2026-12-11 21:40",
+  "ts_cst": "2026-12-11 21:58:11",
+  "source": "seed-53",
+  "online_now": "2026-12-11 21:57:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 21:50",
   "crontab_lines": 19,
-  "note": "21:42:24重启uptime257s(空窗4min,距21:26:03仅16min);仅b命中crontab0/cron0/哨兵0/watchdog1,data34s/台账6min/lag107s均未触c/d;activate pid1109解b,复核19/1/1/1 lag163s;未补采未发布"
+  "note": "21:53准时;a+b命中cron0/daemon0/哨兵0;首次activate被守卫SKIP:BUDGET拦(21:44:01/44:17/44:18/46:45四次不健康act耗尽600s预算,落activate_stuck.flag);等27s出窗21:54:30二次activate成功pid1289并清stuck;第7687轮21:57:10自推7718045121443925230 finished,lag59->0;21:48:07与21:52:12两轮常规复发成功零鉴权失效;建议守卫BUDGET把fp已转crit作放行条件,否则單次跑会整轮失效"
 }
