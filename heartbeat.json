@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:53:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 08:48:46",
-  "online_lag_sec": 138,
-  "ledger_last": "2026-12-11 08:45",
+  "ts_cst": "2026-12-11 08:55:20",
+  "source": "seed-53",
+  "online_now": "2026-12-11 08:55:03",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-11 08:50",
   "crontab_lines": 19,
-  "note": "迟到15min;令牌病第5次(08:37 flag);首次activate被SKIP:DEDUP(同fp已处理,但哨兵未起)需二次调用才拉起pid1680;复核19/1/1/1 lag138s stale0未手发;新发现:activate去重守卫会漏起哨兵"
+  "note": "08:53初检cron0/daemon0/哨兵0,真重启08:42:35 uptime667s;lag0/stale0无auth_flag故c/d均不命中;刷.env+activate pid979复核19/1/1/1 lag119s;未redeploy;本轮纯补定时器(50分钟内第2次重启)"
 }
