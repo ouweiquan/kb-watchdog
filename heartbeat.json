@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:18:43",
-  "source": "seed-43",
-  "online_now": "2026-12-11 08:18:10",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-11 08:10",
+  "ts_cst": "2026-12-11 08:27:39",
+  "source": "seed-53",
+  "online_now": "2026-12-11 08:27:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 08:20",
   "crontab_lines": 19,
-  "note": "触发08:18非:43,07:33/07:43/07:53/08:05四轮整轮缺失;08:13:07重启空窗5min;b命中crontab0/cron0/哨兵0,data4s只丢定时器型;activate pid970复核lag84s;未补采未发布"
+  "note": "触发08:26(07:53整轮缺失);真重启08:23:10 uptime170s;cron0/daemon0/哨兵0,lag181s/stale0无auth_flag,c/d均不命中;刷.env+activate pid983复核lag0;重大发现:07:38僵死锁pid4008持锁1844s至08:08:45,fleet停摆30min lag峰2562s,07:53缺位无人接手"
 }
