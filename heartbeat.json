@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 23:16",
-  "source": "seed-05",
-  "online_now": "2026-12-11 23:14:18",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-11 23:05",
+  "ts_cst": "2026-12-11 23:19",
+  "source": "seed-13",
+  "online_now": "2026-12-11 23:18:04",
+  "online_lag_sec": 25,
+  "ledger_last": "2026-12-11 23:10",
   "crontab_lines": 19,
-  "note": "重启第28次(boot23:07:05);b+c命中四项全零含watchdog,快照404s/台股13min,d初检恰300s/stale0未命中;activate解b+c后d反升734s+stale1+auth_flag(23:14:11,令牌真死);刷.env(write_deploy_env 2行/600/62)+redeploy v1573 release 7718065047424355258 finished;health lag0但local_now==online_now自比假健康,实拉50s验真;触发23:13:50迟69min"
+  "note": "23:11:26重启第28次;ab命中(cron/守护/哨兵0,watchdog1),台账8分/快照3s/线上226s;activate pid990一次全解,web_once自追226→25s未越300未发布;trigger23:18:09迟5分(23:13时点),本轮最准点"
 }
