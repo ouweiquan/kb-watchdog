@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 12:18",
-  "source": "seed-13",
-  "online_now": "2026-12-11 12:16:15",
-  "online_lag_sec": 68,
-  "ledger_last": "2026-12-11 12:10",
+  "ts_cst": "2026-12-11 12:40:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 12:36:59",
+  "online_lag_sec": 125,
+  "ledger_last": "2026-12-11 12:30",
   "crontab_lines": 19,
-  "note": "12:13:03重启ab命中(cron/守护/哨兵0,watchdog1),台账7分/数据42s,online0/stale0;activate pid972一次全解,复核19/1/1/1,lag68s未发布;与seed-05同批并行(它12:07:48报四项全零+redeploy 7717895542047820826),boot_at再偏约5min"
+  "note": "12:32:45重启3min后;abc命中、快照514s、台账16min、lag360s stale1(reason=线上滞后非鉴权,flag无);刷.env+activate pid1027;复核data47s lag125s stale0未发;迟到3.5min"
 }
