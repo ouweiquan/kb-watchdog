@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 15:40:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 15:36:46",
-  "online_lag_sec": 137,
-  "ledger_last": "2026-12-11 15:30",
+  "ts_cst": "2026-12-11 15:56:32",
+  "source": "seed-53",
+  "online_now": "2026-12-11 15:53:34",
+  "online_lag_sec": 151,
+  "ledger_last": "2026-12-11 15:50",
   "crontab_lines": 19,
-  "note": "15:34:03重启2min后;abc命中、快照439s、台账16min、lag121s未越300无flag(非令牌病);刷.env+activate pid1023;复核data39s lag137s stale0未发;准时15:36:24"
+  "note": "15:53:13准点;crit全中a+b+c(台账13分>10/data185s>3分)+stale1/lag479+flag;activate后台账回8分/data即时刷新,c条自消未跑revive_node;15:47:09与15:50:10两次鉴权失效;第7387轮15:53:41自推7717951490677493008 finished,lag690->151"
 }
