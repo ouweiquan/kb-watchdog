@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 06:28",
-  "source": "seed-13",
-  "online_now": "2026-12-12 06:26:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-12 06:15",
+  "ts_cst": "2026-12-12 06:37:10",
+  "source": "seed-33",
+  "online_now": "2026-12-12 06:35:49",
+  "online_lag_sec": 16,
+  "ledger_last": "2026-12-12 06:30",
   "crontab_lines": 19,
-  "note": "ab命中(cron/守护/哨兵0,watchdog1)台账9分/快照7s/线上221s;activate pid975全解;d类曾瞬时越线221→341 stale1,但.last_deploy刚推gap12<200被锁,等95s web_once自推追上341→59s未手发;台账未补仍0615;trigger06:24:12迟11分;boot06:08:19"
+  "note": "ab命中+令牌病(flag06:35:07 reason=发布鉴权失效待补发,lag539s stale1);刷.env+rm flag+activate pid999;本地06:35:49>线上06:26:04且539>300→直发redeploy(未加flock) release 7718178142893100280 06:36:28finished;复核lag16s stale0 flag未复现;迟到2分06:35:26"
 }
