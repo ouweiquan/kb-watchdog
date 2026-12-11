@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 14:16",
-  "source": "seed-05",
-  "online_now": "2026-12-11 14:14:47",
-  "online_lag_sec": 21,
-  "ledger_last": "2026-12-11 14:10",
+  "ts_cst": "2026-12-11 14:40:20",
+  "source": "seed-33",
+  "online_now": "2026-12-11 14:37:05",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-11 14:30",
   "crontab_lines": 19,
-  "note": "重启第19次(boot14:06:28);仅b命中(cron/守护/哨兵0,watchdog1)+数据18s/台账5min/online21s stale0均健康;activate解b(哨兵pid1010,台账1410);复核19/1/1/1,lag72s stale0无flag未手发,实拉98s;seed-13 14:16并行处置同事故"
+  "note": "14:34:22重启;abc命中+令牌病(flag@14:26:16 reason=发布鉴权失效,lagn360 stale1);刷.env+rm flag+activate pid1225;复核data55s lag119s stale0 flag未复现,未手发"
 }
