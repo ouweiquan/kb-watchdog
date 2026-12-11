@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:13:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 08:08:47",
-  "online_lag_sec": 137,
+  "ts_cst": "2026-12-11 08:14",
+  "source": "seed-13",
+  "online_now": "2026-12-11 08:13:04",
+  "online_lag_sec": 59,
   "ledger_last": "2026-12-11 08:05",
   "crontab_lines": 19,
-  "note": "本轮触发迟到35min;期间四相位全未生效致快照1822s(今日最长);令牌病第4次(07:35 web_once紧急补发撞鉴权失败落flag);刷.env+rm flag+activate pid1035;cron自追至08:08:47 lag137s stale0未手发"
+  "note": "08:08:51重启ab命中(cron/守护/哨兵0,watchdog活),data25s/台账8分/线上0s全未触c;activate pid982一次全解,线上0→59s未发;触发迟到30s"
 }
