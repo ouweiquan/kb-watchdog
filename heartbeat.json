@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 15:56:32",
-  "source": "seed-53",
-  "online_now": "2026-12-11 15:53:34",
-  "online_lag_sec": 151,
-  "ledger_last": "2026-12-11 15:50",
+  "ts_cst": "2026-12-11 16:14",
+  "source": "seed-13",
+  "online_now": "2026-12-11 16:13:35",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-11 16:05",
   "crontab_lines": 19,
-  "note": "15:53:13准点;crit全中a+b+c(台账13分>10/data185s>3分)+stale1/lag479+flag;activate后台账回8分/data即时刷新,c条自消未跑revive_node;15:47:09与15:50:10两次鉴权失效;第7387轮15:53:41自推7717951490677493008 finished,lag690->151"
+  "note": "16:11:02重启四项+d全命中(快照369s/台账13分/线上301s/stale1);activate pid1193+revive双解,16:13:26与16:14:01两轮,台账1600→1605自补,data20s/线上301→17s未发布;第21次重启"
 }
