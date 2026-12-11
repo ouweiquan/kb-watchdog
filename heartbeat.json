@@ -1,9 +1,9 @@
 {
   "ts_cst": "2026-12-11 15:18",
-  "source": "seed-13",
+  "source": "seed-05",
   "online_now": "2026-12-11 15:17:18",
   "online_lag_sec": 18,
   "ledger_last": "2026-12-11 15:10",
   "crontab_lines": 19,
-  "note": "15:10:33重启四项+d全命中(快照657s/台账17分/线上361s/stale1);activate pid1149+revive双解,15:17:09与15:17:14两轮本轮完成,台账1500→1510自补两根,data11s,线上361→18s使d自解未发布;第20次重启"
+  "note": "重启第20次(boot15:15:21);b+c+d三重(cron/守护/哨兵/watchdog均0,快照650s,台账16min,线上361s/stale1);activate一次全解(哨兵pid1001,台账1510,内web_once追361→18s d自解未发);watchdog字段初仍0但pid901真活,15:18:01出轮转1;全绿19/1/1/1,实拉56s;seed-13同时段先写同一实测,本条覆盖留痕"
 }
