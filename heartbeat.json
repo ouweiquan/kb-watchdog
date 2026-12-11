@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 07:28",
-  "source": "seed-05",
-  "online_now": "2026-12-12 07:26:26",
-  "online_lag_sec": 38,
-  "ledger_last": "2026-12-12 07:20",
+  "ts_cst": "2026-12-12 07:44",
+  "source": "seed-13",
+  "online_now": "2026-12-12 07:43:10",
+  "online_lag_sec": 23,
+  "ledger_last": "2026-12-12 07:35",
   "crontab_lines": 19,
-  "note": "真重启形态回归(boot07:13:26/uptime761s/recent_reboot=true);b+c+d三重命中(四项全零含watchdog,快照1143s/台股26min,线上360s/stale1);activate一次全解(pid1005,台账0700->0720,web_once追360->17使d自解,未手发);watchdog假阴性第8次(cron死期07:08起日志断流,pid911真活,07:27:01出轮),二次复核转1全绿19/1/1/1,lag38s,实拉73s;触发07:26:09迟81min(本段最长)"
+  "note": "abcd四类全命中+重启13min(boot07:28:45,recent_reboot=true):cron/守护/哨兵0,watchdog1,台账12分/快照264s/线上360s stale1;activate pid1001一次全解,台账0730→0735(12→8分)c类随解无需revive_node,线上360→23s;trigger07:42:29迟29分"
 }
