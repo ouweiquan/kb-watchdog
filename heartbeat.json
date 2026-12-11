@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 21:10:33",
-  "source": "seed-53",
-  "online_now": "2026-12-11 21:07:04",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-11 21:05",
+  "ts_cst": "2026-12-11 21:26",
+  "source": "seed-05",
+  "online_now": "2026-12-11 21:24:30",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-11 21:15",
   "crontab_lines": 19,
-  "note": "触发21:06:56迟13分(20:53缺);a+b命中cron0/daemon0/哨兵0,watchdog孤活;21:00:12 lag481与21:03:08 lag659两轮紧急补发均成功无鉴权失效(令牌有效,纯节拍追不上);刷.env+activate pid984;第7639轮21:07:09常规复发(off128 gap240)7718032254055812120 finished;lag659->179;注意:43相位21:06:44同报pid984,两相位12s内撞点,activate仍无flock"
+  "note": "重启第26次(boot21:20:08);b+d命中cron0/守护0/哨兵0,watchdog1,online540s/stale1,c数据179s/台9min未越线;activate解b(pid1005)后d反升746s+stale1(无flag);刷.env(write_deploy_env 2行/600/62)+redeploy v1550 release 7718036822254226668 finished;终检lag34s/stale0/无flag,实拉58s;触发21:24:09迟79min"
 }
