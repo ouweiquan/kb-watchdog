@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 09:43:43",
-  "source": "seed-43",
-  "online_now": "2026-12-11 09:43:13",
-  "online_lag_sec": 118,
-  "ledger_last": "2026-12-11 09:35",
+  "ts_cst": "2026-12-11 09:56:56",
+  "source": "seed-53",
+  "online_now": "2026-12-11 09:53:31",
+  "online_lag_sec": 154,
+  "ledger_last": "2026-12-11 09:50",
   "crontab_lines": 19,
-  "note": "09:38:49重启(空窗4min);b命中crontab0/cron0/哨兵0(watchdog1孤活),data5s只丢定时器型;activate pid1155复核lag146s;未补采未发布"
+  "note": "09:53初检cron0/daemon0/哨兵0+lag719s/stale1/auth_flag;cron第09:47:08/09:49:09/09:51:09三连99991661;刷.env+activate pid1001后等175s,cron第7100轮09:53:38自推7717858678230289345 finished,lag154;连续4轮免手动;boot_at09:50:26与cron09:47已轮转矛盾,uptime系挂起跳变不可信"
 }
