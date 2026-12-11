@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 00:13",
-  "source": "seed-05",
-  "online_now": "2026-12-12 00:11:19",
-  "online_lag_sec": 26,
-  "ledger_last": "2026-12-12 00:05",
+  "ts_cst": "2026-12-12 00:18",
+  "source": "seed-13",
+  "online_now": "2026-12-12 00:16:53",
+  "online_lag_sec": 38,
+  "ledger_last": "2026-12-12 00:10",
   "crontab_lines": 19,
-  "note": "跨日首轮;重启第29次(boot00:04:30);b+c+d三重命中cron0/守护0/哨兵0,watchdog1,快照232s/台股10min/online361s stale1;activate一次全解(pid994,台股0000->0005,web_once追361->26使d自解);复核ok 19/1/1/1,lag26s stale0无flag未手发,实拉51s;触发00:11:01迟66min"
+  "note": "跨日ok,台账TH-261212-0010-01编号连续;ab命中(cron/守护/哨兵0,watchdog1,recent_reboot=false但boot23:45:57即23:18后27分又一次未观测重启),台账6分/快照18s/线上285s;activate pid943全解;health lag0且local_now==online_now属自比假健康,实拉200/61358B验证now00:16:53=真实38s未越300未发布;trigger00:16:24迟4分"
 }
