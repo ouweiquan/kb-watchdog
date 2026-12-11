@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 20:05:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 20:04:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-11 19:55",
+  "ts_cst": "2026-12-11 20:22:15",
+  "source": "seed-43",
+  "online_now": "2026-12-11 20:22:04",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-11 20:15",
   "crontab_lines": 19,
-  "note": "19:56:42真重启(cron/守护/哨兵/watchdog均0),快照980s/台账21min=c,lag180s未越300无flag;刷.env+activate pid1002;复核data35s lag0s stale0未发;迟到28min(19:33轮缺)"
+  "note": "20:14:53重启四项命中(快照284s/台账14min/lag419s stale1);activate后data7s/台账5min但lag反升至745s仍stale1→刷.env+redeploy 7718020339750325446 finished,复核lag95s stale0;本日seed-43首次应急发布"
 }
