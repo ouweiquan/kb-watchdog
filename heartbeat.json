@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 16:59:15",
-  "source": "seed-43",
-  "online_now": "2026-12-11 16:58:24",
-  "online_lag_sec": 599,
-  "ledger_last": "2026-12-11 16:50",
+  "ts_cst": "2026-12-11 17:04:06",
+  "source": "seed-53",
+  "online_now": "2026-12-11 17:03:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 16:55",
   "crontab_lines": 19,
-  "note": "四项全命中:16:55:28重启(uptime174s)+crontab0/cron0/哨兵0/watchdog0+快照497s/台账18min/lag599s stale1;activate pid1030一次全解(复核data7s/台账9min/lag17s/stale0/watchdog1);c、d均由即时刷新解除,未调revive未发布;本相位在16:58迟到进场"
+  "note": "触发17:01非:53(16:53整轮缺失迟到8分);初检仅a+b(cron0/daemon0/哨兵0),lag83/stale0无flag;但日志16:48:09鉴权失效后cron停摆至16:58:48补发lag峰值1117s(18.6min),体检时已自愈;刷.env+activate pid982;第7442轮16:58:48自推7717968274948115487 finished;复核lag0"
 }
