@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 07:27",
-  "source": "seed-05",
-  "online_now": "2026-12-11 07:26:05",
-  "online_lag_sec": 68,
-  "ledger_last": "2026-12-11 07:20",
+  "ts_cst": "2026-12-11 08:13:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 08:08:47",
+  "online_lag_sec": 137,
+  "ledger_last": "2026-12-11 08:05",
   "crontab_lines": 19,
-  "note": "重启第12次(boot07:17:48,紧接seed-13处置的07:05:49那场,相隔12min重启极密);初检仅b命中(cron/守护/哨兵0,watchdog1,数据47s,台账6min,线上0s);activate解b(哨兵pid974);复核全绿19/1/1/1,lag68s;实拉86s;注:本轮任务自身触发延遉21min(:05→07:26:54),调度器受扰动"
+  "note": "本轮触发迟到35min;期间四相位全未生效致快照1822s(今日最长);令牌病第4次(07:35 web_once紧急补发撞鉴权失败落flag);刷.env+rm flag+activate pid1035;cron自追至08:08:47 lag137s stale0未手发"
 }
