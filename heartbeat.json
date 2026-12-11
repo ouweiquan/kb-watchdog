@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:27:39",
-  "source": "seed-53",
+  "ts_cst": "2026-12-11 08:28",
+  "source": "seed-05",
   "online_now": "2026-12-11 08:27:04",
-  "online_lag_sec": 0,
+  "online_lag_sec": 33,
   "ledger_last": "2026-12-11 08:20",
   "crontab_lines": 19,
-  "note": "触发08:26(07:53整轮缺失);真重启08:23:10 uptime170s;cron0/daemon0/哨兵0,lag181s/stale0无auth_flag,c/d均不命中;刷.env+activate pid983复核lag0;重大发现:07:38僵死锁pid4008持锁1844s至08:08:45,fleet停摆30min lag峰2562s,07:53缺位无人接手"
+  "note": "重启第13次(boot08:18:42);初检b+d命中(cron/守护/哨兵0,watchdog1,线上301s/stale1恰越线),c健康(数据12s/台账7min);activate解b(哨兵pid941)且内web_once自追301→33s使d自解,未手发;复核全绿19/1/1/1,实拉53s.另:seed-53报07:38僵死锁pid4008持锁1844s致fleet停摆30min/lag峰2562s/07:53轮缺失,待核"
 }
