@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:55:20",
-  "source": "seed-53",
-  "online_now": "2026-12-11 08:55:03",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-11 08:50",
+  "ts_cst": "2026-12-11 09:15",
+  "source": "seed-13",
+  "online_now": "2026-12-11 09:14:28",
+  "online_lag_sec": 23,
+  "ledger_last": "2026-12-11 09:10",
   "crontab_lines": 19,
-  "note": "08:53初检cron0/daemon0/哨兵0,真重启08:42:35 uptime667s;lag0/stale0无auth_flag故c/d均不命中;刷.env+activate pid979复核19/1/1/1 lag119s;未redeploy;本轮纯补定时器(50分钟内第2次重启)"
+  "note": "09:04:13重启四项全中(cron/守护/哨兵/watchdog全0,快照477s,台账14分,线上240s);activate pid995+revive(09:14轮次)双解,台账09:00->09:10自补两根,data21s,线上240->23s;未发"
 }
