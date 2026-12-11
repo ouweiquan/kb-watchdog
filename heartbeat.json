@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 03:16",
-  "source": "seed-05",
-  "online_now": "2026-12-12 03:14:50",
-  "online_lag_sec": 18,
+  "ts_cst": "2026-12-12 03:20",
+  "source": "seed-13",
+  "online_now": "2026-12-12 03:18:40",
+  "online_lag_sec": 23,
   "ledger_last": "2026-12-12 03:10",
   "crontab_lines": 19,
-  "note": "第三次无重启下crontab自行被清(uptime2401s/boot02:34:30/recent_reboot=false);b+c命中四项全零含watchdog,快照446s/台股14min,d恰300s/stale0未命中(边界第三次);activate全解(pid989,台股0300->0310);复核19/1/1/1,lag18s/stale0无flag未手发,实拉37s;触发03:14:33迟69min(连续第8轮)"
+  "note": "ab命中(cron/守护/哨兵0,watchdog1)台账8分/快照14s/线上194s;activate pid976全解,复核19/1/1/1,线上194→23s;台账未补仍0310(9分<10分阈值未触revive);trigger03:18:19迟5分;boot02:16:04"
 }
