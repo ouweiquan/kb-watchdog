@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 14:45:37",
-  "source": "seed-43",
-  "online_now": "2026-12-11 14:45:02",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-11 14:40",
+  "ts_cst": "2026-12-11 14:56:25",
+  "source": "seed-53",
+  "online_now": "2026-12-11 14:55:03",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-11 14:50",
   "crontab_lines": 19,
-  "note": "14:40:50重启uptime250s(空窗4min,距14:34:22那轮仅6.5min);仅b命中crontab0/cron0/哨兵0/watchdog1,data55s/台账10min(恰未越>10)/lag119s均未触c/d;activate pid976解b,复核19/1/1/1 data7s/台账5min/lag197s;未补采未发布;相位迟到~2min"
+  "note": "14:53:11准点;crit全中cron0/daemon0/哨兵0+stale1/lag659+auth_flag;14:50:09与14:53:08两次鉴权失效;刷.env+activate pid1097;14:53:06那轮在刷前5s已跑仍失败(印证cron不重读.env,需等新进程);第7346轮14:55:08自推7717936411743734793 finished,lag779峰值->61;未发"
 }
