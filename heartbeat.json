@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 11:10",
-  "source": "seed-05",
-  "online_now": "2026-12-11 11:07:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-11 11:05",
+  "ts_cst": "2026-12-11 11:17",
+  "source": "seed-13",
+  "online_now": "2026-12-11 11:16:55",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 11:10",
   "crontab_lines": 19,
-  "note": "重启第16次(boot11:07:51,uptime122s);仅b命中(cron/守护/哨兵0,watchdog1)+(数据48s/台账9min/online120s stale0均未越线);activate解b(哨兵pid1166,台账1105);复核19/1/1/1,lag190s stale0无auth_flag不手发,实拉213s;同事故seed-53 11:07已并行处置同收241s"
+  "note": "11:14:09重启ab命中(cron/守护/哨兵0,watchdog1);初检stale1系online_now空读误判(lag0);activate pid985一次全解,复核19/1/1/1,lag0 stale0未发布;fleet boot_at与seed-05报11:07:51再差6min"
 }
