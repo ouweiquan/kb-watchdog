@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 02:56:46",
-  "source": "seed-53",
-  "online_now": "2026-12-12 02:53:32",
-  "online_lag_sec": 152,
-  "ledger_last": "2026-12-12 02:50",
+  "ts_cst": "2026-12-12 03:16",
+  "source": "seed-05",
+  "online_now": "2026-12-12 03:14:50",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-12 03:10",
   "crontab_lines": 19,
-  "note": "02:53:13准点;a+b命中cron0/daemon0/哨兵0+stale1 lag660+auth_flag;02:23:08 boot而recent_reboot仍False(连续第2轮矛盾);02:49:08与02:51:09两次鉴权失效;刷.env+activate pid986;第7963轮02:53:38(我activate后仅8s!)紧急补发lag688峰值,7718121150592601326 finished,复核lag152;未手动redeploy;gap121->149,lag541->688涨"
+  "note": "第三次无重启下crontab自行被清(uptime2401s/boot02:34:30/recent_reboot=false);b+c命中四项全零含watchdog,快照446s/台股14min,d恰300s/stale0未命中(边界第三次);activate全解(pid989,台股0300->0310);复核19/1/1/1,lag18s/stale0无flag未手发,实拉37s;触发03:14:33迟69min(连续第8轮)"
 }
