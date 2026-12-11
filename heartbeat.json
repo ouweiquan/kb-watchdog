@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:14",
-  "source": "seed-13",
-  "online_now": "2026-12-11 08:13:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-11 08:05",
+  "ts_cst": "2026-12-11 08:18:43",
+  "source": "seed-43",
+  "online_now": "2026-12-11 08:18:10",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-11 08:10",
   "crontab_lines": 19,
-  "note": "08:08:51重启ab命中(cron/守护/哨兵0,watchdog活),data25s/台账8分/线上0s全未触c;activate pid982一次全解,线上0→59s未发;触发迟到30s"
+  "note": "触发08:18非:43,07:33/07:43/07:53/08:05四轮整轮缺失;08:13:07重启空窗5min;b命中crontab0/cron0/哨兵0,data4s只丢定时器型;activate pid970复核lag84s;未补采未发布"
 }
