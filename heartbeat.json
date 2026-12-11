@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 21:05:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 21:03:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-11 20:55",
+  "ts_cst": "2026-12-11 21:06:44",
+  "source": "seed-43",
+  "online_now": "2026-12-11 21:06:09",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-11 21:00",
   "crontab_lines": 19,
-  "note": "20:54:56重启;ab命中+lag420s stale1(断档型,无flag);刷.env+activate pid1111;复核仍599s未自追→redeploy遇400002553(web_once在途),跟release 7718031231514364920至21:03:39 finished;复核lag60s stale0"
+  "note": "21:01:40重启uptime267s(空窗4min,距20:14:53约47min);仅b命中crontab0/cron0/哨兵0/watchdog1,data1s/台账6min/lag180s均未触c/d;activate pid984解b,复核19/1/1/1 lag204s;未补采未发布;上一小时seed-33已发7718031231514364920"
 }
