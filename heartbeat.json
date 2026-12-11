@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 16:39",
-  "source": "seed-05",
-  "online_now": "2026-12-11 16:35:03",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-11 16:30",
+  "ts_cst": "2026-12-11 16:59:15",
+  "source": "seed-43",
+  "online_now": "2026-12-11 16:58:24",
+  "online_lag_sec": 599,
+  "ledger_last": "2026-12-11 16:50",
   "crontab_lines": 19,
-  "note": "重启第21次(boot16:36:43);仅b命中(cron/守护/哨兵0,watchdog1)+数据30s/台账8min/online181s stale0健康;activate解b(哨兵pid985);复核19/1/1/1,lag234s stale0无flag未发,实拉260s接近但未越300;本轮:05触发迟延33min(实际在16:38跑);同区段:33 16:36先处置一次重启(16:27:38)"
+  "note": "四项全命中:16:55:28重启(uptime174s)+crontab0/cron0/哨兵0/watchdog0+快照497s/台账18min/lag599s stale1;activate pid1030一次全解(复核data7s/台账9min/lag17s/stale0/watchdog1);c、d均由即时刷新解除,未调revive未发布;本相位在16:58迟到进场"
 }
