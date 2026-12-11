@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 08:49:28",
-  "source": "seed-43",
-  "online_now": "2026-12-11 08:48:29",
-  "online_lag_sec": 420,
-  "ledger_last": "2026-12-11 08:30",
+  "ts_cst": "2026-12-11 08:53:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 08:48:46",
+  "online_lag_sec": 138,
+  "ledger_last": "2026-12-11 08:45",
   "crontab_lines": 19,
-  "note": "08:45:43重启;初检a+b+c+d全命中(crontab0/cron0/哨兵0/watchdog0四零,快照563s/台账18min/lag420s stale1);activate pid1040即时刷新后data6s/台账9min/lag26s stale0,四顶全解未revive未发布"
+  "note": "迟到15min;令牌病第5次(08:37 flag);首次activate被SKIP:DEDUP(同fp已处理,但哨兵未起)需二次调用才拉起pid1680;复核19/1/1/1 lag138s stale0未手发;新发现:activate去重守卫会漏起哨兵"
 }
