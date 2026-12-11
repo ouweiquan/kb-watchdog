@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 09:39:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 09:35:20",
-  "online_lag_sec": 163,
-  "ledger_last": "2026-12-11 09:30",
+  "ts_cst": "2026-12-11 09:43:43",
+  "source": "seed-43",
+  "online_now": "2026-12-11 09:43:13",
+  "online_lag_sec": 118,
+  "ledger_last": "2026-12-11 09:35",
   "crontab_lines": 19,
-  "note": "09:30:21重启;令牌病第6次(09:30落flag,lag541s stale1);刷.env+rm flag+activate pid1060一次全解(哨兵正常拉起,无DEDUP问题);复核data11s lag163s stale0未手发"
+  "note": "09:38:49重启(空窗4min);b命中crontab0/cron0/哨兵0(watchdog1孤活),data5s只丢定时器型;activate pid1155复核lag146s;未补采未发布"
 }
