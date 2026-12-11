@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 11:43:49",
-  "source": "seed-43",
-  "online_now": "2026-12-11 11:43:12",
-  "online_lag_sec": 86,
+  "ts_cst": "2026-12-11 11:46:00",
+  "source": "seed-33",
+  "online_now": "2026-12-11 11:42:05",
+  "online_lag_sec": 119,
   "ledger_last": "2026-12-11 11:35",
   "crontab_lines": 19,
-  "note": "11:40:26重启(距11:14:09那次仅26min);仅b命中crontab0/cron0/哨兵0/watchdog1在,data5s/台账8min均未触c,lag59s未触d;activate pid1138解b,复核19/1/1/1 lag86s;未补采未发布"
+  "note": "11:39:04重启;abc命中且lag360s stale1但reason=线上滞后非鉴权、flag不存在(鉴权正常);刷.env+activate pid1065;复核data56s lag119s stale0未发"
 }
