@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 16:36:30",
-  "source": "seed-33",
+  "ts_cst": "2026-12-11 16:39",
+  "source": "seed-05",
   "online_now": "2026-12-11 16:35:03",
-  "online_lag_sec": 61,
+  "online_lag_sec": 181,
   "ledger_last": "2026-12-11 16:30",
   "crontab_lines": 19,
-  "note": "16:27:38重启ab命中+令牌病(flag@16:30:10,lagn661 stale1);刷.env+rm flag+activate pid1000;web_once自追661→61s stale0未手发;准时16:33:05"
+  "note": "重启第21次(boot16:36:43);仅b命中(cron/守护/哨兵0,watchdog1)+数据30s/台账8min/online181s stale0健康;activate解b(哨兵pid985);复核19/1/1/1,lag234s stale0无flag未发,实拉260s接近但未越300;本轮:05触发迟延33min(实际在16:38跑);同区段:33 16:36先处置一次重启(16:27:38)"
 }
