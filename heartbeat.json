@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 09:56:56",
-  "source": "seed-53",
-  "online_now": "2026-12-11 09:53:31",
-  "online_lag_sec": 154,
-  "ledger_last": "2026-12-11 09:50",
+  "ts_cst": "2026-12-11 10:12",
+  "source": "seed-05",
+  "online_now": "2026-12-11 10:11:22",
+  "online_lag_sec": 20,
+  "ledger_last": "2026-12-11 10:05",
   "crontab_lines": 19,
-  "note": "09:53初检cron0/daemon0/哨兵0+lag719s/stale1/auth_flag;cron第09:47:08/09:49:09/09:51:09三连99991661;刷.env+activate pid1001后等175s,cron第7100轮09:53:38自推7717858678230289345 finished,lag154;连续4轮免手动;boot_at09:50:26与cron09:47已轮转矛盾,uptime系挂起跳变不可信"
+  "note": "重启第15次(boot10:08:34,uptime149s);b+c+d三重(cron/守护/哨兵0,watchdog1,快照238s,台账11min,线上301s/stale1);activate解b+c(哨兵pid1147,台账1005)且内web_once自追301→20s使d自解未手发;复核全绿19/1/1/1,实拉41s;本轮触发仅迟延6min(优于前几轮21min)"
 }
