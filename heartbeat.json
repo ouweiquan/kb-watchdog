@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 11:46:00",
-  "source": "seed-33",
-  "online_now": "2026-12-11 11:42:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-11 11:35",
+  "ts_cst": "2026-12-11 11:56:06",
+  "source": "seed-53",
+  "online_now": "2026-12-11 11:55:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 11:50",
   "crontab_lines": 19,
-  "note": "11:39:04重启;abc命中且lag360s stale1但reason=线上滞后非鉴权、flag不存在(鉴权正常);刷.env+activate pid1065;复核data56s lag119s stale0未发"
+  "note": "11:53:11准点;初检crit全命中cron0/daemon0/哨兵0+stale1/lag361+auth_flag在;刷.env+activate pid987;11:52:09鉴权失效今日第10次,刷后第7197轮11:55:08自推7717890014648650703 finished;终检lag0 stale0台账5分;未手动redeploy"
 }
