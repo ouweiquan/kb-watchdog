@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 19:25",
-  "source": "seed-05",
-  "online_now": "2026-12-11 19:24:30",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-11 19:15",
+  "ts_cst": "2026-12-11 19:35",
+  "source": "seed-13",
+  "online_now": "2026-12-11 19:32:03",
+  "online_lag_sec": 146,
+  "ledger_last": "2026-12-11 19:25",
   "crontab_lines": 19,
-  "note": "重启第24次(boot19:20:12);b+d命中(cron/守护/哨兵0,watchdog1;初检421s/stale1),c健康2s/9min;activate解b(哨兵pid975)后d反升446s+auth_flag19:24:15;刷.env+redeploy 7718005911596240140(v1523)finished;终检33s/stale0/flag空,实拉56s;trigger19:24迟19min"
+  "note": "19:29:20重启ab命中(cron/守护/哨兵0,watchdog1),台账9分/数据1s/线上121s;activate pid978一次全解,线上121→146s未发布;第24次重启;本相位19:34到(迟到81分,18:13时点18:52已跑过一轮后再次重放)"
 }
