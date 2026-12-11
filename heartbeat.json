@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 18:27:37",
-  "source": "seed-43",
-  "online_now": "2026-12-11 18:27:00",
-  "online_lag_sec": 241,
+  "ts_cst": "2026-12-11 18:28:20",
+  "source": "seed-33",
+  "online_now": "2026-12-11 18:27:03",
+  "online_lag_sec": 16,
   "ledger_last": "2026-12-11 18:20",
   "crontab_lines": 19,
-  "note": "18:23:53重启uptime186s(空窗3min,第23次);仅b命中crontab0/cron0/哨兵0/watchdog1,data53s/台账6min/lag241s未越300;activate pid980解b,复核19/1/1/1 lag241->16s;未补采未发布;触点大片缺失:16:59->17:57间~58min无任何相位(17:04->17:57近53min)"
+  "note": "18:20:33重启;ab命中(cron/守护/哨兵0,watchdog1),data55s/台账10min/lag121s未越300无flag;刷.env+activate pid1028;复核lag16s stale0未发;本相位迟到52min(17:33轮缺)"
 }
