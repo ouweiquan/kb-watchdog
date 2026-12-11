@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 22:43:59",
-  "source": "seed-43",
-  "online_now": "2026-12-11 22:43:16",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-11 22:35",
+  "ts_cst": "2026-12-11 22:56:46",
+  "source": "seed-53",
+  "online_now": "2026-12-11 22:56:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-11 22:50",
   "crontab_lines": 19,
-  "note": "22:29:38重启uptime815s(空窗13min);仅b命中crontab0/cron0/哨兵0/watchdog1,data6s(常驻进程自转)/台账8min/lag60s均未触c/d;activate pid1013解b,复核19/1/1/1 lag97s;未补采未发布;本相位22:43准点"
+  "note": "22:53:12准时;a+b命中cron0/daemon0/哨兵0+stale1 lag661+auth_flag;22:50:18与22:53:19两次鉴权失效(刷前旧令牌真的坏);刷.env+activate pid987;第7743轮22:56:09紧急补发lag840峰值,7718060334774979589 finished,复核lag0;未手动redeploy"
 }
