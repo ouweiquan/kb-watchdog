@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 11:07:10",
-  "source": "seed-53",
-  "online_now": "2026-12-11 11:02:03",
-  "online_lag_sec": 241,
-  "ledger_last": "2026-12-11 11:00",
+  "ts_cst": "2026-12-11 11:10",
+  "source": "seed-05",
+  "online_now": "2026-12-11 11:07:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-11 11:05",
   "crontab_lines": 19,
-  "note": "实隖11:03:52非:53(10:53整轮缺失约67分空窗);初检crit:cron0/daemon0/哨兵0(watchdog1孤活)+lag8min/data46s/online61s stale0无auth_flag;刷.env+activate pid996;第7152轮11:02:06常规复发正常;复核lag241s stale0未发;10:55:24僵死锁pid4543 age仅23s即接管,疑阈值已改"
+  "note": "重启第16次(boot11:07:51,uptime122s);仅b命中(cron/守护/哨兵0,watchdog1)+(数据48s/台账9min/online120s stale0均未越线);activate解b(哨兵pid1166,台账1105);复核19/1/1/1,lag190s stale0无auth_flag不手发,实拉213s;同事故seed-53 11:07已并行处置同收241s"
 }
