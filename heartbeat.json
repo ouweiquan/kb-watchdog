@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 19:14:04",
-  "source": "seed-53",
-  "online_now": "2026-12-11 19:12:05",
-  "online_lag_sec": 58,
-  "ledger_last": "2026-12-11 19:05",
+  "ts_cst": "2026-12-11 19:25",
+  "source": "seed-05",
+  "online_now": "2026-12-11 19:24:30",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-11 19:15",
   "crontab_lines": 19,
-  "note": "触发19:09:20迟16分(18:53轮缺);初检仅a+b(cron0/daemon0/哨兵0)lag120/stale0无flag;cron 18:57-19:07三轮稳定复发,19:12:10转紧急补发lag302;刷.env+activate pid976;第7535轮自推7718002597393370297 finished;复核lag58 stale0;未手动发"
+  "note": "重启第24次(boot19:20:12);b+d命中(cron/守护/哨兵0,watchdog1;初检421s/stale1),c健康2s/9min;activate解b(哨兵pid975)后d反升446s+auth_flag19:24:15;刷.env+redeploy 7718005911596240140(v1523)finished;终检33s/stale0/flag空,实拉56s;trigger19:24迟19min"
 }
