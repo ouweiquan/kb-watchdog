@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 13:10",
-  "source": "seed-05",
-  "online_now": "2026-12-11 13:09:16",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-11 13:00",
+  "ts_cst": "2026-12-11 13:14",
+  "source": "seed-13",
+  "online_now": "2026-12-11 13:13:03",
+  "online_lag_sec": 25,
+  "ledger_last": "2026-12-11 13:05",
   "crontab_lines": 19,
-  "note": "重启第18次(boot13:01:02);b+d命中(cron/守护/哨兵0,watchdog1;线上49s→stale1→activate后49→491s反升+auth_flag13:09:11);台账9分未超10;刷.env+redeploy 7717909142287912238(v1459)finished;终检lag0/stale0/flag空,实拉48s"
+  "note": "13:09:34重启ab命中(cron/守护/哨兵0,watchdog1),台账8分/数据4s/线上227s未越300;activate pid972一次全解且web_once自追227→25s未手发;复核19/1/1/1;第18次重启节拍56min;seed-05同批报boot13:01:02+hand redeploy 7717909142287912238"
 }
