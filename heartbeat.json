@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 06:22",
-  "source": "seed-05",
-  "online_now": "2026-12-12 06:20:23",
-  "online_lag_sec": 42,
+  "ts_cst": "2026-12-12 06:28",
+  "source": "seed-13",
+  "online_now": "2026-12-12 06:26:04",
+  "online_lag_sec": 59,
   "ledger_last": "2026-12-12 06:15",
   "crontab_lines": 19,
-  "note": "第六次无重启下crontab自行被清(uptime1021s/boot06:03:02/recent_reboot=false);b+c命中四项全零含watchdog,快照778s/台股20min,d恰300s/stale0未命中(边界第七次);activate全解(pid1104,台股0600->0615);复核首报watchdog=0假阴性(cron死期06:08-06:20日志断流,pid997真活),等30s二次复核转1全绿19/1/1/1,lag42s,实拉69s;触发06:20:05迟75min(连续第11轮)"
+  "note": "ab命中(cron/守护/哨兵0,watchdog1)台账9分/快照7s/线上221s;activate pid975全解;d类曾瞬时越线221→341 stale1,但.last_deploy刚推gap12<200被锁,等95s web_once自推追上341→59s未手发;台账未补仍0615;trigger06:24:12迟11分;boot06:08:19"
 }
