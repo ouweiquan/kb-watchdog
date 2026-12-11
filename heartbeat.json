@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 06:37:10",
-  "source": "seed-33",
-  "online_now": "2026-12-12 06:35:49",
-  "online_lag_sec": 16,
-  "ledger_last": "2026-12-12 06:30",
+  "ts_cst": "2026-12-12 06:43:41",
+  "source": "seed-43",
+  "online_now": "2026-12-12 06:43:10",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-12 06:35",
   "crontab_lines": 19,
-  "note": "ab命中+令牌病(flag06:35:07 reason=发布鉴权失效待补发,lag539s stale1);刷.env+rm flag+activate pid999;本地06:35:49>线上06:26:04且539>300→直发redeploy(未加flock) release 7718178142893100280 06:36:28finished;复核lag16s stale0 flag未复现;迟到2分06:35:26"
+  "note": "06:20:29重启uptime1359s空窗23min;仅b命中,data4s/台账8min/lag119s未触c/d(承接seed-33 06:36发布7718178142893100280后已回正常);activate pid975;复核ok lag142s stale0;未补采未发布;06:43准点"
 }
