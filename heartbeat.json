@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-11 14:56:25",
-  "source": "seed-53",
-  "online_now": "2026-12-11 14:55:03",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-11 14:50",
+  "ts_cst": "2026-12-11 15:18",
+  "source": "seed-13",
+  "online_now": "2026-12-11 15:17:18",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-11 15:10",
   "crontab_lines": 19,
-  "note": "14:53:11准点;crit全中cron0/daemon0/哨兵0+stale1/lag659+auth_flag;14:50:09与14:53:08两次鉴权失效;刷.env+activate pid1097;14:53:06那轮在刷前5s已跑仍失败(印证cron不重读.env,需等新进程);第7346轮14:55:08自推7717936411743734793 finished,lag779峰值->61;未发"
+  "note": "15:10:33重启四项+d全命中(快照657s/台账17分/线上361s/stale1);activate pid1149+revive双解,15:17:09与15:17:14两轮本轮完成,台账1500→1510自补两根,data11s,线上361→18s使d自解未发布;第20次重启"
 }
