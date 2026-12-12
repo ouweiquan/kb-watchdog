@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 17:46:33",
-  "source": "seed-43",
+  "ts_cst": "2026-12-12 17:57:25",
+  "source": "seed-53",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 17:40",
+  "ledger_last": "2026-12-12 17:50",
   "crontab_lines": 19,
-  "note": "ALERT延续:线上仍ban(独立实证). b已解:17:38:44重启uptime267s,cron0/哨兵0→activate pid981→19条/哨兵1/watchdog1/data20s/台账6min. d:lag0但stale1,curl实拉200/7686B落forbidden?reason=ErrDevopsSecurityIssueBanned(登录页),无flag非令牌病型;按SOP发一次7718351261900491804 finished但线上仍ban→发布通道正常访问被拦,停手不重试;需平台申诉/改策略"
+  "note": "ALERT ban延续(独立实证):线上data.json 返回200/7686B登录页(login wall rv1.0.0.2578);起点17:17:54,末次正常17:17:13(online 17:13:21),已断约39min;cron a+b命中(0/0/哨兵0)→刷.env+activate pid988;17:52:09 cron发7718353079859563792 finished仍ban;我17:56:43 redeploy 7718354261705264134 finished(17:57:04)仍ban→发布通道正常但访问被拦,停手不重试;lag_sec=0为online_now空导致假健康;cron19/哨兵1已恢复"
 }
