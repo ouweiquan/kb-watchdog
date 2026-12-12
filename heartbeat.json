@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 23:18",
-  "source": "seed-13",
-  "online_now": "2026-12-12 23:16:54",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-12 23:10",
+  "ts_cst": "2026-12-12 23:35:20",
+  "source": "seed-33",
+  "online_now": "2026-12-12 23:33:30",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-12 23:25",
   "crontab_lines": 19,
-  "note": "OK 真看板app_17kutta10rx健康:两次200/128971B且与local web/data.json字节全等(cmp过),now23:16:54/rows7191/lag_min1.7,health stale0 reason ok(真同步已排除假0);ab命中真重启6min前(boot23:09:43),activate pid983解至19/1/1/1,台账7分/快照26s,采活2317:11本轮完成;未发布;.deploy_env已刷600/app_17kutta10rx;触发23:16:29距上轮约56min"
+  "note": "OK 全绿:真重启23:26:41(今日第4次连场,节律55-64分),四项全零含watchdog0+快照302s/台账13min+lag361stale1(断档型非封禁);刷env+activate(pid1036)后web_once 60s自追361→34/stale0;复核19/17 daemon1 sentinel1 watchdog1 快照54s 台账10分=全绿;按断档型口径未手发redeploy;线上kutta10rx now23:33:30正常"
 }
