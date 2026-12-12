@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 22:15",
-  "source": "seed-05",
+  "ts_cst": "2026-12-12 22:20",
+  "source": "seed-13",
   "online_now": "2026-12-12 22:14:52",
-  "online_lag_sec": 19,
+  "online_lag_sec": 269,
   "ledger_last": "2026-12-12 22:10",
   "crontab_lines": 19,
-  "note": "OK 22:14 crit(boot22:10:34 uptime236s,cron0/daemon0/哨兵0/watchdog0+快照444s/台账14min/lag360stale1)→activate 一次全解(19条/哨兵pid1021/台账2210/即时刷快照)→复核即ok(lag19 stale0/无flag);真看板app_17kutta10rx实拉200/128253B now22:14:52/last_bar22:05/lag_min4.7;web_once 9003轮off17s已自动发布故d自解未手动redeploy;终态19/1/1/1,台账5min,watchdog22:15:01出轮"
+  "note": "OK 真看板app_17kutta10rx两次200/128253B内容全等now22:14:52/last_bar22:05/rows7178/lag_min4.7,health stale0 reason ok;lag269逼近300阈未越故本轮不发布;ab命中真重启5min前(boot22:13:37),activate pid982解至19/1/1/1,台账9分/快照22s,采活2219:16本轮完成;.deploy_env已刷600/app_17kutta10rx;触发22:18:58距上轮约56min"
 }
