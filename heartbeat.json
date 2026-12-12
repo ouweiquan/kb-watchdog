@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 18:40:10",
-  "source": "seed-33",
+  "ts_cst": "2026-12-12 18:43:54",
+  "source": "seed-43",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 18:30",
+  "ledger_last": "2026-12-12 18:35",
   "crontab_lines": 19,
-  "note": "平台封禁持续第3轮(自17:35,已≥62min):data.json 302->forbidden?reason=ErrDevopsSecurityIssueBanned;ab已由activate pid1026解(台账1830/快照23s/rows正常);本轮不再发(累计已7200+:13/:43/:53与:33共6次redeploy全finished但線;上必302=平台侧封禁);待中诉或迁移新app"
+  "note": "ALERT封禁第2轮(本相):18:43准点, b已解(18:36:22重启uptime409s→activate pid987→19条/哨兵1/watchdog1/data9s/台账8min);实拉仍forbidden?reason=ErrDevopsSecurityIssueBanned 7686B, release-version仍1.0.0.2578(上轮发布未透传到访问层);原因同上轮不变,按不重复重试仅记alert未发;线上自17:35起已54min不可访问"
 }
