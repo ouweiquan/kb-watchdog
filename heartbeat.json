@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 16:37:20",
-  "source": "seed-33",
-  "online_now": "2026-12-12 16:33:32",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-12 16:30",
+  "ts_cst": "2026-12-12 16:43:59",
+  "source": "seed-43",
+  "online_now": "2026-12-12 16:43:15",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-12 16:35",
   "crontab_lines": 19,
-  "note": "abc全命中(四项全零含watchdog0)无d类:线上180s stale0 flag无;真重启16:29:23距15:35约54分,快照484s/台账13min;刷.env+activate pid1017,revive冷却(心跳29s);未涉发布;复核data53s/台账5分/lag91s;准点;seed05 16:xx曾遇web_once两次token_missing 99991661已靠redeploy 1788解"
+  "note": "16:43准点;16:36:28重启uptime405s(seed-33记16:29:23,差7min5s,连续四轮7-8分);仅b命中,cron0/哨兵0/watchdog1,data8s/台账8min/lag59s;activate pid949;复核ok 19/17 哨兵1 watchdog1 data9s lag59→96s stale0;未补采未发布;seed-33无d类"
 }
