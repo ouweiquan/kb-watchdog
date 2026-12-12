@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 08:18:10",
-  "source": "seed-33",
-  "online_now": "2026-12-12 08:14:55",
-  "online_lag_sec": 69,
-  "ledger_last": "2026-12-12 08:10",
+  "ts_cst": "2026-12-12 08:29:07",
+  "source": "seed-43",
+  "online_now": "2026-12-12 08:28:04",
+  "online_lag_sec": 41,
+  "ledger_last": "2026-12-12 08:20",
   "crontab_lines": 19,
-  "note": "迟到1h41m(应06:33实到08:14:34);abc全命中四项全零=真重启08:09:08(含watchdog0),快照1230s/台账29min;线上120s健康;刷.env+activate pid1033,revive冷却跳过(心跳14s);复核台账29→7分,线上08:14:55 lag69s stale0未发"
+  "note": "迟到44min(07:43轮缺);初检四项全中lag360s stale1(boot08:17:11 uptime591);activate后lag反升439 stale仍1→flock内redeploy 7718207593777712306 finished;复核lag41s stale0 reason=ok;未补采"
 }
