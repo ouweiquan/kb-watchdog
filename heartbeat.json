@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 02:16",
-  "source": "seed-05",
-  "online_now": "2026-12-13 02:15:14",
-  "online_lag_sec": 57,
+  "ts_cst": "2026-12-13 02:19",
+  "source": "seed-13",
+  "online_now": "2026-12-13 02:18:46",
+  "online_lag_sec": 18,
   "ledger_last": "2026-12-13 02:10",
   "crontab_lines": 19,
-  "note": "OK 本轮唯一手动发布:02:14 crit(boot02:02:04 uptime850s,cron0/daemon0/哨兵0/watchdog0,快照461s/台股14min,online300s初未越线)→activate解b+c(19条/哨兵1128/台股0210)→复核反升790s/stale1+flag,9221/9222轮两次鉴权失效实锤令牌死→write_deploy_env(len62,flag cleared)+flock redeploy→release 7718482563468430341 finished→终态19/1/1/1台股6min数据7s lag51stale0无flag;真看板200/70216B/now02:15:14真实滞后57s"
+  "note": "OK 真看板app_17kutta10rx两次200/70643B内容全等now02:18:46/last_bar02:10/rows7227/bars28,health lag18 stale0 reason ok;bars跨日累积持续回升4->15->28,包体60777->65807->70643B;lag18远低300未发布;ab命中真重启12min前(boot02:05:43),activate pid984解至19/1/1/1,台账9分/快照12s,采活0219:07;.deploy_env已刷600/app_17kutta10rx;触发02:18:22距上轮约61min"
 }
