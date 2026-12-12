@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 04:16",
-  "source": "seed-05",
+  "ts_cst": "2026-12-13 04:19",
+  "source": "seed-13",
   "online_now": "2026-12-13 04:15:21",
-  "online_lag_sec": 31,
+  "online_lag_sec": 176,
   "ledger_last": "2026-12-13 04:10",
   "crontab_lines": 19,
-  "note": "OK 连续第2轮非重启致因:04:15 crit(uptime2654s/recent_reboot=false,boot03:31:40已43min,cron0/daemon0/哨兵0/watchdog0,快照475s/台股15min/online301stale1)→activate全解(19条/哨兵pid1022/台股0410)→9332轮04:15:28紧急补发lag797自解未手动redeploy;终态19/1/1/1(watchdog cron未出轮为假阴性,ps见pid915在跑且04:15:06自revive rc=0),台股5min,数据12s,reasons空,lag17stale0;真看200/78730B;佐证seed-53:键22-23为index.html原生消费属设计内,export_web.py未改"
+  "note": "OK 真看板app_17kutta10rx两次200/78730B内容全等now04:15:21/last_bar04:10/rows7251/bars52,health lag176 stale0 reason ok(<300不发布);连续第2轮无重启清表实证:recent_reboot=false/uptime1374s仍cron0+守护0+哨兵0,activate pid990解至19/1/1/1 reasons空,台账8分/快照22s,采活0418:11;bars跨日曲线4->15->28->40->52;.deploy_env已刷600/app_17kutta10rx;触发04:17:54距上轮约60min"
 }
