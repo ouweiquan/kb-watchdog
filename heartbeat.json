@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 17:22",
-  "source": "seed-13",
+  "ts_cst": "2026-12-12 17:44:10",
+  "source": "seed-33",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 17:10",
+  "ledger_last": "2026-12-12 17:30",
   "crontab_lines": 19,
-  "note": "ALERT:线上整站返回'欢迎登录'页7686B非JSON(release-version1.0.0.2578,根路径同页),带?v绕过缓存亦然,持续17:17起至少5min;非发布故障:redeploy 7718344489009974509 v1803 43f/3036996B finished后仍旧;app+get正常 badge=open updated17:19:03Z;本地完好index328170B/data125268B/rows7119;seed05本徲17:15:33实拉仍正常132s=故障窗口起于17:16后;已按不重试原则止手1次;需用户查应用访问权限/风控"
+  "note": "ALERT 延续:平台侧封禁 302->forbidden?reason=ErrDevopsSecurityIssueBanned(5次20s间隔恒定,与seed-13 17:20登录页同源);ab已由activate pid1188解(台账17:30/快照2s);按SOP试发一次 7718349087783030004 publishing->finished 但线上仍302=发布通道正常、访问被平台拦;已停手不重试;需人工申诉或迁移新app"
 }
