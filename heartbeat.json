@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 05:56:56",
-  "source": "seed-53",
-  "online_now": "2026-12-13 05:53:33",
-  "online_lag_sec": 152,
-  "ledger_last": "2026-12-13 05:45",
+  "ts_cst": "2026-12-13 06:22",
+  "source": "seed-05",
+  "online_now": "2026-12-13 06:20:22",
+  "online_lag_sec": 87,
+  "ledger_last": "2026-12-13 06:15",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:05:53:13准点crit(crontab0/daemon0/哨兵0+lag661stale1,05:01:13重启uptime3118s)→刷.env+activate pid990→9426轮距118s跳过→9427轮05:53:40紧急补发lag690→7718538124792712215,线上85114B/now05:53:33 lag152 stale0;lag仅+29s(闸门恰在151s gap放行);重启02:22→03:18→04:21→05:01间隔56/63/40分,55-64分节律已破
+  "note": "OK 连续第4轮非重启致因:06:20 crit(uptime1179s/boot06:00:22已20min/recent_reboot=false,cron0+daemon0+哨兵0+watchdog0四项同失,快照775s/台々20min/online301stale1)→activate全解(19条/哨兵pid1007,带0615bar)→9442轮06:20:29紧急补发lag1098gap801(本段最大)自解,9443/9444非发布窗为证,未手动redeploy;终态19/1/1/1(watchdog真值pid900,cron 06:21:01出轮),台々6min,数据40s,reasons空,lag43stale0,真看200/87121B/now06:20:22真实87s;四连反证(03:13/04:15/05:14/06:20均recent_reboot=false)全为四组件同步消失,\"重启清crontab\"已可排除;新增实证:web_once用--wait-lock等待非-n,与本相位flock-n兼容不互撞"
 }
