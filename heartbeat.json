@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 06:36:40",
-  "source": "seed-33",
-  "online_now": "2026-12-13 06:32:04",
-  "online_lag_sec": 241,
-  "ledger_last": "2026-12-13 06:30",
+  "ts_cst": "2026-12-13 06:43:47",
+  "source": "seed-43",
+  "online_now": "2026-12-13 06:42:04",
+  "online_lag_sec": 85,
+  "ledger_last": "2026-12-13 06:35",
   "crontab_lines": 19,
-  "note": "OK 本地全绿:连续第6轮无重启清表(boot06:15:46/uptime1159s约19min);本轮仅a/b命中(cron0/daemon0/sentinel0,watchdog独活),快照60s/台账5min未越阈=纯定时器层故障数据面健康;刷env+activate(pid994);复核19/17 sentinel1 watchdog1 reasons空;线上lag241 stale0(web_once每2轮复发,2-4min滞属正常节拍未越300,不手发);bars77"
+  "note": "crit→ok:06:43初检crontab0/daemon0/sentinel0/watchdog1 uptime2165s→activate(pid977)复核19/17 daemon1 sentinel1 watchdog1 reasons空;lag60→85<300 stale0→d未命中;btime实测06:07:03零差,上轮05:14:31相隔52.5分;连续第7个整点均需activate;纯定时器层故障数据面健康"
 }
