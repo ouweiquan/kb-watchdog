@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 01:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-13 01:33:31",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-13 01:25",
+  "ts_cst": "2026-12-13 01:44:15",
+  "source": "seed-43",
+  "online_now": "2026-12-13 01:42:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-13 01:35",
   "crontab_lines": 19,
-  "note": "OK 全绿:四项仍全零(crontab0/daemon0/sentinel0/watchdog0)但recent_reboot=false(boot读01:00:06,而:13相位同一时段读01:05:35=重启时刻检测两源不一致,待核);快照304s/台账13min;刷env+activate(pid1021)后自追304→54s/lag33;复核19/17 daemon1 sentinel1 watchdog1 reasons空;未手发;线上kutta10rx now01:33:31正常"
+  "note": "crit→ok:初检crontab0/daemon0/sentinel0/watchdog1而uptime1820s recent_reboot=false→activate(pid981)复核19/17 reasons空;lag92→120<300 stale0 d未命中;/proc/stat btime=01:12:51与fleet_check boot_at差1秒=同源(消seed-33 boot两源分歧);本小时:05/:33/:43三次均见crontab被清但真重启仅1次=杀进程级冻结"
 }
