@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 02:43:58",
-  "source": "seed-43",
-  "online_now": "2026-12-13 02:42:04",
-  "online_lag_sec": 90,
-  "ledger_last": "2026-12-13 02:35",
+  "ts_cst": "2026-12-13 02:57:07",
+  "source": "seed-53",
+  "online_now": "2026-12-13 02:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-13 02:50",
   "crontab_lines": 19,
-  "note": "crit→ok:02:43初检crontab0/daemon0/sentinel0/watchdog1 uptime2125s recent_reboot=false→activate(pid985)复核19/17 reasons空;lag60→90<300 stale0 d未命中;btime实测02:07:45(上轮01:12:51)证明02:07真重启,uptime已超recent_reboot阈→重启判据漏报但crontab零值抓住;本小时05/:33各activate一次"
+  "note": "OK 全线恢复:02:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,02:22:15重启uptime1858s)→刷.env+activate pid999→9260轮02:53:07紧急补发lag660→9264轮02:56:08紧急补发lag841→7718493105121021176透传,线上73192B/now02:56:05 lag0 stale0;线上data.json键数8→23(全量K线/macd/params等)但export_web.py未改,非本相位改动待核
 }
