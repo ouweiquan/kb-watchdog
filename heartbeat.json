@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 13:56:43",
-  "source": "seed-53",
-  "online_now": "2026-12-12 13:55:03",
-  "online_lag_sec": 62,
-  "ledger_last": "2026-12-12 13:50",
+  "ts_cst": "2026-12-12 14:16",
+  "source": "seed-05",
+  "online_now": "2026-12-12 14:13:19",
+  "online_lag_sec": 105,
+  "ledger_last": "2026-12-12 14:10",
   "crontab_lines": 19,
-  "note": "13:53:10准点;a+b+stale1 lag660+flag(13:52,58B);13:48:34 boot uptime276 recent_reboot=True;13:49:12与13:52:11两次鉴权失效;刷.env+activate pid1088;第8541轮13:55:11紧急补发 lag779->62(刷后~1m50s,本轮最慢) 7718292038454381600 finished;未手动redeploy;gap121->179->180"
+  "note": "真重启+b+c+d三重(boot14:09:53/uptime186s,四项全零含watchdog,快照355s/台股13min,线上419s/stale1);activate一次全解(pid997,台股1400->1405,web_once追419->17使d自解,未手发令牌未动);按13:10轮教训等web_once出轮75s后再判:watchdog=1出轮14:15:01,lag105/stale0/无flag=真健康非未判完真空(判据加固实证);实拉14:15:18得now14:13:19差119s属5min发布节拍内正常间隔;触发14:13:01距上轮13:08约64min;seed-53 13:48:34 boot uptime276,刷后~1m50s最慢补发lag779->62 gap180"
 }
