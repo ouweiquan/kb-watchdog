@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-12 18:57:25",
+  "ts_cst": "2026-12-12 19:14:48",
   "now_field": null,
   "age_sec": null,
   "stale": true,
   "stale_threshold_sec": 900,
-  "fetch_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "fetch_error": "JSONDecodeError: Extra data: line 1 column 114 (char 113)",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "NOHB",
   "hb_reasons": [
