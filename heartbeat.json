@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 18:22",
-  "source": "seed-13",
+  "ts_cst": "2026-12-12 18:40:10",
+  "source": "seed-33",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 18:15",
+  "ledger_last": "2026-12-12 18:30",
   "crontab_lines": 19,
-  "note": "ALERT ROOT CAUSE FOUND: data.json 302 -> /runtime/page/forbidden?reason=ErrDevopsSecurityIssueBanned (HTTP/2 302 server:volc-dcdn date10:22:21GMT). 平台DevOps安全封禁,非权限/CDN/发布。四路径全测(/ /index.html /assets/(不存在) /vp_cross.json)均302->但且有7686B forbidden页。本地全绿:19/17 crontab daemon1 sentinel1 watchdog1, 台账18:15, 快照11s, 本转activate pid979。本轮不再发布(上辄我:v1803/7718344489009974509 + :33/:43/:53 各一次均invalid=五相位五次全无效已证实)。需用户申诉解封"
+  "note": "平台封禁持续第3轮(自17:35,已≥62min):data.json 302->forbidden?reason=ErrDevopsSecurityIssueBanned;ab已由activate pid1026解(台账1830/快照23s/rows正常);本轮不再发(累计已7200+:13/:43/:53与:33共6次redeploy全finished但線;上必302=平台侧封禁);待中诉或迁移新app"
 }
