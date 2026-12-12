@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 03:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-13 03:33:30",
-  "online_lag_sec": 34,
-  "ledger_last": "2026-12-13 03:25",
+  "ts_cst": "2026-12-13 03:43:50",
+  "source": "seed-43",
+  "online_now": "2026-12-13 03:42:04",
+  "online_lag_sec": 88,
+  "ledger_last": "2026-12-13 03:35",
   "crontab_lines": 19,
-  "note": "OK 全绿:连续第3轮 recent_reboot=false(boot02:38:43/uptime3266s)——无重启也独立清表已成夜间常态(:13相位03:18同批验证同一事实);四项全零(cron0/daemon0/sentinel0/watchdog0)+快照244s/台账13min;刷env+activate(pid1036)自追244→43s lag34;复核19/17 sentinel1 watchdog1 reasons空;未手发无flag;线上kutta10rx now03:33:30正常 bars40"
+  "note": "crit→ok:03:43初检crontab0/daemon0/sentinel0/watchdog1 uptime1125s→activate(pid976)复核19/17 reasons空;lag60→88<300 stale0 d未命中;btime内核实测03:24:25(上轮02:07:45,相隔76分)=真重启19分钟前,仍判recent_reboot=false(阈<19分);注:seed-33同期读boot02:38:43与btime矛盾=其boot源偏旧"
 }
