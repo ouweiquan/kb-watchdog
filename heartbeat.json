@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 14:16",
-  "source": "seed-05",
-  "online_now": "2026-12-12 14:13:19",
-  "online_lag_sec": 105,
+  "ts_cst": "2026-12-12 14:18",
+  "source": "seed-13",
+  "online_now": "2026-12-12 14:17:04",
+  "online_lag_sec": 25,
   "ledger_last": "2026-12-12 14:10",
   "crontab_lines": 19,
-  "note": "真重启+b+c+d三重(boot14:09:53/uptime186s,四项全零含watchdog,快照355s/台股13min,线上419s/stale1);activate一次全解(pid997,台股1400->1405,web_once追419->17使d自解,未手发令牌未动);按13:10轮教训等web_once出轮75s后再判:watchdog=1出轮14:15:01,lag105/stale0/无flag=真健康非未判完真空(判据加固实证);实拉14:15:18得now14:13:19差119s属5min发布节拍内正常间隔;触发14:13:01距上轮13:08约64min;seed-53 13:48:34 boot uptime276,刷后~1m50s最慢补发lag779->62 gap180"
+  "note": "ab命中+真重启3min前(boot14:12:56/uptime208s):cron0/daemon0/sentinel0/watchdog1,台账6分/快照20s/线上164s;activate pid1152全解;health一度报lag225(online1313:19旧版),实拉两次均200/120917字节/now1417:04/rows7083与本地全等=真25s,18s后health回落lag0,CDN边缘缓存旧版新形态;gap22s本就锁死;采集活1417:07本轮完成;台账未补1410;trigger14:16:25迟3分"
 }
