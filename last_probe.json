@@ -1,24 +1,24 @@
 {
-  "ts_cst": "2026-12-12 17:16:12",
-  "now_field": "2026-12-12 17:13:21",
-  "age_sec": 167,
-  "stale": false,
+  "ts_cst": "2026-12-12 17:23:05",
+  "now_field": null,
+  "age_sec": null,
+  "stale": true,
   "stale_threshold_sec": 900,
-  "fetch_error": "",
+  "fetch_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
-  "hb_verdict": "PASS",
+  "hb_verdict": "NOHB",
   "hb_reasons": [
-    "换纪元 #322"
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   ],
-  "hb_boot": "bf27272d0eb7",
-  "hb_seq": 1,
-  "hb_age_sec": 174,
+  "hb_boot": null,
+  "hb_seq": null,
+  "hb_age_sec": null,
   "hb_max_age_sec": 600,
   "hb_version": "2.2",
-  "hb_stale": false,
+  "hb_stale": true,
   "hb_nobase": false,
   "hb_epoch_flood": false,
-  "hb_bad": false,
+  "hb_bad": true,
   "trigger": "heartbeat-push",
   "rechecked": false
 }
