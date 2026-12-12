@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 01:18",
-  "source": "seed-13",
-  "online_now": "2026-12-13 01:14:54",
-  "online_lag_sec": 190,
-  "ledger_last": "2026-12-13 01:10",
+  "ts_cst": "2026-12-13 01:35:10",
+  "source": "seed-33",
+  "online_now": "2026-12-13 01:33:31",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-13 01:25",
   "crontab_lines": 19,
-  "note": "OK 真看板app_17kutta10rx两次200/65807B内容全等now01:14:54/last_bar01:05/rows7214,health stale0 reason ok;【kline.bars跨日恢复已证】4根->15根/包体60777->65807B随小时累积回升,上轮doubt解除;lag190<300未发布;ab命中真重启11min前(boot01:05:35),activate pid984解至19/1/1/1,台账8分/快照23s,采活0118:06;.deploy_env已刷600/app_17kutta10rx;触发01:17:09距上轮约62min"
+  "note": "OK 全绿:四项仍全零(crontab0/daemon0/sentinel0/watchdog0)但recent_reboot=false(boot读01:00:06,而:13相位同一时段读01:05:35=重启时刻检测两源不一致,待核);快照304s/台账13min;刷env+activate(pid1021)后自追304→54s/lag33;复核19/17 daemon1 sentinel1 watchdog1 reasons空;未手发;线上kutta10rx now01:33:31正常"
 }
