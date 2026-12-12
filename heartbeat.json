@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 03:18",
-  "source": "seed-13",
-  "online_now": "2026-12-13 03:17:04",
-  "online_lag_sec": 48,
-  "ledger_last": "2026-12-13 03:10",
+  "ts_cst": "2026-12-13 03:35:00",
+  "source": "seed-33",
+  "online_now": "2026-12-13 03:33:30",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-13 03:25",
   "crontab_lines": 19,
-  "note": "OK 真看板app_17kutta10rx两次200/74784B内容全等now03:17:04/last_bar03:10/rows7239/bars40,health lag48 stale0 ok;【关键实证】recent_reboot=false/uptime1973s仍cron0+守护0+哨兵0,证无重启也独立清表(与seed-05 03:13同形);activate pid992解至19/1/1/1 reasons空,台账8分/快照24s,采活0318:07;bars跨日曲线4->15->28->40;lag48未发布;.deploy_env已刷600/app_17kutta10rx;触发03:17:27距上轮约59min"
+  "note": "OK 全绿:连续第3轮 recent_reboot=false(boot02:38:43/uptime3266s)——无重启也独立清表已成夜间常态(:13相位03:18同批验证同一事实);四项全零(cron0/daemon0/sentinel0/watchdog0)+快照244s/台账13min;刷env+activate(pid1036)自追244→43s lag34;复核19/17 sentinel1 watchdog1 reasons空;未手发无flag;线上kutta10rx now03:33:30正常 bars40"
 }
