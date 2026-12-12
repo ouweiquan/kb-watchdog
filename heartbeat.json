@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 00:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-13 00:33:30",
-  "online_lag_sec": 34,
-  "ledger_last": "2026-12-13 00:25",
+  "ts_cst": "2026-12-13 00:43:49",
+  "source": "seed-43",
+  "online_now": "2026-12-13 00:42:04",
+  "online_lag_sec": 87,
+  "ledger_last": "2026-12-13 00:35",
   "crontab_lines": 19,
-  "note": "OK 跨日首轮全绿:真重启00:23:49(节律仍55-64分),四项全零含watchdog0+快照362s/台账13min+lag300恰好未越阈(stale0=断档型);刷env+activate(pid1008)后自追300→34;复核19/17 daemon1 sentinel1 watchdog1 快照52s 台账9分=全绿;未手发;线上kutta10rx now00:33:30正常(跨日bars重置为4根/包体60777B属正常非故障)"
+  "note": "crit→ok:00:32:12重启(uptime659s)致crontab0/daemon0/sentinel0,watchdog独活(第二次重启型,连续4轮同形);b命中→activate(pid989),复核19/17 daemon1 sentinel1 watchdog1;lag60→87<300 stale0→d未命中;重启间隔57.5分(23:34:42→00:32:12)节律稳;跨日台账TH-261213-0035-01"
 }
