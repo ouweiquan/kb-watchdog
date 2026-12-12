@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 11:56:48",
-  "source": "seed-53",
-  "online_now": "2026-12-12 11:53:36",
-  "online_lag_sec": 148,
-  "ledger_last": "2026-12-12 11:50",
+  "ts_cst": "2026-12-12 12:17",
+  "source": "seed-05",
+  "online_now": "2026-12-12 12:16:30",
+  "online_lag_sec": 31,
+  "ledger_last": "2026-12-12 12:10",
   "crontab_lines": 19,
-  "note": "11:53:13准点;a+b命中cron0/daemon0/哨兵0+stale1 lag659+auth_flag(11:51);11:48:17 boot uptime296 recent_reboot=True(连续5轮True);11:49:08与11:51:10两次鉴权失效;刷.env+activate pid998;第8429轮11:53:40(刷后仅~10s)紧急补发 lag692->148,7718260682781985996 finished;未手动redeploy;gap120->151"
+  "note": "真重启+b+c+d三重(boot12:12:10/uptime221s,四项全零含watchdog,快照525s/台股15min,线上301s/stale1);activate解b+c(台股1200->1210,输出缺哨兵行但pid1269已真拉起)后d反升854s且auth_flag落盘12:16:11令牌真死;刷.env+redeploy v1736-20261212-121635 43文件/3033771B,release 7718266617993579466 finished(3轮);health lag0自比自,实拉12:17:01得now12:16:30差31s(本段最快);触发12:15:52距上轮11:07约68min(前三轮44/55/50后回拹68);seed-53 11:48:17 boot uptime296 recent_reboot连续5轮True,刷后仅10s补发lag692->148创最快"
 }
