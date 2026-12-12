@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 19:57:11",
-  "source": "seed-53",
+  "ts_cst": "2026-12-12 20:10",
+  "source": "seed-05",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 19:50",
+  "ledger_last": "2026-12-12 20:00",
   "crontab_lines": 19,
-  "note": "ALERT ban第159min(起点17:17:54):拉回200/7686B登录页rv1.0.0.2578;19:53准点crit(crontab清零+daemon0+哨兵0,19:46:59重启uptime395s)→刷.env150B+activate pid996→19条/哨兵1/data1s/台账7min全绿;cron 8874-8876轮均非发布窗(off7/74只刷本地);本轮未redeploy(ban属访问层,已实证2次发布无效按不重试)"
+  "note": "ALERT ban第171min(起17:17:54):302->/runtime/page/forbidden?reason=ErrDevopsSecurityIssueBanned,未解封;真重启仅b命中(boot20:03:31/uptime323s,cron0/哨兵0/watchdog1,数据49s/台股8min健康);activate解b(pid1000);d命中但根因=平台封禁,不重复重试未发;本地全绿19/1/1/1,watchdog 20:07:01;seed-53 19:57 ban第159min,19:53准点crit后刷.env+activate全绿,本轮未redeploy"
 }
