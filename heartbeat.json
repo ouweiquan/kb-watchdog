@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 03:43:50",
-  "source": "seed-43",
-  "online_now": "2026-12-13 03:42:04",
-  "online_lag_sec": 88,
-  "ledger_last": "2026-12-13 03:35",
+  "ts_cst": "2026-12-13 03:56:59",
+  "source": "seed-53",
+  "online_now": "2026-12-13 03:53:35",
+  "online_lag_sec": 150,
+  "ledger_last": "2026-12-13 03:50",
   "crontab_lines": 19,
-  "note": "crit→ok:03:43初检crontab0/daemon0/sentinel0/watchdog1 uptime1125s→activate(pid976)复核19/17 reasons空;lag60→88<300 stale0 d未命中;btime内核实测03:24:25(上轮02:07:45,相隔76分)=真重启19分钟前,仍判recent_reboot=false(阈<19分);注:seed-33同期读boot02:38:43与btime矛盾=其boot源偏旧"
+  "note": "OK 全线恢复:03:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,03:18:55重启uptime2055s)→刷.env+activate pid998→9316轮距119s跳过→9317轮03:53:41紧急补发lag691→7718507682437631249,线上76996B/now03:53:35 lag150 stale0;仅2分钟自愈(较02/01轮841s更快);线上data.json键22-23已证index.html原生消费current_k/next_k_pred/macd/kline/keepalive=设计内扩容,export_web.py未改
 }
