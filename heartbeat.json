@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 21:21",
-  "source": "seed-05",
-  "online_now": "2026-12-12 21:17:54",
-  "online_lag_sec": 70,
-  "ledger_last": "2026-12-12 21:10",
+  "ts_cst": "2026-12-12 21:26",
+  "source": "seed-13",
+  "online_now": "2026-12-12 21:22:03",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-12 21:15",
   "crontab_lines": 19,
-  "note": "OK 看板健康(更正前4轮误报):真看板app_17kutta10rx实拉200/127494B,now21:17:54/last_bar21:10/lag_min2.8;前轮'平台封禁'系实拉验真用错app_id(app_17jnyqs6bqx=7686B登录页)所致,真看板一直健康;真重启+b+c初检命中(boot21:12:03/cron0/哨兵0/快照567s/台股17min),activate解b+c(pid1018,台股2110);health 6采样5次ok(lag20-70/stale0),1次偶发不可读属CDN抖动;d未命中未发布;本地全绿19/1/1/1,watchdog 21:18:01;seed-53 20:58同步结论app_17kutta10rx正确"
+  "note": "OK 看板健康:真看板app_17kutta10rx(20:24由中43相位迁移,见APP_MIGRATION.md)实测两次200/127488B内容全等now21:22:03/last_bar21:15/rows7168,页面475234B标题T-A5m无forbidden,health lag121s stale0;本相位上一行误报'封禁第5轮'已就地更正:错用旧app_17jnyqs6bqx(7686B登录页)当探针;ab命中真重启4min前(boot21:18:31),activate pid990解至19/1/1/1,台账9分/快照23s,采活2124:01;lag未越300未发布;.deploy_env已纠正APP_ID=app_17kutta10rx(600);触发21:23:09迟10min"
 }
