@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 15:56:53",
-  "source": "seed-53",
-  "online_now": "2026-12-12 15:54:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-12 15:50",
+  "ts_cst": "2026-12-12 16:10",
+  "source": "seed-05",
+  "online_now": "2026-12-12 16:09:04",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-12 16:05",
   "crontab_lines": 19,
-  "note": "15:53:14准点;a+b+c命中(lag360 stale1);15:50:17 boot uptime177;15:52:10仍鉴权失效(旧令牌,flag已被人清);刷.env+activate pid984;第8649轮15:54:10紧急补发 lag421->119 7718322705870884024 finished;未redeploy;gap 207->239->299->451后回121;15:39:40曾lag749 gap451真断流7.5min"
+  "note": "真重启仅b命中(boot16:02:57/uptime202s,cron0/daemon0/哨兵0但watchdog=1,d 240s/stale0未命中);activate解b(pid979);复核277->等90s反升359s/stale1=发布节拍已死;web_once.log实锤16:07:09与16:09:12两次均token_missing 99991661(.deploy_env 15:53写入已死),flag 16:09:12落盘;刷凭据->redeploy v1788 release 7718326615989668889 finished;health 59s/stale0/无flag;实拉16:10:15得now16:09:04=71s验真;终态19/1/1/1watchdog 16:10:01;发现web_once.sh line19/23/89有%!s(MISSING)格式串损坏与ts写失败噪声但实证不影响off/gap与发布主流程,未擅改;seed-53 15:53:14准点,刷.env后第8649轮15:54:10紧急补发lag421->119 7718322705870884024 finished,15:39:40曾lag749 gap451真断流7.5min"
 }
