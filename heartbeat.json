@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 22:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-12 22:34:33",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-12 22:30",
+  "ts_cst": "2026-12-12 22:43:51",
+  "source": "seed-43",
+  "online_now": "2026-12-12 22:42:03",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-12 22:35",
   "crontab_lines": 19,
-  "note": "OK 全绿:真重启22:27:58(今日第3次,节律仍55-64分),四项全零(crontab0/daemon0/sentinel0,watchdog独活)+快照247s/台账14min;刷env(64token,APP_ID=app_17kutta10rx)+activate(pid1010)一次全解;复核19/17 sentinel1 watchdog1 快照70s 台账6分 lag17 stale0;未手发;线上kutta10rx data.json now22:34:33正常"
+  "note": "crit→ok:22:36:31重启(uptime400s)致crontab0/daemon0/sentinel0,watchdog独活(第二次重启型);b命中→activate(pid989),复核19/17 daemon1 sentinel1 watchdog1;lag61→89<300且stale0→d未命中未手发;重启间隔58分回到55-64分节律;seed-33 22:27:58重启 相距8.5分=两段式"
 }
