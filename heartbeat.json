@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 11:14",
-  "source": "seed-13",
-  "online_now": "2026-12-12 11:12:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-12 11:05",
+  "ts_cst": "2026-12-12 11:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-12 11:33:38",
+  "online_lag_sec": 86,
+  "ledger_last": "2026-12-12 11:30",
   "crontab_lines": 19,
-  "note": "ab命中+真重启4min前(boot11:09:19/recent_reboot=true):cron/守护/哨兵0,watchdog1,台账8分/快照21s/线上58s;activate pid985全解;台账未补仍1105(9分),上轮担心的c类未触发,1000→1105间多根已恢复生产;线上58→119s/stale0未发;trigger11:13:26准点0迟到"
+  "note": "abc全命中四项全零=真重启11:29:21(距10:31约58分),快照550s/台账13min;health local_now11:24陈旧失真;线上120s健康;刷.env+activate pid1026;复核data30s/台账13→5分 lag86s stale0未发;准时11:33:17"
 }
