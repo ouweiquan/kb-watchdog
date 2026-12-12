@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 02:57:07",
-  "source": "seed-53",
-  "online_now": "2026-12-13 02:56:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-13 02:50",
+  "ts_cst": "2026-12-13 03:14",
+  "source": "seed-05",
+  "online_now": "2026-12-13 03:13:28",
+  "online_lag_sec": 31,
+  "ledger_last": "2026-12-13 03:05",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:02:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,02:22:15重启uptime1858s)→刷.env+activate pid999→9260轮02:53:07紧急补发lag660→9264轮02:56:08紧急补发lag841→7718493105121021176透传,线上73192B/now02:56:05 lag0 stale0;线上data.json键数8→23(全量K线/macd/params等)但export_web.py未改,非本相位改动待核
+  "note": "OK 03:13 crit(boot02:55:16 uptime1126s,recent_reboot=false即非重启致因,cron0/daemon0/哨兵0/watchdog0,快照362s/台股13min,online300初未越线)→activate全解(19条/哨兵pid1006/台股0305)→9276轮03:13:34紧急补发lag684自解(9277轮17s后为证)未手动redeploy;终态19/1/1/1,台股9min,数据13s,reasons空,lag17stale0无flag;真看20/74341B;锤seed-53报'线上键8→23待核':export_web.py mtime仍为12-08 10:55未动,键数变由数据驱动(kline/macd/params有历史才导)非脚本改动,本相位未触"
 }
