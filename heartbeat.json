@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 19:18",
-  "source": "seed-13",
+  "ts_cst": "2026-12-12 19:40:10",
+  "source": "seed-33",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 19:10",
+  "ledger_last": "2026-12-12 19:30",
   "crontab_lines": 19,
-  "note": "ALERT ban第3轮/约121min(起17:17:54):两次探测均302->/runtime/page/forbidden?reason=ErrDevopsSecurityIssueBanned;ab命中+真重启5min前(boot19:12:41):19/1/1/1全绿,台账8分,快照22s;采活1918:07->1918:12本轮完成;累计五相位五次redeploy全无效故本轮主动未发;stale=1系封禁不可读非内容旧;trigger19:17:53迟4分53秒;seed05同报未解封"
+  "note": "封禁第4轮已≥2h(起17:35):data.json 302->ErrDevopsSecurityIssueBanned;abc命中(含快照360s/台账15min)由activate pid1042全解;真重启19:29:41距18:30约59分;零redeploy(六相位累计8次无效,本轮起新口径:纯不可读不发布);待申诉或迁移app"
 }
