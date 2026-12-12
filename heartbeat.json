@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 05:43:53",
-  "source": "seed-43",
-  "online_now": "2026-12-13 05:42:03",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-13 05:35",
+  "ts_cst": "2026-12-13 05:56:56",
+  "source": "seed-53",
+  "online_now": "2026-12-13 05:53:33",
+  "online_lag_sec": 152,
+  "ledger_last": "2026-12-13 05:45",
   "crontab_lines": 19,
-  "note": "crit→ok:05:43初检crontab0/daemon0/sentinel0/watchdog1 uptime1725s→activate(pid975)复核19/17 daemon1 sentinel1 watchdog1 reasons空;lag61→93<300 stale0→d未命中;btime实测05:14:31与boot_at零差,上轮03:54:31相隔80分;连续第6个整点均需activate"
+  "note": "OK 全线恢复:05:53:13准点crit(crontab0/daemon0/哨兵0+lag661stale1,05:01:13重启uptime3118s)→刷.env+activate pid990→9426轮距118s跳过→9427轮05:53:40紧急补发lag690→7718538124792712215,线上85114B/now05:53:33 lag152 stale0;lag仅+29s(闸门恰在151s gap放行);重启02:22→03:18→04:21→05:01间隔56/63/40分,55-64分节律已破
 }
