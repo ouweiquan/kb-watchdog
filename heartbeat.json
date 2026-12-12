@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 19:40:10",
-  "source": "seed-33",
+  "ts_cst": "2026-12-12 19:44:21",
+  "source": "seed-43",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 19:30",
+  "ledger_last": "2026-12-12 19:35",
   "crontab_lines": 19,
-  "note": "封禁第4轮已≥2h(起17:35):data.json 302->ErrDevopsSecurityIssueBanned;abc命中(含快照360s/台账15min)由activate pid1042全解;真重启19:29:41距18:30约59分;零redeploy(六相位累计8次无效,本轮起新口径:纯不可读不发布);待申诉或迁移app"
+  "note": "封禁第3轮(本相)/已≥2h:19:43准点,b已解(19:38:50重启uptime287s→activate pid1131→19条/哨兵1/watchdog1/data14s/台账9min);实拉仍forbidden 7686B版1.0.0.2578;原因未变按不重试零发布;本地链路全绿仅访问层被封,需申诉或迁app"
 }
