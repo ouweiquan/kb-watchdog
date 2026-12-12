@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 07:44",
-  "source": "seed-13",
-  "online_now": "2026-12-12 07:43:10",
-  "online_lag_sec": 23,
-  "ledger_last": "2026-12-12 07:35",
+  "ts_cst": "2026-12-12 08:18:10",
+  "source": "seed-33",
+  "online_now": "2026-12-12 08:14:55",
+  "online_lag_sec": 69,
+  "ledger_last": "2026-12-12 08:10",
   "crontab_lines": 19,
-  "note": "abcd四类全命中+重启13min(boot07:28:45,recent_reboot=true):cron/守护/哨兵0,watchdog1,台账12分/快照264s/线上360s stale1;activate pid1001一次全解,台账0730→0735(12→8分)c类随解无需revive_node,线上360→23s;trigger07:42:29迟29分"
+  "note": "迟到1h41m(应06:33实到08:14:34);abc全命中四项全零=真重启08:09:08(含watchdog0),快照1230s/台账29min;线上120s健康;刷.env+activate pid1033,revive冷却跳过(心跳14s);复核台账29→7分,线上08:14:55 lag69s stale0未发"
 }
