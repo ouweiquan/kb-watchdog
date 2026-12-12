@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 02:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-13 02:33:34",
-  "online_lag_sec": 29,
-  "ledger_last": "2026-12-13 02:25",
+  "ts_cst": "2026-12-13 02:43:58",
+  "source": "seed-43",
+  "online_now": "2026-12-13 02:42:04",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-13 02:35",
   "crontab_lines": 19,
-  "note": "OK 全绿:连续第2轮 recent_reboot=false(boot02:01:02/uptime1931s)——cron整表丢失与实例回收解耦,cron可被单独清零;四项 cron0/daemon0/sentinel0+watchdog独活,快照185s/台账8分;刷env+activate(pid1030)自追185→33s lag29;复核19/17 sentinel1 watchdog1 快照33s reasons空;未手发无flag;线上kutta10rx now02:33:34正常 bars28/bars跨日累积持续"
+  "note": "crit→ok:02:43初检crontab0/daemon0/sentinel0/watchdog1 uptime2125s recent_reboot=false→activate(pid985)复核19/17 reasons空;lag60→90<300 stale0 d未命中;btime实测02:07:45(上轮01:12:51)证明02:07真重启,uptime已超recent_reboot阈→重启判据漏报但crontab零值抓住;本小时05/:33各activate一次"
 }
