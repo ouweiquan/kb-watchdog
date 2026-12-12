@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 00:43:49",
-  "source": "seed-43",
-  "online_now": "2026-12-13 00:42:04",
-  "online_lag_sec": 87,
-  "ledger_last": "2026-12-13 00:35",
+  "ts_cst": "2026-12-13 00:57:07",
+  "source": "seed-53",
+  "online_now": "2026-12-13 00:53:37",
+  "online_lag_sec": 147,
+  "ledger_last": "2026-12-13 00:45",
   "crontab_lines": 19,
-  "note": "crit→ok:00:32:12重启(uptime659s)致crontab0/daemon0/sentinel0,watchdog独活(第二次重启型,连续4轮同形);b命中→activate(pid989),复核19/17 daemon1 sentinel1 watchdog1;lag60→87<300 stale0→d未命中;重启间隔57.5分(23:34:42→00:32:12)节律稳;跨日台账TH-261213-0035-01"
+  "note": "OK 全线恢复(进入12-13):00:53准点crit(crontab0/daemon0/哨兵0+lag659stale1,00:37:55重启uptime917s,今日第25次清空)→刷.env+activate pid989→快照00:53:37已上线上(64143B lag147stale0);9154-9156轮非发布窗off7/70;未redeploy;data.json跨零点129242→64143B为rows按日压缩,结构一致非故障"
 }
