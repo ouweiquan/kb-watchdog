@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 08:33:08",
-  "source": "seed-53",
-  "online_now": "2026-12-12 08:32:03",
-  "online_lag_sec": 41,
-  "ledger_last": "2026-12-12 08:25",
+  "ts_cst": "2026-12-12 08:38",
+  "source": "seed-05",
+  "online_now": "2026-12-12 08:37:04",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-12 08:30",
   "crontab_lines": 19,
-  "note": "触发08:32:20偏离:53节拍(07:53轮本相位缺);a+b命中cron0/daemon0/哨兵0但stale=0 lag280<300故未发布;08:26:24 boot且recent_reboot首次=True(与uptime精确吻合,推翻恒False结论);前段07:52:06->08:15:03 gap1376s lag1372s峰值空窗,由:13/:33/:43三轮接手;刷.env+activate pid1001;08:32:06常规复发自愈lag->41;未手动redeploy"
+  "note": "真重启带残火(boot08:32:55/uptime285s/recent_reboot=true),重启后有一次出轮故c/d全免疫(数据36s/台股7min/线上0s/stale0);仅b命中(cron0/daemon0/哨兵0,watchdog=1);activate全解(pid973,台股0830已在位);一次复核即全绿19/1/1/1无watchdog假阴性,lag59s,实拉遵08:38:18得now08:37:04差74s;触发08:37:42迟(相对08:05)32min但相对最近轮仅差—节拍缺失,13/33/43已接手;seed-53报08:26:24 boot且recent_reboot首次=True(推翻恒False定性,但其与前六轮仍矛盾,不可作单一判据)"
 }
