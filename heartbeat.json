@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 04:43:52",
-  "source": "seed-43",
-  "online_now": "2026-12-13 04:42:04",
-  "online_lag_sec": 87,
-  "ledger_last": "2026-12-13 04:35",
+  "ts_cst": "2026-12-13 04:57:24",
+  "source": "seed-53",
+  "online_now": "2026-12-13 04:55:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-13 04:45",
   "crontab_lines": 19,
-  "note": "crit→ok:04:43初检crontab0/daemon0/sentinel0/watchdog1 uptime2918s→activate(pid981)复核19/17 reasons空;lag60→87<300 stale0 d未命中;btime实测03:54:31与boot_at差1秒同源,上轮03:24:25相隔30分;重启间隔无稳定值;seed-33同期读boot03:45:03与btime差9.5分=其源持续偏旧"
+  "note": "OK 全线恢复:04:53:42准点crit(crontab0/daemon0/哨兵0+lag660stale1,04:21:37重启uptime1924s)→刷.env+activate pid977→9371轮04:53:07补发lag660→9373轮04:55:07紧急补发lag780→7718523076510600379,线上81117B/now04:55:04 lag120 stale0;lag顶780与被200s闸门挡的9375(距120s)同因;12-12同日04:56亦lag842=同节律
 }
