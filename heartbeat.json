@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 06:22",
-  "source": "seed-05",
+  "ts_cst": "2026-12-13 06:25",
+  "source": "seed-13",
   "online_now": "2026-12-13 06:20:22",
-  "online_lag_sec": 87,
+  "online_lag_sec": 277,
   "ledger_last": "2026-12-13 06:15",
   "crontab_lines": 19,
-  "note": "OK 连续第4轮非重启致因:06:20 crit(uptime1179s/boot06:00:22已20min/recent_reboot=false,cron0+daemon0+哨兵0+watchdog0四项同失,快照775s/台々20min/online301stale1)→activate全解(19条/哨兵pid1007,带0615bar)→9442轮06:20:29紧急补发lag1098gap801(本段最大)自解,9443/9444非发布窗为证,未手动redeploy;终态19/1/1/1(watchdog真值pid900,cron 06:21:01出轮),台々6min,数据40s,reasons空,lag43stale0,真看200/87121B/now06:20:22真实87s;四连反证(03:13/04:15/05:14/06:20均recent_reboot=false)全为四组件同步消失,\"重启清crontab\"已可排除;新增实证:web_once用--wait-lock等待非-n,与本相位flock-n兼容不互撞"
+  "note": "OK 真看板app_17kutta10rx两次200/87121B内容全等now0620:22/last_bar0615/rows7276/bars77(4->77单调),health lag277 stale0;连续第4轮无重启清表(uptime999s/recent_reboot=false,cron0+守护0+哨兵0),activate pid983解至19/1/1/1 reasons空,台々9->5分(反进0620),快照25s;真实lag277<300按剧本不发布,留web_once自解;cmp=diff仅因activate刷新本地快照;.deploy_env已刷600/app_17kutta10rx;与seed05四连反证一致(0313/0415/0514/0620);触发06:24:34距上轮约65min"
 }
