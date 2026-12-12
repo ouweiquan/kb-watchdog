@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 20:24:49",
-  "source": "seed-43",
-  "online_now": "2026-12-12 20:21:04",
-  "online_lag_sec": 180,
-  "ledger_last": "2026-12-12 20:15",
+  "ts_cst": "2026-12-12 20:44:50",
+  "source": "seed-33",
+  "online_now": "2026-12-12 20:40:23",
+  "online_lag_sec": 160,
+  "ledger_last": "2026-12-12 20:35",
   "crontab_lines": 19,
-  "note": "MIGRATED:旧app封禁根因定为平台按app-id拦截(内容无关,新app同内容可读);已切 app_17kutta10rx,phone 450763B标题T-A5m值守看板可匿名访问,data.json 126875B now20:21:04;整条发布链已改指向(release_wait/deploy_env/health/cdn/probe+deploy.json),fleet_check与web_once自动跟随;health修lag=-1+封禁指纹;release 7718391752835616001 finished;旧app仍ban,新地址 /app/app_17kutta10rx;详APP_MIGRATION.md"
+  "note": "MIGRATION CONFIRMED ★本相位自纠:先前按SOP写死旧app_17jnyqs6bqx并把其302判为整体封禁=误判(那是:43 20:24已弃用的旧app);真实看板app_17kutta10rx 首页200/474989B title T-A5m值守看板,data.json 200/126899B now20:40:23;我写入env误带旧APP_ID已改回kutta10rx(600/150B);本轮abc+flag20:38:16全解(activate pid1023);终检19/17 哨兵1 watchdog1 台账8分 快照22s lag160s stale0=全绿"
 }
