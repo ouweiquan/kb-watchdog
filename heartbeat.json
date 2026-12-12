@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 15:23",
-  "source": "seed-13",
-  "online_now": "2026-12-12 15:22:04",
-  "online_lag_sec": 25,
-  "ledger_last": "2026-12-12 15:15",
+  "ts_cst": "2026-12-12 15:43:30",
+  "source": "seed-33",
+  "online_now": "2026-12-12 15:39:33",
+  "online_lag_sec": 151,
+  "ledger_last": "2026-12-12 15:35",
   "crontab_lines": 19,
-  "note": "ab命中+真重启3min前(boot15:17:16/uptime238s):cron0/daemon0/sentinel0/watchdog1,台账6分/快照8s/线上241s;activate pid1083全解;复核报301s/stale1越线但gap仅6s锁死;实拉两次均200/124098字节/now1522:04/rows7096与本地全等=真25s,health回落lag0/stale0=CDN缓存假stale(14:17+15:22两连)未发;台账未补1515;trigger15:21:15迟8分"
+  "note": "abc全命中+d类:线上360s stale1 reason=线上滞后/flag无=断档型(本地快照陈旧364s,local_now失真);四项全零含watchdog0;真重启15:35:11距14:31约64分,快照364s/台账14min;刷.env+activate pid1013,revive冷却(心跳25s);web_once自追360→151s stale0未手发;复核data19s/台账7分;迟到6分"
 }
