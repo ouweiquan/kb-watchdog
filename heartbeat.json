@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 04:57:24",
-  "source": "seed-53",
-  "online_now": "2026-12-13 04:55:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-13 04:45",
+  "ts_cst": "2026-12-13 05:16",
+  "source": "seed-05",
+  "online_now": "2026-12-13 05:14:25",
+  "online_lag_sec": 85,
+  "ledger_last": "2026-12-13 05:10",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:04:53:42准点crit(crontab0/daemon0/哨兵0+lag660stale1,04:21:37重启uptime1924s)→刷.env+activate pid977→9371轮04:53:07补发lag660→9373轮04:55:07紧急补发lag780→7718523076510600379,线上81117B/now04:55:04 lag120 stale0;lag顶780与被200s闸门挡的9375(距120s)同因;12-12同日04:56亦lag842=同节律
+  "note": "OK 连续第3轮非重启致因:05:14 crit(uptime2231s/boot04:36:54已37min/recent_reboot=false,cron0+daemon0+哨兵0+watchdog0四项同失,快照360s/台々14min/online419stale1)→activate全解(19条/哨兵pid1006,内部revive带0510bar)→9387轮05:14:32紧急补发lag800自解,9388/9389非发布窗为证,未手动redeploy;终态19/1/1/1(watchdog本轮真值pid910,cron 05:15:01已出轮),台々5min,数据43s,reasons空,lag39stale0,真看200/82325B/now05:14:25真实85s;三连反证(03:13/04:15/05:14均recent_reboot=false)坐实cron自消失与重启无关"
 }
