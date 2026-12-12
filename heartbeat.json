@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 06:25",
-  "source": "seed-13",
-  "online_now": "2026-12-13 06:20:22",
-  "online_lag_sec": 277,
-  "ledger_last": "2026-12-13 06:15",
+  "ts_cst": "2026-12-13 06:36:40",
+  "source": "seed-33",
+  "online_now": "2026-12-13 06:32:04",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-13 06:30",
   "crontab_lines": 19,
-  "note": "OK 真看板app_17kutta10rx两次200/87121B内容全等now0620:22/last_bar0615/rows7276/bars77(4->77单调),health lag277 stale0;连续第4轮无重启清表(uptime999s/recent_reboot=false,cron0+守护0+哨兵0),activate pid983解至19/1/1/1 reasons空,台々9->5分(反进0620),快照25s;真实lag277<300按剧本不发布,留web_once自解;cmp=diff仅因activate刷新本地快照;.deploy_env已刷600/app_17kutta10rx;与seed05四连反证一致(0313/0415/0514/0620);触发06:24:34距上轮约65min"
+  "note": "OK 本地全绿:连续第6轮无重启清表(boot06:15:46/uptime1159s约19min);本轮仅a/b命中(cron0/daemon0/sentinel0,watchdog独活),快照60s/台账5min未越阈=纯定时器层故障数据面健康;刷env+activate(pid994);复核19/17 sentinel1 watchdog1 reasons空;线上lag241 stale0(web_once每2轮复发,2-4min滞属正常节拍未越300,不手发);bars77"
 }
