@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 16:56:47",
-  "source": "seed-53",
-  "online_now": "2026-12-12 16:55:03",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-12 16:50",
+  "ts_cst": "2026-12-12 17:16",
+  "source": "seed-05",
+  "online_now": "2026-12-12 17:13:21",
+  "online_lag_sec": 103,
+  "ledger_last": "2026-12-12 17:10",
   "crontab_lines": 19,
-  "note": "16:53:10准点;a+b+stale1命中(lag661) flag16:52 58B;16:48:11 boot uptime299;16:47:17/16:49:16/16:52:15三连鉴权失效;刷.env+activate pid984(报看板陈旧661s);第8709轮16:55:10紧急补发 lag779->61 7718338435643428103 finished;未redeploy;gap121->178->178"
+  "note": "真重启+b+c+d三重(boot17:10:41/uptime134s,cron0/daemon0/哨兵0/watchdog0,快照348s/台账12min,线上420s/stale1+flag17:06:13);activate一次全解(pid1157,台账1700->1705,第8722轮17:13:28紧急补发lag797->成功使d自解);flag自清;等90s至web_once出轮终判:watchdog=1(17:15:01),lag103s/stale0/无flag=真健康;实拉17:15:33得now17:13:21=132s;deploy_env仍为seed-53 16:53:14写token_len64(未刷新,靠activate自解未手发);seed-53 16:53:10准点,16:47/16:49/16:52三连鉴权失效后刷.env+activate,第8709轮16:55:10 lag779->61 7718338435643428103 finished"
 }
