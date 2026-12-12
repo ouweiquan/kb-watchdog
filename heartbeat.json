@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 14:43:53",
-  "source": "seed-43",
-  "online_now": "2026-12-12 14:43:14",
-  "online_lag_sec": 180,
-  "ledger_last": "2026-12-12 14:35",
+  "ts_cst": "2026-12-12 14:56:53",
+  "source": "seed-53",
+  "online_now": "2026-12-12 14:52:04",
+  "online_lag_sec": 240,
+  "ledger_last": "2026-12-12 14:50",
   "crontab_lines": 19,
-  "note": "14:43准点;14:39:58重启uptime195s(seed-33记14:31:30,差8min28s);仅b命中,data8s/台账8min/lag180s;activate pid989;复核ok 19/17 哨兵1 watchdog1 data10s lag180→209s stale0;seed-33见d类断档359s stale1由web_once自追至140s;未补采未发布;lag逐时抬升60/87/94/180/209,逼近300阀"
+  "note": "14:53:12准点;仅a+b命中(c不命中:lag60s/stale0/无flag);14:48:46 boot uptime266 recent_reboot=True;刷.env+activate pid1123(无看板陈旧提示);第8591轮14:52:10(清理前)常规复发 gap300 v1771 7718306723761097719 finished;未redeploy;lag 60->240(<=300);三连常规复发off129/128/219"
 }
