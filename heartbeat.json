@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 23:13",
-  "source": "seed-05",
-  "online_now": "2026-12-12 23:11:57",
-  "online_lag_sec": 45,
-  "ledger_last": "2026-12-12 23:05",
+  "ts_cst": "2026-12-12 23:18",
+  "source": "seed-13",
+  "online_now": "2026-12-12 23:16:54",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-12 23:10",
   "crontab_lines": 19,
-  "note": "OK 23:11 crit(boot23:05:35 uptime440s,cron0/daemon0/哨兵0/watchdog1,快照149s/台账11min/lag421stale1)→activate 全解(19条/哨兵pid1001/台账2305/即时刷快照)→终态19/1/1/1,台账7min,数据54s,stale0无flag,watchdog23:12:01;9055轮鉴权失效一次→9058轮紧急补发lag594成功 release7718435509580795078(未手动redeploy);真看板200/128977B/now23:11:57真实滞后45s(注:health的local_now实为本地快照now字段非系统钟,lag仅为双方快照差)"
+  "note": "OK 真看板app_17kutta10rx健康:两次200/128971B且与local web/data.json字节全等(cmp过),now23:16:54/rows7191/lag_min1.7,health stale0 reason ok(真同步已排除假0);ab命中真重启6min前(boot23:09:43),activate pid983解至19/1/1/1,台账7分/快照26s,采活2317:11本轮完成;未发布;.deploy_env已刷600/app_17kutta10rx;触发23:16:29距上轮约56min"
 }
