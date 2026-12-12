@@ -1,14 +1,14 @@
 {
-  "ts_cst": "2026-12-12 17:38:52",
+  "ts_cst": "2026-12-12 17:47:44",
   "now_field": null,
   "age_sec": null,
   "stale": true,
   "stale_threshold_sec": 900,
-  "fetch_error": "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "fetch_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "NOHB",
   "hb_reasons": [
-    "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   ],
   "hb_boot": null,
   "hb_seq": null,
