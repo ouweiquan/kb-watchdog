@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 22:58:53",
-  "source": "seed-53",
-  "online_now": "2026-12-12 22:56:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-12 22:50",
+  "ts_cst": "2026-12-12 23:13",
+  "source": "seed-05",
+  "online_now": "2026-12-12 23:11:57",
+  "online_lag_sec": 45,
+  "ledger_last": "2026-12-12 23:05",
   "crontab_lines": 19,
-  "note": "OK(存1次鉴权失效):22:53准点crit(crontab0/daemon0/哨兵0+lag661stale1,22:44:58重启uptime490s,今日第23次清空)→刷.env+activate pid995→9040轮紧急补发lag661透传(线上128702B);9044轮22:56鉴权失效一次(flag已无)→9045/9046<200s桥过;终检lag119stale0;今日重启间隔已缩至55-60分(22:44→与22:36、22:27两段式)"
+  "note": "OK 23:11 crit(boot23:05:35 uptime440s,cron0/daemon0/哨兵0/watchdog1,快照149s/台账11min/lag421stale1)→activate 全解(19条/哨兵pid1001/台账2305/即时刷快照)→终态19/1/1/1,台账7min,数据54s,stale0无flag,watchdog23:12:01;9055轮鉴权失效一次→9058轮紧急补发lag594成功 release7718435509580795078(未手动redeploy);真看板200/128977B/now23:11:57真实滞后45s(注:health的local_now实为本地快照now字段非系统钟,lag仅为双方快照差)"
 }
