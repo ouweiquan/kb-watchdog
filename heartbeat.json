@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 20:43:23",
-  "source": "seed-43",
-  "online_now": "2026-12-12 20:40:23",
-  "online_lag_sec": 160,
-  "ledger_last": "2026-12-12 20:35",
+  "ts_cst": "2026-12-12 20:58:03",
+  "source": "seed-53",
+  "online_now": "2026-12-12 20:57:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-12 20:50",
   "crontab_lines": 19,
-  "note": "迁移后首轮全绿:status=ok且reasons为空;crontab19/cron1/哨兵1/watchdog1;uptime1743s recent_reboot=false(不在两段式窗口);data5s/台账8min/lag160s stale0;bcd均未命中→未动作;新app_17kutta10rx由web_once自发布稳定;(seed-33 20:44已互确认同一地址)"
+  "note": "OK 全线恢复:新app_17kutta10rx可读127KB/now与本地同步(lag0 stale0);20:53准点crit(crontab0+daemon0+哨兵0,uptime288s)→刷.env+activate pid1160→19条/哨兵1/data48s/台账7min;20:56-20:57 cron自推 7718400794818890754 常规复发gap297已透传;未redeploy;注:SOP模板写.env的app_17jnyqs6bqx非看板应用(7686B登录页),真看板为17kutta10rx"
 }
