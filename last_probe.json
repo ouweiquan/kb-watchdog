@@ -1,5 +1,5 @@
 {
-  "ts_cst": "2026-12-12 23:14:13",
+  "ts_cst": "2026-12-12 23:19:04",
   "now_field": null,
   "age_sec": null,
   "stale": true,
@@ -8,7 +8,7 @@
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
   "hb_verdict": "NOHB",
   "hb_reasons": [
-    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    "JSONDecodeError: Extra data: line 1 column 114 (char 113)"
   ],
   "hb_boot": null,
   "hb_seq": null,
