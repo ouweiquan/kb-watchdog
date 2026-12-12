@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 21:56:57",
-  "source": "seed-53",
-  "online_now": "2026-12-12 21:55:03",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-12 21:50",
+  "ts_cst": "2026-12-12 22:15",
+  "source": "seed-05",
+  "online_now": "2026-12-12 22:14:52",
+  "online_lag_sec": 19,
+  "ledger_last": "2026-12-12 22:10",
   "crontab_lines": 19,
-  "note": "OK 自愈完成:21:53准点crit(crontab0/daemon0/哨兵0+lag360stale1,21:48:41重启uptime271s,今日第22次清空)→刷.env+activate pid1006→8988轮非窗+8989轮紧急补发lag480→7718415711097768962透传,线上127862B/now21:55:03/lag61/stale0;未redeploy(SOP>300阀被cron自追救回)"
+  "note": "OK 22:14 crit(boot22:10:34 uptime236s,cron0/daemon0/哨兵0/watchdog0+快照444s/台账14min/lag360stale1)→activate 一次全解(19条/哨兵pid1021/台账2210/即时刷快照)→复核即ok(lag19 stale0/无flag);真看板app_17kutta10rx实拉200/128253B now22:14:52/last_bar22:05/lag_min4.7;web_once 9003轮off17s已自动发布故d自解未手动redeploy;终态19/1/1/1,台账5min,watchdog22:15:01出轮"
 }
