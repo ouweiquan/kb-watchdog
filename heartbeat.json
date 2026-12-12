@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 05:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-13 05:33:33",
-  "online_lag_sec": 31,
-  "ledger_last": "2026-12-13 05:25",
+  "ts_cst": "2026-12-13 05:43:53",
+  "source": "seed-43",
+  "online_now": "2026-12-13 05:42:03",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-13 05:35",
   "crontab_lines": 19,
-  "note": "OK 全绿:连续第5轮 recent_reboot=false(boot05:11:38/uptime1293s约21min)——无重启独立清表已连实5轮,夜间稳定节律;四项 cron0/daemon0/sentinel0+watchdog独活,快照185s/台账13min;刷env+activate(pid1171)自追185→32s lag31;复核19/17 sentinel1 watchdog1 快照32s reasons空;未手发无flag;线上kutta10rx now05:33:33正常 bars64"
+  "note": "crit→ok:05:43初检crontab0/daemon0/sentinel0/watchdog1 uptime1725s→activate(pid975)复核19/17 daemon1 sentinel1 watchdog1 reasons空;lag61→93<300 stale0→d未命中;btime实测05:14:31与boot_at零差,上轮03:54:31相隔80分;连续第6个整点均需activate"
 }
