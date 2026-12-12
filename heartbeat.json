@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 05:16",
-  "source": "seed-05",
-  "online_now": "2026-12-13 05:14:25",
-  "online_lag_sec": 85,
+  "ts_cst": "2026-12-13 05:19",
+  "source": "seed-13",
+  "online_now": "2026-12-13 05:18:04",
+  "online_lag_sec": 49,
   "ledger_last": "2026-12-13 05:10",
   "crontab_lines": 19,
-  "note": "OK 连续第3轮非重启致因:05:14 crit(uptime2231s/boot04:36:54已37min/recent_reboot=false,cron0+daemon0+哨兵0+watchdog0四项同失,快照360s/台々14min/online419stale1)→activate全解(19条/哨兵pid1006,内部revive带0510bar)→9387轮05:14:32紧急补发lag800自解,9388/9389非发布窗为证,未手动redeploy;终态19/1/1/1(watchdog本轮真值pid910,cron 05:15:01已出轮),台々5min,数据43s,reasons空,lag39stale0,真看200/82325B/now05:14:25真实85s;三连反证(03:13/04:15/05:14均recent_reboot=false)坐实cron自消失与重启无关"
+  "note": "OK 真看板app_17kutta10rx两次200/82620B内容全等now05:18:04/last_bar05:10/rows7263/bars64,health lag49 stale0 ok;连续第3轮无重启清表(recent_reboot=false/uptime1996s,cron0+守护0+哨兵0),activate pid985解至19/1/1/1 reasons空,台账9分/快照24s,采活0519:06;bars跨日曲线4->15->28->40->52->64;lag49未发布;.deploy_env已刷600/app_17kutta10rx;与seed05三连反证一致(0313/0415/0514均recent_reboot=false);触发05:18:28距上轮约61min"
 }
