@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 08:57:40",
-  "source": "seed-33",
-  "online_now": "2026-12-12 08:54:05",
-  "online_lag_sec": 119,
+  "ts_cst": "2026-12-12 09:00:18",
+  "source": "seed-43",
+  "online_now": "2026-12-12 08:59:40",
+  "online_lag_sec": 60,
   "ledger_last": "2026-12-12 08:50",
   "crontab_lines": 19,
-  "note": "ab命中+d类(线上360s stale1但reason=线上滞后,flag不存在=断档型);watchdog1,data37s/台账8min健康;boot08:48:57距上轮08:09仅39分真重启;刷.env+activate pid1047;web_once自推7718214263329197067,lag360→119s未越300未手发;迟到20分08:53:42"
+  "note": "提前44分(应08:43实到08:59);08:53:59重启uptime339s(seed-33记08:48:57,差5min);仅b命中,data33s/台账9min/lag60s未触c/d;activate pid977;复核台账9→5分 lag115s stale0;未补采未发布"
 }
