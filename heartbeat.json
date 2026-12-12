@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 08:43",
-  "source": "seed-13",
-  "online_now": "2026-12-12 08:42:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-12 08:35",
+  "ts_cst": "2026-12-12 08:57:40",
+  "source": "seed-33",
+  "online_now": "2026-12-12 08:54:05",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-12 08:50",
   "crontab_lines": 19,
-  "note": "ab命中+真重启5min前(boot08:35:26/recent_reboot=true):cron/守护/哨兵0,watchdog1,台账5分/快照33s/线上180s;activate pid979全解;线上升236s未越线,web_once 08:42:05自推后health一度报假0(相等),礇25s复核真60s/stale0未发;台账未补仍0835;trigger08:40:38迟27分"
+  "note": "ab命中+d类(线上360s stale1但reason=线上滞后,flag不存在=断档型);watchdog1,data37s/台账8min健康;boot08:48:57距上轮08:09仅39分真重启;刷.env+activate pid1047;web_once自推7718214263329197067,lag360→119s未越300未手发;迟到20分08:53:42"
 }
