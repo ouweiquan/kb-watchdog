@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 08:29:07",
-  "source": "seed-43",
-  "online_now": "2026-12-12 08:28:04",
+  "ts_cst": "2026-12-12 08:33:08",
+  "source": "seed-53",
+  "online_now": "2026-12-12 08:32:03",
   "online_lag_sec": 41,
-  "ledger_last": "2026-12-12 08:20",
+  "ledger_last": "2026-12-12 08:25",
   "crontab_lines": 19,
-  "note": "迟到44min(07:43轮缺);初检四项全中lag360s stale1(boot08:17:11 uptime591);activate后lag反升439 stale仍1→flock内redeploy 7718207593777712306 finished;复核lag41s stale0 reason=ok;未补采"
+  "note": "触发08:32:20偏离:53节拍(07:53轮本相位缺);a+b命中cron0/daemon0/哨兵0但stale=0 lag280<300故未发布;08:26:24 boot且recent_reboot首次=True(与uptime精确吻合,推翻恒False结论);前段07:52:06->08:15:03 gap1376s lag1372s峰值空窗,由:13/:33/:43三轮接手;刷.env+activate pid1001;08:32:06常规复发自愈lag->41;未手动redeploy"
 }
