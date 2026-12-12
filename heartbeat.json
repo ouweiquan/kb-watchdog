@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 01:56:58",
-  "source": "seed-53",
-  "online_now": "2026-12-13 01:54:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-13 01:45",
+  "ts_cst": "2026-12-13 02:16",
+  "source": "seed-05",
+  "online_now": "2026-12-13 02:15:14",
+  "online_lag_sec": 57,
+  "ledger_last": "2026-12-13 02:10",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:01:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,01:39:47重启uptime801s,今日第26次清空)→刷.env+activate pid996→9205轮lag600紧急补发→9208轮lag720紧急补发→7718476983160311088透传,线上68641B/now01:54:04 lag120 stale0;9206/9207<200s跳过;未redeploy;注SOP写.env的17jnyqs6bqx非看板"
+  "note": "OK 本轮唯一手动发布:02:14 crit(boot02:02:04 uptime850s,cron0/daemon0/哨兵0/watchdog0,快照461s/台股14min,online300s初未越线)→activate解b+c(19条/哨兵1128/台股0210)→复核反升790s/stale1+flag,9221/9222轮两次鉴权失效实锤令牌死→write_deploy_env(len62,flag cleared)+flock redeploy→release 7718482563468430341 finished→终态19/1/1/1台股6min数据7s lag51stale0无flag;真看板200/70216B/now02:15:14真实滞后57s"
 }
