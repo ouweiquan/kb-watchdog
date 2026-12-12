@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 19:44:21",
-  "source": "seed-43",
+  "ts_cst": "2026-12-12 19:57:11",
+  "source": "seed-53",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 19:35",
+  "ledger_last": "2026-12-12 19:50",
   "crontab_lines": 19,
-  "note": "封禁第3轮(本相)/已≥2h:19:43准点,b已解(19:38:50重启uptime287s→activate pid1131→19条/哨兵1/watchdog1/data14s/台账9min);实拉仍forbidden 7686B版1.0.0.2578;原因未变按不重试零发布;本地链路全绿仅访问层被封,需申诉或迁app"
+  "note": "ALERT ban第159min(起点17:17:54):拉回200/7686B登录页rv1.0.0.2578;19:53准点crit(crontab清零+daemon0+哨兵0,19:46:59重启uptime395s)→刷.env150B+activate pid996→19条/哨兵1/data1s/台账7min全绿;cron 8874-8876轮均非发布窗(off7/74只刷本地);本轮未redeploy(ban属访问层,已实证2次发布无效按不重试)"
 }
