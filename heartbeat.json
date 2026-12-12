@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 21:43:55",
-  "source": "seed-43",
-  "online_now": "2026-12-12 21:43:04",
-  "online_lag_sec": 30,
-  "ledger_last": "2026-12-12 21:35",
+  "ts_cst": "2026-12-12 21:56:57",
+  "source": "seed-53",
+  "online_now": "2026-12-12 21:55:03",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-12 21:50",
   "crontab_lines": 19,
-  "note": "crit→ok:21:38:31重启(uptime282s)致crontab0/daemon0/sentinel0,watchdog独活=第二次重启型;b命中→activate(pid995),复核19/17 daemon1 sentinel1 watchdog1,快照lag244→30 stale0;c/d未命中;线上app_17kutta10rx正常"
+  "note": "OK 自愈完成:21:53准点crit(crontab0/daemon0/哨兵0+lag360stale1,21:48:41重启uptime271s,今日第22次清空)→刷.env+activate pid1006→8988轮非窗+8989轮紧急补发lag480→7718415711097768962透传,线上127862B/now21:55:03/lag61/stale0;未redeploy(SOP>300阀被cron自追救回)"
 }
