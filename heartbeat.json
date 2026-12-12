@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 11:09",
-  "source": "seed-05",
-  "online_now": "2026-12-12 11:08:13",
-  "online_lag_sec": 43,
-  "ledger_last": "2026-12-12 11:00",
+  "ts_cst": "2026-12-12 11:14",
+  "source": "seed-13",
+  "online_now": "2026-12-12 11:12:05",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-12 11:05",
   "crontab_lines": 19,
-  "note": "真重启+b+d命中c未越线(boot11:03:50/uptime232s,数据36s/台股7min健康,线上301s/stale1刚越线1秒);activate解b后d反升370s且auth_flag落盘11:07:10(令牌真死,与凌晨三次同构);写.env+redeploy v1721-20261212-110828 43文件/3029937B,release 7718249030921030683 publishing->finished(3轮约24s);health lag0但local_now==online_now自比自缺陷,实拉11:08:56得now11:08:13差43s验真;触发11:07:44距上轮10:17约50min(连续3轮正常化);seed-53 10:48:07 boot uptime302 recent_reboot连续4轮True,刷后~1min补发lag721->120"
+  "note": "ab命中+真重启4min前(boot11:09:19/recent_reboot=true):cron/守护/哨兵0,watchdog1,台账8分/快照21s/线上58s;activate pid985全解;台账未补仍1105(9分),上轮担心的c类未触发,1000→1105间多根已恢复生产;线上58→119s/stale0未发;trigger11:13:26准点0迟到"
 }
