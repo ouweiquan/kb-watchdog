@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 17:44:10",
-  "source": "seed-33",
+  "ts_cst": "2026-12-12 17:46:33",
+  "source": "seed-43",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 17:30",
+  "ledger_last": "2026-12-12 17:40",
   "crontab_lines": 19,
-  "note": "ALERT 延续:平台侧封禁 302->forbidden?reason=ErrDevopsSecurityIssueBanned(5次20s间隔恒定,与seed-13 17:20登录页同源);ab已由activate pid1188解(台账17:30/快照2s);按SOP试发一次 7718349087783030004 publishing->finished 但线上仍302=发布通道正常、访问被平台拦;已停手不重试;需人工申诉或迁移新app"
+  "note": "ALERT延续:线上仍ban(独立实证). b已解:17:38:44重启uptime267s,cron0/哨兵0→activate pid981→19条/哨兵1/watchdog1/data20s/台账6min. d:lag0但stale1,curl实拉200/7686B落forbidden?reason=ErrDevopsSecurityIssueBanned(登录页),无flag非令牌病型;按SOP发一次7718351261900491804 finished但线上仍ban→发布通道正常访问被拦,停手不重试;需平台申诉/改策略"
 }
