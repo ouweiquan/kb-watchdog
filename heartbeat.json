@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 09:56:45",
-  "source": "seed-53",
-  "online_now": "2026-12-12 09:55:04",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-12 09:50",
+  "ts_cst": "2026-12-12 10:18",
+  "source": "seed-05",
+  "online_now": "2026-12-12 10:17:31",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-12 10:10",
   "crontab_lines": 19,
-  "note": "09:53:10准点;a+b命中cron0/daemon0/哨兵0+stale1 lag661+auth_flag(09:52);09:48:26 boot uptime284 recent_reboot=True(连续3轮True,印证小uptime才True);09:49:09与09:52:09两次鉴权失效;刷.env+activate pid997;第8324轮09:55:08(刷后~1m40s)紧急补发lag781->61,7718230132558105837 finished;未手动redeploy;gap179->179"
+  "note": "真重启+b+c+d三重(boot10:11:31/uptime341s,四项全零含watchdog,快照607s/台股17min,线上359s/stale1);activate一次全解(pid997,台股1000->1010,web_once追359->17使d自解,未手发令牌未动);watchdog假阴性第10次且是最纯粹一例:日志10:18:01已出轮而fleet_check 10:18:00读数,仅差1秒(pid903真活),二次复核转1全绿19/1/1/1,lag33s,实拉36s(本段最快);触发10:17:13距上轮09:22约55min(连续2轮正常化,08:38后44min);seed-53 09:48:26 boot uptime284且recent_reboot连续3轮True,印证小uptime才True的规律"
 }
