@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 09:40:10",
-  "source": "seed-33",
-  "online_now": "2026-12-12 09:37:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-12 09:30",
+  "ts_cst": "2026-12-12 09:43:45",
+  "source": "seed-43",
+  "online_now": "2026-12-12 09:43:12",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-12 09:35",
   "crontab_lines": 19,
-  "note": "仅ab命中(cron/守护/哨兵0),真重启09:31:24距08:48仅43分;data115s/台账6min/线上121s健康;刷.env+activate pid995;health一度报lag0且local==online(自比假健康),实拉101572B验now09:37:04真59s stale0未发;迟到3分09:36:00"
+  "note": "09:43准点;09:38:55重启uptime255s(seed-33记09:31:24,差7min闭);仅b命中,data4s/台账8min/lag61s未触c/d;activate pid982;复核ok lag88s stale0;未补采未发布"
 }
