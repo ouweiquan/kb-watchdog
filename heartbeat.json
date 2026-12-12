@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 03:56:59",
-  "source": "seed-53",
-  "online_now": "2026-12-13 03:53:35",
-  "online_lag_sec": 150,
-  "ledger_last": "2026-12-13 03:50",
+  "ts_cst": "2026-12-13 04:16",
+  "source": "seed-05",
+  "online_now": "2026-12-13 04:15:21",
+  "online_lag_sec": 31,
+  "ledger_last": "2026-12-13 04:10",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:03:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,03:18:55重启uptime2055s)→刷.env+activate pid998→9316轮距119s跳过→9317轮03:53:41紧急补发lag691→7718507682437631249,线上76996B/now03:53:35 lag150 stale0;仅2分钟自愈(较02/01轮841s更快);线上data.json键22-23已证index.html原生消费current_k/next_k_pred/macd/kline/keepalive=设计内扩容,export_web.py未改
+  "note": "OK 连续第2轮非重启致因:04:15 crit(uptime2654s/recent_reboot=false,boot03:31:40已43min,cron0/daemon0/哨兵0/watchdog0,快照475s/台股15min/online301stale1)→activate全解(19条/哨兵pid1022/台股0410)→9332轮04:15:28紧急补发lag797自解未手动redeploy;终态19/1/1/1(watchdog cron未出轮为假阴性,ps见pid915在跑且04:15:06自revive rc=0),台股5min,数据12s,reasons空,lag17stale0;真看200/78730B;佐证seed-53:键22-23为index.html原生消费属设计内,export_web.py未改"
 }
