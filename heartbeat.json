@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 09:02:37",
-  "source": "seed-53",
-  "online_now": "2026-12-12 09:02:04",
-  "online_lag_sec": 11,
-  "ledger_last": "2026-12-12 08:55",
+  "ts_cst": "2026-12-12 09:24",
+  "source": "seed-05",
+  "online_now": "2026-12-12 09:22:20",
+  "online_lag_sec": 44,
+  "ledger_last": "2026-12-12 09:15",
   "crontab_lines": 19,
-  "note": "09:01:49触发(迟08:53约8分);a+b命中cron0/daemon0/哨兵0,stale=0 lag180<300故未发版;08:54:20 boot且recent_reboot=True(连续2轮True);08:58:08与09:02:07两轮均常规复发off126-186 gap238,无鉴权失效;刷.env后约20秒即生效(最快新低);activate pid1004->lag11;未手动redeploy"
+  "note": "真重启+b+c+d三重(boot09:16:16/uptime346s,四项全零含watchdog,快照537s/台股17min,线上359s/stale1);activate一次全解(pid994,台股0905->0915,web_once追359->17使d自解,未手发令牌未动);watchdog假阴性第9次(cron死期09:14起日志断流,pid900真活,09:23:01出轮),二次复核全绿19/1/1/1,lag44s,实拉78s;触发09:22:03,08:38后仅44min(接近准点,本轮首见间隔正常化);seed-53 08:54:20 boot且recent_reboot连续2轮True,刷.env后20秒生效创最快新低"
 }
