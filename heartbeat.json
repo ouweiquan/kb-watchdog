@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 18:56:18",
-  "source": "seed-53",
+  "ts_cst": "2026-12-12 19:14",
+  "source": "seed-05",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 18:50",
+  "ledger_last": "2026-12-12 19:05",
   "crontab_lines": 19,
-  "note": "ALERT ban第98min(起点17:17:54,末次正常17:17:13):实拉200/7686B登录页rv1.0.0.2578;18:47:12与18:52:09两次鉴权失效→刷.env+activate pid985,cron19/哨兵1已恢复(data5s/台账6min);cron转入非发布窗(off241/7/68只刷本地),gap296-298贴发关阀;本轮未再redeploy(上一轮已实证两次发布无法绕ban,按不重复重试仅记alert)"
+  "note": "ALERT ban第117min(起17:17:54):302->/runtime/page/forbidden?reason=ErrDevopsSecurityIssueBanned,未解封;真重启+b+c命中(boot19:07:15/uptime281s,cron0/哨兵0/快照289s/台股11min);activate解b+c(pid996,台股1905,web_once正常);d命中但根因=平台封禁非令牌非发布,不重复重试本轮未发(累计四相位已发4次全无效);本地链路全绿19/1/1/1,watchdog 19:13:01出轮(首报0假阴性);seed-53 18:56 ban第98min,18:47/18:52两次鉴权失效后刷.env+activate,本轮未再redeploy仅记 alert"
 }
