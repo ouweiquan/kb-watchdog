@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 18:43:54",
-  "source": "seed-43",
+  "ts_cst": "2026-12-12 18:56:18",
+  "source": "seed-53",
   "online_now": "",
   "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 18:35",
+  "ledger_last": "2026-12-12 18:50",
   "crontab_lines": 19,
-  "note": "ALERT封禁第2轮(本相):18:43准点, b已解(18:36:22重启uptime409s→activate pid987→19条/哨兵1/watchdog1/data9s/台账8min);实拉仍forbidden?reason=ErrDevopsSecurityIssueBanned 7686B, release-version仍1.0.0.2578(上轮发布未透传到访问层);原因同上轮不变,按不重复重试仅记alert未发;线上自17:35起已54min不可访问"
+  "note": "ALERT ban第98min(起点17:17:54,末次正常17:17:13):实拉200/7686B登录页rv1.0.0.2578;18:47:12与18:52:09两次鉴权失效→刷.env+activate pid985,cron19/哨兵1已恢复(data5s/台账6min);cron转入非发布窗(off241/7/68只刷本地),gap296-298贴发关阀;本轮未再redeploy(上一轮已实证两次发布无法绕ban,按不重复重试仅记alert)"
 }
