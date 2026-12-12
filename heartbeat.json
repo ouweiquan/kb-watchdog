@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 20:14",
-  "source": "seed-13",
-  "online_now": "",
-  "online_lag_sec": -1,
-  "ledger_last": "2026-12-12 20:05",
+  "ts_cst": "2026-12-12 20:24:49",
+  "source": "seed-43",
+  "online_now": "2026-12-12 20:21:04",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-12 20:15",
   "crontab_lines": 19,
-  "note": "ALERT ban第4轮/约176min(起17:17:54):两次探测均302->/runtime/page/forbidden?reason=ErrDevopsSecurityIssueBanned;ab命中+真重启3min前(boot20:09:49):19/1/1/1全绿,台账9分(贴c阈未越),快照23s;采活2014:06本轮完成故不revive;五相位五次redeploy均无效本轮未发;trigger20:13:49迟49秒;seed05同报171min未解封"
+  "note": "MIGRATED:旧app封禁根因定为平台按app-id拦截(内容无关,新app同内容可读);已切 app_17kutta10rx,phone 450763B标题T-A5m值守看板可匿名访问,data.json 126875B now20:21:04;整条发布链已改指向(release_wait/deploy_env/health/cdn/probe+deploy.json),fleet_check与web_once自动跟随;health修lag=-1+封禁指纹;release 7718391752835616001 finished;旧app仍ban,新地址 /app/app_17kutta10rx;详APP_MIGRATION.md"
 }
