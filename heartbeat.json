@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-12 20:58:03",
-  "source": "seed-53",
-  "online_now": "2026-12-12 20:57:03",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-12 20:50",
+  "ts_cst": "2026-12-12 21:21",
+  "source": "seed-05",
+  "online_now": "2026-12-12 21:17:54",
+  "online_lag_sec": 70,
+  "ledger_last": "2026-12-12 21:10",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:新app_17kutta10rx可读127KB/now与本地同步(lag0 stale0);20:53准点crit(crontab0+daemon0+哨兵0,uptime288s)→刷.env+activate pid1160→19条/哨兵1/data48s/台账7min;20:56-20:57 cron自推 7718400794818890754 常规复发gap297已透传;未redeploy;注:SOP模板写.env的app_17jnyqs6bqx非看板应用(7686B登录页),真看板为17kutta10rx"
+  "note": "OK 看板健康(更正前4轮误报):真看板app_17kutta10rx实拉200/127494B,now21:17:54/last_bar21:10/lag_min2.8;前轮'平台封禁'系实拉验真用错app_id(app_17jnyqs6bqx=7686B登录页)所致,真看板一直健康;真重启+b+c初检命中(boot21:12:03/cron0/哨兵0/快照567s/台股17min),activate解b+c(pid1018,台股2110);health 6采样5次ok(lag20-70/stale0),1次偶发不可读属CDN抖动;d未命中未发布;本地全绿19/1/1/1,watchdog 21:18:01;seed-53 20:58同步结论app_17kutta10rx正确"
 }
