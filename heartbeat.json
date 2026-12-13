@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 23:43:49",
-  "source": "seed-43",
-  "online_now": "2026-12-13 23:42:17",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-13 23:35",
+  "ts_cst": "2026-12-13 23:57:18",
+  "source": "seed-53",
+  "online_now": "2026-12-13 23:55:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-13 23:50",
   "crontab_lines": 19,
-  "note": "crit→ok:23:36:45重启(btime一致,距22:38:51约58分;与seed-33的23:25:15相隔11.5分,两段式稳定);cron0/daemon0/哨兵0 watchdog独活;activate(pid999)→19/17 daemon1 sentinel1;台账8分/快照8s/lag89 stale0→d未命中;:43准点;节律第15轮=58分;对照:本相位lag初检60极小=web_once在途未滞后"
+  "note": "crit→ok:23:45:50重启(uptime442s,今日第20次)清cron0/daemon0/哨兵0,watchdog独活;守卫窗口unhealthy=0→刷.env150B→activate(pid1030)→19/17 daemon1 sentinel1;10390轮36s跳(今日次短)/10391非发布窗off248/10392紧急补发780s但gap仅120s(<200s例外释放,release 7718817707315055814)/10393非发布窗off70→线上129048B now23:55:04 lag120 stale0;重启距22:48:40隔57.2分=连续15次55~63分;终检warn称11min前已超10min窗口仍残留=髄报确证
 }
