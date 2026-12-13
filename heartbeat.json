@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 15:46:55",
-  "source": "seed-43",
-  "online_now": "2026-12-13 15:42:16",
-  "online_lag_sec": 217,
-  "ledger_last": "2026-12-13 15:40",
+  "ts_cst": "2026-12-13 15:56:54",
+  "source": "seed-53",
+  "online_now": "2026-12-13 15:55:03",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-13 15:45",
   "crontab_lines": 19,
-  "note": "crit→ok:15:42:29重启(btime一致,今日第12次独立重启,距14:36阹66分;与seed-33那15:35:07重启相隔7.4分=第6例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid1116)→19/17 daemon1 sentinel1;台账6分/快照6s/lag180→217 stale0→d未命中;注:本轮15:46触发迟到3分(应:43),seed-33也遟5分→调度漂移双层同时出现"
+  "note": "crit→ok:15:48:22重启(uptime286s)清cron0/daemon0/哨兵0,watchdog独活;15:46:23他相位修好后仅6分钟再被清=重启后二次清空(新现象);守卫窗口unhealthy=1→刷.env150B→activate(pid985)→19/17 daemon1 sentinel1;9947常规复发off130/gap300,9948(59s)9949(85s)被200s闸门跳,9951轮lag479补→线上123636B now15:55:03 lag61 stale0;重启距14:50:00隔58.4分=连续7次约60分;终检warn残8min属误报
 }
