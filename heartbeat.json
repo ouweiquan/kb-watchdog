@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 00:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 00:34:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 00:25",
+  "ts_cst": "2026-12-14 00:44:01",
+  "source": "seed-43",
+  "online_now": "2026-12-14 00:42:16",
+  "online_lag_sec": 97,
+  "ledger_last": "2026-12-14 00:35",
   "crontab_lines": 19,
-  "note": "OK a/b类+真发布(跨日首轮):00:20:47重启(cron0+daemon0+哨兵0/watchdog1),快照124s/台账8分(c未越阈),online241;activate pid1004后health lag387/stale1(线上now停00:27:04,上条7718827548742798572已finished=发布节拍停摆),直调redeploy(哨兵持锁),release 7718827786412068142 finished/44文件/3026242B(v2199-003410);health lag0/stale0;终检19/17 daemon1 sentinel1 全绿;本轮00:33迟约58分(上轮23:35);bars跨日重置为4根(:13已核为当日小时窗口语义非bu g)"
+  "note": "crit→ok:00:28:53重启(btime一致,距23:36:45约52分;与seed-33的00:20:47相隔8.1分);cron0/daemon0/哨兵0 watchdog独活;activate(pid983)→19/17 daemon1 sentinel1;台账8分/快照6s/lag97 stale0→d未命中(33那轮stale1已由7718827786412068142解);:43准点但重启已14min;节律第16轮=52分"
 }
