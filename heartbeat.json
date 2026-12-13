@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 18:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-13 18:35:28",
-  "online_lag_sec": 36,
-  "ledger_last": "2026-12-13 18:30",
+  "ts_cst": "2026-12-13 18:43:50",
+  "source": "seed-43",
+  "online_now": "2026-12-13 18:42:16",
+  "online_lag_sec": 151,
+  "ledger_last": "2026-12-13 18:35",
   "crontab_lines": 19,
-  "note": "OK 本轮需发布:18:31:49重启伴cron0/daemon0/哨兵0(watchdog1),data61s台账5min未越阈,唯online419->504s stale1;activate pid986解全;手探data 200/125496B now18:27:04(滞后8分),上一release 7718733200693349402(18:27发)内容已旧→直调redeploy_web.sh --as user(无锁无在途)→7718735417310612495 finished(44文件/304万B)→lag36/stale0;终检19/17 daemon1 sentinel1 watchdog1 全绿;今日重启12例(52-66min/次),傍晚段发布加密"
+  "note": "crit→ok:18:37:49重启(btime一致,今日第15次独立重启,距17:39阹58分;与seed-33那18:31:49相隔6分=第9例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid994)→19/17 daemon1 sentinel1;台账8分/快照5s/lag151 stale0→d未命中(种子stale1已由其redeploy 7718735417310612495解);:43准点;节律第10轮=58分;夜间深色档已生效"
 }
