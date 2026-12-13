@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 23:15",
-  "source": "seed-05",
-  "online_now": "2026-12-13 23:12:49",
-  "online_lag_sec": 75,
-  "ledger_last": "2026-12-13 23:05",
+  "ts_cst": "2026-12-13 23:21",
+  "source": "seed-13",
+  "online_now": "2026-12-13 23:17:04",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-13 23:15",
   "crontab_lines": 19,
-  "note": "crit→ok:23:12:31重启类(boot23:06:05/uptime383s)cron0/守护0/哨兵0/watchdog0,快照322s/台々12min/online恰300stale0(严格>300d不命中)→activate解b+c pid1010;60s复核ok:cron19/data15s/台々9min/online75stale0,线上now23:12:49=web_once自追(真实94s),无flag;终态19/1/1/1;距上轮53min"
+  "note": "OK 重启类第17例:23:17 crit(boot23:09:56/uptime447s/cron0+daemon0+哨兵0+watchdog1/快照18s)→activate pid1064解至19/1/1/1;台々2310贴9分未越线(123631=23:19/123632=23:20:53补2315)回5分未revive;快照9-46s;真看200/128821B内容全等(线上now23:17:04/last_bar23:10/rows7479/bars181);online lag0->60->120->180<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮23:12同批重启(watchdog0/快照322s/台々12min/online恰300)web_once自追(真实94s);今日重启17例08:34至23:09约每53-69min;距上轮22:21约56min"
 }
