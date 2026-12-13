@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 03:18",
-  "source": "seed-05",
-  "online_now": "2026-12-14 03:15:32",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-14 03:10",
+  "ts_cst": "2026-12-14 03:22",
+  "source": "seed-13",
+  "online_now": "2026-12-14 03:21:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 03:15",
   "crontab_lines": 19,
-  "note": "crit→ok:03:15:05非重启类四组件同步消失(新样本,boot02:47:28/uptime1655s/recent_reboot=false)cron0/守护0/哨兵0/watchdog0,快照478s/台々15min/online359stale1→activate pid1016;03:07曾鉴权失效落flag但本轮已消失;60s复核ok(reasons空)cron19/data53s/台々7min/online33stale0,10577轮03:15:38紧急补发lag866等锁15s成功(7718869034523135003,created03:15:42),未抢发;终态19/1/1/1"
+  "note": "OK 无重启独立清表第3例:03:18:40 crit(uptime1891s/boot02:47:06/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照32s/台々0310 9分)→activate pid1024解至19/1/1/1 reasons空;03:21补0315(123683/强空头)回6分未revive;online 152→221→273→333stale1超阈,flock -n内redeploy被哨兵继承fd锁阻(rc1零输出)→直调补发release 7718870259080448970 finished;复核lag0stale0;线上200/75143B与本地cmp全等(now03:21:05/last_bar03:15/rows7528/bars41);.deploy_env已刷600/app_17kutta10rx;seed05 03:15非重启类四组件同步失散(watchdog0/online359stale1)activate+web_once紧急补发7718869034523135003;距上轮02:23约56min;独立清表类今日已3例"
 }
