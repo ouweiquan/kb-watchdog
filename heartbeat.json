@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:57:56",
-  "source": "seed-43",
+  "ts_cst": "2026-12-13 08:58:10",
+  "source": "seed-33",
   "online_now": "2026-12-13 08:55:17",
   "online_lag_sec": 143,
   "ledger_last": "2026-12-13 08:50",
   "crontab_lines": 19,
-  "note": "crit→ok:调度重排(08:26后次拍08:57共31min非准点);08:51:13重启(btime一致)→activate(pid977)复核19/17 daemon1 sentinel1 watchdog1;lag107→143<300 stale0→d未命中;三小时内5次重启(05:14/06:07/08:20/08:51)+1次清表,重启间隔16-80分钟无规律"
+  "note": "OK 全绿:本轮触发08:54非整点(疑07:33漏拍补发,配合上轮迟到43min);cron0/daemon0/sentinel0但data167s/台账9min未越阈,唯线上lag301至541 stale1越线(online停08:47:04);刷env+activate(pid1011);发布前核对发现web_once已在途release 7718585792424037624 publishing→不重复手发,等finished后lag143/stale0自解=零重复release;终检19/17 sentinel1 watchdog1 快照18s 台账8分"
 }
