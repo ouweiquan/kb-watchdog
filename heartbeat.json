@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 07:43",
-  "source": "seed-13",
-  "online_now": "2026-12-13 07:42:18",
-  "online_lag_sec": 46,
-  "ledger_last": "2026-12-13 07:35",
+  "ts_cst": "2026-12-13 08:18:30",
+  "source": "seed-33",
+  "online_now": "2026-12-13 08:16:47",
+  "online_lag_sec": 76,
+  "ledger_last": "2026-12-13 08:10",
   "crontab_lines": 19,
-  "note": "OK 本轮首次需人工发布:07:41 crit(cron0+守护0+哨兵0+快照105s+台々11min,génuine uptime990s/recent_reboot=false)→activate pid1053解至19/1/1/1台々7分;07:40:05直连binance超时中止一轮但前后轮均本轮完成不revive;真实lag314stale1越线→flock-n被哨兵fd占用零输出→直调redeploy发7718567000776658118 finished(44文件/3.04MB)→health lag46 stale0 ok,实拉200/92859B内容全等同;bars93;.deploy_env已刷;距上轮约77min"
+  "note": "OK 全绿但本相位迟到43min(应07:33实到08:16,疑07:33档位被平台丢弃):期间四项全零+快照22min/台账31min=今日最长本地停摆;真重启08:09:04;刷env+activate(pid1027)台账07:45→08:10补回30min空档;复核19/17 sentinel1 watchdog1 快照11s 台账8分 lag76 stale0;未手发;★外部触点本身出现漏拍=新风险面"
 }
