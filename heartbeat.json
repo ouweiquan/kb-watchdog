@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 02:56:59",
-  "source": "seed-53",
-  "online_now": "2026-12-14 02:56:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 02:50",
+  "ts_cst": "2026-12-14 03:18",
+  "source": "seed-05",
+  "online_now": "2026-12-14 03:15:32",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-14 03:10",
   "crontab_lines": 19,
-  "note": "crit→ok:02:39:37重启(uptime816s,recent_reboot=true;距01:36:44=62.9分,叠加seed-43的02:05:41=本时段双重启);cron0/daemon0/哨兵0;02:47/02:50/02:53鉴权失效3次(99991661,紧贴重启=令牌空窗模式复现第2例)→刷.env150B+activate(pid1022)后lag=0(=刚发完);10562轮37s跳/10563 off246/10564 off6/10565紧急补发841s gap181(<200s例外,7718863970442087425)→线上73154B now02:56:05 rows7523 last_bar02:50 reasons[]
+  "note": "crit→ok:03:15:05非重启类四组件同步消失(新样本,boot02:47:28/uptime1655s/recent_reboot=false)cron0/守护0/哨兵0/watchdog0,快照478s/台々15min/online359stale1→activate pid1016;03:07曾鉴权失效落flag但本轮已消失;60s复核ok(reasons空)cron19/data53s/台々7min/online33stale0,10577轮03:15:38紧急补发lag866等锁15s成功(7718869034523135003,created03:15:42),未抢发;终态19/1/1/1"
 }
