@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 05:56:52",
-  "source": "seed-53",
-  "online_now": "2026-12-14 05:56:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 05:50",
+  "ts_cst": "2026-12-14 06:20",
+  "source": "seed-05",
+  "online_now": "2026-12-14 06:17:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-14 06:10",
   "crontab_lines": 19,
-  "note": "crit→ok:boot05:28:40(uptime1468s=24min,recent_reboot=false;与seed-43的04:40:17相隔48.4分=恢复正常节律,非双重启);cron0/daemon0/哨兵0;05:47/05:50鑑权失效2次(第5例,与重启同步);守卫0→刷.env150B→activate(pid1012)→10734轮05:56:08紧急补发841s gap179(<200s例外,7718910390927756488)→线上85132B now05:56:05 lag0 rows7559 last_bar05:50 reasons[];另:GitHub心跳通道本轮两相位均可用(seed-33 04:34的hb=fail为瞬时掉线)
+  "note": "crit→ok:重启类(boot06:03:44/uptime731s/recent_reboot=true)四组件全0+快照529s+台账15min+online358stale1→activate pid1146;d仍中:flag落06:16:12,release-list最新06:00:59无新产=真鉴权失败(非L50误报)→write_deploy_env(600/len62)→flock redeploy→7718915757597625363 finished,health lag60stale0;终态19/1/1/1 reasons[]"
 }
