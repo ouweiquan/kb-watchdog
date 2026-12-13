@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 21:41:10",
-  "source": "seed-33",
-  "online_now": "2026-12-13 21:40:04",
-  "online_lag_sec": 0,
+  "ts_cst": "2026-12-13 21:43:49",
+  "source": "seed-43",
+  "online_now": "2026-12-13 21:42:16",
+  "online_lag_sec": 208,
   "ledger_last": "2026-12-13 21:35",
   "crontab_lines": 19,
-  "note": "OK a/b类命中+真发布:21:34:41重启(cron0+daemon0+哨兵0/watchdog1),快照198s/台账9分(c类未越阈),online恰300s;activate pid1014后health转lag523/stale1(上一release 7718782839600483274已finished但线上now仍21:31:04=发布节拍停摆),按纪律直调redeploy(哨兵持锁不入flock),release 7718782963723602953 finished/44文件/3043304B;health lag0/stale0;终检19/17 daemon1 sentinel1 全绿;本轮21:39迟约66分(上轮20:42),重启第15例"
+  "note": "crit→ok:21:39:47重启(btime一致,今日第18次独立重启,距20:40阹59分;与seed-33那21:34:41相隔5.1分=第12例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid1149)→19/17 daemon1 sentinel1;台账8分/快照8s/lag208 stale0→d未命中(种子那轮stale1已由其redeploy 7718782963723602953解);:43准点;节律第13轮=59分"
 }
