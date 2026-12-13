@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 14:57:04",
-  "source": "seed-53",
-  "online_now": "2026-12-13 14:55:03",
-  "online_lag_sec": 62,
-  "ledger_last": "2026-12-13 14:45",
+  "ts_cst": "2026-12-13 15:17",
+  "source": "seed-05",
+  "online_now": "2026-12-13 15:15:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-13 15:10",
   "crontab_lines": 19,
-  "note": "crit→ok:14:50:00重启(uptime198s)清cron0/daemon0/哨兵0,watchdog独活;守卫窗口unhealthy=0(14:43:17那条落在600s窗3s之外)→刷.env150B→activate(pid1001)→19/17 daemon1 sentinel1;cron三连补发9894(480s)/9896(600s)/9900(779s)→9897(57s)/9898(98s)被200s闸门跳→线上122643B now14:55:03 lag62 stale0;重启距13:49:09隔60.85分=连续6次约60分;终检warn残6min属误报
+  "note": "crit→ok:15:13:18重启类(boot15:09:29/uptime227s)cron0/daemon0/哨兵0/watchdog0,快照369s/台々13min/online420stale1三重命中→activate全解pid996;d仍命中(线上冻15:00:04,真实830s):9911鉴权失效(令牌过期)+9913轮15:13:44补发报server time out未落地(最新release仍15:00:14);刷.env→flock redeploy→7718683722149743545 finished→lag0/stale0,now15:15:04;终态19/1/1/1/data29s/台々5min"
 }
