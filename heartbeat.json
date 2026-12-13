@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 09:57:05",
-  "source": "seed-53",
-  "online_now": "2026-12-13 09:53:41",
-  "online_lag_sec": 143,
-  "ledger_last": "2026-12-13 09:45",
+  "ts_cst": "2026-12-13 10:16",
+  "source": "seed-05",
+  "online_now": "2026-12-13 10:13:48",
+  "online_lag_sec": 300,
+  "ledger_last": "2026-12-13 10:10",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:09:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,09:46:32重启uptime402s recent_reboot=True)→刷.env+预查守卫窗口仅2条无unhealthy act→activate pid1003成功(本轮未被BUDGET拦)→9624距118s跳过→9625轮09:53:48紧急补发lag697→7718600897631669183,线上101593B/now09:53:41 lag143 stale0;重启08:51:32→09:46:32隔55分;上轮BUDGET误拦已在本轮自然解除(窗口过期)
+  "note": "OK 重启类四组件全失:10:13 crit(boot10:08:54/uptime272s/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0+快照380s/台々13min,online300未越线)→activate全解(19条/哨兵pid1006)→终态19/1/1/1(data27s/台々5min/lag76stale0,真实121s);d实为未命中且发现误报:9640轮10:13:55补发lag704→10:13:58报'发布鉴权失效'但release7718605976040115191 status=finished(@10:14:11)且flag ABSENT,线上now10:13:48即其产物;疑redeploy_web.sh L50鉴权grep含裸401/expired过宽致成功误报,会吸引外部种子重复补发;真看200/103195B;相位自身漏拍仍在(距上轮08:37筁96min)"
 }
