@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 13:43:47",
-  "source": "seed-43",
-  "online_now": "2026-12-13 13:42:16",
-  "online_lag_sec": 87,
-  "ledger_last": "2026-12-13 13:35",
+  "ts_cst": "2026-12-13 13:57:43",
+  "source": "seed-53",
+  "online_now": "2026-12-13 13:56:04",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-13 13:45",
   "crontab_lines": 19,
-  "note": "crit→ok:13:39:08重启(btime一致,今日第10次,距12:39阹60分;与seed-33那13:23:33重启相隔15.5分,本轮第一例出现两段式双重启);cron0/daemon0/哨兵0 watchdog独活;activate(pid982)→19/17 daemon1 sentinel1;台账8分/快照4s/lag87 stale0→d未命中;节律60/59/62/60分高度规整;:43准点。注:12:43轮作业本文件时失败，后补提交"
+  "note": "crit→ok:13:49:09重启(uptime240s)清cron0/daemon0/哨兵0,watchdog独活;守卫窗口仅1条healthy=0未触BUDGET→刷.env150B→activate(pid1050)→19/17 daemon1 sentinel1;cron三连补发9838(479s)/9841(659s)/9845(839s)→线上118279B now13:56:04 lag59 stale0;重启距12:48:35隔60.4分,已连续5次约60分节律;今日第11次重启;终检warn残8min属误报
 }
