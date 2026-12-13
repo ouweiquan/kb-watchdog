@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:37",
-  "source": "seed-05",
-  "online_now": "2026-12-13 08:32:23",
-  "online_lag_sec": 286,
+  "ts_cst": "2026-12-13 08:41",
+  "source": "seed-13",
+  "online_now": "2026-12-13 08:37:04",
+  "online_lag_sec": 241,
   "ledger_last": "2026-12-13 08:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第2例且为新形态:08:35 crit(uptime307s/boot08:30:38/recent_reboot=true)仅cron0+daemon0+哨兵0三件失,watchdog=1存活故采集未断(数据39s/台々5min均健康),c未命中/d初检161未越线→activate解b(19条/哨兵pid1052)→终态19/1/1/1(pid856/1052),数据3s,台々7min,online281stale0未越300故不发布;真看200/96287B/now08:32:23真实286s属5min节拍尾部爬升;三类签名已齐:①重启四失(07:28)②非重启四失(03:13/04:15/05:14/06:20)③重启仅清crontab+哨兵(本轮);另:相位自身漏拍,我与seed-53同步迟到~40min"
+  "note": "OK 重启类第2例(recent_reboot=true/boot08:34:51/uptime327s,cron0+守护0+哨兵0,watchdog1存活采集未断)→activate pid986解至19/1/1/1,reasons仅余重启提示;台々6分,快照6s,采集0841连续2轮本轮完成;真看200/96594B内容全等now08:37:04/last_bar08:30/rows7303/bars104;真实lag241<300 stale0不发布;.deploy_env已刷600/app_17kutta10rx;距上轮07:41约59min"
 }
