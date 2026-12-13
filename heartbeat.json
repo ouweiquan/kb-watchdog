@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 02:43:51",
-  "source": "seed-43",
-  "online_now": "2026-12-14 02:42:16",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-14 02:35",
+  "ts_cst": "2026-12-14 02:56:59",
+  "source": "seed-53",
+  "online_now": "2026-12-14 02:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 02:50",
   "crontab_lines": 19,
-  "note": "crit→ok:uptime 2250s/boot 02:05:41/recent_reboot=false=37min后清表,二期消失型连续第3轮(01:20→02:05);cron0/daemon0/哨兵0 watchdog独活;activate(pid1018)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag95 stale0→d未命中;:43准点;节律第18轮=45分"
+  "note": "crit→ok:02:39:37重启(uptime816s,recent_reboot=true;距01:36:44=62.9分,叠加seed-43的02:05:41=本时段双重启);cron0/daemon0/哨兵0;02:47/02:50/02:53鉴权失效3次(99991661,紧贴重启=令牌空窗模式复现第2例)→刷.env150B+activate(pid1022)后lag=0(=刚发完);10562轮37s跳/10563 off246/10564 off6/10565紧急补发841s gap181(<200s例外,7718863970442087425)→线上73154B now02:56:05 rows7523 last_bar02:50 reasons[]
 }
