@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 17:16",
-  "source": "seed-05",
-  "online_now": "2026-12-13 17:14:15",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-13 17:05",
+  "ts_cst": "2026-12-13 17:21",
+  "source": "seed-13",
+  "online_now": "2026-12-13 17:17:24",
+  "online_lag_sec": 159,
+  "ledger_last": "2026-12-13 17:15",
   "crontab_lines": 19,
-  "note": "crit→ok:17:13:51重启类(boot17:11:13/uptime156s)cron0/daemon0/哨兵0/watchdog0,快照344s/台々13min/online360stale1三重命中→activate全解pid1071;d仍命中(真实746s,线上17:02:04):10021轮17:07:10+10023轮17:14:08两连紧急补发均鉴权失效,flag落17:14,最新release17:02:11无在途=真失败令牌过期;刷.env→flock redeploy→7718714530830503180 finished→lag0/stale0,now17:14:15;终态19/1/1/1/data39s/台々9min"
+  "note": "OK 重启类第11例:17:17 crit(boot17:13:00/uptime239s/cron0+daemon0+哨兵0+watchdog1)→activate pid984解至19/1/1/1;台々1710(7-9分)延至17:20:01补齐1715(虚假拐点/空多)回5分未触发revive;快照32-36s;真看200/124786B内容全等now17:17:24/last_bar17:10/rows7407/bars181;online lag0->100->159<300stale0(借seed05新发布快照)不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮17:13同批次重启(其watchdog亦0/三重命中/online746stale1)刷env发7718714530830503180 finished;持续:cron+heal双跑每分钟双份开始/本轮完成但台账单行(pid去重);今日重启11例08:34至17:13约每52-66min;距上轮16:16约61min"
 }
