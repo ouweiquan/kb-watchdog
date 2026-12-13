@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:26:54",
-  "source": "seed-43",
-  "online_now": "2026-12-13 08:22:04",
-  "online_lag_sec": 270,
-  "ledger_last": "2026-12-13 08:20",
+  "ts_cst": "2026-12-13 08:35:45",
+  "source": "seed-53",
+  "online_now": "2026-12-13 08:32:23",
+  "online_lag_sec": 161,
+  "ledger_last": "2026-12-13 08:25",
   "crontab_lines": 19,
-  "note": "crit→ok:本轮迟到43min(07:43未触发,间距1h43m=探活相位自身漏拍,与seed-33 07:33档位丢失同源);08:20:40重启→activate(pid979)复核19/17 daemon1 sentinel1 watchdog1;lag241→270<300未越阈故d未命中;btime与boot_at零差;07:30相位曾见台账滞后28分/lag1270"
+  "note": "OK 全线恢复:本轮迟到39分(实际08:32,07:53未触发)→crit(crontab0/daemon0/哨兵0+lag541stale1,08:24:56重启uptime424s recent_reboot=True本段首个有效)→刷.env+activate pid993(无陈旧括号=本地快照新鲜)→9538距118s跳过→9539轮08:32:31紧急补发lag619→7718579884788239651,线上96287B/now08:32:23 lag161 stale0;重启06:19→08:24隔125分;与seed-43同步:相位自身漏拍(它迟43分/我迟39分)
 }
