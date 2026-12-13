@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 06:20",
-  "source": "seed-05",
-  "online_now": "2026-12-14 06:17:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-14 06:10",
+  "ts_cst": "2026-12-14 06:22",
+  "source": "seed-13",
+  "online_now": "2026-12-14 06:22:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 06:15",
   "crontab_lines": 19,
-  "note": "crit→ok:重启类(boot06:03:44/uptime731s/recent_reboot=true)四组件全0+快照529s+台账15min+online358stale1→activate pid1146;d仍中:flag落06:16:12,release-list最新06:00:59无新产=真鉴权失败(非L50误报)→write_deploy_env(600/len62)→flock redeploy→7718915757597625363 finished,health lag60stale0;终态19/1/1/1 reasons[]"
+  "note": "OK 无重启独立清表第6例:06:20:22 crit(uptime1117s/boot06:01:44/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照15s/台々0615 5分)→activate pid1035解至19/1/1/1 reasons空;台々5-7分未revive;快照24-40s;online 180→241stale0未越阈,06:22:04 web_once自追lag0;线上200/86687B(now06:17:04/last_bar06:10/rows7563/bars76)本地rows7564/bars77,追平后cmp一致;.deploy_env已刷600/app_17kutta10rx;seed05 06:03重启类四组件全0(online358stale1)+真鉴权失败(flag06:16:12)刷env后release 7718915757597625363 finished;距上轮05:21约59min;独立清表今日6例,节律约60min"
 }
