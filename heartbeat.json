@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 09:43:51",
-  "source": "seed-43",
-  "online_now": "2026-12-13 09:40:48",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-13 09:35",
+  "ts_cst": "2026-12-13 09:57:05",
+  "source": "seed-53",
+  "online_now": "2026-12-13 09:53:41",
+  "online_lag_sec": 143,
+  "ledger_last": "2026-12-13 09:45",
   "crontab_lines": 19,
-  "note": "crit→ok:09:38:22重启(btime一致,今日第6次,距08:51仅47分)清cron0/daemon0/哨兵0,watchdog独活;activate(pid986)→19/17 daemon1 sentinel1 watchdog1;台账8分/快照8s/lag91 stale0→d未命中;本轮:43准点(08:57为漂移)"
+  "note": "OK 全线恢复:09:53准点crit(crontab0/daemon0/哨兵0+lag660stale1,09:46:32重启uptime402s recent_reboot=True)→刷.env+预查守卫窗口仅2条无unhealthy act→activate pid1003成功(本轮未被BUDGET拦)→9624距118s跳过→9625轮09:53:48紧急补发lag697→7718600897631669183,线上101593B/now09:53:41 lag143 stale0;重启08:51:32→09:46:32隔55分;上轮BUDGET误拦已在本轮自然解除(窗口过期)
 }
