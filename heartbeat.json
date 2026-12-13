@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 09:26",
-  "source": "seed-05",
-  "online_now": "2026-12-13 09:23:04",
-  "online_lag_sec": 55,
-  "ledger_last": "2026-12-13 09:15",
+  "ts_cst": "2026-12-13 09:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-13 09:32:00",
+  "online_lag_sec": 228,
+  "ledger_last": "2026-12-13 09:30",
   "crontab_lines": 19,
-  "note": "OK seed-05/09:19相位(与seed-13并发,合并):重启类且watchdog存活,boot09:15:13/uptime272s,only cron/daemon/sentinel down(data39s/台々9min,c未命中,crit因online720stale1)→activate pid1078→d双根因:令牌死(9588轮09:20:09鉴权失效)+陈旧锁(.redeploy.lock.d 09:20:10建无进程持~3min致9589/9591/9592三轮假'另一轮进行中'跳过,线上冻结09:07:04达960s)→write_deploy_env+flock redeploy→7718593061924375541 finished 09:23:51→lag0stale0/200/99645B;seed-13已发7718593019641875483(finished09:23:30),我于其完成后重申=重复发布非并行双发;缺陷:发布中断遗留陈旧锁永久挡死后续发布"
+  "note": "OK:整点后第2次清表(boot09:30:48/uptime282s,cron0+daemon0+哨兵0,watchdog1独活);data24s 台账10min恰未越阈,lag180<300不发布;activate pid1002一端解全,台账09:25→09:30即时补采;终检19/17 daemon1 sentinel1 watchdog1 快照16s 台账6分 lag228 stale0;距上轮08:54约41min非准点(漏拍/漂移持续)"
 }
