@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 05:43:55",
-  "source": "seed-43",
-  "online_now": "2026-12-14 05:42:17",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-14 05:35",
+  "ts_cst": "2026-12-14 05:56:52",
+  "source": "seed-53",
+  "online_now": "2026-12-14 05:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 05:50",
   "crontab_lines": 19,
-  "note": "crit→ok:uptime 3777s/boot 04:40:17/recent_reboot=false=63min后清表,二期消失型第6连例(延迟逐轮拉长 23/30/37/50/63min);cron0/daemon0/哨兵0 watchdog独活;activate(pid967)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照6s/lag95 stale0→d未命中;:43准点;重启第21轮=47分;诨:33相位素04:34心跳hb=fail连接器掉线一版已恢复"
+  "note": "crit→ok:boot05:28:40(uptime1468s=24min,recent_reboot=false;与seed-43的04:40:17相隔48.4分=恢复正常节律,非双重启);cron0/daemon0/哨兵0;05:47/05:50鑑权失效2次(第5例,与重启同步);守卫0→刷.env150B→activate(pid1012)→10734轮05:56:08紧急补发841s gap179(<200s例外,7718910390927756488)→线上85132B now05:56:05 lag0 rows7559 last_bar05:50 reasons[];另:GitHub心跳通道本轮两相位均可用(seed-33 04:34的hb=fail为瞬时掉线)
 }
