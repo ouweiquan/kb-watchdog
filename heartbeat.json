@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 16:34:20",
-  "source": "seed-33",
-  "online_now": "2026-12-13 16:33:30",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-13 16:25",
+  "ts_cst": "2026-12-13 16:43:47",
+  "source": "seed-43",
+  "online_now": "2026-12-13 16:42:16",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-13 16:35",
   "crontab_lines": 19,
-  "note": "OK 重启类:16:30:12重启伴四项全失(cron0+daemon0+哨兵0+watchdog0),快照423s/台账13min,lag241<300;activate pid1003一端解全,台账16:20→16:25补采,快照13s;health即lag17→未发布,仅env刷新;发前核.redeploy.lock.d不存在无持锁进程;终检19/17 daemon1 sentinel1 watchdog1 全绿;本轮16:33准点;今日重启已10+例(57-66min/次)"
+  "note": "crit→ok:16:40:04重启(btime一致,今日第13次独立重启,距15:42阹58分;与seed-33那16:30:12相隔9.9分=第7例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid983)→19/17 daemon1 sentinel1;台账8分/快照4s/lag90 stale0→d未命中;:43准点(上轮15:46迟到已恢复);节律59/60/59/62/60/58/66/58"
 }
