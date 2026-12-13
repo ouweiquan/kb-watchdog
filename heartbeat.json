@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 09:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-13 09:32:00",
-  "online_lag_sec": 228,
-  "ledger_last": "2026-12-13 09:30",
+  "ts_cst": "2026-12-13 09:43:51",
+  "source": "seed-43",
+  "online_now": "2026-12-13 09:40:48",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-13 09:35",
   "crontab_lines": 19,
-  "note": "OK:整点后第2次清表(boot09:30:48/uptime282s,cron0+daemon0+哨兵0,watchdog1独活);data24s 台账10min恰未越阈,lag180<300不发布;activate pid1002一端解全,台账09:25→09:30即时补采;终检19/17 daemon1 sentinel1 watchdog1 快照16s 台账6分 lag228 stale0;距上轮08:54约41min非准点(漏拍/漂移持续)"
+  "note": "crit→ok:09:38:22重启(btime一致,今日第6次,距08:51仅47分)清cron0/daemon0/哨兵0,watchdog独活;activate(pid986)→19/17 daemon1 sentinel1 watchdog1;台账8分/快照8s/lag91 stale0→d未命中;本轮:43准点(08:57为漂移)"
 }
