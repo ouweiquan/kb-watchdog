@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 16:16",
-  "source": "seed-13",
-  "online_now": "2026-12-13 16:12:05",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-13 16:10",
+  "ts_cst": "2026-12-13 16:34:20",
+  "source": "seed-33",
+  "online_now": "2026-12-13 16:33:30",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-13 16:25",
   "crontab_lines": 19,
-  "note": "OK 重启类第10例:16:13 crit(boot16:10:10/uptime198s/cron0+daemon0+哨兵0+watchdog1)→activate pid983解至19/1/1/1 reasons仅余重启提示;台々1605(9分)已补齐1610回5分;快照36s;真看200/123868B内容全等now16:12:05/last_bar16:05/rows7394/bars181;lag119->179<300不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮16:06同批次重启(其d命中online360stale1)刷env发7718697307558153410 finished;新发现:16:14起node_run日志每分钟双份开始/本轮完成(cron+watchdog或board_probe heal双跑)但台账单行append(pid去重);今日重启10例08:34至16:10约每57-66min;距上轮15:21约52min"
+  "note": "OK 重启类:16:30:12重启伴四项全失(cron0+daemon0+哨兵0+watchdog0),快照423s/台账13min,lag241<300;activate pid1003一端解全,台账16:20→16:25补采,快照13s;health即lag17→未发布,仅env刷新;发前核.redeploy.lock.d不存在无持锁进程;终检19/17 daemon1 sentinel1 watchdog1 全绿;本轮16:33准点;今日重启已10+例(57-66min/次)"
 }
