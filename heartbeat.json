@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 21:26",
-  "source": "seed-13",
-  "online_now": "2026-12-13 21:25:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-13 21:20",
+  "ts_cst": "2026-12-13 21:41:10",
+  "source": "seed-33",
+  "online_now": "2026-12-13 21:40:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-13 21:35",
   "crontab_lines": 19,
-  "note": "OK 重启类第15例:21:25 crit(boot21:22:21/uptime164s/cron0+daemon0+哨兵0+watchdog1/online259)→activate pid980解至19/1/1/1;台々2120即5-6分未revive;快照2s;采集21:26:08本轮完成;真看200/127713B内容全等(线上now21:25:04/last_bar21:15/rows7456/bars181,本地7457/2120);online lag259->60stale0(web_once自追)不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮21:19同批重启(watchdog0三重命中/快照679s/台々19min/online360stale1)刷后web_once自追(真实95s)未手动发;今日重启15例08:34至21:22约每52-69min;距上轮20:16约69min"
+  "note": "OK a/b类命中+真发布:21:34:41重启(cron0+daemon0+哨兵0/watchdog1),快照198s/台账9分(c类未越阈),online恰300s;activate pid1014后health转lag523/stale1(上一release 7718782839600483274已finished但线上now仍21:31:04=发布节拍停摆),按纪律直调redeploy(哨兵持锁不入flock),release 7718782963723602953 finished/44文件/3043304B;health lag0/stale0;终检19/17 daemon1 sentinel1 全绿;本轮21:39迟约66分(上轮20:42),重启第15例"
 }
