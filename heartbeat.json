@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 18:26",
-  "source": "seed-13",
-  "online_now": "2026-12-13 18:22:04",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-13 18:20",
+  "ts_cst": "2026-12-13 18:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-13 18:35:28",
+  "online_lag_sec": 36,
+  "ledger_last": "2026-12-13 18:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第12例:18:21 crit(boot18:16:15/uptime292s/cron0+daemon0+哨兵0+watchdog1)→activate pid979解至19/1/1/1;台々1815贴9分但连补:1815行123570=18:24,1820行123571=18:25:07回5分未revive;快照25-31s;真看200/125425B内容全等(线上now18:17:44/last_bar18:10/rows7419/bars181,本地7420);online lag141->226->260->60->181全程未越300且web_once自追,不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮18:17同批重启(watchdog亦0/三重命中/online419stale1)activate后web_once自追未手动发;今日重启12例08:34至18:16约每52-66min;距上轮17:21约60min"
+  "note": "OK 本轮需发布:18:31:49重启伴cron0/daemon0/哨兵0(watchdog1),data61s台账5min未越阈,唯online419->504s stale1;activate pid986解全;手探data 200/125496B now18:27:04(滞后8分),上一release 7718733200693349402(18:27发)内容已旧→直调redeploy_web.sh --as user(无锁无在途)→7718735417310612495 finished(44文件/304万B)→lag36/stale0;终检19/17 daemon1 sentinel1 watchdog1 全绿;今日重启12例(52-66min/次),傍晚段发布加密"
 }
