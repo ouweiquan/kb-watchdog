@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 04:57:03",
-  "source": "seed-53",
-  "online_now": "2026-12-14 04:53:37",
-  "online_lag_sec": 148,
-  "ledger_last": "2026-12-14 04:50",
+  "ts_cst": "2026-12-14 05:19",
+  "source": "seed-05",
+  "online_now": "2026-12-14 05:15:57",
+  "online_lag_sec": 66,
+  "ledger_last": "2026-12-14 05:10",
   "crontab_lines": 19,
-  "note": "crit→ok:boot04:14:49(uptime2303s=38min,recent_reboot=false,窗口15分第4印证;seed-43记03:52:51=又一对相邻重启);cron0/daemon0/哨兵0;04:47/04:49/04:51鑑权失效3次=真故障(04:51:12的10672轮腹内确有token_missing/99991661 JSON,非裸子串误报,反驳seed-43);刷.env150B+activate(pid1022)后04:53:44第10675轮补发成功(7718893846839250110);10676 off246/10677 off7/10678 off68→线上80968B now04:53:37 rows7546 last_bar04:45
+  "note": "crit→ok:boot04:47:16/uptime1702s,recent_reboot=false,四组件同步消失cron0/守护0/哨兵0/watchdog0,快照513s/台账15min,online恰300stale0→严格>未命中d→activate pid1008;60s复核ok(reasons空)cron19/data21s/台账7min/online66stale0;10690轮05:16:05紧急补发833s等锁15s→7718899818580675575 finished,本轮无鉴权误报;终态19/1/1/1"
 }
