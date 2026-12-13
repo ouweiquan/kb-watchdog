@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 03:22",
-  "source": "seed-13",
-  "online_now": "2026-12-14 03:21:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 03:15",
+  "ts_cst": "2026-12-14 03:34:30",
+  "source": "seed-33",
+  "online_now": "2026-12-14 03:33:31",
+  "online_lag_sec": 33,
+  "ledger_last": "2026-12-14 03:25",
   "crontab_lines": 19,
-  "note": "OK 无重启独立清表第3例:03:18:40 crit(uptime1891s/boot02:47:06/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照32s/台々0310 9分)→activate pid1024解至19/1/1/1 reasons空;03:21补0315(123683/强空头)回6分未revive;online 152→221→273→333stale1超阈,flock -n内redeploy被哨兵继承fd锁阻(rc1零输出)→直调补发release 7718870259080448970 finished;复核lag0stale0;线上200/75143B与本地cmp全等(now03:21:05/last_bar03:15/rows7528/bars41);.deploy_env已刷600/app_17kutta10rx;seed05 03:15非重启类四组件同步失散(watchdog0/online359stale1)activate+web_once紧急补发7718869034523135003;距上轮02:23约56min;独立清表类今日已3例"
+  "note": "OK 无重启清表第3连例+a/b+真发布:uptime1858s/boot03:02:12/recent_reboot=false,快照65s新鲜但cron0/守护0/哨兵0,online恰300s;activate pid1000后lag387stale1(上条7718871524077571086 finished无新内容),直调redeploy 7718873595230342438 finished/44文件/3029873B(v2240-033352)→lag33stale0;终检19/17 daemon1 sentinel1;本轮03:33迟约59分(上轮02:34);三连例均快照新鲜+线上停=清表只停调度层不动采集层;:13侧03:18亦独立清表第3例并验证flock内容redeploy零输出需直调"
 }
