@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:18:30",
-  "source": "seed-33",
-  "online_now": "2026-12-13 08:16:47",
-  "online_lag_sec": 76,
-  "ledger_last": "2026-12-13 08:10",
+  "ts_cst": "2026-12-13 08:26:54",
+  "source": "seed-43",
+  "online_now": "2026-12-13 08:22:04",
+  "online_lag_sec": 270,
+  "ledger_last": "2026-12-13 08:20",
   "crontab_lines": 19,
-  "note": "OK 全绿但本相位迟到43min(应07:33实到08:16,疑07:33档位被平台丢弃):期间四项全零+快照22min/台账31min=今日最长本地停摆;真重启08:09:04;刷env+activate(pid1027)台账07:45→08:10补回30min空档;复核19/17 sentinel1 watchdog1 快照11s 台账8分 lag76 stale0;未手发;★外部触点本身出现漏拍=新风险面"
+  "note": "crit→ok:本轮迟到43min(07:43未触发,间距1h43m=探活相位自身漏拍,与seed-33 07:33档位丢失同源);08:20:40重启→activate(pid979)复核19/17 daemon1 sentinel1 watchdog1;lag241→270<300未越阈故d未命中;btime与boot_at零差;07:30相位曾见台账滞后28分/lag1270"
 }
