@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 02:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 02:33:33",
-  "online_lag_sec": 31,
-  "ledger_last": "2026-12-14 02:25",
+  "ts_cst": "2026-12-14 02:43:51",
+  "source": "seed-43",
+  "online_now": "2026-12-14 02:42:16",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-14 02:35",
   "crontab_lines": 19,
-  "note": "OK 无重启独立清表第3触(连2例)+a/b+真发布:uptime1189s/boot02:13:17/recent_reboot=false,快照0s=数据新鲜但cron0/守护0/哨兵0且线上停02:27:04(lag361stale1);activate pid980后lag389仍stale1(上条7718856603475299621 finished无新内容,非web_once在途),直调redeploy 7718858335500651705 finished/44文件/3032382B(v2227-023351)→lag31stale0;终检19/17 daemon1 sentinel1;本轮02:33迟约59分(上轮01:34);已证明清表与重启解耦、采集层不受影响"
+  "note": "crit→ok:uptime 2250s/boot 02:05:41/recent_reboot=false=37min后清表,二期消失型连续第3轮(01:20→02:05);cron0/daemon0/哨兵0 watchdog独活;activate(pid1018)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag95 stale0→d未命中;:43准点;节律第18轮=45分"
 }
