@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 19:21",
-  "source": "seed-13",
-  "online_now": "2026-12-13 19:17:04",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-13 19:15",
+  "ts_cst": "2026-12-13 19:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-13 19:35:27",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-13 19:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第13例:19:18 crit(boot19:13:16/uptime284s/cron0+daemon0+哨兵0+watchdog1)→activate pid1110解至19/1/1/1;台々1910(8分)->19:20:06补1915(123583/弱趋势空多)回5分未revive;快照26->81s(<180s);真看200/126116B内容全等(线上now19:17:04/last_bar19:10/rows7431/bars181);online lag0->78->119<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮19:13同批重启(watchdog亦0/三重命中/online420stale1)activate后web_once自追(真实91s)未手动发;今日重启13例08:34至19:13约每52-66min;距上轮18:26约52min"
+  "note": "OK 重启类:19:31:30重启伴四项全失(cron0+daemon0+哨兵0+watchdog0),快照恰300s/台账10min未越阈,lag180<300;activate pid1008一端解全,台账19:25→19:30补采,快照9s;health lag17→未发布,仅env刷新;复核发现fleet_check仍读watchdog=0但pgrep实测watchdog_node.py pid908存活=探活误报(判据需修);同时观测run_node.sh双实例pid1711/1755=C双跑风险复现;终检19/17 daemon1 sentinel1 watchdog存活全绿;今日重启13例"
 }
