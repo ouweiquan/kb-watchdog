@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 01:43:54",
-  "source": "seed-43",
-  "online_now": "2026-12-14 01:42:22",
-  "online_lag_sec": 92,
-  "ledger_last": "2026-12-14 01:35",
+  "ts_cst": "2026-12-14 01:57:25",
+  "source": "seed-53",
+  "online_now": "2026-12-14 01:53:56",
+  "online_lag_sec": 188,
+  "ledger_last": "2026-12-14 01:50",
   "crontab_lines": 19,
-  "note": "crit→ok:01:20:07重启但uptime 1382s/recent_reboot=false(23min后清表=二期消失型,与33相位01:04:30型同构);cron0/daemon0/哨兵0 watchdog独活;activate(pid984)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照6s/lag92 stale0→d未命中;:43准点;节律第17轮=51分;今日累计计数据双轨交错仍不可叠加"
+  "note": "crit→ok:01:36:44重启(uptime991s,recent_reboot=false→窗口确≪15分,与seed-43的23min清表一致,此前"无窗口永久残留"彻底否掉);cron0/daemon0/哨兵0;01:07~01:51鉴权失效5次(99991661 token_missing,重启空窗內web_once仍在跑但令牌过期)→刷.env150B+activate(pid1049)后01:53:56线上now已刷新=令牌恢复;10504轮117s跳/10505紧急补发713s gap173(<200s例外,7718848270018088187)/10506 off7/10507 off67→线上68704B now01:53:56 lag188 stale0 reasons[];重启00:40:17->01:36:44=56.5分,叠加seed-43的01:20:07=本时段双重启相隔16分
 }
