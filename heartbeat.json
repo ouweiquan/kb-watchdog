@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 23:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-13 23:33:50",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-13 23:25",
+  "ts_cst": "2026-12-13 23:43:49",
+  "source": "seed-43",
+  "online_now": "2026-12-13 23:42:17",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-13 23:35",
   "crontab_lines": 19,
-  "note": "OK a/b类命中+web_once自追未手发:23:25:15重启(cron0+daemon0+哨兵0/watchdog1),快照135s/台账8分(c未越阈),online242;activate pid998后health瞬时lag407/stale1但18秒后fleet_check回lag0/stale0=web_once在途(7718812203019406329 finished),按纪律等不重发;终检19/17 daemon1 sentinel1 全绿;本轮23:33迟约57分(上轮22:35);boot_at 23:25:15续接20:37/21:34/22:28的55-57分序列(:13侧23:09:56为另一套)"
+  "note": "crit→ok:23:36:45重启(btime一致,距22:38:51约58分;与seed-33的23:25:15相隔11.5分,两段式稳定);cron0/daemon0/哨兵0 watchdog独活;activate(pid999)→19/17 daemon1 sentinel1;台账8分/快照8s/lag89 stale0→d未命中;:43准点;节律第15轮=58分;对照:本相位lag初检60极小=web_once在途未滞后"
 }
