@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 10:43:47",
-  "source": "seed-43",
-  "online_now": "2026-12-13 10:36:04",
-  "online_lag_sec": 149,
-  "ledger_last": "2026-12-13 10:35",
+  "ts_cst": "2026-12-13 10:57:02",
+  "source": "seed-53",
+  "online_now": "2026-12-13 10:53:37",
+  "online_lag_sec": 148,
+  "ledger_last": "2026-12-13 10:45",
   "crontab_lines": 19,
-  "note": "crit→ok:10:38:27重启(btime一致,今日第7次,距09:38阹60分;与seed-33那10:32:14重启相隔6分两种形态);cron0/daemon0/哨兵0 watchdog独活;activate(pid983)→19/17 daemon1 sentinel1;台账8分/快照5s/lag149 stale0→d未命中;:43准点"
+  "note": "crit→ok:10:49:12重启(uptime241s)清cron0/daemon0/哨兵0,watchdog独活;守卫窗口仅1条healthy=0未触BUDGET→刷.env150B→activate(pid1101,无'看板陈旧'段=本地快照8s新鲜)→19/17 daemon1 sentinel1;cron 9675/9678两轮紧急补发(301/452s)→线上105625B now10:53:37 lag148 stale0;重启距09:46:32隔62.7分;终检warn残7min属误报
 }
