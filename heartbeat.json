@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 14:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-13 14:17",
+  "source": "seed-13",
   "online_now": "2026-12-13 14:12:25",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-13 14:05",
+  "online_lag_sec": 231,
+  "ledger_last": "2026-12-13 14:10",
   "crontab_lines": 19,
-  "note": "crit→ok:14:12:06重启类(boot14:08:25/uptime218s)cron0/daemon0/哨兵0/watchdog1,快照237s/台々12min/online359stale1三重命中→activate全解pid1100;复核ok:data8s/台々7min/lag17stale0;d由web_once自解(9856轮14:07:08复发→14:07:09鉴权失效=令牌过期;重装cron后9858轮14:12:32补发lag621成功,线上now14:12:25),未手动发布;终态19/1/1/1;真看200"
+  "note": "OK 重启类第8例:14:15 crit(boot14:11:33/uptime259s/cron0+守护0+哨兵0+快照47s)→activate pid995解至19/1/1/1 reasons仅余重启提示;台々6分/快照27s/采集1416:08+10连续2轮;真看200/119563B内容全等now14:12:25/last_bar14:05/rows7370/bars171;lag231<300不发布;.deploy_env已刷600/app_17kutta10rx;seed05 14:12同批次重启(boot14:08:25)由web_once 9858轮补发自解;重启已连第8例(08:34到14:11约53-67min/次);距上轮62min"
 }
