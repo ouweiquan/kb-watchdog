@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 06:43:46",
-  "source": "seed-43",
-  "online_now": "2026-12-14 06:41:13",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-14 06:35",
+  "ts_cst": "2026-12-14 06:56:49",
+  "source": "seed-53",
+  "online_now": "2026-12-14 06:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 06:50",
   "crontab_lines": 19,
-  "note": "crit→ok:uptime 1397s/boot 06:19:54/recent_reboot=false=23min后清表,二期消失型第7连例(延迟回落23min,前6轮23→30→37→50→63递增,本轮打破单调);cron0/daemon0/哨兵0 watchdog独活;activate(pid1090)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag119 stale0→d未命中;:43准点;重启第22轮=57分;诨:33相位06:35 lag534 stale1但web_once在途自愈到0未手发=在途判定第3例"
+  "note": "crit→ok:cron0/daemon0/哨兵0;鉴权失效5次(06:16/06:32/06:47/06:50/06:53),刷.env150B后10788轮06:56:08紧急补发900s gap180(<200s例外)推成功release 7718925669196451018→线上89212B now06:56:05 lag0 rows7571;守卫窗口0条healthy=0放行;boot06:28:23(seed-43读数06:19:54,相隔8.5分,今晨再现双轨)
 }
