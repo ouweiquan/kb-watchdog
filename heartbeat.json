@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 18:43:50",
-  "source": "seed-43",
-  "online_now": "2026-12-13 18:42:16",
-  "online_lag_sec": 151,
-  "ledger_last": "2026-12-13 18:35",
+  "ts_cst": "2026-12-13 18:57:29",
+  "source": "seed-53",
+  "online_now": "2026-12-13 18:55:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-13 18:50",
   "crontab_lines": 19,
-  "note": "crit→ok:18:37:49重启(btime一致,今日第15次独立重启,距17:39阹58分;与seed-33那18:31:49相隔6分=第9例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid994)→19/17 daemon1 sentinel1;台账8分/快照5s/lag151 stale0→d未命中(种子stale1已由其redeploy 7718735417310612495解);:43准点;节律第10轮=58分;夜间深色档已生效"
+  "note": "crit→ok:18:49:20重启(uptime228s,今日第15次)清cron0/daemon0/哨兵0,watchdog独活,初检线上读数空(-1);守卫窗口unhealthy=0→刷.env150B→activate(pid1030)→19/17 daemon1 sentinel1;10123轮101s跳/10124非发布窗off248/10125紧急补发840s(release 7718731935878565124)/10126非发布窗off69→线上113853B(较17:57缩8%%,重启rows回落)now18:55:04 lag120 stale0;重启距17:48:22隔61.0分=连续10次55~63分;终检warn残8min属误报
 }
