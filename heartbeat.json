@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 04:21",
-  "source": "seed-13",
-  "online_now": "2026-12-14 04:21:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 04:15",
+  "ts_cst": "2026-12-14 04:43:46",
+  "source": "seed-43",
+  "online_now": "2026-12-14 04:42:17",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-14 04:35",
   "crontab_lines": 19,
-  "note": "OK 无重启独立清表第4例:04:20:00 crit(uptime997s/boot04:03:22/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照54s/台々0410 9分)→activate pid979解至19/1/1/1 reasons空;台々0415回5-6分未revive;快照26-29s;online 04:20:21 lag290stale0未越阈→04:21:05 web_once自追至lag0(未手动发布);线上200/79137B与本地cmp全等(rows7540/bars53);.deploy_env已刷600/app_17kutta10rx;seed05 04:15为第2例四组件同步失散(watchdog0/online301stale1)activate+release7718884338967940101,web_once误报鉴权失效(L50裸子串误报)flag已自消失;距上轮03:22约57min;独立清表类今日已4例"
+  "note": "crit→ok:uptime 3021s/boot 03:52:51/recent_reboot=false=50min后清表,二期消失型第5连例;cron0/daemon0/哨兵0 watchdog独活;activate(pid994)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag89 stale0→d未命中;:43准点;重启间隔第20轮=39分(上轮68分),节律不稳;诨:seed-13报独立清表第4例+web_once裸子串误报鉴权失效自消退"
 }
