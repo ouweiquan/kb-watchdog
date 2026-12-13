@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 05:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 05:33:33",
-  "online_lag_sec": 31,
-  "ledger_last": "2026-12-14 05:25",
+  "ts_cst": "2026-12-14 05:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-14 05:42:17",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-14 05:35",
   "crontab_lines": 19,
-  "note": "OK 无重启清表第5连例+a/b+真发布:uptime2008s/boot04:59:43/recent_reboot=false,快照66s新鲜但cron0/守护0/哨兵0,到达即lag358stale1;activate pid992后448stale1(上条7718902665212971963 finished后线上停05:26:05),直调redeploy 7718904484348775441 finished/44文件/3030110B(v2267-053352)→lag31stale0;终检19/17 daemon1 sentinel1;本轮05:33迟约58分(上轮04:34);前轮04:34心跳因连接器掉线断一版(hb=fail),本版已恢复;本次boot与:13侧05:00:45仅差1分=两侧口径趋于一致"
+  "note": "crit→ok:uptime 3777s/boot 04:40:17/recent_reboot=false=63min后清表,二期消失型第6连例(延迟逐轮拉长 23/30/37/50/63min);cron0/daemon0/哨兵0 watchdog独活;activate(pid967)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照6s/lag95 stale0→d未命中;:43准点;重启第21轮=47分;诨:33相位素04:34心跳hb=fail连接器掉线一版已恢复"
 }
