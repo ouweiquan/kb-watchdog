@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 22:21",
-  "source": "seed-13",
-  "online_now": "2026-12-13 22:17:00",
-  "online_lag_sec": 232,
-  "ledger_last": "2026-12-13 22:15",
+  "ts_cst": "2026-12-13 22:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-13 22:35:22",
+  "online_lag_sec": 43,
+  "ledger_last": "2026-12-13 22:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第16例:22:20 crit(boot22:14:53/uptime335s/cron0+daemon0+哨兵0+watchdog1/快照21s/online184)→activate pid1140解至19/1/1/1;台々2215即5-6分未revive;快照26s;采集22:21:13本轮完成;真看200/128360B内容全等(线上now22:17:00/last_bar22:10/rows7467/bars181,本地7468/2215);online lag184->232<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮22:16同批重启(watchdog0/快照571s/台々16min/online恰300)activate后web_once自追(真实91s);今日重启16例08:34至22:14约每52-69min;距上轮21:26约54min"
+  "note": "OK a/b类+真发布:22:28:28重启(cron0+daemon0+哨兵0/watchdog1),快照174s/台账恰10分(c未越阈),online恰300s;activate pid1021后health转lag498/stale1(线上now停22:27:04=发布节拍停摆),直调redeploy(哨兵持锁),release 7718797257943927841 finished/44文件/3038247B(no design change skip snapshot v2172);health lag43/stale0;终检19/17 daemon1 sentinel1 全绿;本轮22:35迟约54分(上轮21:39);注:本相位连续三次boot_at(20:37:24/21:34:41/22:28:28)与:13相位boot(20:10:47/21:22:21/22:14:53)交错,重启计数口径已不可靠"
 }
