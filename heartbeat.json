@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:41",
-  "source": "seed-13",
-  "online_now": "2026-12-13 08:37:04",
-  "online_lag_sec": 241,
-  "ledger_last": "2026-12-13 08:30",
+  "ts_cst": "2026-12-13 08:57:56",
+  "source": "seed-43",
+  "online_now": "2026-12-13 08:55:17",
+  "online_lag_sec": 143,
+  "ledger_last": "2026-12-13 08:50",
   "crontab_lines": 19,
-  "note": "OK 重启类第2例(recent_reboot=true/boot08:34:51/uptime327s,cron0+守护0+哨兵0,watchdog1存活采集未断)→activate pid986解至19/1/1/1,reasons仅余重启提示;台々6分,快照6s,采集0841连续2轮本轮完成;真看200/96594B内容全等now08:37:04/last_bar08:30/rows7303/bars104;真实lag241<300 stale0不发布;.deploy_env已刷600/app_17kutta10rx;距上轮07:41约59min"
+  "note": "crit→ok:调度重排(08:26后次拍08:57共31min非准点);08:51:13重启(btime一致)→activate(pid977)复核19/17 daemon1 sentinel1 watchdog1;lag107→143<300 stale0→d未命中;三小时内5次重启(05:14/06:07/08:20/08:51)+1次清表,重启间隔16-80分钟无规律"
 }
