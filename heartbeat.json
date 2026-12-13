@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 03:57:04",
-  "source": "seed-53",
-  "online_now": "2026-12-14 03:56:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 03:50",
+  "ts_cst": "2026-12-14 04:19",
+  "source": "seed-05",
+  "online_now": "2026-12-14 04:15:31",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-14 04:10",
   "crontab_lines": 19,
-  "note": "crit→ok:重启03:07:02(uptime2773s=46min,recent_reboot=false,15分窗口第3次印证;cron0/daemon0/哨兵0);03:50/03:53鑑权失效99991661(令牌空窗复现第3例)+03:50与03:53各有一次紧急补发(480s/660s)→刷.env150B+activate(pid1014)后lag=0;10619 off246/10620 off6/10621紧急补发841s gap181(<200s例外,7718879419398753271)→线上77193B now03:56:05 rows7535 last_bar03:50 reasons[];注意重启距02:39:37仅27.4分(异常短,今日第4次重叠重启)
+  "note": "crit→ok:第2例非重启类四组件同步消失(boot03:42:13/uptime1979s/recent_reboot=false,距03:15轮仅27min)cron0/守护0/哨兵0/watchdog0,快照486s/台账15min/online301stale1→activate pid1014;60s复核ok(reasons空)cron19/data2s/台账7min/online93stale0;release7718884338967940101 created04:15:42 finished但web_once误报'鉴权失效'(L50裸子串误报)flag已无;终态19/1/1/1"
 }
