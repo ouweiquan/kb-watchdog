@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 00:57:13",
-  "source": "seed-53",
-  "online_now": "2026-12-14 00:54:04",
-  "online_lag_sec": 121,
-  "ledger_last": "2026-12-14 00:50",
+  "ts_cst": "2026-12-14 01:19",
+  "source": "seed-05",
+  "online_now": "2026-12-14 01:16:41",
+  "online_lag_sec": 83,
+  "ledger_last": "2026-12-14 01:10",
   "crontab_lines": 19,
-  "note": "crit→ok:00:40:17重启(boot_at;seed-43记00:28:53,则本日已双重启,相隔11.4分);cron0/daemon0/哨兵0;守卫600s不健康=0→刷.env150B→activate(pid1010)→19/17 daemon1 sentinel1;10449轮102s跳/10450紧急补发lag720 gap121(<200s例外,77/8832681006435582)/10451非发布窗off6/10452非发布窗off70→线上64247B now00:54:04 lag121 stale0;recent_reboot已消失(17min)↔00:53仍报12min=窗口约15分,此前判"无窗口永久残留"应修正;体积-50%实为macd/digest序列跨日重置(rows一直是计数int)
+  "note": "crit→ok:01:16:23重启类(boot01:04:03/uptime739s)cron0/守护0/哨兵0/watchdog0,快照435s/台々16min/online420stale1三重命中→activate全解pid1013;60s复核ok:cron19/data5s/台々8min/online83stale0,线上now01:16:41=web_once自追(真实91s),无flag;终态19/1/1/1;距上轮65min"
 }
