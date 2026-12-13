@@ -1,9 +1,8 @@
 {
-  "ts_cst": "2026-12-13 12:22",
-  "source": "seed-13",
-  "online_now": "2026-12-13 12:17:17",
-  "online_lag_sec": 242,
-  "ledger_last": "2026-12-13 12:15",
-  "crontab_lines": 19,
-  "note": "OK 重启类第6例:12:20 crit(boot12:17:07/uptime228s/cron0+守护0+哨兵0,快照48s)→activate pid984解至19/1/1/1 reasons仅余重启提示;台々6分/快照27s/采集1221:09+1221:13连续2轮;真看200/111473B内容全等now12:17:17/last_bar12:10/rows7347/bars148;lag242<300不发布;.deploy_env已刷600/app_17kutta10rx;与seed05 12:16:58同批次重启(其watchdog也0,本轮watchdog1存活);今日09:17-12:17已连5次重启约55-66min/次;距上轮约67min"
+  "ts_cst": "2026-12-13 12:37",
+  "source": "seed-33",
+  "online_now": "2026-12-13 12:37:14",
+  "online_lag_sec": 35,
+  "ledger_last": "2026-12-13 12:30",
+  "crontab_lines": 19
 }
