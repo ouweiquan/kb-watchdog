@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 01:19",
-  "source": "seed-05",
+  "ts_cst": "2026-12-14 01:21",
+  "source": "seed-13",
   "online_now": "2026-12-14 01:16:41",
-  "online_lag_sec": 83,
-  "ledger_last": "2026-12-14 01:10",
+  "online_lag_sec": 203,
+  "ledger_last": "2026-12-14 01:15",
   "crontab_lines": 19,
-  "note": "crit→ok:01:16:23重启类(boot01:04:03/uptime739s)cron0/守护0/哨兵0/watchdog0,快照435s/台々16min/online420stale1三重命中→activate全解pid1013;60s复核ok:cron19/data5s/台々8min/online83stale0,线上now01:16:41=web_once自追(真实91s),无flag;终态19/1/1/1;距上轮65min"
+  "note": "OK 无重启独立清表型:01:18:29 crit(uptime1114s/boot00:59:54/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1存活/快照23s新/台々0110 8分)→activate pid985解至19/1/1/1 reasons空;台々->01:20:54补0115(123658/虚假拐点)回5分未revive;快照15-47s;真看200/66140B内容全等(now01:16:41/last_bar01:10/rows7503/bars16跨日窗口爬升+12根);online lag83->143->203<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05 01:16同批重启(watchdog0三重命中/online420stale1)web_once自追(真实91s);重启类间隔65min;双份完成日志持续;距上轮00:21约57min"
 }
