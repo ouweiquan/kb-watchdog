@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 11:14",
-  "source": "seed-13",
-  "online_now": "2026-12-13 11:12:05",
-  "online_lag_sec": 109,
-  "ledger_last": "2026-12-13 11:05",
+  "ts_cst": "2026-12-13 11:34:20",
+  "source": "seed-33",
+  "online_now": "2026-12-13 11:33:37",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-13 11:25",
   "crontab_lines": 19,
-  "note": "OK 重启类第5例:11:13 crit(boot11:08:31/uptime296s/cron0+守护0+哨兵0,lag59)→activate pid980解至19/1/1/1 reasons仅余重启提示;台々9分/快照28s/采集1114:07连续2轮;真看200/107182B内容全等now11:12:05/last_bar11:05/rows7334/bars135;lag109<300不发布;.deploy_env已刷600/app_17kutta10rx;距上轮10:17约56min;频繁重启(今日已8+次)已成主因"
+  "note": "OK 重启类:11:29:34重启伴四项全失(cron0+daemon0+哨兵0+watchdog0),快照491s/台账13min;activate pid1007一端解全,台账11:20→11:25补采,快照11s;health即时lag18/stale0→未发布,仅env刷新;发前核.redeploy.lock.d不存在无持锁进程;终检19/17 daemon1 sentinel1 watchdog1 全绿;本轮准点11:33"
 }
