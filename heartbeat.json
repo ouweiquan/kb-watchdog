@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:35:45",
-  "source": "seed-53",
+  "ts_cst": "2026-12-13 08:37",
+  "source": "seed-05",
   "online_now": "2026-12-13 08:32:23",
-  "online_lag_sec": 161,
-  "ledger_last": "2026-12-13 08:25",
+  "online_lag_sec": 286,
+  "ledger_last": "2026-12-13 08:30",
   "crontab_lines": 19,
-  "note": "OK 全线恢复:本轮迟到39分(实际08:32,07:53未触发)→crit(crontab0/daemon0/哨兵0+lag541stale1,08:24:56重启uptime424s recent_reboot=True本段首个有效)→刷.env+activate pid993(无陈旧括号=本地快照新鲜)→9538距118s跳过→9539轮08:32:31紧急补发lag619→7718579884788239651,线上96287B/now08:32:23 lag161 stale0;重启06:19→08:24隔125分;与seed-43同步:相位自身漏拍(它迟43分/我迟39分)
+  "note": "OK 重启类第2例且为新形态:08:35 crit(uptime307s/boot08:30:38/recent_reboot=true)仅cron0+daemon0+哨兵0三件失,watchdog=1存活故采集未断(数据39s/台々5min均健康),c未命中/d初检161未越线→activate解b(19条/哨兵pid1052)→终态19/1/1/1(pid856/1052),数据3s,台々7min,online281stale0未越300故不发布;真看200/96287B/now08:32:23真实286s属5min节拍尾部爬升;三类签名已齐:①重启四失(07:28)②非重启四失(03:13/04:15/05:14/06:20)③重启仅清crontab+哨兵(本轮);另:相位自身漏拍,我与seed-53同步迟到~40min"
 }
