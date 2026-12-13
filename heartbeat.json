@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 02:23",
-  "source": "seed-13",
-  "online_now": "2026-12-14 02:22:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-14 02:15",
+  "ts_cst": "2026-12-14 02:34:30",
+  "source": "seed-33",
+  "online_now": "2026-12-14 02:33:33",
+  "online_lag_sec": 31,
+  "ledger_last": "2026-12-14 02:25",
   "crontab_lines": 19,
-  "note": "OK 无重启独立清表第2例:02:19:43 crit(uptime1326s/boot01:57:35/recent_reboot=false/cron0+守护0+哨兵0/watchdog1/快照36s/台々0210 9分)→activate pid1096解至19/1/1/1 reasons空;台々02:15(123670/虚假拐点)5分未revive;02:22:09曾达lag310stale1触发发布,但web_once第10527轮02:22:07自追(.redeploy.lock.d占用),手工redeploy --as user在flock -n内零输出(哨兵继承fd锁不可得)未实施,45s后线上now02:22:04/lag59stale0自愈,遵停手条款不重复补发;真看200/70836B/rows7516/bars29;.deploy_env已刷600/app_17kutta10rx;seed05 02:16同批重启(watchdog0/online360stale1)web_once自追(真实91s);重启间隔60min;距上轮01:21约58min"
+  "note": "OK 无重启独立清表第3触(连2例)+a/b+真发布:uptime1189s/boot02:13:17/recent_reboot=false,快照0s=数据新鲜但cron0/守护0/哨兵0且线上停02:27:04(lag361stale1);activate pid980后lag389仍stale1(上条7718856603475299621 finished无新内容,非web_once在途),直调redeploy 7718858335500651705 finished/44文件/3032382B(v2227-023351)→lag31stale0;终检19/17 daemon1 sentinel1;本轮02:33迟约59分(上轮01:34);已证明清表与重启解耦、采集层不受影响"
 }
