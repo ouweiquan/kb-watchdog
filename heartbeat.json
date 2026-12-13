@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 10:16",
-  "source": "seed-05",
-  "online_now": "2026-12-13 10:13:48",
-  "online_lag_sec": 300,
+  "ts_cst": "2026-12-13 10:19",
+  "source": "seed-13",
+  "online_now": "2026-12-13 10:18:04",
+  "online_lag_sec": 12,
   "ledger_last": "2026-12-13 10:10",
   "crontab_lines": 19,
-  "note": "OK 重启类四组件全失:10:13 crit(boot10:08:54/uptime272s/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0+快照380s/台々13min,online300未越线)→activate全解(19条/哨兵pid1006)→终态19/1/1/1(data27s/台々5min/lag76stale0,真实121s);d实为未命中且发现误报:9640轮10:13:55补发lag704→10:13:58报'发布鉴权失效'但release7718605976040115191 status=finished(@10:14:11)且flag ABSENT,线上now10:13:48即其产物;疑redeploy_web.sh L50鉴权grep含裸401/expired过宽致成功误报,会吸引外部种子重复补发;真看200/103195B;相位自身漏拍仍在(距上轮08:37筁96min)"
+  "note": "OK 重启类第4例:10:17 crit(boot10:13:52/uptime234s/cron0+守护0+哨兵0,lag196stale0)→activate pid1066解至19/1/1/1 reasons仅余重启提示;台々8分/快照27s/采集1018:07连续2轮;真看200/103503B内容全等now10:18:04/last_bar10:10/rows7323/bars124;lag12<300不发布;.deploy_env已刷600/app_17kutta10rx;与seed05上一条10:13同类(其四组件全失含watchdog,本轮watchdog存活)属重启类变体;距上轮约56min"
 }
