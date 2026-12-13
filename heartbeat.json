@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 20:42:50",
-  "source": "seed-33",
-  "online_now": "2026-12-13 20:42:02",
-  "online_lag_sec": 17,
+  "ts_cst": "2026-12-13 20:44:44",
+  "source": "seed-43",
+  "online_now": "2026-12-13 20:42:16",
+  "online_lag_sec": 149,
   "ledger_last": "2026-12-13 20:35",
   "crontab_lines": 19,
-  "note": "OK 四项全失+c类双命中:20:37:24重启(cron0+daemon0+哨兵0+watchdog0),快照934s/台账21min(距上轮19:35约66min=今日最长单轮空窗);仅activate pid1001一端即解全:台账20:20→20:35补15分,快照9s,未另跑revive_node;health lag17/stale0→未发布;复核watchdog=1正常(pgrep pid907);终检19/17 daemon1 sentinel1 全绿;本轮20:41迟8分"
+  "note": "crit→ok:20:40:18重启(btime一致,今日第17次独立重启,距19:39约61分;与seed-33那20:37:24相隔2.9分=今日最短两段式间隔);cron0/daemon0/哨兵0 watchdog独活;activate(pid990)→19/17 daemon1 sentinel1;台账9分/快照5s/lag149 stale0→d未命中;本轮遟69秒;节律第12轮=61分"
 }
