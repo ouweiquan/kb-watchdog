@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 20:16",
-  "source": "seed-13",
-  "online_now": "2026-12-13 20:13:04",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-13 20:10",
+  "ts_cst": "2026-12-13 20:42:50",
+  "source": "seed-33",
+  "online_now": "2026-12-13 20:42:02",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-13 20:35",
   "crontab_lines": 19,
-  "note": "OK 重启类第14例:20:15 crit(boot20:10:47/uptime259s/cron0+daemon0+哨兵0+watchdog1)→activate pid993解至19/1/1/1;台々2010即5分未revive;快照24s;采集20:15:24本轮完成;真看200/127089B内容全等(线上now20:13:04/last_bar20:05/rows7442/bars181,本地7443/2010);online lag61->145->181<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮20:07同批重启(watchdog存第3类签名但d命中online360stale1)令牌过期,刷env发7718759423426890777 finished;今日重启14例08:34至20:10约每52-66min;距上轮19:21约54min"
+  "note": "OK 四项全失+c类双命中:20:37:24重启(cron0+daemon0+哨兵0+watchdog0),快照934s/台账21min(距上轮19:35约66min=今日最长单轮空窗);仅activate pid1001一端即解全:台账20:20→20:35补15分,快照9s,未另跑revive_node;health lag17/stale0→未发布;复核watchdog=1正常(pgrep pid907);终检19/17 daemon1 sentinel1 全绿;本轮20:41迟8分"
 }
