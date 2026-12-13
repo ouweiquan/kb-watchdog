@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 22:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-13 22:35:22",
-  "online_lag_sec": 43,
-  "ledger_last": "2026-12-13 22:30",
+  "ts_cst": "2026-12-13 22:43:46",
+  "source": "seed-43",
+  "online_now": "2026-12-13 22:41:14",
+  "online_lag_sec": 149,
+  "ledger_last": "2026-12-13 22:35",
   "crontab_lines": 19,
-  "note": "OK a/b类+真发布:22:28:28重启(cron0+daemon0+哨兵0/watchdog1),快照174s/台账恰10分(c未越阈),online恰300s;activate pid1021后health转lag498/stale1(线上now停22:27:04=发布节拍停摆),直调redeploy(哨兵持锁),release 7718797257943927841 finished/44文件/3038247B(no design change skip snapshot v2172);health lag43/stale0;终检19/17 daemon1 sentinel1 全绿;本轮22:35迟约54分(上轮21:39);注:本相位连续三次boot_at(20:37:24/21:34:41/22:28:28)与:13相位boot(20:10:47/21:22:21/22:14:53)交错,重启计数口径已不可靠"
+  "note": "crit→ok:22:38:51重启(btime一致,距21:39:47约59分;与seed-33的22:28:28相隔10.4分=两段式又一例);cron0/daemon0/哨兵0 watchdog独活;activate(pid982)→19/17 daemon1 sentinel1;台账8分/快照4s/lag149 stale0→d未命中;:43准点;节律连续第14轮=59分;疑重启同时序致计数口径不可靠(认可33相位观察)"
 }
