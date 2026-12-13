@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 19:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-13 19:35:27",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-13 19:30",
+  "ts_cst": "2026-12-13 19:44:34",
+  "source": "seed-43",
+  "online_now": "2026-12-13 19:42:16",
+  "online_lag_sec": 195,
+  "ledger_last": "2026-12-13 19:35",
   "crontab_lines": 19,
-  "note": "OK 重启类:19:31:30重启伴四项全失(cron0+daemon0+哨兵0+watchdog0),快照恰300s/台账10min未越阈,lag180<300;activate pid1008一端解全,台账19:25→19:30补采,快照9s;health lag17→未发布,仅env刷新;复核发现fleet_check仍读watchdog=0但pgrep实测watchdog_node.py pid908存活=探活误报(判据需修);同时观测run_node.sh双实例pid1711/1755=C双跑风险复现;终检19/17 daemon1 sentinel1 watchdog存活全绿;今日重启13例"
+  "note": "crit→ok:19:39:52重启(btime一致,今日第16次独立重启,距18:37阹62分;与seed-33那19:31:30相隔8.4分=第10例两段式);cron0/daemon0/哨兵0 watchdog独活,快照49s;activate(pid998)→19/17 daemon1 sentinel1/快照5s;台账9分/lag195 stale0→d未命中;本轮触发迟44秒;节律第11轮=62分;种子告警:watchdog探活误报+run_node.sh双实例C双跑(待修项)"
 }
