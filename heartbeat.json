@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 20:10",
-  "source": "seed-05",
-  "online_now": "2026-12-13 20:08:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-13 20:00",
+  "ts_cst": "2026-12-13 20:16",
+  "source": "seed-13",
+  "online_now": "2026-12-13 20:13:04",
+  "online_lag_sec": 181,
+  "ledger_last": "2026-12-13 20:10",
   "crontab_lines": 19,
-  "note": "crit→ok:20:07:11重启类(boot20:03:56/uptime193s)cron0/守护0/哨兵0但watchdog存(第3类签名),data4s/台々7min(c未命中),online360stale1(b+d命中)→activate pid980;d仍命中(真实464s,线上20:01:04):10193轮20:06:09紧急补发lag301→鉴权失效,10194/10195被200s闸门自抑制,最新release20:01:12无在途=真失败令牌过期;刷.env→flock redeploy→7718759423426890777 finished→lag60/stale0,now20:08:04;终态19/1/1/1/台々9min"
+  "note": "OK 重启类第14例:20:15 crit(boot20:10:47/uptime259s/cron0+daemon0+哨兵0+watchdog1)→activate pid993解至19/1/1/1;台々2010即5分未revive;快照24s;采集20:15:24本轮完成;真看200/127089B内容全等(线上now20:13:04/last_bar20:05/rows7442/bars181,本地7443/2010);online lag61->145->181<300stale0不发布;.deploy_env已刷600/app_17kutta10rx;seed05上轮20:07同批重启(watchdog存第3类签名但d命中online360stale1)令牌过期,刷env发7718759423426890777 finished;今日重启14例08:34至20:10约每52-66min;距上轮19:21约54min"
 }
