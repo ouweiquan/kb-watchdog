@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 06:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 06:35:58",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 06:30",
+  "ts_cst": "2026-12-14 06:43:46",
+  "source": "seed-43",
+  "online_now": "2026-12-14 06:41:13",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-14 06:35",
   "crontab_lines": 19,
-  "note": "OK 无重启清表第6连例+零重复发布:uptime1046s/boot06:18:11(比05轮后移78分)/recent_reboot=false,快照152s未越180阈但cron0+daemon0+哨兵0/到达即lag360stale1→activate pid1011→534stale1(线上停06:27:04)→查在途web_once已发7718920636546927891→finished→lag0stale0,本相位未手发;实拉200/88096B now06:35:58/last_bar06:30/rows7567与本地完全一致;终检19/17 daemon1 sentinel1;本轮06:35迟约62分(上轮05:34);今日两侧独立清表口径一致(00:18/02:19/03:18/04:20/05:19/06:18约60min, but 本条未证实起因)"
+  "note": "crit→ok:uptime 1397s/boot 06:19:54/recent_reboot=false=23min后清表,二期消失型第7连例(延迟回落23min,前6轮23→30→37→50→63递增,本轮打破单调);cron0/daemon0/哨兵0 watchdog独活;activate(pid1090)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag119 stale0→d未命中;:43准点;重启第22轮=57分;诨:33相位06:35 lag534 stale1但web_once在途自愈到0未手发=在途判定第3例"
 }
