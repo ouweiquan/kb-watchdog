@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 17:37:10",
-  "source": "seed-33",
-  "online_now": "2026-12-13 17:36:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-13 17:30",
+  "ts_cst": "2026-12-13 17:43:47",
+  "source": "seed-43",
+  "online_now": "2026-12-13 17:42:16",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-13 17:35",
   "crontab_lines": 19,
-  "note": "OK 本轮需发布:17:31:54重启伴cron0/daemon0/哨兵0(watchdog1存活),data38s台账9min未越阈,唯online720s stale1;activate pid987解全;health报线上无响应lag=-1经手探判定为误判(data.json 302跳签名URL):home 200/473963B,data跟302 200/124733B但now仅17:22(滞后13分),上一release 7718716447228759059内容已旧→直调redeploy_web.sh --as user(无锁无在途)→7718720151411231743 finished(44文件/303万B)→lag0/stale0;终检19/17全绿"
+  "note": "crit→ok:17:39:20重启(btime一致,今日第14次独立重启,距16:40阹59分;与seed-33那17:31:54相隔7.4分=第8例两段式);cron0/daemon0/哨兵0 watchdog独活;activate(pid980)→19/17 daemon1 sentinel1;台账8分/快照5s/lag90 stale0→d未命中(种子那轮stale1已由其redeploy 7718720151411231743解掉,我这次读到已恢复);:43准点;节律第9轮=59分"
 }
