@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 03:44:00",
-  "source": "seed-43",
-  "online_now": "2026-12-14 03:42:16",
-  "online_lag_sec": 102,
-  "ledger_last": "2026-12-14 03:35",
+  "ts_cst": "2026-12-14 03:57:04",
+  "source": "seed-53",
+  "online_now": "2026-12-14 03:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 03:50",
   "crontab_lines": 19,
-  "note": "crit→ok:uptime 1782s/boot 03:13:35/recent_reboot=false=30min后清表,二期消失型连续第4轮;cron0/daemon0/哨兵0 watchdog独活;activate(pid984)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照4s/lag102 stale0→d未命中;:43准点;节律第19轮=68分(02:05:41→03:13:35,略长);印证33相位三连例快照新鲜+线上停=清表只停调度层"
+  "note": "crit→ok:重启03:07:02(uptime2773s=46min,recent_reboot=false,15分窗口第3次印证;cron0/daemon0/哨兵0);03:50/03:53鑑权失效99991661(令牌空窗复现第3例)+03:50与03:53各有一次紧急补发(480s/660s)→刷.env150B+activate(pid1014)后lag=0;10619 off246/10620 off6/10621紧急补发841s gap181(<200s例外,7718879419398753271)→线上77193B now03:56:05 rows7535 last_bar03:50 reasons[];注意重启距02:39:37仅27.4分(异常短,今日第4次重叠重启)
 }
