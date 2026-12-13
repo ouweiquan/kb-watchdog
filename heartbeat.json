@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 13:57:43",
-  "source": "seed-53",
-  "online_now": "2026-12-13 13:56:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-13 13:45",
+  "ts_cst": "2026-12-13 14:14",
+  "source": "seed-05",
+  "online_now": "2026-12-13 14:12:25",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-13 14:05",
   "crontab_lines": 19,
-  "note": "crit→ok:13:49:09重启(uptime240s)清cron0/daemon0/哨兵0,watchdog独活;守卫窗口仅1条healthy=0未触BUDGET→刷.env150B→activate(pid1050)→19/17 daemon1 sentinel1;cron三连补发9838(479s)/9841(659s)/9845(839s)→线上118279B now13:56:04 lag59 stale0;重启距12:48:35隔60.4分,已连续5次约60分节律;今日第11次重启;终检warn残8min属误报
+  "note": "crit→ok:14:12:06重启类(boot14:08:25/uptime218s)cron0/daemon0/哨兵0/watchdog1,快照237s/台々12min/online359stale1三重命中→activate全解pid1100;复核ok:data8s/台々7min/lag17stale0;d由web_once自解(9856轮14:07:08复发→14:07:09鉴权失效=令牌过期;重装cron后9858轮14:12:32补发lag621成功,线上now14:12:25),未手动发布;终态19/1/1/1;真看200"
 }
