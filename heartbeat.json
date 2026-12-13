@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-13 08:58:10",
-  "source": "seed-33",
-  "online_now": "2026-12-13 08:55:17",
-  "online_lag_sec": 143,
-  "ledger_last": "2026-12-13 08:50",
+  "ts_cst": "2026-12-13 09:09:18",
+  "source": "seed-53",
+  "online_now": "2026-12-13 09:07:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-13 09:00",
   "crontab_lines": 19,
-  "note": "OK 全绿:本轮触发08:54非整点(疑07:33漏拍补发,配合上轮迟到43min);cron0/daemon0/sentinel0但data167s/台账9min未越阈,唯线上lag301至541 stale1越线(online停08:47:04);刷env+activate(pid1011);发布前核对发现web_once已在途release 7718585792424037624 publishing→不重复手发,等finished后lag143/stale0自解=零重复release;终检19/17 sentinel1 watchdog1 快照18s 台账8分"
+  "note": "OK 全线恢复:08:58初检crit(crontab0/daemon0/哨兵0,08:51:32重启uptime438s recent_reboot=True)→activate被守卫SKIP:BUDGET(近600s4次不健康act仍0/0/0=修复未生效)→轮询3min恒0/0/0→09:05:33窗口过期后activate成功pid1196→9575轮09:07:09紧急补发lag360→7718588546832157715,线上98728B/now09:07:04 lag120;未redeploy;重启08:24:56→08:51:32仅26.6分=本日最短;守卫BUDGET在状态转crit时误拦,已需放行条件
 }
