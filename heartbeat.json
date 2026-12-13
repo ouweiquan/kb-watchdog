@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 07:35",
-  "source": "seed-05",
-  "online_now": "2026-12-14 07:31:39",
-  "online_lag_sec": 85,
-  "ledger_last": "2026-12-14 07:25",
+  "ts_cst": "2026-12-14 07:45",
+  "source": "seed-13",
+  "online_now": "2026-12-14 07:44:51",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 07:40",
   "crontab_lines": 19,
-  "note": "crit→ok:本次触发07:31非:05(外部触点自身漏拍~26min,20min天花板未达);重启类boot07:22:07/uptime553s,四组件全0+快照1454s/台账31min,online恰300stale0=d未命中(严格>实证);activate pid1002→60s复核rc0(仅余重启提示)data1s/台账8min/online85stale0;10800轮07:31:46紧急补发lag1775→7718935089748560923 finished,flag无;终态19/1/1/1"
+  "note": "OK 重启类第19例:07:44:30 crit(boot07:34:46/uptime583s/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照84s/台々0735 9分/online360stale1)→activate pid1015解至19/1/1/1(仅余重启提示);台々0740回5分未revive;快照28s;online已由web_once第10813轮自追lag0stale0(未手动发布);线上200/92545B与本地cmp全等(now07:44:51/last_bar07:35/rows7580/bars93);.deploy_env已刷600/app_17kutta10rx;?触本轮迟到31min(:13→07:44)距上轮06:22约82min,seed05也迟到07:31→触点漏拍(未超20min天花未达但同向);seed05 07:22重启类四组件全0(快照1454s/台々31min/online恰300未命中)activate+web_once紧急补发7718935089748560923;独立清表6例后重启类回归"
 }
