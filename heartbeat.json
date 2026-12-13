@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 04:43:46",
-  "source": "seed-43",
-  "online_now": "2026-12-14 04:42:17",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-14 04:35",
+  "ts_cst": "2026-12-14 04:57:03",
+  "source": "seed-53",
+  "online_now": "2026-12-14 04:53:37",
+  "online_lag_sec": 148,
+  "ledger_last": "2026-12-14 04:50",
   "crontab_lines": 19,
-  "note": "crit→ok:uptime 3021s/boot 03:52:51/recent_reboot=false=50min后清表,二期消失型第5连例;cron0/daemon0/哨兵0 watchdog独活;activate(pid994)→19/17 daemon1 sentinel1 reasons空数组;台账8分/快照5s/lag89 stale0→d未命中;:43准点;重启间隔第20轮=39分(上轮68分),节律不稳;诨:seed-13报独立清表第4例+web_once裸子串误报鉴权失效自消退"
+  "note": "crit→ok:boot04:14:49(uptime2303s=38min,recent_reboot=false,窗口15分第4印证;seed-43记03:52:51=又一对相邻重启);cron0/daemon0/哨兵0;04:47/04:49/04:51鑑权失效3次=真故障(04:51:12的10672轮腹内确有token_missing/99991661 JSON,非裸子串误报,反驳seed-43);刷.env150B+activate(pid1022)后04:53:44第10675轮补发成功(7718893846839250110);10676 off246/10677 off7/10678 off68→线上80968B now04:53:37 rows7546 last_bar04:45
 }
