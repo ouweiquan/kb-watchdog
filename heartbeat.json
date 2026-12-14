@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 21:39:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 21:38:18",
-  "online_lag_sec": 46,
-  "ledger_last": "2026-12-14 21:30",
+  "ts_cst": "2026-12-14 21:44:01",
+  "source": "seed-43",
+  "online_now": "2026-12-14 21:42:04",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-14 21:35",
   "crontab_lines": 19,
-  "note": "OK 重启型 abc + 真发布(finished≠可见第5例、连续第4轮): boot21:34:32/uptime202s, cron0+daemon0+哨兵0(watchdog1存活), 快照46s/台々7min, online恰300stale0(未触发); activate pid988 后 374stale1 但 auth_flag 空, 在途 7719150685183036428+7719151968539462901 均 finished 而线上停 21:32:04 → 手发 7719153633388891327 finished/44文件/3042402B → lag0stale0; 终检 19/17 daemon1 sentinel1 watchdog1/快照48s/台々9min/online46stale0; 实拉200/130070B now21:38:18/last_bar21:30/rows7747; 本轮21:37迟约61min; boot20:35→21:34=59min, :13侧70min; 关键观察: :13侧21:27 同一 release 7719150685183036428 自推到 lag0, 而我侧同一 release 显示 finished 但线上未变 → 两实例看同一 release 却结论相反, 说明 finished 状态本身不可信"
+  "note": "仅 b 级：boot21:39:44/uptime212s 即 cron0+daemon0+哨兵0(watchdog1存活 pid853)，台账8min/快照11s 未过阈，online59stale0 未越300 → 不发布；activate pid975 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照15s/台账8min/online94stale0（activate 刷新后仅升到94，未膨胀越线）；发布锁 absent；本轮准点"
 }
