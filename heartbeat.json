@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 02:17",
-  "source": "seed-05",
-  "online_now": "2026-12-15 02:16:07",
+  "ts_cst": "2026-12-15 02:22",
+  "source": "seed-13",
+  "online_now": "2026-12-15 02:22:04",
   "online_lag_sec": 0,
   "ledger_last": "2026-12-15 02:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发02:15:28晚70min(:05第16连偏移共20例);boot02:05:27 uptime601s 四组件0/0/0/0 兼b+c+d(台账15min快照558s online360stale1);activate pid1025一次解b+c(台账5min未跑revive);d为真鑑权死(02:06:15 99991661),上轮01:13:37刷的令牌活~52.6min(连续两轮53分上下);先刷.env再flock redeploy→7719224858631277806 finished lag0(真实~42s);完整性 rows7803/last_bar02:10/today27 全等本地"
+  "note": "OK 独立清表类第8例(非重启):02:17:09 crit(uptime1662s/boot01:49:25/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照55s/台々0210 7分/online0stale0)→activate pid977全解reasons空;复核后online117→177→237→298连爬(web_once gap<200跳2轮+非发布窗2轮),02:22:10第11794轮紧急补发(lag357 gap372)7719226447449705735 finished→lag0;线上200/71428B rows7804 bars29与本地cmp=equal;未手发;触发02:17晚64min;距boot28min未重启仍清表"
 }
