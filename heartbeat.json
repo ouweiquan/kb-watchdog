@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 08:18:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 08:17:44",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-14 08:10",
+  "ts_cst": "2026-12-14 08:34:02",
+  "source": "seed-43",
+  "online_now": "2026-12-14 08:33:36",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-14 08:25",
   "crontab_lines": 19,
-  "note": "OK 重启类+四项全失a/b/c三命中:uptime260s/boot08:13:04/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0(本轮watchdog也缺),快照1278s/台账27min(超10阈)/到达即lag361stale1;activate pid1006一端解全(台々0750→0810补20分),web_once自追7718947224122428448 finished→lag17stale0,本相位未手发;实拉200/95269B now08:17:44/last_bar08:10/rows7587与本地一致;终检19/17 daemon1 sentinel1,reasons仅余重启提示;本轮08:17迟约104分(上轮06:36)=今日最长空窗,与:13侧07:44迟31分/seat05 07:31同向漏拍"
+  "note": "crit→ok:08:29:22重启(uptime217s);a/b/c三命中(快照233s/台账12分均越阈)→activate(pid1032)一次全解:快照6s/台账8分/lag17s;复核watchdog报0但pgrep实测pid925存活=探活误报⑭;本轮为07:43拍迟到至08:33(1h50m),07:43整轮未执行,与33相位08:17迟104分/13相位07:45迟31分同向漏拍"
 }
