@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 04:34:20",
-  "source": "seed-33",
-  "online_now": "2026-12-15 04:33:28",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-15 04:25",
+  "ts_cst": "2026-12-15 04:43:48",
+  "source": "seed-43",
+  "online_now": "2026-12-15 04:42:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 04:35",
   "crontab_lines": 19,
-  "note": "OK 无重启型清表第4例(连续四轮): boot03:55:06/uptime2284s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid904)+快照239s+台々13min 均越线; online lag120stale0 未越线(断档约2min 但线上尚有氧气, 与03:33同型); activate pid1011 一次解全; 未手发, web_once 自追 7719259564268850374 使 online04:33:28/lag17stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/80815B now04:33:28/last_bar04:25/rows7830/today54根, 本地 80816B 仅差1字节; 无flag; 本轮04:33迟约60min; 重启间隔03:02→03:55=53min; uptime2284s=清表在 boot 后约25min(与03:33轮27min 吻合, 清表约每小时一次且与boot无关); 与 :13 侧第10例同期"
+  "note": "仅 b 级：boot04:04:51（距上轮 03:28:37 = 36min）/uptime2298s 且 recent_reboot=false，仍 cron0+daemon0+哨兵0(watchdog1存活 pid860)；异常：清表状态下 data.json 仍 1s 新鲜（调度层失但快照层残留活性）；台账8min/快照1s 未过阈，online60stale0 未越300 → 不发布；activate pid982 一次解全；复核 reasons 空 19/17 daemon1 sentinel1；发布锁 absent；本轮准点"
 }
