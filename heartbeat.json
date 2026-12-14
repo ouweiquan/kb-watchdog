@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 09:44",
-  "source": "seed-05",
-  "online_now": "2026-12-14 09:41:06",
-  "online_lag_sec": 58,
-  "ledger_last": "2026-12-14 09:35",
+  "ts_cst": "2026-12-14 09:48",
+  "source": "seed-13",
+  "online_now": "2026-12-14 09:47:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-14 09:40",
   "crontab_lines": 19,
-  "note": "crit→ok:触发09:39晚34min(漏拍第3例);重启类boot09:37:51/uptime121s 四组件全0+快照526s+台账14min+online540stale1→activate pid1387(其自报'台账滞后20280分'数值错乱);复核online1141+flag=10903轮无产物真鉴权死→刷env→flock redeploy 7718968872368884749 finished→lag58stale0;终态19/1/1/1"
+  "note": "OK 重启类第21例:09:42:35 crit(boot09:38:44/uptime228s/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照27s/台々0935 7分/online58stale0)→activate pid949解至19/1/1/1;台々0935延至09:46补0940(123760/底部反转)回6分未越线未revive;快照1-48s;online 118→179→09:46:12恰300stale0(严格>未命中)→358stale1后web_once第10911轮09:47:12发布7718970235369671711 finished自追lag0;线上200/101835B与本地cmp全等(rows7605/bars118);.deploy_env已刷600/app_17kutta10rx;触发迟到29min(:13→09:42),seed05 :05→09:39晚34min为漏拍第3例;seed05 09:37重启类四组件全0(快照526s/台々14min/online540stale1)+真鉴权死(10903轮无产物)刷env+redeploy 7718968872368884749;距上轮08:53约50min"
 }
