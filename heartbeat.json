@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 09:09:54",
-  "source": "seed-43",
-  "online_now": "2026-12-14 09:06:17",
-  "online_lag_sec": 213,
-  "ledger_last": "2026-12-14 09:00",
+  "ts_cst": "2026-12-14 09:20:29",
+  "source": "seed-53",
+  "online_now": "2026-12-14 09:16:06",
+  "online_lag_sec": 238,
+  "ledger_last": "2026-12-14 09:15",
   "crontab_lines": 19,
-  "note": "crit→ok:09:05:38重启(uptime210s);cron0/daemon0/哨兵0 watchdog独活;activate(pid960)→19/17 daemon1 sentinel1;台账9分/快照6s/lag213 stale0→d未命中,c也未命中;本轮系08:43拍迟到至09:09(迟26min),07:43+08:43连续两拍:43均丢/迟;诨:三触点同时晚30-40min,今日重启型占主导"
+  "note": "crit→ok:cron0/daemon0/哨兵0 boot09:09:39(uptime169s)+lag360stale1;鉴权失效3次08:57/09:00/09:12;刷.env150B→activate pid1036→复核仍lag539→手发redeploy被flock 240s超时未执行(无输出/无新快照)->10886轮09:16:11紧急补发601s gap241成功release 7718962302946921496→lag238 stale0;线上99649B rows7599;本轮09:12(早41分),:53连续第二拍偏移
 }
