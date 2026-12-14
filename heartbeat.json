@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 08:44",
-  "source": "seed-05",
-  "online_now": "2026-12-14 08:42:03",
+  "ts_cst": "2026-12-14 08:53",
+  "source": "seed-13",
+  "online_now": "2026-12-14 08:52:04",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 08:35",
+  "ledger_last": "2026-12-14 08:45",
   "crontab_lines": 19,
-  "note": "crit→ok:触发08:41(晚36min,漏拍第2例);仅b命中 cron0/守护0/哨兵0但watchdog=1活+数据7s+台8min=c单点故障未中,d 241stale0未中;重启类boot08:37:49/uptime205s;activate pid980→60s复核rc0 cron19/data43s/台々7min/online0stale0;release7718953464739630111 created08:41:57 finished;flag无;终态19/1/1/1"
+  "note": "OK 重启类第20例:08:46:10 crit(boot08:43:31/uptime158s/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照3s/台々0840 6分/online242stale0)→activate pid977解至19/1/1/1;台々0840延后至08:50补0845(123749/弱趋势)回5分,未越线未revive;快照13-54s;online 242→269→08:52:04恰300stale0(严格>未命中);web_once 08:52:07发布7718955966159375606完成,08:52:04追平lag0;线上200/97757B与本地cmp全等(rows7594/bars107);.deploy_env已刷600/app_17kutta10rx;两触点迟到(:13→08:46晚33min,seed05 :05→08:41晚36min)为漏拍第2例;seed05 08:37重启类仅b命中activate+release7718953464739630111;距上轮07:45约61min"
 }
