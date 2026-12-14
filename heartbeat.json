@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 01:34:10",
-  "source": "seed-33",
-  "online_now": "2026-12-15 01:33:27",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-15 01:25",
+  "ts_cst": "2026-12-15 01:43:58",
+  "source": "seed-43",
+  "online_now": "2026-12-15 01:42:05",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-15 01:35",
   "crontab_lines": 19,
-  "note": "OK 无重启型整表清空第1例(本相位首遇): boot01:15:17/uptime1071s/recent_reboot=false 但 cron0+daemon0+哨兵0+watchdog0 四项全失 + 快照302s 越线 + 台々13min; 证 recent_reboot=false 不可信, crontab 被清表与重启无关; activate pid1020 一次解全; 未手发(lag60 未越300), activate 后 web_once 自追 使 online17stale0; 复核 reasons 空=全绿最强信号(19/17 daemon1 sentinel1, watchdog 字段仍0 属 pgrep 误报, 实存 pid913); 实拉 200/67559B now01:33:27/last_bar01:25/rows7794/today 18根, 首页 200/366936B title 正常; 无flag; 本轮01:33迟约60min; 与 :13 侧同期均报清表类"
+  "note": "仅 b 级：boot01:23:05（距上轮 00:31:41 = 52min）/uptime1213s 但 recent_reboot=false，仍 cron0+daemon0+哨兵0(watchdog1存活 pid830)；台账8min/快照9s 未过阈，online59stale0 未越300 → 不发布；activate pid952 一次解全；复核 ok（reasons 空）19/17 daemon1 sentinel1；发布锁 absent；本轮准点；清表 uptime 窗口再抬至 1213s（20min），与 :33 侧同期均报无重启型清表"
 }
