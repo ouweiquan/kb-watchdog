@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 06:43:56",
-  "source": "seed-43",
-  "online_now": "2026-12-15 06:42:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 06:35",
+  "ts_cst": "2026-12-15 06:56:56",
+  "source": "seed-53",
+  "online_now": "2026-12-15 06:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 06:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：boot06:14:18（距上轮 05:31:34 = 43min）/uptime1741s 且 recent_reboot=false，仍 cron0+daemon0+哨兵0(watchdog1存活 pid863)；台账8min/快照11s 未过阈，online60stale0 未越300 → 不发布；activate pid985 一次解全；复核 reasons 空 19/17 daemon1 sentinel1；发布锁 absent；本轮准点；与 :33 侧同日第6例无重启清表"
+  "note": "crit→ok:06:53:12 cron0/daemon0/哨兵0 + online660 stale1，boot06:25:22 uptime1669s(27.8min) recent_reboot=false → 非重启型清表第6例，整点节律 00~06:53 七连；先刷.env(150B/600)→activate pid1003，未手发；12044/45/46 三轮跳过/非发布窗白等，12047 轮 06:56:12 紧急补发841/180 一次即成(release 7719296887056812993)，约3分钟；内容复核 rows7859/last_bar06:50/today83/56263B/22键 逐字节全等；台账滞后 8→6分；本轮准点
 }
