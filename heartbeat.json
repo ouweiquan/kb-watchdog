@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 11:43:51",
-  "source": "seed-43",
-  "online_now": "2026-12-14 11:42:51",
-  "online_lag_sec": 88,
-  "ledger_last": "2026-12-14 11:35",
+  "ts_cst": "2026-12-14 11:56:52",
+  "source": "seed-53",
+  "online_now": "2026-12-14 11:55:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-14 11:50",
   "crontab_lines": 19,
-  "note": "crit→ok:11:39:22重启(uptime227s,btime零差);cron0/daemon0/哨兵0 watchdog1;activate(pid991)→19/17 daemon1 sentinel1;快照9s/台账8分(c未命中);lag88stale0零手发;本轮11:43准点(0min),:43迟到18→9→0三项归零;重启间隔约50mn"
+  "note": "crit→ok:cron0/daemon0/哨兵0 boot11:50:24(uptime168s) lag360stale1;鑑权失效11:07/11:47/11:52(11:52前11019轮gap299常规复发仍用旧令牌);刷.env150B→activate pid973→11023轮11:55:08紧急补发480s gap179(release 7719003285583219736)→lag61;线上111625B rows7631;本轮11:53准点(:53二连准时);重启间隔10:52:20->11:50:24=58min,与seed-43的49分(11:39)双轨相差11分
 }
