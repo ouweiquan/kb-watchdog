@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 16:23:49",
-  "source": "seed-43",
-  "online_now": "2026-12-14 16:23:04",
-  "online_lag_sec": 595,
-  "ledger_last": "2026-12-14 16:15",
+  "ts_cst": "2026-12-14 16:29:08",
+  "source": "seed-53",
+  "online_now": "2026-12-14 16:27:04",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-14 16:20",
   "crontab_lines": 19,
-  "note": "【真因】陈旧.redeploy.lock.d(16:17重启前遗留,持锁进程早死)阻塞发布致lag260→659stale1;abcd四命中:boot16:18:14/cron0/daemon0/哨兵0/快照201s/台々10min;activate(pid1031)后仍595;release最新16:11:14finished即无新发=节拍停摆非在途;清理锁+redeploy 7719072336868330438(44文件/3040069B)→lag0stale0,cmp全等;本轮16:20系15:43拍迟到37mn(15:43整轮丢失)"
+  "note": "crit→ok:cron0/daemon0/哨兵0 boot16:25:38(uptime150s);初检online拉取瞬时失败lag=-1stale1,health复测60s/stale0=误报;先刷.env150B再activate pid997→lag93零手发;11229轮16:17:09紧急补发撞僵死锁pid4205age236s/16:20:57才接管→lag595(11230开轮时另一发布在跑跳过);11236轮16:27:18常规复发off127gap357(release 7719073355924966332);线上126440B rows7685;本轮16:28迟到35min且15:53整拍丢失→:53空窗94min(14:54→16:28);与seed-43同源:陈旧.redeploy.lock.d阻塞发布
 }
