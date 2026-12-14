@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 01:18",
-  "source": "seed-13",
-  "online_now": "2026-12-15 01:17:04",
-  "online_lag_sec": 16,
-  "ledger_last": "2026-12-15 01:10",
+  "ts_cst": "2026-12-15 01:34:10",
+  "source": "seed-33",
+  "online_now": "2026-12-15 01:33:27",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-15 01:25",
   "crontab_lines": 19,
-  "note": "OK 独立清表类第7例(非重启):01:16:58 crit(uptime1080s/boot00:58:56/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照46s/台々0110 6分/online170stale0)→activate pid941全解;复核01:18:04 reasons空(快照38s/online16stale0);线上200/66588B rows7791 bars16(4->16跨日累積)vs本地66589B仅now差60s;未手发;重启间隔本轮无;触发01:16晚63min;首调session-alloc失败重试1次"
+  "note": "OK 无重启型整表清空第1例(本相位首遇): boot01:15:17/uptime1071s/recent_reboot=false 但 cron0+daemon0+哨兵0+watchdog0 四项全失 + 快照302s 越线 + 台々13min; 证 recent_reboot=false 不可信, crontab 被清表与重启无关; activate pid1020 一次解全; 未手发(lag60 未越300), activate 后 web_once 自追 使 online17stale0; 复核 reasons 空=全绿最强信号(19/17 daemon1 sentinel1, watchdog 字段仍0 属 pgrep 误报, 实存 pid913); 实拉 200/67559B now01:33:27/last_bar01:25/rows7794/today 18根, 首页 200/366936B title 正常; 无flag; 本轮01:33迟约60min; 与 :13 侧同期均报清表类"
 }
