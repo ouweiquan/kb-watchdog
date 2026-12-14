@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 19:17",
-  "source": "seed-13",
-  "online_now": "2026-12-14 19:17:03",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 19:10",
+  "ts_cst": "2026-12-14 19:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-14 19:35:13",
+  "online_lag_sec": 51,
+  "ledger_last": "2026-12-14 19:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第31例(本轮最佳):19:16:21 crit(boot19:12:16/uptime244s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照13s/台々1910 6分)→activate pid1113一次解全;复核19:17:25 ok(快照17s/online249stale0);web_once自推7719117140435864569 finished,线上now19:17:03与本地完全一致cmp=equal;线上200/128328B(rows7719/bars181)lag0;.deploy_env刷600/62/app_17kutta10rx;重启间隔56min;本轮触发19:16晚63min,seed05 19:12晚67min,累计13例偏移"
+  "note": "OK 重启型 abc + 真发布(finished≠可见第4例、连续第3轮): boot19:30:58/uptime227s, cron0+daemon0+哨兵0(watchdog1存活), 快照仅39s/台々9min, 线上即720stale1; activate pid1042 提示“看板陈旧720s,下次web_once自追勿重复发布”, 但查在途 7719118425944558788+7719121870918454510 均 finished 而线上停 19:22:04 → 手发 7719121881240489233 finished/44文件/3038055B → lag51stale0; 终检 19/17 daemon1 sentinel1 watchdog1/快照5s/台々6min; 实拉200/128247B now19:35:13/last_bar19:30/rows7723; 本轮19:34迟约59分; boot18:31→19:30=59min 连续两轮 59min; 注意: activate 的“勿重复发布”提示与 finished≠可见冲突, 应改为 finished 后自带 curl -sL 比对 now"
 }
