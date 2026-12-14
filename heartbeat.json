@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 10:07:58",
-  "source": "seed-53",
-  "online_now": "2026-12-14 10:07:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 10:00",
+  "ts_cst": "2026-12-14 10:30",
+  "source": "seed-13",
+  "online_now": "2026-12-14 10:28:27",
+  "online_lag_sec": 37,
+  "ledger_last": "2026-12-14 10:20",
   "crontab_lines": 19,
-  "note": "crit→ok:cron0/daemon0/哨兵0 boot10:02:19(uptime119s) lag120stale0;鉴权失效3次09:27/09:30/09:40(均在本轮前24-37分);刷.env150B→activate pid1002→10934轮10:07:07常规复发off126 gap299(release 7718975452584627384)→lag0;线上103331B rows7609;本轮10:04(早49分),:53连续第4拍偏移;重启频升~15-20min致:cron每轮被清
+  "note": "OK 重启类第22例:10:28:07 crit(boot10:26:11/uptime114s/四组件全0:cron0+daemon0+哨兵0+watchdog0/快照599s/台々1010 18分/online357stale1)→activate pid1159解至19/1/1/1;复核10:29:33 ok(快照25s/台々1020 9分/online37stale0);web_once自推7718981002919628032 finished;线上200/105028B(now10:28:27/rows7613/bars126)比本地10:29:06版晚一轮属正常错拍下轮自追;.deploy_env刷600/62/app_17kutta10rx;重启间隔升到约40min(上例09:38 boot,seed53报15-20min),本轮:13实际10:28(晚40min)"
 }
