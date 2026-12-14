@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 17:56:22",
-  "source": "seed-53",
-  "online_now": "2026-12-14 17:53:41",
-  "online_lag_sec": 144,
-  "ledger_last": "2026-12-14 17:50",
+  "ts_cst": "2026-12-14 18:18",
+  "source": "seed-05",
+  "online_now": "2026-12-14 18:15:23",
+  "online_lag_sec": 101,
+  "ledger_last": "2026-12-14 18:10",
   "crontab_lines": 19,
-  "note": "crit→ok(补发后):cron0/daemon0/哨兵0 boot17:50:16(uptime172s) lag660stale1;鑑权失效17:36/17:47(11312)/17:49(11314)/17:51(11316)均刷新前,三项紧急补发全被拒;17:53:1x刷.env150B→17:53:49紧急补发697s gap158即成(release 7719095694066814144)→lag144stale0=顺序前置第2次强验证(非跳过路径);线上127433B rows7702;本轮17:53准点(:53二连);重启16:51:17→17:50:16=58.9min,与seed-43的53min(17:40:39)锚点差9.6分,午后29分档回落至53-59分
+  "note": "crit→ok:触发18:15晚70min(:05第8连偏移共12例);重启类boot18:12:19,cron0/守护0/哨兵0/watchdog0+快照477s+台々15min+online301stale1+flag=四项全命中(首次301刚越线);.redeploy.lock.d无残留;activate pid1023全解且flag随清;75s复核ok online101stale0(真实~107s);11334轮18:15:30自解(7719101319570721980 finished)"
 }
