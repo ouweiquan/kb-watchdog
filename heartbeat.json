@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 06:19",
-  "source": "seed-13",
-  "online_now": "2026-12-15 06:18:03",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-15 06:10",
+  "ts_cst": "2026-12-15 06:40:30",
+  "source": "seed-33",
+  "online_now": "2026-12-15 06:38:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 06:30",
   "crontab_lines": 19,
-  "note": "OK 清表第12例:06:18:42 crit(uptime1353s/boot05:56:08/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照33s/台账06:10 8分/online0stale0)→activate pid984全解reasons空;复核06:19:45 ok(快照37s/台账9分/online59stale0);web_once 12011轮自推7719287053120769035 finished;线上200/88527B rows7851 bars76与本地88528B仅now差59s;未手发;触发06:18晚65min;boot已从03:43推进到05:56=上轮后实际重启一次"
+  "note": "OK 无重启型清表第6例(连续六轮): boot06:11:53/uptime1378s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid911)+快照281s; 本轮 lag 轨迹特殊: 到达181stale0未越线 → activate 后反升497 → 660 (因上一发布 7719289302686321688 created06:27:14 finished06:27:27 即 crontab 死时最后一条, 此后无人推) → 06:38:15 web_once 起 7719292162668989742 publishing → finished 后线上 now 跳至06:38:04/lag60stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/89850B now06:38:04/last_bar06:30/rows7855/today79根; 无flag; 本轮06:34迟约61min; 重启间隔04:33→06:11=98min(异常拉长, 近两小时无重启仍每小时清表 → 彻底证清表与boot无关); uptime1378s=清表在 boot 后约23min, 回到25分钟区间"
 }
