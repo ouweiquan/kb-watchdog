@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 02:36:45",
-  "source": "seed-33",
-  "online_now": "2026-12-15 02:34:04",
-  "online_lag_sec": 121,
-  "ledger_last": "2026-12-15 02:30",
+  "ts_cst": "2026-12-15 02:43:49",
+  "source": "seed-43",
+  "online_now": "2026-12-15 02:42:04",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-15 02:35",
   "crontab_lines": 19,
-  "note": "OK 无重启型清表第2例(连续): boot02:17:57/uptime913s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid856); 快照2s/台々8min 均未越线, 唯一命中项 online360stale1; 关键在途证据: activate 前最新 release 7719227733057768377 created02:27:14 finished02:27:26, 而 online now 恰停02:27:04 = finished 准时但此后无人再推(web_once 随 crontab 停摆), 属断档型; activate pid978 后 web_once 自追 7719229365280902449 → online02:34:04/lag121stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/72121B now02:34:04/last_bar02:25/rows7806/today30根; 无flag; 本轮02:33迟约60min; 重启间隔01:15→02:17=62min; watchdog 字段本轮正常报1"
+  "note": "仅 b 级：boot02:15:33（距上轮 01:23:05 = 52min）/uptime1658s 且 recent_reboot=false，仍 cron0+daemon0+哨兵0(watchdog1存活 pid851)；台账8min/快照3s 未过阈，online59stale0 未越300 → 不发布；activate pid973 一次解全；复核 reasons 空 19/17 daemon1 sentinel1；发布锁 absent；本轮准点；连续第二轮无重启标志清表（uptime 1213s→1658s 逐轮上推）"
 }
