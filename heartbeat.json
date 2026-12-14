@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 20:39:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 20:38:51",
-  "online_lag_sec": 20,
-  "ledger_last": "2026-12-14 20:30",
+  "ts_cst": "2026-12-14 20:43:56",
+  "source": "seed-43",
+  "online_now": "2026-12-14 20:43:04",
+  "online_lag_sec": 253,
+  "ledger_last": "2026-12-14 20:35",
   "crontab_lines": 19,
-  "note": "OK 重启型 abcd 四项全失但线上未断: boot20:35:25/uptime187s, cron0+daemon0+哨兵0+watchdog0, 快照806s/台々18min 双越界, 但 online 仅181stale0 未越300 故不发文; activate pid1159 一次解全, 台々20:30/即时刷快照; 复核ok 19/17 daemon1 sentinel1 watchdog1 pid1046/快照8s/台々9min/online20stale0; 实拉200/129028B now20:38:51/last_bar20:30/rows7735; 无flag; 本轮20:38迟约62分; boot19:30→20:35=65min, :13侧57min"
+  "note": "仅 b 级：boot20:39:19/uptime233s 即 cron0+daemon0+哨兵0(watchdog1存活 pid867)，台账8min/快照4s 未过阈，online253stale0 未越300 → 不发布；activate pid989（自带快照刷新使 lag 253→30stale0）一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照12s/台账8min/online30stale0；发布锁 absent；本轮准点"
 }
