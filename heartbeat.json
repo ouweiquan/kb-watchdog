@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 23:34:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 23:33:36",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-14 23:25",
+  "ts_cst": "2026-12-14 23:43:53",
+  "source": "seed-43",
+  "online_now": "2026-12-14 23:42:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-14 23:35",
   "crontab_lines": 19,
-  "note": "OK 重启型 abc + 三项越线(快照245s/台々13min/online420stale1): boot23:24:56 重启后已 8min 才被外部发现(uptime494s), cron0+daemon0+哨兵0(watchdog1存活 pid911); activate pid1019 一次解全并即时刷快照; 未手发: activate 后 web_once 自追(7719180315198196764/7719183246530432256) 使 online 17stale0; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照10s/台々9min/online17stale0; 实拉200/131900B now23:33:36/last_bar23:25/rows7770; 无flag; 本轮23:33迟约58分; boot22:29→23:25=56min, :13侧58min 两侧继续同频; 本轮为“到达即越线但 web_once 自追可救”的典型"
+  "note": "仅 b 级：boot23:33:12/uptime600s 即 cron0+daemon0+哨兵0(watchdog1存活 pid868)，台账8min/快照3s 未过阈，online60stale0 未越300 → 不发布；activate pid990 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照10s/台账8min/online90stale0；发布锁 absent；本轮准点；清表 uptime 窗口再抬到 600s（前轮 187-411s）"
 }
