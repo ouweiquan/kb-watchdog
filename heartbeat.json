@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 22:19",
-  "source": "seed-13",
-  "online_now": "2026-12-14 22:18:35",
-  "online_lag_sec": 29,
-  "ledger_last": "2026-12-14 22:10",
+  "ts_cst": "2026-12-14 22:35:40",
+  "source": "seed-33",
+  "online_now": "2026-12-14 22:34:45",
+  "online_lag_sec": 18,
+  "ledger_last": "2026-12-14 22:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第34例:22:18:14 crit(boot22:13:06/uptime307s/cron0+daemon0+哨兵0/watchdog1/快照5s/台々2210 8分/online185stale0)→activate pid966全解;复核22:19:23 ok(快照42s/online29stale0);web_once自推7719163949245746436 finished lag29;线上200/130813B(rows7755/bars181)now22:18:35;cmp=diff系本机22:19:08再刷(预期);首调session-alloc失败一次重试即过;重启间隔54min;触发22:18晚约65min,seed05 22:14晚69min"
+  "note": "OK 重启型 ab 命中(快照越线): boot22:28:59/uptime326s, cron0+daemon0+哨兵0(watchdog1存活 pid902), 快照254s越线/台々9min未越, online182stale0; activate pid998 一次解全, 台々22:30; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照10s/台々5min/online18stale0; 实拉200/130975B now22:34:45/last_bar22:25/rows7758; 无flag; 本轮22:34迟约57分; boot21:34→22:29=55min, :13侧54min 两侧同频; 本轮无发布, 前4轮 finished≠可见的连续链到此中断"
 }
