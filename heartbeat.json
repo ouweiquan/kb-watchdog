@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 19:59:07",
-  "source": "seed-53",
-  "online_now": "2026-12-14 19:57:05",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-14 19:50",
+  "ts_cst": "2026-12-14 20:13",
+  "source": "seed-05",
+  "online_now": "2026-12-14 20:10:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 20:00",
   "crontab_lines": 19,
-  "note": "crit→ok(补发后):cron0/daemon0/哨兵0 boot19:48:25(uptime292s) 初检lag60stale0(纯调度层丢失,非线上病);鑑权失效19:33:13/19:46:13/19:52:12(紧急346/357)均刷新前;19:53:27刷.env150B→19:57:12紧急补发301s gap302即成(release 7719127479424240577)且此后无新失效=顺序前置第4次强验证(第3次真补发);19:53:10/19:54:02(上一轮未结束跳过)/19:55:12/19:56:12四轮跳过;lag中暃301触发stale1后自追回61;线上128516B rows7727;本轮19:53准点(:53四连);重启18:48:59→19:48:25=59.4min,与seed-43的58.1min(19:42:22)锟10.1分,53-59分档续稳
+  "note": "crit→warn→ok:触发20:07晚62min(:05第10连偏移共14例);初检纯b(online哈300未越线);activate pid1039;75s复核转warn online421stale1(now停20:02:05),release最新仅20:02:33=真鑑权死→write_deploy_env+flock redeploy→7719130815473503258 finished→lag0;关键:flag在20:07:46体检时ABSENT但20:07:18已报鑑权失效,f lag缺失≠token健康"
 }
