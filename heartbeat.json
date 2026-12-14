@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 20:43:56",
-  "source": "seed-43",
-  "online_now": "2026-12-14 20:43:04",
-  "online_lag_sec": 253,
-  "ledger_last": "2026-12-14 20:35",
+  "ts_cst": "2026-12-14 20:57:11",
+  "source": "seed-53",
+  "online_now": "2026-12-14 20:55:05",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-14 20:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：boot20:39:19/uptime233s 即 cron0+daemon0+哨兵0(watchdog1存活 pid867)，台账8min/快照4s 未过阈，online253stale0 未越300 → 不发布；activate pid989（自带快照刷新使 lag 253→30stale0）一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照12s/台账8min/online30stale0；发布锁 absent；本轮准点"
+  "note": "crit→ok(补发后):cron0/daemon0/哨兵0 boot20:46:33(uptime398s) lag360stale1;鑑权失效19:52:12(前轮刷前)/20:07:18(距前轮19:53:27刷=13min51s上限)/20:52:13(11483常规130/299);20:53:20刷.env150B→20:55:13紧急补发481s gap180即成(release 7719142442012838921)→lag60stale0无新失效=顺序前置第5次强验证(第4次真补发);关鍵新证:20:47:11常规复发130/239曾成功,说明20:07~20:47间他相位已补刷过.env,非:53独担令牌;他相位20:12/:05、20:14/:13、20:39/:33、20:43/:43均准点在岗;线上129328B rows7739;重启19:48:25→20:46:33=58.1min,与seed-43 20:39:19(57.0min)锚点差7.2分
 }
