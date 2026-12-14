@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 02:22",
-  "source": "seed-13",
-  "online_now": "2026-12-15 02:22:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 02:10",
+  "ts_cst": "2026-12-15 02:36:45",
+  "source": "seed-33",
+  "online_now": "2026-12-15 02:34:04",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-15 02:30",
   "crontab_lines": 19,
-  "note": "OK 独立清表类第8例(非重启):02:17:09 crit(uptime1662s/boot01:49:25/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照55s/台々0210 7分/online0stale0)→activate pid977全解reasons空;复核后online117→177→237→298连爬(web_once gap<200跳2轮+非发布窗2轮),02:22:10第11794轮紧急补发(lag357 gap372)7719226447449705735 finished→lag0;线上200/71428B rows7804 bars29与本地cmp=equal;未手发;触发02:17晚64min;距boot28min未重启仍清表"
+  "note": "OK 无重启型清表第2例(连续): boot02:17:57/uptime913s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid856); 快照2s/台々8min 均未越线, 唯一命中项 online360stale1; 关键在途证据: activate 前最新 release 7719227733057768377 created02:27:14 finished02:27:26, 而 online now 恰停02:27:04 = finished 准时但此后无人再推(web_once 随 crontab 停摆), 属断档型; activate pid978 后 web_once 自追 7719229365280902449 → online02:34:04/lag121stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/72121B now02:34:04/last_bar02:25/rows7806/today30根; 无flag; 本轮02:33迟约60min; 重启间隔01:15→02:17=62min; watchdog 字段本轮正常报1"
 }
