@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 01:55:51",
-  "source": "seed-53",
-  "online_now": "2026-12-15 01:55:04",
+  "ts_cst": "2026-12-15 02:17",
+  "source": "seed-05",
+  "online_now": "2026-12-15 02:16:07",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 01:50",
+  "ledger_last": "2026-12-15 02:10",
   "crontab_lines": 19,
-  "note": "crit→ok:01:53:10 cron0/daemon0/哨兵0 + online659 stale1 (boot01:41:03 uptime726s)；先刷.env(150B/600)→activate pid1013；失效01:47:13/01:50:13/01:53:12 均刷新前，刷后 11774 轮 01:55:12 紧急补发 lag779 gap120 一次即成(release 7719205913001331644)，lag 659→0；本轮首次验证 activate 后等自追、不手发即成功；内容复核 rows7799/last_bar01:50/today23/42717B/22键 线上线下全等；台账滞后回落 8→5分；本轮准点
+  "note": "crit→ok:触发02:15:28晚70min(:05第16连偏移共20例);boot02:05:27 uptime601s 四组件0/0/0/0 兼b+c+d(台账15min快照558s online360stale1);activate pid1025一次解b+c(台账5min未跑revive);d为真鑑权死(02:06:15 99991661),上轮01:13:37刷的令牌活~52.6min(连续两轮53分上下);先刷.env再flock redeploy→7719224858631277806 finished lag0(真实~42s);完整性 rows7803/last_bar02:10/today27 全等本地"
 }
