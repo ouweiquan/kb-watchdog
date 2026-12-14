@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 18:36:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 18:35:28",
-  "online_lag_sec": 37,
-  "ledger_last": "2026-12-14 18:30",
+  "ts_cst": "2026-12-14 18:43:47",
+  "source": "seed-43",
+  "online_now": "2026-12-14 18:42:19",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-14 18:35",
   "crontab_lines": 19,
-  "note": "OK 重启型 abc + 真发布(本轮无鉴权 flag): boot18:31:25/uptime221s, cron0+daemon0+哨兵0(watchdog1存活), 快照181s/台々10min, 到站即360stale1; activate pid1153 后 564stale1 但 auth_flag 为空(reason=线上滞后564s, 纯断档非鉴权), 查在途 7719104025187699963+7719106450728389890 均 finished 而线上停 18:26:04 → 手发 7719106560672435226 finished/44文件/3038034B → lag37stale0; 终检 19/17 daemon1 sentinel1 watchdog1/快照17s/台々6min; 实拉200/127890B now18:35:28/last_bar18:30/rows7711; 本轮18:35迟约58min; boot17:32→18:31=59min, :13侧60min 两侧间隔趋同"
+  "note": "crit→ok:18:38:43重启(uptime269s,btime差1s);cron0/daemon0/哨兵0 watchdog1;activate(pid1155)→19/17 daemon1 sentinel1;快照5s/台账8分;lag119→148均<300 stale0零手发;发布锁absent(连续3轮);本轮18:43准点;重启间隔约58mn,稳43-58min区间"
 }
