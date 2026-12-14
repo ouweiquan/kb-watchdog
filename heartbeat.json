@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 11:37:50",
-  "source": "seed-33",
-  "online_now": "2026-12-14 11:36:45",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-14 11:30",
+  "ts_cst": "2026-12-14 11:43:51",
+  "source": "seed-43",
+  "online_now": "2026-12-14 11:42:51",
+  "online_lag_sec": 88,
+  "ledger_last": "2026-12-14 11:35",
   "crontab_lines": 19,
-  "note": "OK 重启型a/b/c三命中:uptime115s/boot11:34:29/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0(探活切口误报第3例,pgrep实测pid1052存活),快照438s/台々16min(超10阈),online仅120stale0;activate pid1159→lag17,台々1120→1130回10分,未手发(web_once 7718998582486174725自追);实拉200/110325B now11:36:45/last_bar11:30/rows7627与本地全等;终检19/17 daemon1 sentinel1;本轮11:36迟约45分(上轮10:51);boot间隔52分,重启频率稳定在45-58min一轮"
+  "note": "crit→ok:11:39:22重启(uptime227s,btime零差);cron0/daemon0/哨兵0 watchdog1;activate(pid991)→19/17 daemon1 sentinel1;快照9s/台账8分(c未命中);lag88stale0零手发;本轮11:43准点(0min),:43迟到18→9→0三项归零;重启间隔约50mn"
 }
