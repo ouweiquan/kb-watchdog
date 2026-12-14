@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 08:53",
-  "source": "seed-13",
-  "online_now": "2026-12-14 08:52:04",
+  "ts_cst": "2026-12-14 09:02:00",
+  "source": "seed-33",
+  "online_now": "2026-12-14 09:00:57",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 08:45",
+  "ledger_last": "2026-12-14 08:55",
   "crontab_lines": 19,
-  "note": "OK 重启类第20例:08:46:10 crit(boot08:43:31/uptime158s/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照3s/台々0840 6分/online242stale0)→activate pid977解至19/1/1/1;台々0840延后至08:50补0845(123749/弱趋势)回5分,未越线未revive;快照13-54s;online 242→269→08:52:04恰300stale0(严格>未命中);web_once 08:52:07发布7718955966159375606完成,08:52:04追平lag0;线上200/97757B与本地cmp全等(rows7594/bars107);.deploy_env已刷600/app_17kutta10rx;两触点迟到(:13→08:46晚33min,seed05 :05→08:41晚36min)为漏拍第2例;seed05 08:37重启类仅b命中activate+release7718953464739630111;距上轮07:45约61min"
+  "note": "OK 重启型清表+finished≠线上可见真发布:uptime271s/boot08:56:04/recent_reboot=true,cron0+daemon0+哨兵0/watchdog1,快照27s/台账5分(c未命中),到达即lag481stale1;activate pid970后533stale1,查在途7718955966159375606与7718954769910893573均已finished但线上停08:52:04→本地更新直调redeploy 7718958447920516400 finished/44文件/3033953B(v2305-090119)→lag0stale0;实拉200/98314B now09:00:57/last_bar08:55/rows7596与本地全等;终检19/17 daemon1 sentinel1;本轮09:00迟约42分(上轮08:18);今日重启类已占主导(清表类转重启类),三个触点同时晚30-40分"
 }
