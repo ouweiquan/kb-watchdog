@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 18:21",
-  "source": "seed-13",
-  "online_now": "2026-12-14 18:20:36",
-  "online_lag_sec": 28,
-  "ledger_last": "2026-12-14 18:15",
+  "ts_cst": "2026-12-14 18:36:40",
+  "source": "seed-33",
+  "online_now": "2026-12-14 18:35:28",
+  "online_lag_sec": 37,
+  "ledger_last": "2026-12-14 18:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第30例:18:20:15 crit(boot18:16:09/uptime245s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照8s/台々1815 5分/online281stale0贴线未越)→activate pid981解至19/1/1/1;复核18:21:23 ok(快照42s/online28stale0);web_once自推7719102641604152522 finished;线上200/127844B(now18:20:36/rows7708/bars181);.deploy_env刷600/62/app_17kutta10rx;重启间隔60min(17:16→18:16);本轮触发18:20晚67min,seed05 18:15晚70min,累计12例偏移"
+  "note": "OK 重启型 abc + 真发布(本轮无鉴权 flag): boot18:31:25/uptime221s, cron0+daemon0+哨兵0(watchdog1存活), 快照181s/台々10min, 到站即360stale1; activate pid1153 后 564stale1 但 auth_flag 为空(reason=线上滞后564s, 纯断档非鉴权), 查在途 7719104025187699963+7719106450728389890 均 finished 而线上停 18:26:04 → 手发 7719106560672435226 finished/44文件/3038034B → lag37stale0; 终检 19/17 daemon1 sentinel1 watchdog1/快照17s/台々6min; 实拉200/127890B now18:35:28/last_bar18:30/rows7711; 本轮18:35迟约58min; boot17:32→18:31=59min, :13侧60min 两侧间隔趋同"
 }
