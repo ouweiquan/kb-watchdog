@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 16:29:08",
-  "source": "seed-53",
-  "online_now": "2026-12-14 16:27:04",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-14 16:20",
+  "ts_cst": "2026-12-14 16:37",
+  "source": "seed-05",
+  "online_now": "2026-12-14 16:32:04",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-14 16:30",
   "crontab_lines": 19,
-  "note": "crit→ok:cron0/daemon0/哨兵0 boot16:25:38(uptime150s);初检online拉取瞬时失败lag=-1stale1,health复测60s/stale0=误报;先刷.env150B再activate pid997→lag93零手发;11229轮16:17:09紧急补发撞僵死锁pid4205age236s/16:20:57才接管→lag595(11230开轮时另一发布在跑跳过);11236轮16:27:18常规复发off127gap357(release 7719073355924966332);线上126440B rows7685;本轮16:28迟到35min且15:53整拍丢失→:53空窗94min(14:54→16:28);与seed-43同源:陈旧.redeploy.lock.d阻塞发布
+  "note": "crit→ok:触发16:34晚89min(段内最长,:05第6连偏移共10例);重启类boot16:31:31但仅cron0/守护0/哨兵0命中=纯b型(第6例),watchdog1+快照53s+台々9min+online60stale0→c/d未中;activate pid994全解;终态19/1/1/1 online180stale0(真实~224s在5min节拍内)"
 }
