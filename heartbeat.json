@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 14:43:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 14:42:17",
-  "online_lag_sec": 47,
-  "ledger_last": "2026-12-14 14:35",
+  "ts_cst": "2026-12-14 14:48:29",
+  "source": "seed-43",
+  "online_now": "2026-12-14 14:47:13",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 14:40",
   "crontab_lines": 19,
-  "note": "OK 重启型a/b/c三命中+finished≠线上可见真发布:uptime137s/boot14:39:32/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0(探活误报第5次,pid1075存活),快照461s/台々11min,online仅120stale0;activate pid1227后612stale1,查在途7719043752692321476/7719042437217438649均已finished但线上停14:32:05→本地更新直调redeploy 7719046490873859258 finished/44文件/3038063B(v2371-144243)→lag47stale0;实拉200/123758B now14:42:17/last_bar14:35/rows7664与本地一致;终检19/17 daemon1 sentinel1;本轮14:41迟约66分(上轮13:35);boot间隔68分，:33侧今日重启间隔43-68min稳定、各相位迟到42-104分不变"
+  "note": "crit→ok:14:45:39重启(uptime131s,btime零差);cron0/daemon0/哨兵0 watchdog1;activate(pid984)→19/17 daemon1 sentinel1;到达时lag0 stale0(线上未受影响),复核lag70<300零手发;快照5s/台账8分;本轮14:47系14:43拍迟4min(准点三连后首度微迟);重启间隔约69mn(13:36:24→14:45:39)"
 }
