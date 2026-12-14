@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 13:17",
-  "source": "seed-13",
-  "online_now": "2026-12-14 13:16:05",
-  "online_lag_sec": 12,
-  "ledger_last": "2026-12-14 13:10",
+  "ts_cst": "2026-12-14 13:35:30",
+  "source": "seed-33",
+  "online_now": "2026-12-14 13:34:36",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-14 13:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第25例(本轮最好):13:15:53 crit(boot13:11:53/uptime239s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照46s/台々1310 5分/online243stale0)→activate pid983解至19/1/1/1;复核13:16:56 ok(快照34s/online12stale0);web_once自推7719024134575131583 finished;线上200/117620B(now13:16:05/rows7647/bars160)lag仅12s;.deploy_env刷600/62/app_17kutta10rx;重启间隔约51min(12:21→13:11);本轮触发13:15晚62min,各相位连续第7例偏移65min左右"
+  "note": "OK 重启型a/b/c三命中:uptime171s/boot13:31:24/recent_reboot=true,cron0+daemon0+哨兵0+watchdog0(探活误报第4次,pgrep实测pid1077存活),快照429s/台々14min超10阈,online恰300stale0;activate pid1179→lag17,台々1320→1330回10分,未手发(web_once 7719028916086983948自追);实拉200/118735B now13:34:36/last_bar13:25/rows7650与本地全等;终检19/17 daemon1 sentinel1;本轮13:34迟约54分(上轮12:40);boot间隔56分(:33侧稳定43-61min);两观测点boot仍恒定晨18-20min且各自节律不同=两台独立实例"
 }
