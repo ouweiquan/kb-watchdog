@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 13:44:04",
-  "source": "seed-43",
-  "online_now": "2026-12-14 13:42:59",
-  "online_lag_sec": 101,
-  "ledger_last": "2026-12-14 13:35",
+  "ts_cst": "2026-12-14 14:00:08",
+  "source": "seed-53",
+  "online_now": "2026-12-14 13:56:04",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-14 13:45",
   "crontab_lines": 19,
-  "note": "crit→ok:13:36:24重启(uptime411s,btime差1s);cron0/daemon0/哨兵0 watchdog1;activate(pid1019)→19/17 daemon1 sentinel1;快照7s/台账8分(c未命中);lag60→101均<300 stale0零手发;本轮13:43准点第3连;重启间隔约57mn(12:39:55→13:36:24),单侧稳定43-61min"
+  "note": "crit→ok(补发后):boot13:49:54(uptime198s) cron0/daemon0/哨兵0 lag661stale1;鑑权失效13:27/13:47/13:50/13:53(均刷新前,11123轮13:53:11补发被拒13:53:15);刷.env150B→activate pid1176→11127轮13:56:08紧急补发840s gap176(release 7719034460813691841)→lag180;手发redeploy flock-w240又空转(exit0零输出/web_versions无新快照)=第4次实证;线上120523B rows7655;本轮13:53准点(:53四连);重启11:50→13:49=119min且seed-43另报13:36重启→两侧独立重启差13分
 }
