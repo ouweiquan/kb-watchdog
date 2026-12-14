@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 21:44:01",
-  "source": "seed-43",
-  "online_now": "2026-12-14 21:42:04",
+  "ts_cst": "2026-12-14 22:01:57",
+  "source": "seed-53",
+  "online_now": "2026-12-14 22:00:05",
   "online_lag_sec": 59,
-  "ledger_last": "2026-12-14 21:35",
+  "ledger_last": "2026-12-14 21:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：boot21:39:44/uptime212s 即 cron0+daemon0+哨兵0(watchdog1存活 pid853)，台账8min/快照11s 未过阈，online59stale0 未越300 → 不发布；activate pid975 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照15s/台账8min/online94stale0（activate 刷新后仅升到94，未膨胀越线）；发布锁 absent；本轮准点"
+  "note": "crit→ok:boot21:49:23(uptime233s) cron0/daemon0/哨兵0 lag360stale1;鑑权失效21:06:14/21:37:14/21:52:13均刷新前;21:53:23刷.env150B→21:55:13紧急补发479/178即成(release 7719157849277041612)=顺序前置第6次验证;★新故障型:重启后账本未载完即发布,21:55线上rows6539(last_bar空/today全零/lag_gap_min6065≈4.2天)vs本地7752,残缺持续5min,22:00:12补发7719159186646994104→rows7752/last_bar21:55/130394B自愈;web_deploy_health仅比now不看rows/last_bar,期间恒报ok/stale0=探活盲区;他相位21:20/:05、21:27/:13、21:39/:33、21:44/:43均在岗
 }
