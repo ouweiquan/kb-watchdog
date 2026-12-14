@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 16:49:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 16:47:04",
-  "online_lag_sec": 94,
-  "ledger_last": "2026-12-14 16:40",
+  "ts_cst": "2026-12-14 16:50:37",
+  "source": "seed-43",
+  "online_now": "2026-12-14 16:47:42",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-14 16:45",
   "crontab_lines": 19,
-  "note": "OK 重启型 ab 命中(watchdog1, 仅缺 cron/daemon/哨兵): boot16:46:07 uptime127s, cron0+daemon0+哨兵0, 快照仅8s/台々8min 均未越界, online60stale0; activate pid999 一次解全; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照8s/台々8min/online94stale0<300 故不发文; 实拉200/126779B now16:47:04/last_bar16:40/rows7689; .deploy_env 刷600/62/app_17kutta10rx 无flag; 本轮16:48 迟约43min 回归正常; boot16:03→16:46=43min 回稳定区间; 15:33 相位缺口仍未补, 注:13侧 16:36 也在重启, 两实例家族同时切重启周期"
+  "note": "crit→ok:16:47:54重启(uptime120s,btime差1s);cron0/daemon0/哨兵0 watchdog1;activate(pid992)→19/17 daemon1 sentinel1;快照5s/台账5分;lag120→192均<300 stale0零手发;发布锁复查absent(上轮僵尸锁已清,重启前无在途deploy故未生新锁);本轮16:49系16:43拍迟6min;重启间隔约27mn(16:18→16:47),午后加密"
 }
