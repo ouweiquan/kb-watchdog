@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 10:02:38",
-  "source": "seed-43",
-  "online_now": "2026-12-14 10:00:18",
-  "online_lag_sec": 240,
-  "ledger_last": "2026-12-14 09:55",
+  "ts_cst": "2026-12-14 10:07:58",
+  "source": "seed-53",
+  "online_now": "2026-12-14 10:07:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 10:00",
   "crontab_lines": 19,
-  "note": "crit→ok:09:57:21重启(uptime229s);cron0/daemon0/哨兵0 watchdog独活;activate(pid961)→19/17 daemon1 sentinel1;台账6分/快照9s;lag240→277均<300且stale0→未手发,等30s后health自追lag0=在途自愈第4例;本轮系09:43拍迟到至10:01(迟18min);诨:33相位报重启频率升至~15min(08:13/08:56/09:54)"
+  "note": "crit→ok:cron0/daemon0/哨兵0 boot10:02:19(uptime119s) lag120stale0;鉴权失效3次09:27/09:30/09:40(均在本轮前24-37分);刷.env150B→activate pid1002→10934轮10:07:07常规复发off126 gap299(release 7718975452584627384)→lag0;线上103331B rows7609;本轮10:04(早49分),:53连续第4拍偏移;重启频升~15-20min致:cron每轮被清
 }
