@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 03:34:15",
-  "source": "seed-33",
-  "online_now": "2026-12-15 03:33:28",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-15 03:25",
+  "ts_cst": "2026-12-15 03:43:49",
+  "source": "seed-43",
+  "online_now": "2026-12-15 03:42:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 03:35",
   "crontab_lines": 19,
-  "note": "OK 无重启型清表第3例(连续三轮): boot03:02:54/uptime1815s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid908)+快照242s+台々13min 均越线; 本轮 online lag120stale0 未越线=断档已约2min 但线上尚有氧气; activate pid1002 一次解全; 未手发, web_once 自追 7719244189938601238 使 online03:33:28/lag17stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1/快照8s/台々8min); 实拉 200/76447B now03:33:28/last_bar03:25/rows7818/today42根 与本地 76447B 字节一致; 无flag; 本轮03:33迟约60min; 重启间隔02:17→03:02=45min(近期最短), uptime1815s 说明清表发生在 boot 后约27min; 与 :13 侧第9例同期"
+  "note": "仅 b 级：boot03:28:37（距上轮 02:15:33 = 73min）/uptime869s 即 cron0+daemon0+哨兵0(watchdog1存活 pid865)；到站时 online lag 恰 0（发布层健康、仅调度层失，与 14:47 同型）；台账8min/快照58s 未过阈 → c 未命中；activate pid987 刷快照后 85stale0 未越300 → d 未命中不发布；复核 reasons 空 19/17 daemon1 sentinel1；发布锁 absent；本轮准点"
 }
