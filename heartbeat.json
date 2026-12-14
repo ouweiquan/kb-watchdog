@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 09:02:00",
-  "source": "seed-33",
-  "online_now": "2026-12-14 09:00:57",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 08:55",
+  "ts_cst": "2026-12-14 09:09:54",
+  "source": "seed-43",
+  "online_now": "2026-12-14 09:06:17",
+  "online_lag_sec": 213,
+  "ledger_last": "2026-12-14 09:00",
   "crontab_lines": 19,
-  "note": "OK 重启型清表+finished≠线上可见真发布:uptime271s/boot08:56:04/recent_reboot=true,cron0+daemon0+哨兵0/watchdog1,快照27s/台账5分(c未命中),到达即lag481stale1;activate pid970后533stale1,查在途7718955966159375606与7718954769910893573均已finished但线上停08:52:04→本地更新直调redeploy 7718958447920516400 finished/44文件/3033953B(v2305-090119)→lag0stale0;实拉200/98314B now09:00:57/last_bar08:55/rows7596与本地全等;终检19/17 daemon1 sentinel1;本轮09:00迟约42分(上轮08:18);今日重启类已占主导(清表类转重启类),三个触点同时晚30-40分"
+  "note": "crit→ok:09:05:38重启(uptime210s);cron0/daemon0/哨兵0 watchdog独活;activate(pid960)→19/17 daemon1 sentinel1;台账9分/快照6s/lag213 stale0→d未命中,c也未命中;本轮系08:43拍迟到至09:09(迟26min),07:43+08:43连续两拍:43均丢/迟;诨:三触点同时晚30-40min,今日重启型占主导"
 }
