@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 00:18",
-  "source": "seed-13",
-  "online_now": "2026-12-15 00:17:04",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-15 00:10",
+  "ts_cst": "2026-12-15 00:34:50",
+  "source": "seed-33",
+  "online_now": "2026-12-15 00:33:32",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-15 00:25",
   "crontab_lines": 19,
-  "note": "OK 跨日首轮重启类第36例:00:15:00 crit(boot00:08:10/uptime409s/cron0+daemon0+哨兵0/watchdog1/快照51s/台々0005 9分/online119stale0)→activate pid991全解;复核00:16:02 ok但online194仍涨,web_once第11678轮补发7719194314097953816 finished→lag59;终态rows7779/bars=4(181→4跨日重置预期,size61569 vs本地61576仅now差59s);.deploy_env刷600/62/app_17kutta10rx;未手发;重启间隔57min;触发00:15晚62min"
+  "note": "OK 跨日首轮重启型 abc 三越线: boot00:24:45/uptime506s(重启后 8min 才被外部发现, 与 23:33 同型), cron0+daemon0+哨兵0(watchdog1存活 pid908), 快照243s/台々13min/online420stale1; activate pid1002 一次解全; 未手发: activate 后 web_once 自追 使 online17stale0; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照9s/台々9min/online17stale0; 实拉200/63089B now00:33:32/last_bar00:25/rows7782; 体积由 131900 降至 63089 系跨日 today 窗口重置(今日仅 6 根 ok4bad1, full 累计 7782) 非故障; 无flag; 本轮00:33迟约60min; boot23:25→00:24=59min, :13侧57min; 连续两轮“到达即越线、activate 后 web_once 自追可救”"
 }
