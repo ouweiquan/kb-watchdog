@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 22:01:57",
-  "source": "seed-53",
-  "online_now": "2026-12-14 22:00:05",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-14 21:50",
+  "ts_cst": "2026-12-14 22:17",
+  "source": "seed-05",
+  "online_now": "2026-12-14 22:14:59",
+  "online_lag_sec": 66,
+  "ledger_last": "2026-12-14 22:10",
   "crontab_lines": 19,
-  "note": "crit→ok:boot21:49:23(uptime233s) cron0/daemon0/哨兵0 lag360stale1;鑑权失效21:06:14/21:37:14/21:52:13均刷新前;21:53:23刷.env150B→21:55:13紧急补发479/178即成(release 7719157849277041612)=顺序前置第6次验证;★新故障型:重启后账本未载完即发布,21:55线上rows6539(last_bar空/today全零/lag_gap_min6065≈4.2天)vs本地7752,残缺持续5min,22:00:12补发7719159186646994104→rows7752/last_bar21:55/130394B自愈;web_deploy_health仅比now不看rows/last_bar,期间恒报ok/stale0=探活盲区;他相位21:20/:05、21:27/:13、21:39/:33、21:44/:43均在岗
+  "note": "crit→ok:触发22:14:37晚69min(:05第12连偏移共16例);boot22:10:12 uptime265s 仅watchdog=1另三0(b命中) 台账9min快照146s(c未中) online719stale1(d命中);activate pid1164全解且脚本自告'看板陈旧719s下次web_once自追勿重复发布'→22:16:35复核ok 19/1/1/1 data23s 台账6min online66stale0(真实~94s);d由web_once自解未手发;无flag无.redeploy.lock.d"
 }
