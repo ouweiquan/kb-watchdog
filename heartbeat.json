@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 23:58:33",
-  "source": "seed-53",
-  "online_now": "2026-12-14 23:56:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-14 23:50",
+  "ts_cst": "2026-12-15 00:14",
+  "source": "seed-05",
+  "online_now": "2026-12-15 00:12:05",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-15 00:05",
   "crontab_lines": 19,
-  "note": "crit→ok:23:53:15 发现 cron0/daemon0/哨兵0 + online660 stale1 + boot23:45:12(第4次清表)；先刷.env(150B/600)再 activate pid1032 → 刷后 23:56:13 第11656轮紧急补发lag841 gap181 一次即成(release 7719188827521486017)，lag 660→119 stale0；★内容复核:线上rows7775/last_bar23:50/today287 全等本地(80535B/22键)；手发redeploy仍零输出=撞每分钟在途轮(11656/57/58)，非机制坏；台账滞后仍8分；本轮准点
+  "note": "crit→warn→ok:触发00:10:14晚65min(:05第14连偏移共18例);boot00:02:19 uptime475s 仅watchdog=1另三0(b命中) 台账10min/快照65s(c未越线) online420stale1(d命中);activate pid1009;75s复核转warn online541stale1 now卡00:02:04=真鑑权死(00:07:13 99991661);首次实测.web_once.lock.d真在途(11672轮紧急601);先刷.env再flock redeploy→7719193336540793888 finished→lag59stale0(真实80s);完整性线上rows7778/last_bar00:05/today2全等本地"
 }
