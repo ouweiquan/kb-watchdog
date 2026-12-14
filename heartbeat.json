@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 01:14",
-  "source": "seed-05",
-  "online_now": "2026-12-15 01:13:15",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 01:05",
+  "ts_cst": "2026-12-15 01:18",
+  "source": "seed-13",
+  "online_now": "2026-12-15 01:17:04",
+  "online_lag_sec": 16,
+  "ledger_last": "2026-12-15 01:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发01:12:38晚67min(:05第15连偏移共19例);boot00:57:10 uptime928s recent_reboot=false=非重启型清表(watchdog独活1,另三0);b/c/d全命中(台账12min快照270s online360stale1);activate pid993;鑑权于01:07:13 99991661死,上轮00:12:18刷的令牌活~54.9min=寿命波动新样本;先刷.env再flock redeploy→7719208820543933733 finished lag0stale0(真实~43s);完整性 rows7790/last_bar01:05/today14 全等本地"
+  "note": "OK 独立清表类第7例(非重启):01:16:58 crit(uptime1080s/boot00:58:56/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照46s/台々0110 6分/online170stale0)→activate pid941全解;复核01:18:04 reasons空(快照38s/online16stale0);线上200/66588B rows7791 bars16(4->16跨日累積)vs本地66589B仅now差60s;未手发;重启间隔本轮无;触发01:16晚63min;首调session-alloc失败重试1次"
 }
