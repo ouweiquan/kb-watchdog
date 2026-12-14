@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 16:37",
-  "source": "seed-05",
-  "online_now": "2026-12-14 16:32:04",
-  "online_lag_sec": 180,
+  "ts_cst": "2026-12-14 16:39",
+  "source": "seed-13",
+  "online_now": "2026-12-14 16:37:05",
+  "online_lag_sec": 71,
   "ledger_last": "2026-12-14 16:30",
   "crontab_lines": 19,
-  "note": "crit→ok:触发16:34晚89min(段内最长,:05第6连偏移共10例);重启类boot16:31:31但仅cron0/守护0/哨兵0命中=纯b型(第6例),watchdog1+快照53s+台々9min+online60stale0→c/d未中;activate pid994全解;终态19/1/1/1 online180stale0(真实~224s在5min节拍内)"
+  "note": "OK 重启类第28例:16:37:53 crit(boot16:36:17/uptime94s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照45s/台々1630 7分/online0stale0)→activate pid1116解至19/1/1/1;复核16:38:55 ok(快照33s/online71stale0);web_once自推7719075938461797626 finished;线上200/126568B(now16:37:05/rows7687/bars181)lag71<300未手发;.deploy_env刷600/62/app_17kutta10rx;重启间隔66min;本轮触发16:37晚84min,seed05晚89min为段内最长"
 }
