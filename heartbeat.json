@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 19:16",
-  "source": "seed-05",
-  "online_now": "2026-12-14 19:12:54",
-  "online_lag_sec": 70,
-  "ledger_last": "2026-12-14 19:05",
+  "ts_cst": "2026-12-14 19:17",
+  "source": "seed-13",
+  "online_now": "2026-12-14 19:17:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-14 19:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发19:12晚67min(:05第9连偏移共13例);重启类boot19:08:16,watchdog1但cron0/守护0/哨兵0+快照267s+台々12min+online419stale1+flag=全中;.redeploy.lock.d无残留;activate pid1009全解且flag随清;75s复核ok online70stale0(真实~103s);11390轮19:13:01自解(7719116104116145336 finished)"
+  "note": "OK 重启类第31例(本轮最佳):19:16:21 crit(boot19:12:16/uptime244s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照13s/台々1910 6分)→activate pid1113一次解全;复核19:17:25 ok(快照17s/online249stale0);web_once自推7719117140435864569 finished,线上now19:17:03与本地完全一致cmp=equal;线上200/128328B(rows7719/bars181)lag0;.deploy_env刷600/62/app_17kutta10rx;重启间隔56min;本轮触发19:16晚63min,seed05 19:12晚67min,累计13例偏移"
 }
