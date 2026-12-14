@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 23:14",
-  "source": "seed-05",
-  "online_now": "2026-12-14 23:11:41",
-  "online_lag_sec": 83,
-  "ledger_last": "2026-12-14 23:05",
+  "ts_cst": "2026-12-14 23:18",
+  "source": "seed-13",
+  "online_now": "2026-12-14 23:17:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-14 23:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发23:11:20晚66min(:05第12连偏移共17例);boot23:05:37 uptime344s 四组件0/0/0/0,b+c双命中(快照433s/台账16min),d未中(120stale0);activate pid1006一次全解,台账自愈23:05故未跑revive→23:13:27复核ok 19/1/1/1 data17s 台账8min online83stale0(真实~105s);内容完整性已核:线上rows7766/last_bar16/today278全等本地"
+  "note": "OK 重启类第35例:23:15:19 crit(boot23:11:03/uptime254s/cron0+daemon0+哨兵0/watchdog1/快照11s/台々2310 5分/online203stale0)→activate pid944全解;复核23:16:29 ok但online264仍在涨→23:17:04越323/stale=1;web_once第11617轮23:17:12紧急补发(不等窗)7719178988962188315 finished→lag60;线上200/131647B rows7767 bars181 now23:17:04;cmp=diff属本机再刷(预期);未手发;重启间隔58min;触发23:15晚62min;首调session-alloc失败重试1次已恢复"
 }
