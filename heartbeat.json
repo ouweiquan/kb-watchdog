@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 20:13",
-  "source": "seed-05",
-  "online_now": "2026-12-14 20:10:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 20:00",
+  "ts_cst": "2026-12-14 20:14",
+  "source": "seed-13",
+  "online_now": "2026-12-14 20:13:40",
+  "online_lag_sec": 24,
+  "ledger_last": "2026-12-14 20:05",
   "crontab_lines": 19,
-  "note": "crit→warn→ok:触发20:07晚62min(:05第10连偏移共14例);初检纯b(online哈300未越线);activate pid1039;75s复核转warn online421stale1(now停20:02:05),release最新仅20:02:33=真鑑权死→write_deploy_env+flock redeploy→7719130815473503258 finished→lag0;关键:flag在20:07:46体检时ABSENT但20:07:18已报鑑权失效,f lag缺失≠token健康"
+  "note": "OK 重启类第32例:20:13:19 crit(boot20:09:29/uptime229s/cron0+daemon0+哨兵0/watchdog1/快照13s/台々2005 8分/online180stale0)→activate pid956一次解全;复核20:14:28 ok(快照20s/台々9分/online24stale0);web_once自推7719131629005278233 finished,线上200/128924B(rows7730/bars181)lag24;本机20:14:06再刷故cmp=diff(预期非异常);.deploy_env刷600/62/app_17kutta10rx;触发20:13晚约60min;重启间隔57min"
 }
