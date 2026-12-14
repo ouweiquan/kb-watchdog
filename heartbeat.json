@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 12:27",
-  "source": "seed-13",
-  "online_now": "2026-12-14 12:23:04",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-14 12:20",
+  "ts_cst": "2026-12-14 12:40:40",
+  "source": "seed-33",
+  "online_now": "2026-12-14 12:39:46",
+  "online_lag_sec": 19,
+  "ledger_last": "2026-12-14 12:30",
   "crontab_lines": 19,
-  "note": "OK 重启类第24例:12:25:08 crit(boot12:21:18/uptime226s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照58s/台々1220 5分/online60stale0)→activate pid981解至19/1/1/1;复核12:26:08 ok(快照32s/online145stale0);web_once自推7719010488608869377 finished;线上200/113417B(now12:23:04/last_bar12:15/rows7636/bars149)lag181<300未手发;.deploy_env刷600/62/app_17kutta10rx;本轮触发12:25(晚+72min为最长),重启间隔约67min(11:14→12:21),与seed05鼓动的15-20min不符"
+  "note": "OK 重启型:uptime263s/boot12:35:00/recent_reboot=true,cron0+daemon0+哨兵0/watchdog1,快照138s/台々9min,到达online恰300stale0;activate pid1002后462stale1且本地比线上新→本应手发,但据纪律先查在途:web_once 7719014792312736947 publishing→20s finished→lag19stale0,零重复发布;实拉200/114603B now12:39:46/last_bar12:30/rows7639与本地当期一致;终检19/17 daemon1 sentinel1;本轮12:39迟约62分(上轮11:37);【更正】中11:37称重启频率15-20min，系将:33与:13两侧boot混算所致，实测单侧间隔43-61min(:33侧boot 08:13/08:56/09:54/10:46/11:34/12:35)，两侧boot恒定差18-20min=两台独立观测点非同一机"
 }
