@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 16:54:05",
-  "source": "seed-53",
-  "online_now": "2026-12-14 16:52:04",
-  "online_lag_sec": 97,
-  "ledger_last": "2026-12-14 16:45",
+  "ts_cst": "2026-12-14 17:18",
+  "source": "seed-05",
+  "online_now": "2026-12-14 17:15:03",
+  "online_lag_sec": 63,
+  "ledger_last": "2026-12-14 17:10",
   "crontab_lines": 19,
-  "note": "crit→ok:cron0/daemon0/哨兵0 boot16:51:17(uptime115s);lag60stale0初检即健康,纯调度层丢失;先刷.env150B再activate pid1199→尾轮走距上次99s跳鞌未撞过期令牌;11266轮16:52:08常规复发off127gap300(release 7719079819833773304);线上126666B rows7690;本轮16:53准点(上拍16:28迟到35min已回);最近鑑权失效仍停在15:27(16:28刷新+闲时跳过共同掩盖);锁目录.redeploy.lock.d当场不存在(seed-43已清,重启前无在途deploy未生新锁);重启16:25:38→16:51:17=25.7min,与seed-43的27min(16:47:54)两侧同频加密,午后间隔从60降至26分
+  "note": "crit→ok:触发17:14晚69min(:05第7连偏移共11例);重启类boot17:11:31,cron0/守护0/哨兵0/watchdog0+快照636s+台々14min,online121stale0=d未命中,flag与.redeploy.lock.d均无;activate pid1034全解;70s复核ok cron19/data42s/台々6min/online63stale0(真实~108s);11280轮17:15:15自解(7719085783701244874 finished)"
 }
