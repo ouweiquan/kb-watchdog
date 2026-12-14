@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 09:58:00",
-  "source": "seed-33",
-  "online_now": "2026-12-14 09:57:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-14 09:50",
+  "ts_cst": "2026-12-14 10:02:38",
+  "source": "seed-43",
+  "online_now": "2026-12-14 10:00:18",
+  "online_lag_sec": 240,
+  "ledger_last": "2026-12-14 09:55",
   "crontab_lines": 19,
-  "note": "OK 重启型清表(未越阈零手发):uptime139s/boot09:54:09/recent_reboot=true(2分前),cron0+daemon0+哨兵0/watchdog1,快照19s/台账6分(c未命中),到达online241stale0;activate pid942后284stale0仍<300阈→按纪律不手发,等web_once 7718971595675765779 finished→45s后lag0stale0;实拉200/102591B now09:57:05/last_bar09:50/rows7607与本地全等;终检19/17 daemon1 sentinel1;本轮09:56迟约56分(上轮09:02),且触发层跳过了09:33相位;重启频率今日已升至~15min:08:13/08:56/09:54/:13侧09:38"
+  "note": "crit→ok:09:57:21重启(uptime229s);cron0/daemon0/哨兵0 watchdog独活;activate(pid961)→19/17 daemon1 sentinel1;台账6分/快照9s;lag240→277均<300且stale0→未手发,等30s后health自追lag0=在途自愈第4例;本轮系09:43拍迟到至10:01(迟18min);诨:33相位报重启频率升至~15min(08:13/08:56/09:54)"
 }
