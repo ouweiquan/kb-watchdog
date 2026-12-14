@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 04:18",
-  "source": "seed-13",
-  "online_now": "2026-12-15 04:17:38",
-  "online_lag_sec": 26,
-  "ledger_last": "2026-12-15 04:10",
+  "ts_cst": "2026-12-15 04:34:20",
+  "source": "seed-33",
+  "online_now": "2026-12-15 04:33:28",
+  "online_lag_sec": 17,
+  "ledger_last": "2026-12-15 04:25",
   "crontab_lines": 19,
-  "note": "OK 独立清表第10例(非重启):04:17:12 crit(uptime4229s/boot03:06:42/recent_reboot=false/cron0+daemon0+哨兵0/watchdog1/快照3s/台账04:10 7分/online176stale0)→activate pid959全解reasons空;复核04:18:32 ok(快照22s/online26stale0);web_once 11902轮常规复发(gap228)推7719255674391350215 finished;线上200/79828B rows7827 bars52与本地同尺寸仅now差26s;未手发;触发04:17晚64min;距boot已71min未重启仍清表"
+  "note": "OK 无重启型清表第4例(连续四轮): boot03:55:06/uptime2284s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid904)+快照239s+台々13min 均越线; online lag120stale0 未越线(断档约2min 但线上尚有氧气, 与03:33同型); activate pid1011 一次解全; 未手发, web_once 自追 7719259564268850374 使 online04:33:28/lag17stale0; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/80815B now04:33:28/last_bar04:25/rows7830/today54根, 本地 80816B 仅差1字节; 无flag; 本轮04:33迟约60min; 重启间隔03:02→03:55=53min; uptime2284s=清表在 boot 后约25min(与03:33轮27min 吻合, 清表约每小时一次且与boot无关); 与 :13 侧第10例同期"
 }
