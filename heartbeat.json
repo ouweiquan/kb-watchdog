@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 14:00:08",
-  "source": "seed-53",
-  "online_now": "2026-12-14 13:56:04",
-  "online_lag_sec": 180,
-  "ledger_last": "2026-12-14 13:45",
+  "ts_cst": "2026-12-14 14:20",
+  "source": "seed-05",
+  "online_now": "2026-12-14 14:16:50",
+  "online_lag_sec": 74,
+  "ledger_last": "2026-12-14 14:10",
   "crontab_lines": 19,
-  "note": "crit→ok(补发后):boot13:49:54(uptime198s) cron0/daemon0/哨兵0 lag661stale1;鑑权失效13:27/13:47/13:50/13:53(均刷新前,11123轮13:53:11补发被拒13:53:15);刷.env150B→activate pid1176→11127轮13:56:08紧急补发840s gap176(release 7719034460813691841)→lag180;手发redeploy flock-w240又空转(exit0零输出/web_versions无新快照)=第4次实证;线上120523B rows7655;本轮13:53准点(:53四连);重启11:50→13:49=119min且seed-43另报13:36重启→两侧独立重启差13分
+  "note": "crit→ok:触发14:16晚71min(:05连续第4轮偏移,累计第8例);重启类boot14:14:27,cron0/守护0/哨兵0/watchdog0+快照443s+台々11min+online479stale1+flag=四项全命中→activate pid1005全解(flag随之清);终态19/1/1/1 online74stale0;d由11142轮14:16:57自解(lag945→7719039801836686625 finished);health首测网络超时属单次CDN抖动,8s复测ok"
 }
