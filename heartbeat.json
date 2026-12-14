@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 22:43:58",
-  "source": "seed-43",
-  "online_now": "2026-12-14 22:40:05",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-14 22:35",
+  "ts_cst": "2026-12-14 22:54:06",
+  "source": "seed-53",
+  "online_now": "2026-12-14 22:52:04",
+  "online_lag_sec": 98,
+  "ledger_last": "2026-12-14 22:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：boot22:37:28/uptime343s 即 cron0+daemon0+哨兵0(watchdog1存活 pid983)，台账8min/快照3s 未过阈，online179stale0 未越300 → 不发布；activate pid1105 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照12s/台账8min/online212stale0（未膨胀越线）；发布锁 absent；本轮准点；重启节奏两侧同频 55-60min"
+  "note": "仅b级(线上未坏):boot22:46:33(uptime398s) cron0/daemon0/哨兵0 lag59stale0 未越300→不发布;鑑权失效22:09:13/22:11:22/22:40:16均刷新前,22:40后他相位(:43 22:43:58)刷过.env故22:52:13常规复发131/303成功(release 7719172547842935740);22:53:21刷.env150B→lag98stale0;★内容完整性复核通过:线上rows7762/last_bar22:45/today274全等本地/L131067B/22键,上轮残缺未复发;.web_once.lock.d 22:53存在=真在途非陈旧;本轮22:53准点
 }
