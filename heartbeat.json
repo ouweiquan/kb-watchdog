@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 05:37:10",
-  "source": "seed-33",
-  "online_now": "2026-12-15 05:33:30",
-  "online_lag_sec": 155,
-  "ledger_last": "2026-12-15 05:30",
+  "ts_cst": "2026-12-15 05:43:48",
+  "source": "seed-43",
+  "online_now": "2026-12-15 05:42:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 05:35",
   "crontab_lines": 19,
-  "note": "OK 无重启型清表第5例(连续五轮): boot04:33:54/uptime3555s/recent_reboot=false, cron0+daemon0+哨兵0(watchdog1存活pid851)+online361stale1; 本轮快照仅58s/台々8min 均未越线, 唯一命中项又是 online (与02:33同型); 断档型处置: activate pid1000 后立即查在途 release 7719274440793574417 created05:33:41 status=publishing, 按判据等待不重发, 180s 后 finished 且线上 now 推进至05:33:30; 复核 reasons 空(19/17 daemon1 sentinel1 watchdog1); 实拉 200/85114B now05:33:30/last_bar05:25/rows7842/today66根, 本地 85500B 较新属正常; 无flag; 本轮05:33迟约60min; 重启间隔03:55→04:33=38min(近期最短); uptime3555s=清表在 boot 后约57min, 与前两轮25-27min 不同, 清表约每小时一次但相对 boot 相位不固定"
+  "note": "仅 b 级：boot05:31:34（距上轮 04:04:51 = 87min）/uptime695s 即 cron0+daemon0+哨兵0(watchdog1存活 pid863)；台账8min/快照3s 未过阈，online60stale0 未越300 → 不发布；activate pid985 一次解全；复核 ok 19/17 daemon1 sentinel1；发布锁 absent；本轮准点；清表相对 boot 相位不固定（:33 侧 uptime3555s=57min，本侧 695s=11.6min，同为约每小时一次）"
 }
