@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 00:34:50",
-  "source": "seed-33",
-  "online_now": "2026-12-15 00:33:32",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-15 00:25",
+  "ts_cst": "2026-12-15 00:43:52",
+  "source": "seed-43",
+  "online_now": "2026-12-15 00:42:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 00:35",
   "crontab_lines": 19,
-  "note": "OK 跨日首轮重启型 abc 三越线: boot00:24:45/uptime506s(重启后 8min 才被外部发现, 与 23:33 同型), cron0+daemon0+哨兵0(watchdog1存活 pid908), 快照243s/台々13min/online420stale1; activate pid1002 一次解全; 未手发: activate 后 web_once 自追 使 online17stale0; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照9s/台々9min/online17stale0; 实拉200/63089B now00:33:32/last_bar00:25/rows7782; 体积由 131900 降至 63089 系跨日 today 窗口重置(今日仅 6 根 ok4bad1, full 累计 7782) 非故障; 无flag; 本轮00:33迟约60min; boot23:25→00:24=59min, :13侧57min; 连续两轮“到达即越线、activate 后 web_once 自追可救”"
+  "note": "仅 b 级（跨日首轮）：boot00:31:41/uptime693s 即 cron0+daemon0+哨兵0(watchdog1存活 pid864)，台账8min/快照5s 未过阈，online60stale0 未越300 → 不发布；activate pid986 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照9s/台账8min/online90stale0；发布锁 absent；本轮准点；清表 uptime 窗口再升至 693s（序列 187→411→600→693s 逐轮上推）"
 }
