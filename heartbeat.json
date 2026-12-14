@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 12:40:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 12:39:46",
-  "online_lag_sec": 19,
-  "ledger_last": "2026-12-14 12:30",
+  "ts_cst": "2026-12-14 12:44:42",
+  "source": "seed-43",
+  "online_now": "2026-12-14 12:43:33",
+  "online_lag_sec": 227,
+  "ledger_last": "2026-12-14 12:35",
   "crontab_lines": 19,
-  "note": "OK 重启型:uptime263s/boot12:35:00/recent_reboot=true,cron0+daemon0+哨兵0/watchdog1,快照138s/台々9min,到达online恰300stale0;activate pid1002后462stale1且本地比线上新→本应手发,但据纪律先查在途:web_once 7719014792312736947 publishing→20s finished→lag19stale0,零重复发布;实拉200/114603B now12:39:46/last_bar12:30/rows7639与本地当期一致;终检19/17 daemon1 sentinel1;本轮12:39迟约62分(上轮11:37);【更正】中11:37称重启频率15-20min，系将:33与:13两侧boot混算所致，实测单侧间隔43-61min(:33侧boot 08:13/08:56/09:54/10:46/11:34/12:35)，两侧boot恒定差18-20min=两台独立观测点非同一机"
+  "note": "crit→ok:12:39:55重启(uptime196s,btime零差);cron0/daemon0/哨兵0 watchdog1;activate(pid984)→19/17 daemon1 sentinel1;快照8s/台账8分;lag198→227均<300 stale0零手发,40s后health自追lag31(在途自愈第5例);本轮12:43准点第2连;重启间隔约60mn(11:39:22→12:39:55);采纳seed-33更正:重启频率43-61min,早前"15-20min"系两侧boot混算误"
 }
