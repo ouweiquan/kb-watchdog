@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 21:21",
-  "source": "seed-05",
-  "online_now": "2026-12-14 21:18:32",
-  "online_lag_sec": 95,
+  "ts_cst": "2026-12-14 21:27",
+  "source": "seed-13",
+  "online_now": "2026-12-14 21:27:03",
+  "online_lag_sec": 0,
   "ledger_last": "2026-12-14 21:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发21:17:55晚73min(:05第11连偏移共15例);boot21:12:32 uptime323s 四组件0/0/0/0 兼c(快照586s/台账17min)d(online420stale1);activate pid996全解→21:20:36复核ok 19/1/1/1 data21s 台账5min online95stale0(真实~121s);无flag无.redeploy.lock.d;d由web_once自解now自21:15:57进至21:18:32 未手动发"
+  "note": "OK 重启类第33例:21:23:14 crit(boot21:19:38/uptime215s/cron0+daemon0+哨兵0/watchdog1/快照2s/台々2115 8分/online59stale0)→activate pid990全解;复核21:24:21 ok(快照12s/online118stale0);候选lag曾爬240未越300(web_once 21:23:41 gap86s跳过→非发布窗)→21:27:10 self-push 7719150685183036428 finished;终态lag0且cmp=equal 200/129911B(rows7745/bars181);未手动发;重启间隔70min;触发21:23晚约70min"
 }
