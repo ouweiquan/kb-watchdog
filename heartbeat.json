@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 19:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-14 19:35:13",
-  "online_lag_sec": 51,
-  "ledger_last": "2026-12-14 19:30",
+  "ts_cst": "2026-12-14 19:47:16",
+  "source": "seed-43",
+  "online_now": "2026-12-14 19:46:18",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-14 19:40",
   "crontab_lines": 19,
-  "note": "OK 重启型 abc + 真发布(finished≠可见第4例、连续第3轮): boot19:30:58/uptime227s, cron0+daemon0+哨兵0(watchdog1存活), 快照仅39s/台々9min, 线上即720stale1; activate pid1042 提示“看板陈旧720s,下次web_once自追勿重复发布”, 但查在途 7719118425944558788+7719121870918454510 均 finished 而线上停 19:22:04 → 手发 7719121881240489233 finished/44文件/3038055B → lag51stale0; 终检 19/17 daemon1 sentinel1 watchdog1/快照5s/台々6min; 实拉200/128247B now19:35:13/last_bar19:30/rows7723; 本轮19:34迟约59分; boot18:31→19:30=59min 连续两轮 59min; 注意: activate 的“勿重复发布”提示与 finished≠可见冲突, 应改为 finished 后自带 curl -sL 比对 now"
+  "note": "【真令牌失效】crit→warn→ok:19:42:22重启;activate(pid1078)后314stale1,19:46:13落auth_stale.flag;实测99991661/401(token_missing)=真病非裸子串误报;刷.deploy_env(600/62)+删flag→redeploy 7719124818553113794(44文件/3036540B)→lag0stale0;实拉200/128283B next_bar19:40;发布锁absent;本轮19:45系19:43拍迟2min"
 }
