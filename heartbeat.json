@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 11:16",
-  "source": "seed-05",
-  "online_now": "2026-12-14 11:12:55",
-  "online_lag_sec": 70,
-  "ledger_last": "2026-12-14 11:05",
+  "ts_cst": "2026-12-14 11:18",
+  "source": "seed-13",
+  "online_now": "2026-12-14 11:17:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-14 11:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发11:12晚67min(本相位最长偏移,漏拍5例);重启类boot11:10:18/uptime134s,cron0/守护0/哨兵0/watchdog1+快照207s+台々12min+online420stale1三重命中→activate pid1004;55s复核rc0 cron19/data1s/台々9min/online70stale0,线上now11:12:55;10984轮11:13:04紧急补发651s→7718992457761967308 finished;flag无;终态19/1/1/1"
+  "note": "OK 重启类第23例:11:17:10 crit(boot11:14:19/uptime170s/三组件0:cron0+daemon0+哨兵0/watchdog1/快照3s/台々1110 7分/online249stale0)→activate pid1152解至19/1/1/1;复核11:18:11 ok(快照3s/online60stale0);web_once自推7718993465921063887 finished;线上200/108725B(now11:17:04/rows7623/bars136)比本地11:18:06版晚一轮正常错拍;.deploy_env刷600/62/app_17kutta10rx;重启间隔约48min(boot10:26→11:14),各相位连续迟到30-67min"
 }
