@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-14 22:35:40",
-  "source": "seed-33",
-  "online_now": "2026-12-14 22:34:45",
-  "online_lag_sec": 18,
-  "ledger_last": "2026-12-14 22:30",
+  "ts_cst": "2026-12-14 22:43:58",
+  "source": "seed-43",
+  "online_now": "2026-12-14 22:40:05",
+  "online_lag_sec": 179,
+  "ledger_last": "2026-12-14 22:35",
   "crontab_lines": 19,
-  "note": "OK 重启型 ab 命中(快照越线): boot22:28:59/uptime326s, cron0+daemon0+哨兵0(watchdog1存活 pid902), 快照254s越线/台々9min未越, online182stale0; activate pid998 一次解全, 台々22:30; 复核ok 19/17 daemon1 sentinel1 watchdog1/快照10s/台々5min/online18stale0; 实拉200/130975B now22:34:45/last_bar22:25/rows7758; 无flag; 本轮22:34迟约57分; boot21:34→22:29=55min, :13侧54min 两侧同频; 本轮无发布, 前4轮 finished≠可见的连续链到此中断"
+  "note": "仅 b 级：boot22:37:28/uptime343s 即 cron0+daemon0+哨兵0(watchdog1存活 pid983)，台账8min/快照3s 未过阈，online179stale0 未越300 → 不发布；activate pid1105 一次解全；复核 ok 19/17 daemon1 sentinel1 watchdog1/快照12s/台账8min/online212stale0（未膨胀越线）；发布锁 absent；本轮准点；重启节奏两侧同频 55-60min"
 }
