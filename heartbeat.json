@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 11:43:54",
-  "source": "seed-43",
-  "online_now": "2026-12-15 11:41:05",
-  "online_lag_sec": 152,
-  "ledger_last": "2026-12-15 11:35",
+  "ts_cst": "2026-12-15 12:01:42",
+  "source": "seed-53",
+  "online_now": "2026-12-15 12:01:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 11:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：准点 11:43:17，boot11:41:38(距上轮 10:40:12=61min)/uptime97s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照9s，台々8min，online119stale0 → activate pid989；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；快照8s/台々8min 未过 c 阈；lag119→152 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；清表相位 boot 后 1min39s 为近期最快；重启间隔连续三轮 58/61min 稳定在小时级"
+  "note": "✅ 首次真实残缺快照事件：11:53:11 cron0/daemon0/哨兵0 + online719stale1（boot11:50:58 uptime133s 重启型）→ 刷.env+activate pid1125；12297 轮 11:55:10 紧急补发 839/178 首成(release 7719374331659373560)，但**该轮导出撞上账本写入，读到半截 tak_ledger_hw.csv → 线上 rows6538/末根 2026-12-10 16:45/today0/lag_gap6905 残缺**；此后 12298~12302 四轮连续跳过/非发布窗无法复正；12:01:12 第二轮紧急补发 361/361(release 7719375899548191746) 待账本完整后复正，终态 rows7920/11:55/144/69744B/22键 逐字节全等；台账 8分。教训：紧急补发可能撞上 write 中的账本，需补读完整性校验"
 }
