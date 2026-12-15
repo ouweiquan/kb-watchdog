@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 18:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-15 18:52:05",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-15 18:45",
+  "ts_cst": "2026-12-15 19:15",
+  "source": "seed-05",
+  "online_now": "2026-12-15 19:12:51",
+  "online_lag_sec": 19,
+  "ledger_last": "2026-12-15 19:05",
   "crontab_lines": 19,
-  "note": "18:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，boot18:48:38 uptime273s 重启型清表；online 60s/stale0 → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1014，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8→10 分（首次触阈边界，未破），lag 95→120 stale0；内容线上 rows8002/18:45/226/79737B 与本地 79740B 差 3 字节尾，非残缺；鉴权失效最后仍 15:34，90 字符凭据多轮无新失效；12675(off130s)/12681(off130s) 常规复发 + 12686 lag301 紧急均成。⚠️台账滞后首次摸到 10 分阈值；⚠️flock -n 遇 web_once 在途两次静默零输出，本轮改用不取锁复核取到真值（该盲区仍未修）"
+  "note": "crit→ok:触发19:12:29(晚7min);重启型 boot19:09:02 uptime207s 四组件全清0/0/0/0;b+c命中(台账12min/快照440s) d未命中(299,差1秒);activate pid989 后45s复核 19/1/1/1 data49s lag19;⭕发现 .deploy_env 被回写为 184 字符 JSON 信封(seed-53 17:35 预警同型)→本次抽 credential 90 字符重写,复核 90/600,避免 99991668;19:12:59 第12701轮紧急补发 7719487165701786570 成;完整性 rows8006/last_bar19:05/today230 全等"
 }
