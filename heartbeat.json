@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 14:17",
-  "source": "seed-05",
-  "online_now": "2026-12-15 14:15:23",
-  "online_lag_sec": 42,
+  "ts_cst": "2026-12-15 14:24",
+  "source": "seed-13",
+  "online_now": "2026-12-15 14:23:04",
+  "online_lag_sec": 0,
   "ledger_last": "2026-12-15 14:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发14:15:03(晚10min);重启型 boot14:13:08 uptime115s 四组件全清0/0/0/0;b+c命中(台账15min/快照474s) d恰300未越;activate pid1017 后40s复核 19/1/1/1 data27s lag42;14:07:14 99991661 真鑑权死→14:15:31 第12432轮紧急补发自解(release 7719410546885823736 zip3043305B)两旗均空,未手发未刷env;完整性 rows7947/last_bar14:10/today171 全等"
+  "note": "OK 重启型清表第20例:14:18:23 crit(crontab0+daemon0+哨兵0/watchdog1/uptime151s boot14:15:51 recent_reboot=true/快照13s/台账14:10 8分/online161stale0)→activate全解(pid977哨兵);复核14:19:36 ok仅余recent_reboot(19/17 daemon1 哨兵1 watchdog1/快照25s/台账9分/online19stale0);lag19未越门楹不手发,web_once 12442轮常规复发(off190 gap257)推7719412502329674683 finished;终态cmp=equal lag0 124163B rows7948 bars173;未手发无代理拒连;触发14:18晚5min;boot 13:09->14:15间隔66min;交叉:seed-05 14:07:14真鑑权死已由其12432轮紧急补发自解"
 }
