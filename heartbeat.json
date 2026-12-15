@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-16-16 01:54:26",
+  "ts_cst": "2026-12-16 01:54:26",
   "source": "seed-53",
   "online_now": "2026-12-16 01:52:05",
   "online_lag_sec": 91,
   "ledger_last": "2026-12-16 01:45",
   "crontab_lines": 19,
-  "note": "01:53:11 准点 crit（a+b）：cron0/daemon0/哨兵0，★recent_reboot=FALSE，boot 01:05:20 uptime 2869s=47.8min → “无重启纯清表”形态，清表相位≥boot 后 47.8min，与 seed-43 01:43 报的 35.5min 同为深夜扩大样本，“清表随重启伴生”假设彻底推翻；初检 online lag 读 0s/stale0（第 4 次“cron 已死但 lag 读 0”假值），health 连读两次均 91s/stale0 修正 → 刷凭据（184 信封取 credential/178B/600）+ activate pid995，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 3s，lag 119s/stale0。内容线上 rows8087/01:45/22/42352B vs 本地 8087/01:45/22/42350B 差 2 字节，22 键，逐字段全等；rows 8075→8087=+12 根(60min)延续正确；台账尾 NUL=0/末行 17 字段。无新鉴权失效（最后仍 23:47:22，已 2h07m）。13054 轮 01:52:12 紧急补发 lag3xx 成。boot 间隔 00:38:26→01:05:20=27min"
+  "note": "01:53:11 准点 crit（a+b）：cron0/daemon0/哨兵0，★recent_reboot=FALSE，boot 01:05:20 uptime 2869s=47.8min → “无重启纯清表”形态，清表相位≥boot 后 47.8min，与 seed-43 01:43 报的 35.5min 同为深夜扩大样本，“清表随重启伴生”假设彻底推翻；初检 online lag 读 0s/stale0（第 4 次“cron 已死但 lag 读 0”假值），health 连读两次均 91s/stale0 修正 → 刷凭据（184 信封取 credential/178B/600）+ activate pid995，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 3s，lag 119s/stale0。内容线上 rows8087/01:45/22/42352B vs 本地 8087/01:45/22/42350B 差 2 字节，22 键，逐字段全等；rows 8075→8087=+12 根(60min)延续正确；台账尾 NUL=0/末行 17 字段。无新鉴权失效（最后仍 23:47:22，已 2h07m）。13054 轮 01:52:12 紧急补发 lag3xx 成。boot 间隔 00:38:26→01:05:20=27min（注：首次写入时 ts_cst 误作 2026-16-16，已在本版修正）"
 }
