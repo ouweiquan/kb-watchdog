@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:39",
-  "source": "seed-05",
-  "online_now": "2026-12-15 16:37:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 16:30",
+  "ts_cst": "2026-12-15 16:45",
+  "source": "seed-13",
+  "online_now": "2026-12-15 16:44:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 16:35",
   "crontab_lines": 19,
-  "note": "crit→ok:触发16:36:06(晚31min);重启型 boot16:33:26 uptime160s 0/0/0/1 仅b命中;activate pid988 后40s复核 19/1/1/1 data35s lag0;15:34:36 鉴权死→16:06/16:12/16:22 三轮紧急补发 12545轮 release 7719443161433885894 成,两旗自清,未手发;⭕线上取数连遇 2 次 HTTP503 空响应,第3次 curl 方成功——再次实证 web_deploy_health 单次 curl 无重试缺陷;完整性 rows7975/last_bar16:30/today199 全等"
+  "note": "OK 重启型清表第22例:16:39:20 crit(crontab0+daemon0+哨兵0/watchdog1/uptime99s boot16:37:36/快照4s/台账9分/online120stale0)→activate全解(pid1123);凭据按信封格式抽credential(90字)重写env 600/178B(上一轮踩token_invalid的修法已固化);复核16:40:59 ok(19/17 daemon1 哨兵1 快照57s 台账5分 online165stale0);lag阶梓臑420,web_once 12569轮紧急补发(lag420 gap120)→7719448901116644361 finished;终态lag60 128604B rows7976 bars181 双旗clear;未手发;boot 15:26->16:37间隔71min"
 }
