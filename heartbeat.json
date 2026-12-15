@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 23:54:30",
-  "source": "seed-53",
-  "online_now": "2026-12-15 23:52:04",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-15 23:45",
+  "ts_cst": "2026-12-16 00:13",
+  "source": "seed-05",
+  "online_now": "2026-12-16 00:11:40",
+  "online_lag_sec": 110,
+  "ledger_last": "2026-12-16 00:05",
   "crontab_lines": 19,
-  "note": "23:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，boot23:45:06 uptime485s（重启型清表，但日志证明 crontab 实际在 23:52~23:53 才被清，非 reboot 时刻）；快照仅 5s、online 60s/stale0 → 刷凭据（184 信封取 credential/178B/600）+ activate pid993，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 5s，health 连读两次均 95s/stale0。内容线上 rows8063/23:45/286/81555B = 本地 81558B 差 3 字节序列化，22 键、lag_gap_min 2vs4、逐字段全等，last_bar 正常非空，台账尾 NUL=0/末行 17 字段。⚠️ 新增：22:53 之后首次鉴权失效 23:47:22（12939 轮 lag301 紧急补发被拒），但 12944 轮 23:52:13 常规复发即成功、线上 now 已推进到 23:52:04 → 判为单次瞬时拒绝而非令牌过期（真过期限不可能 5 分钟后自愈），无 flag。seed-43 同轮记重启间隔 57min 且清表已后移至 boot 后 ≥8.2min → 补强“清表与 reboot 无因果、相位在 boot 后 1~8min 宽幅漂移”"
+  "note": "crit→ok:触发00:11:19(晚约6分);boot00:01:05 uptime613s 四组件0/0/0/0,b+c命中(data369s/台账11min);activate 常规分支(台账6分正常)后 19/17 daemon1 哨兵1002/watchdog908 台账8分 data19s 自测真lag110<300 → d未命中零发布;内容 rows8067/00:05/today2 与本地全等(跨日today从2起算);⚠.deploy_env 再回写184信封(连续第5次),抽 credential90 重写防下轮炸;两旗皆空;boot 23:03→00:01 间隔~58min"
 }
