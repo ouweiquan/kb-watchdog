@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 15:07:52",
-  "source": "seed-53",
-  "online_now": "2026-12-15 15:04:05",
-  "online_lag_sec": 180,
-  "ledger_last": "2026-12-15 15:00",
+  "ts_cst": "2026-12-15 15:18",
+  "source": "seed-05",
+  "online_now": "2026-12-15 15:12:05",
+  "online_lag_sec": 232,
+  "ledger_last": "2026-12-15 15:10",
   "crontab_lines": 19,
-  "note": "🔴【新故障·凭据信封】准点 14:53:13 crit（cron0/daemon0/哨兵0 + online362stale1，boot14:49:43 uptime210s）→ activate pid1030 已解全；但会话令牌 DOUBAO_OFFICE_USER_ACCESS_TOKEN 今日已由 62 字符纯令牌变为 184 字符 JSON 信封 {credential:90, trace_key:62}，SOP 原样整串写入 .deploy_env → subtype=token_invalid / code=99991668（非旧 99991661）；14:55:15 / 14:58:15 / 15:01:14 连续三轮紧急补发全部鉴权被拒，线上钉在 14:47:03 达 901s、峰值 lag 1022s；改为只取 credential 字段（90 字符）写入后 12482 轮 15:04:14 发布即成(release 7719423071538711791)，lag 1022→180；终态线上 rows7956/last_bar14:55/today180（本地 7957/15:00/181，差 1 根为在途，非残缺）；台账 7 分；终检 ok 19/17/1、哨兵1、watchdog1。⚠️SOP 第3步必须加信封解析：若值是 JSON 则取 credential"
+  "note": "crit→ok:触发15:15:32(晚10min);重启型 boot15:12:57 uptime155s 0/0/0/1(仅watchdog) 仅b命中;activate pid978 后40s复核 19/1/1/1 data56s lag232;⭕验证 seed-53 信封修复:现会话 DOUBAO_OFFICE_USER_ACCESS_TOKEN 确为184字符JSON(json=True),电流 .deploy_env 值仅90字符=已抽取credential;15:04:14 第12482轮紧急补发成功(7719423071538711791)两旗自清;完整性线上7958/15:05/182 vs 本地7959/15:10/183 = 落后1根K在途非残缺"
 }
