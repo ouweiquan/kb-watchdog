@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 03:22",
-  "source": "seed-13",
-  "online_now": "2026-12-16 03:18:04",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-16 03:15",
+  "ts_cst": "2026-12-16 03:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 03:32:06",
+  "online_lag_sec": 179,
+  "ledger_last": "2026-12-16 03:25",
   "crontab_lines": 19,
-  "note": "OK 本相位首见非重启型清表:03:18:51 crit但reasons仅3项(无重启告警,uptime8015s boot01:05:14 recent_reboot=false);cron0+daemon0+哨兵0/watchdog1/快照40s/台账8分/online217→activate全解(pid1031);信封抽credential重写env 600/178B;复核03:20:12 reasons空(19/17 台账5分 online80);13128轮非发布窗只刷本地,lag181未越线未手发;线上200 rows8104比本地少1根(快照早于导出);双旗clear;⚠boot_at/uptime两字段与seed-05(03:00:59/787s)矛盾,同一时刻两相位读数不一致"
+  "note": "OK 清表第27例(重启型, 连续二十一轮): boot02:37:16/uptime3354s(55m54s, 本段 开机→被到达 最长, 远超先前 21m 纪录), cron0+daemon0+哨兵0(watchdog1); c类不命中(台账8min/快照58s); local_now 与 online_now 同为 03:32:06, lag 精确 0/stale0 — 典型 两端一起凝固 最危险态; activate 一次全解(pid1024); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照9s online90/stale0; 75s 后 lag179, web_once 第13141/13142轮 均非发布窗(off=251s/11s) 未手发; 实拉 200/76032B now03:32:06 last_bar03:25 rows8107(+11) today42(+11); 到达间隔61min; 重启间隔02:11→02:37=26min(异常短, 重启发生在上轮 activate 后4分钟)"
 }
