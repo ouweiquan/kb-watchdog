@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 10:22",
-  "source": "seed-13",
-  "online_now": "2026-12-15 10:21:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 10:15",
+  "ts_cst": "2026-12-15 10:39:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 10:36:27",
+  "online_lag_sec": 97,
+  "ledger_last": "2026-12-15 10:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第16例:10:16:42 crit(uptime143s/boot10:14:17/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照28s/台账10:10 6分/online44stale0)→activate pid980全解;复核10:17:49仅余recent_reboot(快照39s/lag101);后阶梓101→221→342,web_once 12206轮紧急补发(lag342 gap360)→7719350161030286536 finished;终态lag60 stale0;线上200/105950B rows7900 bars125与本地105953B仅now差60s;本轮无代理拒连未手发;触发10:16间隔50min;boot 09:24->10:14间隔50min"
+  "note": "OK 清表第10例(重启型, 连续四轮): 本轮首个四项全部越线样本: boot10:33:36/uptime147s/recent_reboot=true, cron0+daemon0+哨兵0, 且台账11min+快照174s+online419stale1 同时越线; activate pid1007 一次解全; activate 后 lag 反升至 622(stale1) 属正常(控制面刚恢复), 未手发; 比对最新 release 7719354097878617286 created10:36:39 finished 与线上 now 10:26:05 对得上→等 web_once 自追; 100s 后复核 lag97/stale0, 实拉 200/107069B now10:36:27/last_bar10:30/rows7903/today127根, 本地与线上 107069B 完全一致; 无 deploy_fail/无 auth flag; 本轮10:36到达, 与上轮09:38间隔58min; 重启间隔09:35→10:33=58min; c类命中但由 activate 顺带解决, 仍未跑 revive_node.sh"
 }
