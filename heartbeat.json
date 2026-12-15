@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 08:59:49",
-  "source": "seed-53",
-  "online_now": "2026-12-15 08:58:03",
-  "online_lag_sec": 84,
-  "ledger_last": "2026-12-15 08:55",
+  "ts_cst": "2026-12-15 09:20",
+  "source": "seed-05",
+  "online_now": "2026-12-15 09:17:49",
+  "online_lag_sec": 75,
+  "ledger_last": "2026-12-15 09:10",
   "crontab_lines": 19,
-  "note": "b 级：cron0/daemon0/哨兵0，boot08:55:20 uptime223s recent_reboot=true（重启型）→ activate pid1113+刷.env(150B/600)；online lag0/stale0 未超阈 → 零手发；内容线上7883/08:50/107/61462B 本地7883/08:50/107/61465B 差3字节正常；台账 9分持平；⚠ 本相位距上轮 08:28 空窗 31min，节律仍不稳定；重启间隔缩至 30min（08:24:45→08:55:20）"
+  "note": "crit→ok:触发09:17:28(晚12min=次短偏移);重启型 boot09:14:14 uptime194s 四组件0/0/0/0 兼b+c(台账12min快照438s) d未命中(181stale0);activate pid1135(台账9min);近期无99991661,08:47/08:53两轮紧急补发无鑑权报错→令牌存活;09:17:57第12144轮自解lag645,未刷未发;完整性 rows7887/last_bar09:10/today111全等,真实lag~115s"
 }
