@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 14:44:00",
-  "source": "seed-43",
+  "ts_cst": "2026-12-15 14:45:00",
+  "source": "seed-33",
   "online_now": "2026-12-15 14:42:05",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-15 14:35",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-15 14:30",
   "crontab_lines": 19,
-  "note": "仅 b 级：准点 14:43:15，boot14:40:55(距上轮 13:39:17=61min)/uptime138s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，台々8min，online61stale0 但 data_json_age=1s → activate pid973；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；快照11s/台々8min 未过 c 阈；lag61→91 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；【异常复现】清表下快照仅 1s 新鲜，属残留进程仍在写，为 12-15 第三次同型(前为 04:43/09:43)，再次证明快照新鲜≠下个节拍会来；重启间隔连续六轮 57–61min"
+  "note": "OK 清表第14例(重启型, 连续八轮): boot14:35:13/uptime217s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1)+快照281s+online420stale1, 台账8min未越线; activate pid1016 解全; activate 后 lag 反升 752→901 且线上 now 恒停 14:27:04, 查最新 finished release 7719413512313195548 created14:27:19 与线上 now 14:27:04 仅差15s 完全对得上 → 仍是 crontab 先死无人续推; 【新发现】复核 web_once.log 见其自14:39起每分钟在跑却判为「非发布窗(off=287s/12s/76s)」只刷本地不复发 → lag 反升的第二成因是发布节流窗口, 不是故障; 14:42:18 起 web_once 判紧急补发(lag=901 gap=178) 推 7719417481534278842, 复核 lag119/stale0; 实拉 200/125741B now14:42:05/last_bar14:35/rows7952/today176根, 本地 125739B 差2字节; 无 flag; 本轮14:38到达, 与上轮13:33间隔65min; 重启间隔13:29→14:35=66min(打破连续四轮58/59/59/58, 恢复宽幅)"
 }
