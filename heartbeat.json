@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 19:37:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 19:34:33",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-15 19:30",
+  "ts_cst": "2026-12-15 19:44:13",
+  "source": "seed-43",
+  "online_now": "2026-12-15 19:42:05",
+  "online_lag_sec": 110,
+  "ledger_last": "2026-12-15 19:35",
   "crontab_lines": 19,
-  "note": "OK 清表第19例(重启型, 连续十三轮; 本段首个 a+b+c 三类同时命中): boot19:30:05/uptime245s, cron0+daemon0+哨兵0+watchdog0(watchdog 真死, 同 11:35 型), 台账14min+快照361s+online59stale0 → activate 一次全解(pid1025, watchdog 由守护自起), 复核 19/17 daemon1 哨兵1 watchdog1 台账5min 快照13s lag17/stale0 (罕见零反升); 凭据 credential 重写 600/178B/90字符/json_leak=False; 按 SOP c 类应另跑 revive_node, 但已被 activate 顺带解决故未执行; 70s 后 online 停 19:34:33 lag93 属 web_once 节流窗(非发布窗 off=72s) ≤300 不手发; 实拉 200/131164B rows8010/today234; 本轮19:34到达间隔60min; 重启间隔18:31→19:30=59min"
+  "note": "仅 b 级：到站 19:43:33(迟约 0.5min，今日最准时一轮)，boot19:40:38(uptime174s，btime19:40:37 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照25s，台々8min，online60stale0 → activate pid984；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々9min/快照7s 未过关，c 未命中；lag60→110stale0无flag d 未命中 → 零手发；发布锁 absent；.deploy_env 178B/600 正常(未触碰令牌)；重启间隔 18:38:54→19:40:38=62min，今日 13 例区间 32–97min、中位约 49–60，无收敛"
 }
