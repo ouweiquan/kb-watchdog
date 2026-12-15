@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 05:54:26",
-  "source": "seed-53",
-  "online_now": "2026-12-16 05:52:05",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-16 05:45",
+  "ts_cst": "2026-12-16 06:18",
+  "source": "seed-05",
+  "online_now": "2026-12-16 06:16:28",
+  "online_lag_sec": 92,
+  "ledger_last": "2026-12-16 06:10",
   "crontab_lines": 19,
-  "note": "05:53:13 准点 crit（a+b）：cron0/daemon0/哨兵0(watchdog1)，recent_reboot=FALSE，boot05:29:47 uptime1406s=23.4min → 连续第 5 轮“无重启纯清表”，新一轮落点在 23.4min（前一轮 80.1min，两端张到 23~80min 全区间，与 seed-43 侧 55.6→25.3min 回落齐证落点随机，相位概念彻底作废）；初检 online 59s → 刷凭据（184 信封取 credential/178B/600）+ activate pid1006，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 15s，lag 95s/stale0 连读两次一致。内容线上 rows8135/05:45/70/53019B vs 本地 8135/05:45/70/53014B 差 5 字节，22 键、lag_gap_min 2vs4，仅时间型字段(now/block_ts/lag_min/lag_gap_min/push/quote/digest)不同，判据字段全等；rows 8123→8135=+12 根(60min) 连续第 6 次精确；台账尾 NUL=0/末行 17 字段。★新增第 2 例鉴权失效：05:47:15（13263 轮，常规复发 off=130s gap=298s，release_id 7719649929588968401 status publishing 后被拒），05:52:12 第 13268 轮紧急补发即成功自愈 → 属“单次瞬时拒绝”第三型；与第 1 例 23:47:22 相隔 5h59m53s，且两例同落在 :47 分，高度疑似上游 ~6h 周期的维护/轮转窗口，下轮继续验证；两例均未留 .deploy_auth_stale.flag/.deploy_fail.flag；web_once.log 鉴权失效累计计数 1249"
+  "note": "crit→ok:触发06:16:09(晚约11分);boot06:05:20 uptime647s 四组件0/0/0/0,b+c命中(data718s/台账21min);activate 常规分支(台账6分)后 19/17 daemon1 哨兵1016/watchdog909 data49s 自测真92<300 → d未命中零发布;内容 rows8140/06:10/today75 与本地全等;⚠.deploy_env 第10次184信封已重写;两旗皆空;seed-53 05:53 第5例非重启清表落点23.4min,与05:17我侧73min共证落点随机"
 }
