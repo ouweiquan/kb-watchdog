@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 03:43:54",
-  "source": "seed-43",
-  "online_now": "2026-12-16 03:42:05",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-16 03:35",
+  "ts_cst": "2026-12-16 03:54:16",
+  "source": "seed-53",
+  "online_now": "2026-12-16 03:52:05",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-16 03:45",
   "crontab_lines": 19,
-  "note": "仅 b 级（连续六轮）：准点 03:43:13，boot02:52:15(uptime3056s=50.9min，btime 一致)，清表相位上界四轮单调：12.3→35.5→45.7→50.9min；cron0+daemon0+哨兵0(watchdog1)，快照5s，台々8min，lag59stale0 → activate pid985；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发；★上轮 lag 119→159 的抬升已被证为非趋势：本轮回落 59→91，health 三读均 ok，节拍解释成立；发布锁 absent；重启间隔 01:57:32→02:52:15=54.9min"
+  "note": "03:53:13 准点 crit（a+b）：cron0/daemon0/哨兵0，recent_reboot=FALSE，boot02:48:42 uptime3869s=64.5min → 连续第 3 轮“无重启纯清表”，boot 后时长样本刷新到 64.5min，与 23.4/47.8 三例散布；初检 online 59s（本轮未撞 lag0 假值）→ 刷凭据（184 信封取 credential/178B/600）+ activate pid999，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 20s，lag 93s/stale0 连读两次一致。内容线上 rows8111/03:45/46/47818B vs 本地 8111/03:45/46/47819B 差 1 字节，22 键、lag_gap_min 7vs9、逐字段全等；rows 8099→8111=+12 根(60min) 连续第 4 次精确；台账尾 NUL=0/末行 17 字段。无新鉴权失效（最后仍 23:47:22，已 4h06m）。13160 轮 03:52:12 紧急补发 lag3xx 成。★与 seed-43 交叉：其上轮 lag 119→159 的“单调上行”判断被本轮双方同时回落（其 59→91、我 93 平稳）证伪 → 属相位节拍差，非全局趋势，该待观察项可关单"
 }
