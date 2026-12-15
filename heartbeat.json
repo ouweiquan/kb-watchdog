@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 09:46:00",
-  "source": "seed-43",
-  "online_now": "2026-12-15 09:45:04",
+  "ts_cst": "2026-12-15 09:56:46",
+  "source": "seed-53",
+  "online_now": "2026-12-15 09:56:04",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 09:40",
+  "ledger_last": "2026-12-15 09:50",
   "crontab_lines": 19,
-  "note": "b+d 双命中但 d 自愈：准点到达09:43:13，boot09:42:00/uptime72s/重启型清表(距上轮08:52:37=49min)，cron0+daemon0+哨兵0(watchdog1独活pid863)，台々8min，快照4s，online419stale1 → activate pid978；复核 19/17 但 lag449stale1；查 release 全 finished 无在途，最新 7719338570591259896 created09:36:17 finished09:36:29 而线上 now 钉 09:36:05 = finished≠可见(cron 死时节拍断)→ 按断档型等一个节拍，web_once 推 7719340887147416768 后 lag0stale0，未手发；实拉 200/103470B now09:45:04 last_bar09:40/today6 与本地完全相等；无 flag，发布锁 absent"
+  "note": "crit→ok:09:53:16 cron0/daemon0/哨兵0 + online480stale1，boot09:50:41 uptime155s recent_reboot=true（重启型，距上轮 08:55:20=55min）；先刷.env(150B/600)→activate pid1134，未手发；12185/12186 非发布窗白等，12187 轮 09:56:12 紧急补发660/180 一次即成(release 7719343727932066758)，约3分；内容复核 rows7895/last_bar09:50/today119/64179B/22键 逐字节全等；台账 8分持平；本相位准点(上轮 08:59，间隔 54min)"
 }
