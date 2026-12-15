@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 11:17",
-  "source": "seed-13",
-  "online_now": "2026-12-15 11:17:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 11:10",
+  "ts_cst": "2026-12-15 11:37:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 11:35:25",
+  "online_lag_sec": 21,
+  "ledger_last": "2026-12-15 11:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第17例:11:13:12 crit(uptime132s/boot11:10:57/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照0s/台账11:05 8分/online59stale0)→activate pid985全解;复核11:14:18仅余recent_reboot(lag119);后阶梓119→299,web_once 12262轮常规复发(gap297)→7719364586831612953 finished;终态cmp=equal lag0 110103B rows7911 bars136;未手发无代理拒连;触发11:13间隔50min;boot 10:14→11:10间隔56min"
+  "note": "OK 清表第11例(重启型, 连续五轮, watchdog 真死): boot11:32:22/uptime162s/recent_reboot=true, cron0+daemon0+哨兵0+watchdog0 五项归零, 且台账15min+快照415s+online360stale1 全越线; activate pid1016 一次解全, watchdog 亦恢复(909 真活); activate 后 lag 直接落到 21/stale0, 无 622 式反升, 故无需判 finished 对 now、无需手发; 实拉 200/111655B now11:35:25/last_bar11:30/rows7915/today139根, 本地111653B 差2字节; 无 deploy_fail/无 auth flag; 本轮11:35到达, 与上轮10:36间隔59min; 重启间隔10:33→11:32=59min(连续两轮 58/59); fleet_check process.watchdog 仍报0 属已知 pgrep 误报"
 }
