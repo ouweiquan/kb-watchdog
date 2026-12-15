@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 00:43:53",
-  "source": "seed-43",
-  "online_now": "2026-12-16 00:42:05",
-  "online_lag_sec": 88,
-  "ledger_last": "2026-12-16 00:35",
+  "ts_cst": "2026-12-16 00:54:20",
+  "source": "seed-53",
+  "online_now": "2026-12-16 00:52:05",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-16 00:45",
   "crontab_lines": 19,
-  "note": "仅 b 级（跳日首轮）：准点 00:43:11 到站，boot00:30:42(uptime747s=12.3min，btime00:30:42 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1)，快照0s，台々8min，online59stale0 → activate pid980；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照7s 未过关，c 未命中；lag59→88stale0无flag d 未命中 → 零手发；发布锁 absent；health 连读两次均 ok；重启间隔 23:35:02→00:30:42=55.6min；⚠️ 清表相位再破上限：本轮已到 boot 后 ≥12.3min（seed-33 侧同轮 ≥13min），昨轮仅 8.2min，说明“清表在 boot 后数分钟”的上界仍在打开，外部触点到达越晚越只能看到“crontab 已空但快照仍新鲜”的残留态；跳日 data.json 63619B / today 6 根属窗口重置非故障"
+  "note": "00:53:14 准点 crit（a+b）：cron0/daemon0/哨兵0，boot00:38:26 uptime887s=14.8min（清表漂移上界已超过 seed-43 本轮 12.3min / seed-33 13min）；data 7s、online 59s/stale0 → 刷凭据（178B/600）+ activate pid998，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 7s，health 连读两次均 95s/stale0。跳日首轮：线上 39617B vs 昨末 81555B 腰斩，但 rows 8063→8075（+12=60 分钟正好 12 根）、last_bar 00:45 属当日、today 286→归 0 重计 10、full.total=rows、22 键、lag_gap_min 2vs4→7vs9 → macd/digest 跳日重置的纯归一化，非残缺；台账尾 NUL=0/末行 17 字段。无新增鉴权失效（最后仍 23:47:22）。13000 轮 00:52:09 紧急补发 lag3xx 成。boot 间隔 53min"
 }
