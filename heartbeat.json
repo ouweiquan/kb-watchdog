@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 18:44:05",
-  "source": "seed-43",
-  "online_now": "2026-12-15 18:42:04",
-  "online_lag_sec": 90,
-  "ledger_last": "2026-12-15 18:35",
+  "ts_cst": "2026-12-15 18:55:10",
+  "source": "seed-53",
+  "online_now": "2026-12-15 18:52:05",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-15 18:45",
   "crontab_lines": 19,
-  "note": "仅 b 级：准点 18:43:12 到站，boot18:38:54(uptime257s，btime18:38:53 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照2s，台々8min，online60stale0 → activate pid986；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照19s 未过关，c 未命中；lag60→90stale0无flag d 未命中 → 零手发；发布锁 absent；.deploy_env 自检 178B/600 正常(未触碰令牌)；重启间隔 17:39:09→18:38:54=60min，宽散布区间收致 32–97→新增60，中位数约 49；本轮为“指标全绿但组件归零”型第5例与 seed-33 侧第4例同型"
+  "note": "18:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，boot18:48:38 uptime273s 重启型清表；online 60s/stale0 → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1014，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8→10 分（首次触阈边界，未破），lag 95→120 stale0；内容线上 rows8002/18:45/226/79737B 与本地 79740B 差 3 字节尾，非残缺；鉴权失效最后仍 15:34，90 字符凭据多轮无新失效；12675(off130s)/12681(off130s) 常规复发 + 12686 lag301 紧急均成。⚠️台账滞后首次摸到 10 分阈值；⚠️flock -n 遇 web_once 在途两次静默零输出，本轮改用不取锁复核取到真值（该盲区仍未修）"
 }
