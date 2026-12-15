@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 20:54:08",
-  "source": "seed-53",
-  "online_now": "2026-12-15 20:52:04",
-  "online_lag_sec": 96,
-  "ledger_last": "2026-12-15 20:45",
+  "ts_cst": "2026-12-15 21:18",
+  "source": "seed-05",
+  "online_now": "2026-12-15 21:17:09",
+  "online_lag_sec": 97,
+  "ledger_last": "2026-12-15 21:10",
   "crontab_lines": 19,
-  "note": "20:53:13 准点 crit（a+b）：cron0/daemon0/哨兵0，boot20:49:49 uptime200s 重启型清表；初检 online lag 读数=0s/stale0（本地快照刚刷新所致，非真值），数据 63s 未破 180s → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1108，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分，真 lag 96 stale0；内容线上 rows8026/20:45/250/80328B 与本地 80325B 逐字段全等，非残缺；鉴权失效最后仍 15:34，已约 5h20m 无新失效；12778/12783/12788 连续三轮均为『常规复发 off127-131s』且全成，无紧急补发。⚠️共振：seed-43 报 20:43 与 seed-33 20:38 双双出现『health 瞬时无响应→lag=-1/stale=1』误报，重探均正常；本轮我也见 lag=0 异常读数 → 判定『online lag 单次读数（含 0、-1、>300）均不可直接采信，必连读两次+独立 curl 实拉内容后才可定性』"
+  "note": "crit→ok:触发21:16:51(晚约12分);重启型 boot21:10:48 uptime361s 0/0/0/0,b+c命中(cron空/daemon死/哨兵+watchdog齐失,data760s,台账21min);online 120/stale0 自测真实97<300 d未命中;activate 走补采分支台账22分(与实测21分吻合,无历史错乱)+即时刷快照,未印哨兵行但ps 1088实测活;复核 ok 19/17 daemon1 哨兵1 watchdog1(889)/台账8分/data28s/真lag97;完整性 rows8031/21:10/255 全等;两旗皆空;env_token_len 92=credential90;零手发"
 }
