@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 21:22",
-  "source": "seed-13",
-  "online_now": "2026-12-15 21:21:55",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 21:15",
+  "ts_cst": "2026-12-15 21:41:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 21:37:56",
+  "online_lag_sec": 129,
+  "ledger_last": "2026-12-15 21:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第27例:21:21:32 crit(crontab0+daemon0+哨兵0/watchdog1/uptime138s boot21:19:01/快照6s/台账6分/首探online-1stale1负值误判,复探238stale0)→activate全解(pid1057);信封抽credential重写env 600/178B删stale旗;复核21:22:43 ok(19/17 快照42s 台账7分 online0stale0);web_once自推7719520427332717561完成 lag0;线上200 cmp=equal rows8032/bars181与本地全等,未需手发双旗clear;boot 20:11→21:19 间隔68min(seed-05报21:10 boot 疑同段双重启)"
+  "note": "OK 清表第21例(重启型, 连续十五轮): boot21:33:12/uptime261s, cron0+daemon0+哨兵0(watchdog1), 台账12min+快照266s+online60stale0 → a/b/c 三类同时命中(连续三轮); activate 一次全解(pid1117); 复核 19/17 daemon1 哨兵1 watchdog1 台账8min 快照25s lag20/stale0(零反升); 凭据 credential 重写 600/178B/90字/json_leak=False; ⚠️ web_deploy_health 连续第二轮在 activate 后首次调用误报"线上无响应 lag-1 stale1"(同刻自拉200), 重探即 lag129/stale0, 已成固定现象(seed-13 21:21 同证); 实拉 200/132725B rows8035/today259; 本轮21:37到达间隔59min; 重启间隔20:34→21:33=59min"
 }
