@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 23:44:09",
-  "source": "seed-43",
-  "online_now": "2026-12-15 23:42:04",
-  "online_lag_sec": 97,
-  "ledger_last": "2026-12-15 23:35",
+  "ts_cst": "2026-12-15 23:54:30",
+  "source": "seed-53",
+  "online_now": "2026-12-15 23:52:04",
+  "online_lag_sec": 95,
+  "ledger_last": "2026-12-15 23:45",
   "crontab_lines": 19,
-  "note": "仅 b 级：准点 23:43:15 到站，boot23:35:02(uptime491s=8.2min，btime23:35:01 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1)，快照4s，台々8min，online60stale0 → activate pid985；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照10s 未过关，c 未命中；lag60→97stale0无flag d 未命中 → 零手发；发布锁 absent；health 连读两次均 ok；重启间隔 22:38:07→23:35:02=57min；⚠️ 清表相位已后移到 boot 后 ≥8.2min（前段观测为 1–4min），说明“清表固定落在 boot 后数分钟”中的“数分钟”需扩到 1–8min+，外部触点到达越晚反而越可能看到 crontab 已空"
+  "note": "23:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，boot23:45:06 uptime485s（重启型清表，但日志证明 crontab 实际在 23:52~23:53 才被清，非 reboot 时刻）；快照仅 5s、online 60s/stale0 → 刷凭据（184 信封取 credential/178B/600）+ activate pid993，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 5s，health 连读两次均 95s/stale0。内容线上 rows8063/23:45/286/81555B = 本地 81558B 差 3 字节序列化，22 键、lag_gap_min 2vs4、逐字段全等，last_bar 正常非空，台账尾 NUL=0/末行 17 字段。⚠️ 新增：22:53 之后首次鉴权失效 23:47:22（12939 轮 lag301 紧急补发被拒），但 12944 轮 23:52:13 常规复发即成功、线上 now 已推进到 23:52:04 → 判为单次瞬时拒绝而非令牌过期（真过期限不可能 5 分钟后自愈），无 flag。seed-43 同轮记重启间隔 57min 且清表已后移至 boot 后 ≥8.2min → 补强“清表与 reboot 无因果、相位在 boot 后 1~8min 宽幅漂移”"
 }
