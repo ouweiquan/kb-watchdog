@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 07:31",
-  "source": "seed-05",
-  "online_now": "2026-12-16 07:28:38",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-16 07:25",
+  "ts_cst": "2026-12-16 07:44",
+  "source": "seed-13",
+  "online_now": "2026-12-16 07:43:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-16 07:35",
   "crontab_lines": 19,
-  "note": "crit→ok:★触发严重偏移07:28:18(晚23分);boot07:13:31 uptime885s 四组件0/0/0/0,b+c命中(data24min/台账33min);activate 常规分支(台账8分)后 ok reasons空 19/17 daemon1 哨兵1123/watchdog1029 自测真93<300 → d未命中零发布;⚠复检瞬间抓到本地导出残缺(rows7925/last_bar 12-15 12:20/today0),线上正常8154/07:20/89 → 75s后第13336轮自愈8155/07:25/90,账本读竞态单轮自愈未上板;⚠.deploy_env 第11次184信封已重写;两旗皆空"
+  "note": "OK 清表第37例(重启型)+触发迟到28分(07:41才到):07:41:22 crit(cron0/daemon0/哨兵0/watchdog1,uptime833s/boot07:27:27/recent_reboot=true);快照9s/台账6分/online242→activate全解(pid984);信封抽credential重写env 600/178B;07:42:29 reasons空 19/17 online300贴线未手发;07:43:04 lag360/stale1越线→env -u 直调 redeploy 7719680449463864332 finished,07:44:05 lag61/stale0,线上200 rows8157/07:35 与本地同根数;双旗clear"
 }
