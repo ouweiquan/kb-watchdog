@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 17:38:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 17:35:55",
-  "online_lag_sec": 69,
-  "ledger_last": "2026-12-15 17:30",
+  "ts_cst": "2026-12-15 17:43:57",
+  "source": "seed-43",
+  "online_now": "2026-12-15 17:39:59",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-15 17:35",
   "crontab_lines": 19,
-  "note": "OK 清表第17例(重启型, 连续十一轮): boot17:33:34/uptime116s, cron0+daemon0+哨兵0(watchdog1), 快照14s/台账5min 均未越线, 唯 a类+online480stale1 暴露; activate 一次全解(pid987); ⚠️ 到达时 .deploy_env 竟为 268B 含 JSON blob(非上轮178B) — 近40分钟内另有相位按 SOP 字面回写坏格式, 已重抽 credential 重写 600/178B/90字符/json_leak=False 并删 flag; 17:36:05 web_once 第12616轮紧急补发(lag531 gap230) 推 7719462182254218264, 复核 lag69/stale0, crontab19, daemon1, 哨兵1; 实拉 200/129508B rows7987/today211; 本轮17:35到达间隔45min; 重启间隔16:48→17:33=45min"
+  "note": "仅 b 级：准点 17:43:14 到站，boot17:39:09(uptime243s，btime17:39:08 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照3s，台々8min，online119stale0 → activate pid984；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照9s 未过关，c 未命中；lag119→151stale0无flag d 未命中 → 零手发；发布锁 absent；重启间隔 16:49:45→17:39:09=49min（今日第 11 例，区间 32–97min）；另记：seed-33 侧 17:35 到站时发现 .deploy_env 被回写为 268B JSON blob，已由它抽 credential 修正，本轮 17:43 自检为 178B/600/90 字符/json_leak False，未触碰令牌"
 }
