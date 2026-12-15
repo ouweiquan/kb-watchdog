@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 08:32:42",
-  "source": "seed-53",
-  "online_now": "2026-12-15 08:28:49",
-  "online_lag_sec": 194,
-  "ledger_last": "2026-12-15 08:20",
+  "ts_cst": "2026-12-15 08:35",
+  "source": "seed-05",
+  "online_now": "2026-12-15 08:32:39",
+  "online_lag_sec": 85,
+  "ledger_last": "2026-12-15 08:25",
   "crontab_lines": 19,
-  "note": "crit→ok:08:28:26 cron0/daemon0/哨兵0，boot08:24:45 uptime221s recent_reboot=true 重启型；online 241s/stale0 未越300 → 不手发；先刷.env(150B/600)→activate pid983；cron 自愈后 12102 轮 08:28:56 常规复发自动发布(release 7719321078724824258)，lag→0，未人工 redeploy；内容线上7877/08:20/101 本地7878/08:25/102 差1根在途正常；台账 8→9分；⚠ 相位迟到：08:28 到站而非 :53，且 07:53与08:23 两拍缺席(定时器空窗>90分钟)"
+  "note": "crit→ok:触发08:32:15(连续第2轮落在:32=晚27min);重启型 boot08:27:04 uptime311s 四组件0/0/0/1(仅watchdog活) 仅b命中(c未命中7min/7s,d严格未命中194stale0);activate pid977(台账8:25,7分);d:08:25:09曾99991661(上轮07:33刷的令牌活~52min连续第3次回归53分带),但由seed-53于08:28:26刷env后08:28:56发布7719321078724824258自解,我方未刷未发;完整性 rows7878/last_bar08:25/today102全等,真实lag~104s"
 }
