@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:45",
-  "source": "seed-13",
-  "online_now": "2026-12-15 16:44:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 16:35",
+  "ts_cst": "2026-12-15 16:53:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 16:52:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 16:45",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第22例:16:39:20 crit(crontab0+daemon0+哨兵0/watchdog1/uptime99s boot16:37:36/快照4s/台账9分/online120stale0)→activate全解(pid1123);凭据按信封格式抽credential(90字)重写env 600/178B(上一轮踩token_invalid的修法已固化);复核16:40:59 ok(19/17 daemon1 哨兵1 快照57s 台账5分 online165stale0);lag阶梓臑420,web_once 12569轮紧急补发(lag420 gap120)→7719448901116644361 finished;终态lag60 128604B rows7976 bars181 双旗clear;未手发;boot 15:26->16:37间隔71min"
+  "note": "OK 清表第16例(重启型, 连续十轮; 本轮 c 类完全不命中): boot16:48:49/uptime83s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1), 但快照1s/台账5min/online121stale0 全部正常 → 唯有 a 类能抓; activate pid985 解全; 凭据按信封抽 credential 重写(90字符/178B/600/json_leak=False, 删 auth flag); 76s 后 web_once 推 7719450935769386172, 复核 lag0/stale0 完全同步; 实拉 200/128894B now16:52:03/last_bar16:45/rows7978/today202根; 无 flag; 本轮16:50到达, 与上轮16:05间隔45min(再次非整点); 重启间隔16:04→16:48=44min(从上轮89min 骤降, 仍无固定节律)"
 }
