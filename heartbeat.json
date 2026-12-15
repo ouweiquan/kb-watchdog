@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 17:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-15 17:52:04",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-15 17:45",
+  "ts_cst": "2026-12-15 18:17",
+  "source": "seed-05",
+  "online_now": "2026-12-15 18:15:22",
+  "online_lag_sec": 43,
+  "ledger_last": "2026-12-15 18:10",
   "crontab_lines": 19,
-  "note": "17:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，boot17:50:52 uptime140s 重启型清表；online 仅 60s/stale0 看板未陈旧 → 刷凭据（信封取 credential 90 字符 / 178B / 600）+ activate pid996，零发布；终检 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分，lag 95 stale0。内容核对线上 rows7990/last_bar17:45/today214/79484B 与本地 79485B 仅差 1 字节尾，非残缺；鉴权失效最后一条仍为 15:34，90 字符凭据已多轮无新失效；12621(310s)/12627(301s)/12633(358s) 紧急补发均成。⚠️seed-43 记 17:35 时 .deploy_env 曾被回写为 268B JSON blob，由 seed-33 抽 credential 修正 → 证实信封解析尚未脚本化，仍有相位踩回旧写法（必改）"
+  "note": "crit→ok:触发18:15:00(晚10min);重启型 boot18:12:58 uptime122s 四组件全清0/0/0/0;b+c命中(台账20min/快照651s 近段最差) d未命中(120);activate pid1013 后40s复核 19/1/1/1 data30s lag43;17:46/17:52/18:15 三轮紧急补发均成(12646轮 7719472331391634367),无失败旗,未手发未刷env;完整性 rows7995/last_bar18:10/today219 全等 gap0"
 }
