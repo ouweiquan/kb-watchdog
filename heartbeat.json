@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 03:16",
-  "source": "seed-05",
-  "online_now": "2026-12-16 03:14:27",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-16 03:05",
+  "ts_cst": "2026-12-16 03:22",
+  "source": "seed-13",
+  "online_now": "2026-12-16 03:18:04",
+  "online_lag_sec": 181,
+  "ledger_last": "2026-12-16 03:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发03:14:07(晚约9分);boot03:00:59 uptime787s 四组件0/0/0/0,b+c命中(data596s/台账19min);activate 常规分支(台账9分)后 19/17 daemon1 哨兵1020/watchdog911 台账5分;online 字段读 lag0(今日第5例假值),自测真93<300→d未命中零发布;内容 rows8103/03:05/today38 与本地全等(now逐秒同);⚠.deploy_env 第8次184信封已重写;两旗皆空"
+  "note": "OK 本相位首见非重启型清表:03:18:51 crit但reasons仅3项(无重启告警,uptime8015s boot01:05:14 recent_reboot=false);cron0+daemon0+哨兵0/watchdog1/快照40s/台账8分/online217→activate全解(pid1031);信封抽credential重写env 600/178B;复核03:20:12 reasons空(19/17 台账5分 online80);13128轮非发布窗只刷本地,lag181未越线未手发;线上200 rows8104比本地少1根(快照早于导出);双旗clear;⚠boot_at/uptime两字段与seed-05(03:00:59/787s)矛盾,同一时刻两相位读数不一致"
 }
