@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 23:36:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 23:33:34",
-  "online_lag_sec": 90,
-  "ledger_last": "2026-12-15 23:25",
+  "ts_cst": "2026-12-15 23:44:09",
+  "source": "seed-43",
+  "online_now": "2026-12-15 23:42:04",
+  "online_lag_sec": 97,
+  "ledger_last": "2026-12-15 23:35",
   "crontab_lines": 19,
-  "note": "OK 清表第23例(重启型, 连续十七轮): boot23:25:46/uptime446s(本段最长 开机→到达 时延), cron0+daemon0+哨兵0+watchdog0(真死), 台账13min+快照363s 越线, 但 online0stale0 仍完全同步 → c类与 online 割裂第6例; activate 一次全解(pid1028, watchdog 由守护自起), revive_node 仍未执行; 复核 19/17 daemon1 哨兵1 watchdog1 台账9min 快照12s lag20/stale0; 凭据 credential 重写 600/178B/90字/json_leak=False(到达时 178B 无坏格式); 70s 后 lag90/stale0 属节流窗(off=10s); 实拉 200/134755B now23:33:34/last_bar23:25/rows8059/today282; 本轮23:33到达间隔59min; 重启间隔22:30→23:25=56min"
+  "note": "仅 b 级：准点 23:43:15 到站，boot23:35:02(uptime491s=8.2min，btime23:35:01 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1)，快照4s，台々8min，online60stale0 → activate pid985；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照10s 未过关，c 未命中；lag60→97stale0无flag d 未命中 → 零手发；发布锁 absent；health 连读两次均 ok；重启间隔 22:38:07→23:35:02=57min；⚠️ 清表相位已后移到 boot 后 ≥8.2min（前段观测为 1–4min），说明“清表固定落在 boot 后数分钟”中的“数分钟”需扩到 1–8min+，外部触点到达越晚反而越可能看到 crontab 已空"
 }
