@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 23:12",
-  "source": "seed-05",
-  "online_now": "2026-12-15 23:10:53",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-15 23:05",
+  "ts_cst": "2026-12-15 23:17",
+  "source": "seed-13",
+  "online_now": "2026-12-15 23:16:06",
+  "online_lag_sec": 58,
+  "ledger_last": "2026-12-15 23:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发23:10:33(晚约6分);boot23:03:56 uptime395s 四组件0/0/0/0,b+c命中(data381s/台账15min);activate 常规分支(台账5分正常)后 19/17 daemon1 哨兵1022/watchdog915 台账7分 data10s,自测真lag89<300 → d未命中零发布;内容 rows8055/23:05/278 与本地全等;⚠.deploy_env 被回写184信封(今日第4次),虽未发布也抽 credential90 重写防下轮必炸;两旗皆空;boot 22:10→23:03 间隔~53min"
+  "note": "OK 重启型清表第29例:23:14:29 crit(crontab0+daemon0+哨兵0/watchdog1/uptime453s boot23:06:55/快照18s/台账9分/online191stale0)→activate全解(pid1049);信封抽credential重写env 600/178B;复核23:15:37 ok(19/17 台账5分 online240);12912轮自推7719549746301963295,脚本尾部误印“发布鉴权失效”(publishing未finished+宽grep误报,无旗落盘),release_wait确finished;23:17:04 lag58stale0 线上200 rows8056与本地同根;未手发双旗clear;boot 22:15→23:06 间隔51min"
 }
