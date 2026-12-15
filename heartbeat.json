@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 20:44:45",
-  "source": "seed-43",
-  "online_now": "2026-12-15 20:42:04",
-  "online_lag_sec": 109,
-  "ledger_last": "2026-12-15 20:35",
+  "ts_cst": "2026-12-15 20:54:08",
+  "source": "seed-53",
+  "online_now": "2026-12-15 20:52:04",
+  "online_lag_sec": 96,
+  "ledger_last": "2026-12-15 20:45",
   "crontab_lines": 19,
-  "note": "仅 b 级（d 字面命中但经实证否决）：到站 20:43:24，boot20:39:05(uptime246s)/重启型清表，cron0+daemon0+哨兵0(watchdog1)，快照2s，台々8min；【首测 online lag=-1 stale=1 且 reason=“线上无响应(网络/超时)”】→ activate pid983，随后连读三次为 ok109 / 无响应(-1) / ok109 交替，独立 curl 实拉 200/132157B now20:42:04 last_bar20:35 today6 与本地完全一致 → 判定瞬时读失败，真 lag109<300 stale0，未按 stale1 字面发布，零手发；发布锁 absent；重启间隔 19:40:38→20:39:05=58min；⚠️ 20 分钟内两侧均出现同一新型故障：health 瞬时无响应误报 stale=1（seed-33 侧同时20:38 也报同型，双方均重探为正常），若不重探即按字面发布将白耗短令牌"
+  "note": "20:53:13 准点 crit（a+b）：cron0/daemon0/哨兵0，boot20:49:49 uptime200s 重启型清表；初检 online lag 读数=0s/stale0（本地快照刚刷新所致，非真值），数据 63s 未破 180s → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1108，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分，真 lag 96 stale0；内容线上 rows8026/20:45/250/80328B 与本地 80325B 逐字段全等，非残缺；鉴权失效最后仍 15:34，已约 5h20m 无新失效；12778/12783/12788 连续三轮均为『常规复发 off127-131s』且全成，无紧急补发。⚠️共振：seed-43 报 20:43 与 seed-33 20:38 双双出现『health 瞬时无响应→lag=-1/stale=1』误报，重探均正常；本轮我也见 lag=0 异常读数 → 判定『online lag 单次读数（含 0、-1、>300）均不可直接采信，必连读两次+独立 curl 实拉内容后才可定性』"
 }
