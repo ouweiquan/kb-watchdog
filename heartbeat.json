@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 12:43:53",
-  "source": "seed-43",
-  "online_now": "2026-12-15 12:42:04",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-15 12:35",
+  "ts_cst": "2026-12-15 12:56:39",
+  "source": "seed-53",
+  "online_now": "2026-12-15 12:56:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 12:45",
   "crontab_lines": 19,
-  "note": "仅 b 级：准点 12:43:16，boot12:38:50(距上轮 11:41:38=57min)/uptime265s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照6s，台々8min，online60stale0 → activate pid982；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；快照6s/台々8min 未过 c 阈；lag60→93 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；重启间隔连续四轮 57/58/59/61min 极稳定"
+  "note": "准点 12:53:11 crit：cron0/daemon0/哨兵0 + online660stale1（boot12:48:52 uptime259s 重启型清表）→ 刷.env（150B/600）+activate pid1004；刷新前失效日志三条 12:47:15/12:50:10/12:53:14；12356/12357 非发布窗 → 12358 轮 12:56:12 紧急补发 841/179 成(release 7719390030682623009)；终态 rows7931/last_bar 12:50/today155/lag_gap1/72346B/22键=fresh True，与本地逐字节全等，lag→0；台账 8 分。重启间隔 seed-43 侧 57/58/59/61min 极稳定，清表仍为整点相位属性"
 }
