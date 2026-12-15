@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 02:37:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 02:35:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 02:30",
+  "ts_cst": "2026-12-16 02:44:07",
+  "source": "seed-43",
+  "online_now": "2026-12-16 02:41:05",
+  "online_lag_sec": 159,
+  "ledger_last": "2026-12-16 02:35",
   "crontab_lines": 19,
-  "note": "OK 清表第26例(重启型, 连续二十轮): boot02:11:22/uptime1309s(21m49s, 再创本段 开机→被到达 最长), cron0+daemon0+哨兵0(watchdog1); c类未命中(台账8min/快照62s)但线上stale1越线301s, activate 后反升至391s; web_once 第13088轮 距上次发布仅89s(<200s DEPLOY_MIN_GAP 硬下限) 只刷本地, 故未手发等130s; 02:35:04 web_once 自推 7719600359023758363 → lag60/stale0; 凭据 credential 重写 600/178B/90字/json_leak=False; 实拉 200/72081B now02:35:04 last_bar02:30 rows8096(+2根) today31; 到达间隔61min; 重启间隔01:17→02:11=55min"
+  "note": "仅 b 级（连续五轮）：准点 02:43:14，boot01:57:32(uptime2740s=45.7min，btime 一致)，清表相位上界再次刷新：12.3→35.5→45.7min（逐轮单调上行）；cron0+daemon0+哨兵0(watchdog1)，快照3s，台々8min，lag119stale0 → activate pid950；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发（lag119→159 仍<300）；发布锁 absent；health 连读二次均 ok；⚠️ lag 跨轮抬升 60→88→94→119→159，每轮递增约≤70s，仍属 5min 节拍内但需盯：若下轮越300 则首现 d 真命中；重启间隔 01:07:44→01:57:32=49.8min"
 }
