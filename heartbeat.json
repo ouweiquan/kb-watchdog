@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 14:24",
-  "source": "seed-13",
-  "online_now": "2026-12-15 14:23:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 14:10",
+  "ts_cst": "2026-12-15 14:44:00",
+  "source": "seed-43",
+  "online_now": "2026-12-15 14:42:05",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-15 14:35",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第20例:14:18:23 crit(crontab0+daemon0+哨兵0/watchdog1/uptime151s boot14:15:51 recent_reboot=true/快照13s/台账14:10 8分/online161stale0)→activate全解(pid977哨兵);复核14:19:36 ok仅余recent_reboot(19/17 daemon1 哨兵1 watchdog1/快照25s/台账9分/online19stale0);lag19未越门楹不手发,web_once 12442轮常规复发(off190 gap257)推7719412502329674683 finished;终态cmp=equal lag0 124163B rows7948 bars173;未手发无代理拒连;触发14:18晚5min;boot 13:09->14:15间隔66min;交叉:seed-05 14:07:14真鑑权死已由其12432轮紧急补发自解"
+  "note": "仅 b 级：准点 14:43:15，boot14:40:55(距上轮 13:39:17=61min)/uptime138s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，台々8min，online61stale0 但 data_json_age=1s → activate pid973；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；快照11s/台々8min 未过 c 阈；lag61→91 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；【异常复现】清表下快照仅 1s 新鲜，属残留进程仍在写，为 12-15 第三次同型(前为 04:43/09:43)，再次证明快照新鲜≠下个节拍会来；重启间隔连续六轮 57–61min"
 }
