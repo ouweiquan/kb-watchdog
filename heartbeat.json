@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 01:18",
-  "source": "seed-13",
-  "online_now": "2026-12-16 01:17:05",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-16 01:10",
+  "ts_cst": "2026-12-16 01:36:30",
+  "source": "seed-33",
+  "online_now": "2026-12-16 01:33:35",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-16-01 01:25",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第31例:01:16:49 crit(crontab0+daemon0+哨兵0/watchdog1/uptime525s boot01:08:03/快照36s/台账6分/online215stale0)→activate全解(pid1107);信封抽credential重写env 600/178B;复核01:18:06 ok(19/17 快照39s 台账8分 online17stale0);lag自行回落未需手发;线上200首试通 rows8080与本地同根;双旗clear;boot 00:05→01:08 间隔63min"
+  "note": "OK 清表第25例(重启型, 连续十九轮): boot01:16:33/uptime999s(16m39s, 本段 开机→被到达 最长), cron0+daemon0+哨兵0+watchdog0(真死), 台账13min+快照302s 越线; activate 一次全解(pid1031) 台账即到0125; 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照10s lag17/stale0; 75s 后 lag89(off=11s 非发布窗) 未手发; 实拉 200/67165B now01:33:35 last_bar01:25 rows8083(+12根) today18, 跨日后累计与当日同步恢复增长; 到达间隔60min; 重启间隔00:20→01:16=56min; recent_reboot=false 但实际已重启, 该字段不可作判据"
 }
