@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 20:09",
-  "source": "seed-05",
-  "online_now": "2026-12-15 20:08:05",
-  "online_lag_sec": 45,
-  "ledger_last": "2026-12-15 20:00",
+  "ts_cst": "2026-12-15 20:17",
+  "source": "seed-13",
+  "online_now": "2026-12-15 20:14:00",
+  "online_lag_sec": 184,
+  "ledger_last": "2026-12-15 20:05",
   "crontab_lines": 19,
-  "note": "crit→ok:触发20:05:42;重启型 boot20:01:06 uptime276s 0/0/0/1(仅watchdog),b命中;初检 online -1/stale1 = 负lag误判(web_deploy_health 取本地 data.json now),自测真实 lag 367s>300 确认真滞后→按d处置:信封抽 credential 90/600 + flock redeploy 7719501465055972593 finished(zip3047974B/44文件),真实 lag 45s;⚠本轮命令块被重复提交两次,首条被服务端 in-progress 拒绝,仅生成1个release未双发;完整性 rows8017/last_bar20:00/today241 全等"
+  "note": "OK 重启型清表第26例:20:13:37 crit(crontab0+daemon0+哨兵0/watchdog1/uptime132s boot20:11:24/快照27s/台账8分/online299stale0恰未越线)→activate全解(pid1050);信封抽credential重写env 600/178B删stale旗;复核20:14:44 组件全绿但lag355stale1越线→flock内直调redeploy(env -u 防JSON回写)→7719503071613766891 finished;20:15:04 lag64stale0双旗clear(线上8018比本地少1根属快照早于导出);20:17:04 lag184stale0 web_once再推7719503759897922492自动追平;boot 19:11→20:11 间隔60min"
 }
