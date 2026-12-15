@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 21:58:40",
-  "source": "seed-53",
-  "online_now": "2026-12-15 21:57:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 21:50",
+  "ts_cst": "2026-12-15 22:19",
+  "source": "seed-13",
+  "online_now": "2026-12-15 22:18:39",
+  "online_lag_sec": 25,
+  "ledger_last": "2026-12-15 22:10",
   "crontab_lines": 19,
-  "note": "21:53:14 准点 crit（a+b）：cron0/daemon0/哨兵0，boot21:48:36 uptime276s 重启型清表；初检 ledger lag=-1/last=\"\" → 刷凭据(178B/600)+activate pid1047，零手发。🔴 当日首次实测台账半截写入：末行 159918 仅 7 字段+NUL 填充块+紧跟 17 空字段脏行（20.3MB/105059 行），panel_core 得 _t 空 → last_bar 空串，已随 12835 轮推上线挂约 5 分钟（21:52—21:57）；21:55 159919 正常追加后本地恢复 21:50，21:57:12 第 12840 轮常规复发推健康版上线（rows8040/21:50/263/80713B）自愈。脏行永久留台账索引 8038（禁改账本未动手），rows 含 +1 幻影行。鉴权失效最后仍 15:34；重启时刻连续三次落 xx:48:3x（18:48:38/19:48:38/21:48:36），锚点假说第 3 例支持"
+  "note": "OK 重启型清表第28例:22:18:16 crit(crontab0+daemon0+哨兵0/watchdog1/uptime169s boot22:15:26/快照5s/台账8分/online180stale0)→activate全解(pid1043);信封抽credential重写env 600/178B删stale旗;复核22:19:26 ok(19/17 快照16s 台账9分 online25stale0);12859轮非发布窗off250s只刷本地,线上200 rows8044/bars181/22:10与本地同根仅now差25s;未需手发双旗clear;boot 21:19→22:15 间隔56min"
 }
