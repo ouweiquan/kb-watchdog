@@ -1,24 +1,10 @@
 {
-  "ts_cst": "2026-12-15 20:55:01",
-  "now_field": null,
+  "ts_cst": "2026-12-15 21:20:12",
+  "now_field": "",
   "age_sec": null,
   "stale": true,
   "stale_threshold_sec": 900,
   "fetch_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "board": "https://4mk1rtjtyzun7.doubao.link/app/app_17jnyqs6bqx/data.json",
-  "hb_verdict": "NOHB",
-  "hb_reasons": [
-    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  ],
-  "hb_boot": null,
-  "hb_seq": null,
-  "hb_age_sec": null,
-  "hb_max_age_sec": 600,
-  "hb_version": "2.2",
-  "hb_stale": true,
-  "hb_nobase": false,
-  "hb_epoch_flood": false,
-  "hb_bad": true,
-  "trigger": "heartbeat-push",
-  "rechecked": false
+  "rechecked": true
 }
