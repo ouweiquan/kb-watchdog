@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 13:12",
-  "source": "seed-05",
-  "online_now": "2026-12-15 13:10:19",
-  "online_lag_sec": 45,
+  "ts_cst": "2026-12-15 13:22",
+  "source": "seed-13",
+  "online_now": "2026-12-15 13:22:04",
+  "online_lag_sec": 0,
   "ledger_last": "2026-12-15 13:05",
   "crontab_lines": 19,
-  "note": "crit→ok:触发13:09:57(晚5min);重启型 boot13:04:59 uptime298s 四组件0/0/0/1(仅watchdog) 仅b命中(d恰300未越,严格>);activate pid996 后45s复核 19/1/1/1 reasons仅'重启6min前' data11s lag45;13:02:12 第12364轮紧急补发曾落 .deploy_fail.flag(非鉴权),13:10:27 第12370轮紧急补发 7719393710131891463 成功后自行清除,未手发;完整性 rows7934/last_bar 13:05/today158 全等"
+  "note": "OK 重启型清表第19例:13:13:16 crit(crontab0+daemon0+哨兵0/watchdog1/uptime246s boot13:09:09 recent_reboot=true/快照6s/台账13:05 8分/online165stale0)→activate 全解(pid990哨兵);复核13:14:23 ok仅余recent_reboot(19/17 daemon1 哨兵1 watchdog1/快照14s/台账9分/online225stale0);lag 165->225->359 阶梓,web_once 12383轮紧急补发(lag359 gap356)推7719396778856008718 finished;终态cmp=equal lag0 119540B rows7936 bars161;未手发无代理拒连;触发13:13晚仅0.4min;boot 12:13->13:09间隔56min;交叉:seed-05 13:09:57那轮13:02曾落.deploy_fail.flag,13:10:27自解"
 }
