@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 17:18",
-  "source": "seed-05",
-  "online_now": "2026-12-15 17:16:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 17:10",
+  "ts_cst": "2026-12-15 17:29",
+  "source": "seed-13",
+  "online_now": "2026-12-15 17:27:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-15 17:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发17:15:37(晚10min);重启型 boot17:12:26 uptime190s 四组件全清0/0/0/0;b+c命中(台账15min/快照507s) d恰300未越;activate pid1013 后40s复核 19/1/1/1 data2s lag60;16:57:18 第12584轮紧急补发落 .deploy_fail.flag(非鉴权,release 7719452205325683969 仅 publishing 未 finished)→17:16:17 第12595轮紧急补发成(7719457109561101496)两旗自清,未手发未刷env;完整性 rows7983/last_bar17:10/today207 全等"
+  "note": "OK 重启型清表第23例:17:18:59 crit(crontab0+daemon0+哨兵0/watchdog1/uptime121s boot17:16:52/快照43s/台账8分/online120stale0)→activate全解(pid998);凭据信封抽credential重写env(600/178B)无鑑权死;复核17:20:28 ok(19/17 快照51s 台账5分 online241stale0);lag爬至300恰边界即未进处置(第5次实证)后回落120;期间 web_deploy_health 单次curl报线上data.json不可读(lag-1 stale1)属瞬时503,重试1次即200不误发布(与seed-05同証5003缺陷);终态线上200/129312B rows7984 bars181与本地同尺双旗clear;零手发;boot 16:37->17:16 间隔39min本段最短"
 }
