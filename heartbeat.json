@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 08:56:35",
-  "source": "seed-43",
-  "online_now": "2026-12-15 08:53:49",
-  "online_lag_sec": 148,
-  "ledger_last": "2026-12-15 08:50",
+  "ts_cst": "2026-12-15 08:59:49",
+  "source": "seed-53",
+  "online_now": "2026-12-15 08:58:03",
+  "online_lag_sec": 84,
+  "ledger_last": "2026-12-15 08:55",
   "crontab_lines": 19,
-  "note": "仅 b 级：到站迟约12min/08:55:50，boot08:52:37(距上轮08:17:38=35min)/uptime192s/recent_reboot=true，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照41s，台々5min，online75stale0 → activate pid1081 一次解全；复核 19/17+daemon1+哨兵1，reasons 仅剩重启软提示；快照7s/台々6min 未过 c 阈；lag148stale0 未越300 且无 flag，d 未命中 → 零手发（上一轮 08:22 已手发 7719320272616426740，本轮不重复）；发布锁 absent；重启间隔缩至 35min，清表相位已落在 boot 后 3min 内"
+  "note": "b 级：cron0/daemon0/哨兵0，boot08:55:20 uptime223s recent_reboot=true（重启型）→ activate pid1113+刷.env(150B/600)；online lag0/stale0 未超阈 → 零手发；内容线上7883/08:50/107/61462B 本地7883/08:50/107/61465B 差3字节正常；台账 9分持平；⚠ 本相位距上轮 08:28 空窗 31min，节律仍不稳定；重启间隔缩至 30min（08:24:45→08:55:20）"
 }
