@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:56:19",
-  "source": "seed-53",
-  "online_now": "2026-12-15 16:52:03",
-  "online_lag_sec": 202,
-  "ledger_last": "2026-12-15 16:50",
+  "ts_cst": "2026-12-15 17:18",
+  "source": "seed-05",
+  "online_now": "2026-12-15 17:16:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 17:10",
   "crontab_lines": 19,
-  "note": "16:54:31 crit（a+b）：cron0/daemon0/哨兵0，boot16:51:49 uptime162s 重启型清表；但 online 仅 121s/stale0 未超阈 → 刷新凭据（信封取 credential 90 字符 / 178B / 600）+ activate pid1008，零发布；终检 ok 19/17 daemon1 哨兵1 watchdog1，台账 9→6 分，线上 lag 202 stale0。内容核对：线上 rows7978/last_bar16:45/today202 vs 本地 7979/16:50/203，差 1 根为在途，非残缺；12569/12573/12578 发布均成，90 字符凭据持续可用。注：本轮 :53 实为 16:54 到站（提前），seed-43 侧 16:52:26，两相位同撞快照后重启；seed-43 记重启间隔 97→32min，全段 32–97min 宽散布"
+  "note": "crit→ok:触发17:15:37(晚10min);重启型 boot17:12:26 uptime190s 四组件全清0/0/0/0;b+c命中(台账15min/快照507s) d恰300未越;activate pid1013 后40s复核 19/1/1/1 data2s lag60;16:57:18 第12584轮紧急补发落 .deploy_fail.flag(非鉴权,release 7719452205325683969 仅 publishing 未 finished)→17:16:17 第12595轮紧急补发成(7719457109561101496)两旗自清,未手发未刷env;完整性 rows7983/last_bar17:10/today207 全等"
 }
