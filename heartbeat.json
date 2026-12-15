@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 23:17",
-  "source": "seed-13",
-  "online_now": "2026-12-15 23:16:06",
-  "online_lag_sec": 58,
-  "ledger_last": "2026-12-15 23:10",
+  "ts_cst": "2026-12-15 23:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 23:33:34",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-15 23:25",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第29例:23:14:29 crit(crontab0+daemon0+哨兵0/watchdog1/uptime453s boot23:06:55/快照18s/台账9分/online191stale0)→activate全解(pid1049);信封抽credential重写env 600/178B;复核23:15:37 ok(19/17 台账5分 online240);12912轮自推7719549746301963295,脚本尾部误印“发布鉴权失效”(publishing未finished+宽grep误报,无旗落盘),release_wait确finished;23:17:04 lag58stale0 线上200 rows8056与本地同根;未手发双旗clear;boot 22:15→23:06 间隔51min"
+  "note": "OK 清表第23例(重启型, 连续十七轮): boot23:25:46/uptime446s(本段最长 开机→到达 时延), cron0+daemon0+哨兵0+watchdog0(真死), 台账13min+快照363s 越线, 但 online0stale0 仍完全同步 → c类与 online 割裂第6例; activate 一次全解(pid1028, watchdog 由守护自起), revive_node 仍未执行; 复核 19/17 daemon1 哨兵1 watchdog1 台账9min 快照12s lag20/stale0; 凭据 credential 重写 600/178B/90字/json_leak=False(到达时 178B 无坏格式); 70s 后 lag90/stale0 属节流窗(off=10s); 实拉 200/134755B now23:33:34/last_bar23:25/rows8059/today282; 本轮23:33到达间隔59min; 重启间隔22:30→23:25=56min"
 }
