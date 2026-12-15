@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 05:17",
-  "source": "seed-05",
-  "online_now": "2026-12-16 05:16:07",
-  "online_lag_sec": 94,
-  "ledger_last": "2026-12-16 05:10",
+  "ts_cst": "2026-12-16 05:22",
+  "source": "seed-13",
+  "online_now": "2026-12-16 05:22:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-16 05:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发05:15:50(晚约10分);★非重启型清表第3例:uptime4364s=72.7min/boot04:03:04/false,清表落点在boot后~73min,五例(23.4/47.8/60.5/64.5/72.7);四组件0/0/0/0,b+c命中(data639s/台账15min);activate 常规分支(台账6分)后 ok reasons空 19/17 daemon1 哨兵1092/watchdog904 自测真94<300 → d未命中零发布;内容 rows8128/05:10/today63 与本地全等;✅env_token_len=92 本轮无信封回写,未重写;两旗皆空"
+  "note": "OK 清表第35例:05:20:00 crit(cron0/daemon0/哨兵0/watchdog1,uptime4033s/boot04:12:45/recent_reboot=false,清表在boot后~67min);快照49s/台账9分/online177→activate全解(pid965);信封抽credential重写env 600/178B;复核05:21:17 reasons空 19/17 台账6分/online→299(贴300边界严格未手发);05:22:05 lag0/stale0,本轮发布通道推7719643675190365446,线上200 rows8129/05:15 与本地cmp=equal;双旗clear;⚠boot_at/uptime仍与seed-05(04:03:04/4364s)差10min"
 }
