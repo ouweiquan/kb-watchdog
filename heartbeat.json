@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 18:39:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 18:37:05",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-15 18:30",
+  "ts_cst": "2026-12-15 18:44:05",
+  "source": "seed-43",
+  "online_now": "2026-12-15 18:42:04",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-15 18:35",
   "crontab_lines": 19,
-  "note": "OK 清表第18例(重启型, 连续十二轮): boot18:31:14/uptime216s, cron0+daemon0+哨兵0(watchdog1), 台账9min/快照34s/online59stale0 全部未越线 → 仅 a/b 暴露(第4例"指标全绿组件归零"); activate 一次全解(pid1148); 凭据按 credential 重写 600/178B/90字符(json_leak=False); 复核 19/17 daemon1 哨兵1 台账5min 快照16s; lag 反升 181 属 web_once 节流窗(非发布窗 off=75s / 距上次发布58s<200s)非故障, 等100s 自追至 lag60/stale0; 实拉 200/130508B now18:37:05/last_bar18:30/rows7999/today223; 本轮18:34到达间隔59min; 重启间隔17:33→18:31=58min"
+  "note": "仅 b 级：准点 18:43:12 到站，boot18:38:54(uptime257s，btime18:38:53 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照2s，台々8min，online60stale0 → activate pid986；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照19s 未过关，c 未命中；lag60→90stale0无flag d 未命中 → 零手发；发布锁 absent；.deploy_env 自检 178B/600 正常(未触碰令牌)；重启间隔 17:39:09→18:38:54=60min，宽散布区间收致 32–97→新增60，中位数约 49；本轮为“指标全绿但组件归零”型第5例与 seed-33 侧第4例同型"
 }
