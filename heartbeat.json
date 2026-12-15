@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 05:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 05:32:06",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-12-16 05:25",
+  "ts_cst": "2026-12-16 05:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-16 05:42:04",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-16 05:35",
   "crontab_lines": 19,
-  "note": "OK 清表第29例(重启型, 连续二十三轮): boot04:23:06/uptime4203s(70m03s, 本段 开机→被到达 最长, 较上轮 31m 翻倍), cron0+daemon0+哨兵0(watchdog1); c类不命中(台账8min/快照57s); local_now 与 online_now 同为 05:32:06, lag 精确 0/stale0 — 第二次命中 两端一起凝固 态; activate 一次全解(pid1033); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 reasons空(19/17 daemon1 哨兵1 watchdog1 快照9s online89/stale0); web_once 第13248轮 距上次发布仅86s(<200s) 跳过复发, 未手发; 实拉 200/84795B now05:32:06 last_bar05:25 rows8131(+12) today66(+12); 到达间隔61min; 重启间隔04:02→04:23=21min(第三个异常值), 即上轮 activate(04:33) 前10min、上上轮 activate 后9min 又重启"
+  "note": "仅 b 级（连续八轮）：准点 05:43:12，boot05:17:52(uptime1519s=25.3min)；★清表相位五轮单调上行序列被打破（55.6→25.3min 回落），正式证明前五轮上行是“重启间隔≈探活间隔”的采样假象，不是清表变晚 → 清表落点真的随机，相位概念作废；新刷新本侧最长重启间隔：03:47:37→05:17:52=90.3min；cron0+daemon0+哨兵0(watchdog1)，快照2s，台々8min，lag60stale0 → activate pid987；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发（lag60→91）；发布锁 absent；health 三读均 ok"
 }
