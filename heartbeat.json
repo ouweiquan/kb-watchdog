@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:10:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 16:06:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-15 16:00",
+  "ts_cst": "2026-12-15 16:21:22",
+  "source": "seed-43",
+  "online_now": "2026-12-15 16:17:04",
+  "online_lag_sec": 203,
+  "ledger_last": "2026-12-15 16:15",
   "crontab_lines": 19,
-  "note": "OK 清表第15例(重启型, 连续九轮, 间隔拉长): boot16:04:25/uptime75s(重启后仅1分即被发现, 本轮最快), cron0+daemon0+哨兵0+watchdog0真死, 快照857s(14min)+台账20min 同越线, online241stale0 未越线; activate pid1090 解全; 【凭据信封已变】证实 14:53 起 DOUBAO_OFFICE_USER_ACCESS_TOKEN 由62字符纯令牌变为184字符 JSON{credential90+trace_key62}; 首版按 SOP 原文整串写入→.deploy_env 272B 含 JSON blob(错, 与 :53 15:07 / :13 15:34 诊断一致), 自检发现 token_len184 异常 → 改抽 credential(90字符)重写 600/178B, 与两相位独立结论一致; 误写窗口16:07-16:11 恰逢 web_once 非发布窗且距上次发布<200s, 未触发鉴权失败, 无 deploy_fail/auth flag; release-list 鉴权干净; 终态 lag120/stale0; 实拉 200/128030B now16:06:04/last_bar15:45(停机期K线缺21min)/rows7966/today190根, 本地128240B 差210字节(本地超前一根); 本轮16:05到达, 与上轮14:38间隔87min(相位大幅漂移); 重启间隔14:35→16:04=89min"
+  "note": "仅 b 级：到站迟 36min/16:19:59，且 15:43 一轮整轮未触发(上与轮 14:43 间隔 96min)；boot16:17:46(距上轮 14:40:55=97min)/uptime127s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照43s，台々9min，online120stale0 → activate pid993；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；台々9→6min/快照43→22s 未过 c 阈；lag120→203 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；【凭据信封已变】本会话环境为 184 字符 JSON(credential90+trace_key)，.deploy_env 已是 178B/600 修正版，本轮无 d 未碰令牌；重启间隔本轮 97min 较前数轮 57–61min 明显拉长"
 }
