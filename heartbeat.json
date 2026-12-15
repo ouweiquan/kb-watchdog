@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 12:16",
-  "source": "seed-05",
-  "online_now": "2026-12-15 12:15:18",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 12:10",
+  "ts_cst": "2026-12-15 12:22",
+  "source": "seed-13",
+  "online_now": "2026-12-15 12:21:05",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-15 12:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发12:14:53(晚9.5min);重启型 boot12:10:24 uptime269s 四组件0/0/0/1(仅watchdog活) 兼b+d(online660stale1);activate pid1448,d真鑑权死(12:15:12 99991661,上轮11:10刷的令牌活~65min);先刷.env再flock redeploy→7719379610773490982 finished lag0(真实~42s);完整性 rows7923/last_bar12:10/today147全等;⚠activate打印“台账滞后6215分”(≈4.3天)与实际9分钟不符=IA知错乱缺陷再现"
+  "note": "OK 重启型清表第18例:12:21:08 crit(crontab0+daemon0+哨兵0/watchdog1/uptime443s boot12:13:41 recent_reboot=true/快照56s/台账12:15 6分/online286stale0)→activate全解(pid956哨兵);复核12:22:29 ok仅余recent_reboot(19/17 daemon1 哨兵1 watchdog1/快照18s/台账7分/online60stale0);lag60stale0未越发布门楹故不手发;线上200/115148B/now12:21:05 rows7924 bars149 与本地仅差now 60s;未代锂拒连;触发12:21晚8min;boot 11:10->12:13间隔63min;交叉:seed-05 12:14:53曾online660stale1真鑑权死(99991661)已于~12:16 redeploy自解"
 }
