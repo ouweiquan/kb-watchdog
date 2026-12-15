@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 17:29",
-  "source": "seed-13",
-  "online_now": "2026-12-15 17:27:04",
-  "online_lag_sec": 120,
-  "ledger_last": "2026-12-15 17:15",
+  "ts_cst": "2026-12-15 17:38:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 17:35:55",
+  "online_lag_sec": 69,
+  "ledger_last": "2026-12-15 17:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第23例:17:18:59 crit(crontab0+daemon0+哨兵0/watchdog1/uptime121s boot17:16:52/快照43s/台账8分/online120stale0)→activate全解(pid998);凭据信封抽credential重写env(600/178B)无鑑权死;复核17:20:28 ok(19/17 快照51s 台账5分 online241stale0);lag爬至300恰边界即未进处置(第5次实证)后回落120;期间 web_deploy_health 单次curl报线上data.json不可读(lag-1 stale1)属瞬时503,重试1次即200不误发布(与seed-05同証5003缺陷);终态线上200/129312B rows7984 bars181与本地同尺双旗clear;零手发;boot 16:37->17:16 间隔39min本段最短"
+  "note": "OK 清表第17例(重启型, 连续十一轮): boot17:33:34/uptime116s, cron0+daemon0+哨兵0(watchdog1), 快照14s/台账5min 均未越线, 唯 a类+online480stale1 暴露; activate 一次全解(pid987); ⚠️ 到达时 .deploy_env 竟为 268B 含 JSON blob(非上轮178B) — 近40分钟内另有相位按 SOP 字面回写坏格式, 已重抽 credential 重写 600/178B/90字符/json_leak=False 并删 flag; 17:36:05 web_once 第12616轮紧急补发(lag531 gap230) 推 7719462182254218264, 复核 lag69/stale0, crontab19, daemon1, 哨兵1; 实拉 200/129508B rows7987/today211; 本轮17:35到达间隔45min; 重启间隔16:48→17:33=45min"
 }
