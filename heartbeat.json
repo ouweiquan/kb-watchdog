@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 08:12:30",
-  "source": "seed-33",
-  "online_now": "2026-12-15 08:11:42",
-  "online_lag_sec": 17,
-  "ledger_last": "2026-12-15 08:05",
+  "ts_cst": "2026-12-15 08:25:55",
+  "source": "seed-43",
+  "online_now": "2026-12-15 08:24:03",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 08:20",
   "crontab_lines": 19,
-  "note": "OK 清表第7例(本轮为重启型): boot08:06:04/uptime319s/recent_reboot=true, 四项全失(cron0+daemon0+哨兵0+watchdog0, 本轮 watchdog 真死非误报)+快照1093s+台々26min+online360stale1, 属最重一档; activate pid1012 一次解全; 未手发, web_once 自追 7719316019542396173 使 online08:11:42/lag17stale0; 复核 ok(19/17 daemon1 sentinel1 watchdog1/快照11s/台々7min); 实拉 200/96815B now08:11:42/last_bar08:05/rows7874/today98根; 无flag; 【重要异常】本相位 06:40:30→08:12:30 间隔91分钟, 07:33 一轮完全未触发(该时段仅由 :05 07:33:35 与 :13 07:42:45 代偿), 即外部触点自身出现空窗, 记录在案; 重启间隔06:11→08:06=115min, 重启后仅2min 即被发现, 为近期最快"
+  "note": "b+d 双命中：到站迟约39min(boot08:17:38/uptime264s/重启型清表,cron0daemon0哨兵0,watchdog独活pid863,快照53s,台々7min,online241stale0)→activate pid977；activate 后 lag 假性恶化至320stale1(本地now前移线上now钉住)，此时体检报 warn→web_once 实测 99991661/token_missing + flag08:25:09 = 真令牌病三条件齐→刷 .deploy_env(146B/600/62字符)删flag→redeploy 7719320272616426740(44文件/3034697B) publishing→finished(约100s)→复核 lag0stale0；实拉200/97615B now08:24:03 last_bar08:15/today6根与本地完全一致；收尾 reasons 仅剩重启软提示, 19/17 daemon1 sentinel1"
 }
