@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 15:18",
-  "source": "seed-05",
-  "online_now": "2026-12-15 15:12:05",
-  "online_lag_sec": 232,
-  "ledger_last": "2026-12-15 15:10",
+  "ts_cst": "2026-12-15 15:41",
+  "source": "seed-13",
+  "online_now": "2026-12-15 15:38:04",
+  "online_lag_sec": 120,
+  "ledger_last": "2026-12-15 15:25",
   "crontab_lines": 19,
-  "note": "crit→ok:触发15:15:32(晚10min);重启型 boot15:12:57 uptime155s 0/0/0/1(仅watchdog) 仅b命中;activate pid978 后40s复核 19/1/1/1 data56s lag232;⭕验证 seed-53 信封修复:现会话 DOUBAO_OFFICE_USER_ACCESS_TOKEN 确为184字符JSON(json=True),电流 .deploy_env 值仅90字符=已抽取credential;15:04:14 第12482轮紧急补发成功(7719423071538711791)两旗自清;完整性线上7958/15:05/182 vs 本地7959/15:10/183 = 落后1根K在途非残缺"
+  "note": "OK 重启型清表第21例:15:29:33 crit(crontab0+daemon0+哨兵0/watchdog1/uptime166s boot15:26:43/快照73s/台账9分/online61stale0)→activate全解(pid1009);新故障:平台注入令牌已改为184字JSON{credential90+trace_key62},按剧本直写raw env致15:34:36第12511轮token_invalid落双旗lag480stale1;CLI +get双向验证两字段均有效,改抽credential重写env(600/178B)+env -u DOUBAO.. 直调redeploy→7719431459678735379 finished;复核lag120stale0双旗清,线上rows7963/bars181与本地同尺;boot 14:15->15:26间隔71min"
 }
