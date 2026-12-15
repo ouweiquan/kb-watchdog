@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 02:21",
-  "source": "seed-13",
-  "online_now": "2026-12-16 02:21:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 02:15",
+  "ts_cst": "2026-12-16 02:37:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 02:35:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-16 02:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第32例:02:18:50 crit(crontab0+daemon0+哨兵0/watchdog1/uptime640s boot02:08:09/快照40s/台账8分/online123stale0)→activate全解(pid1106);信封抽credential重写env 600/178B;复核02:19:59 ok(19/17 快照38s 台账9分 online194);web_once自推7719597182388079862追平 lag0;线上200 rows8093/last_bar02:15 cmp=equal全等;未手发双旗clear;boot 01:08→02:08 间隔60min"
+  "note": "OK 清表第26例(重启型, 连续二十轮): boot02:11:22/uptime1309s(21m49s, 再创本段 开机→被到达 最长), cron0+daemon0+哨兵0(watchdog1); c类未命中(台账8min/快照62s)但线上stale1越线301s, activate 后反升至391s; web_once 第13088轮 距上次发布仅89s(<200s DEPLOY_MIN_GAP 硬下限) 只刷本地, 故未手发等130s; 02:35:04 web_once 自推 7719600359023758363 → lag60/stale0; 凭据 credential 重写 600/178B/90字/json_leak=False; 实拉 200/72081B now02:35:04 last_bar02:30 rows8096(+2根) today31; 到达间隔61min; 重启间隔01:17→02:11=55min"
 }
