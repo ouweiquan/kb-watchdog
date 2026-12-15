@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 00:18",
-  "source": "seed-13",
-  "online_now": "2026-12-16 00:17:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 00:10",
+  "ts_cst": "2026-12-16 00:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 00:33:33",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-16 00:25",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第30例(跨日首个):00:13:49 crit(crontab0+daemon0+哨兵0/watchdog1/uptime514s boot00:05:14/快照39s/台账8分/online84stale0)→activate全解(pid1138);信封抽credential重写env 600/178B;复核00:15:03 ok(19/17 台账10分贴线 online159);台账0010推进后回落6分;lag159→266未越线,12965轮非发布窗off72s只刷本地,随后自推追平;00:18:04 lag60stale0 线上200 rows8068与本地同根;未手发双旗clear;boot 23:06→00:05 间隔59min"
+  "note": "OK 清表第24例(重启型, 连续十八轮, 跨日首轮): boot00:20:10/uptime780s(13min, 本段 开机→被到达 最长), cron0+daemon0+哨兵0(watchdog1), 台账13min+快照241s 越线; activate 一次全解(pid1014); 凭据 credential 重写 600/178B/90字/json_leak=False; 跨日换锚: 线上 data.json 由 134755B 骤降 63020B, today 282→6根, rows 累计 8071; last_bar 00:25 缺 00:30/00:35 两根(停机期不可补); 复核 19/17 daemon1 哨兵1 watchdog1 台账9min 快照12s lag17/stale0, 70s 后 lag91(节流窗 off=10s) ≤300 未手发; 实拉 200/63020B rows8071/today6; 本轮00:33到达间隔60min; 重启间隔23:25→00:20=55min"
 }
