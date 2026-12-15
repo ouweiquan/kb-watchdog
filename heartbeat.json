@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 22:19",
-  "source": "seed-13",
+  "ts_cst": "2026-12-15 22:22",
+  "source": "seed-05",
   "online_now": "2026-12-15 22:18:39",
-  "online_lag_sec": 25,
-  "ledger_last": "2026-12-15 22:10",
+  "online_lag_sec": 103,
+  "ledger_last": "2026-12-15 22:15",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第28例:22:18:16 crit(crontab0+daemon0+哨兵0/watchdog1/uptime169s boot22:15:26/快照5s/台账8分/online180stale0)→activate全解(pid1043);信封抽credential重写env 600/178B删stale旗;复核22:19:26 ok(19/17 快照16s 台账9分 online25stale0);12859轮非发布窗off250s只刷本地,线上200 rows8044/bars181/22:10与本地同根仅now差25s;未需手发双旗clear;boot 21:19→22:15 间隔56min"
+  "note": "crit→ok:触发22:14:42(晚约9分);boot22:10:40 uptime240s 四组件0/0/0/0,b+c命中;activate(哨兵1007/watchdog911)后 cron19 台账6分 data19s,但 online540/stale1 自测真实566>300 → d命中;.deploy_env 被回写184信封(今日第3次),抽credential90重写(600);flock发布一次 7719534503493602539 finished(zip3043987B/44),线上回正 rows8044/22:10/267 真lag103;⚠22:20:09本地导出曾产残缺payload(rows6847/12-11 18:30/today0),web_once正处于非发布窗off11s未复发而上板未成,22:21:10自愈 rows8045/22:15/268 — 竞态型单轮自愈,若恰逢发布窗会直接推残缺板;两旗皆空"
 }
