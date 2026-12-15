@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 01:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-16 01:33:35",
-  "online_lag_sec": 89,
-  "ledger_last": "2026-16-01 01:25",
+  "ts_cst": "2026-12-16 01:43:58",
+  "source": "seed-43",
+  "online_now": "2026-12-16 01:42:04",
+  "online_lag_sec": 94,
+  "ledger_last": "2026-12-16 01:35",
   "crontab_lines": 19,
-  "note": "OK 清表第25例(重启型, 连续十九轮): boot01:16:33/uptime999s(16m39s, 本段 开机→被到达 最长), cron0+daemon0+哨兵0+watchdog0(真死), 台账13min+快照302s 越线; activate 一次全解(pid1031) 台账即到0125; 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照10s lag17/stale0; 75s 后 lag89(off=11s 非发布窗) 未手发; 实拉 200/67165B now01:33:35 last_bar01:25 rows8083(+12根) today18, 跨日后累计与当日同步恢复增长; 到达间隔60min; 重启间隔00:20→01:16=56min; recent_reboot=false 但实际已重启, 该字段不可作判据"
+  "note": "仅 b 级（连续回轮）：准点 01:43:13，boot01:07:44(uptime2127s=35.5min，btime 一致)，★recent_reboot=false 而 crontab 仍 0 — 首次实证清表可独立于重启发生，且清表相位≥boot 后 35.5min（前上限 12.3min 被推翻），说明“清表随重启伴生”假设不成立，它可能是独立周期事件（见待批项 ④）；cron0+daemon0+哨兵0(watchdog1)，快照3s，台々8min，lag60stale0 → activate pid992；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中，零手发；发布锁 absent；health 连读二次均 ok；重启间隔 00:30:42→01:07:44=37.0min（今日新短样本）"
 }
