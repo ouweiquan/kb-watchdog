@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 02:54:14",
-  "source": "seed-53",
-  "online_now": "2026-12-16 02:52:06",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-16 02:45",
+  "ts_cst": "2026-12-16 03:16",
+  "source": "seed-05",
+  "online_now": "2026-12-16 03:14:27",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-16 03:05",
   "crontab_lines": 19,
-  "note": "02:53:12 准点 crit（a+b）：cron0/daemon0/哨兵0，recent_reboot=FALSE，boot02:29:50 uptime1401s=23.4min → 连续第 2 轮“无重启纯清表”（上轮 47.8min，本轮 23.4min，两例并存，彻底证实清表是独立周期事件且时刻无规律）；初检 online lag 读 0s/stale0（第 5 次 lag0 假值），health 连读两次均 91s/stale0 修正；刷凭据（184 信封取 credential/178B/600）+ activate pid1004，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 19s，lag 91s/stale0。内容线上 rows8099/02:45/34/44896B vs 本地 8099/02:45/34/44893B 差 2 字节，22 键、lag_gap_min 2vs4、逐字段全等；rows 8087→8099=+12 根(60min)，连续第 3 次跳跃完全正确（跨日后曲线稳定）；台账尾 NUL=0/末行 17 字段。无新鉴权失效（最后仍 23:47:22，已 3h06m）。13107 轮 02:52:12 常规复发成。boot 间隔 01:05:20→02:29:50=84.5min（新长样本，重启间隔区间扩至 27–84.5min）"
+  "note": "crit→ok:触发03:14:07(晚约9分);boot03:00:59 uptime787s 四组件0/0/0/0,b+c命中(data596s/台账19min);activate 常规分支(台账9分)后 19/17 daemon1 哨兵1020/watchdog911 台账5分;online 字段读 lag0(今日第5例假值),自测真93<300→d未命中零发布;内容 rows8103/03:05/today38 与本地全等(now逐秒同);⚠.deploy_env 第8次184信封已重写;两旗皆空"
 }
