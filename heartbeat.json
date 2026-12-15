@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 03:36:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 03:32:06",
-  "online_lag_sec": 179,
-  "ledger_last": "2026-12-16 03:25",
+  "ts_cst": "2026-12-16 03:43:54",
+  "source": "seed-43",
+  "online_now": "2026-12-16 03:42:05",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-16 03:35",
   "crontab_lines": 19,
-  "note": "OK 清表第27例(重启型, 连续二十一轮): boot02:37:16/uptime3354s(55m54s, 本段 开机→被到达 最长, 远超先前 21m 纪录), cron0+daemon0+哨兵0(watchdog1); c类不命中(台账8min/快照58s); local_now 与 online_now 同为 03:32:06, lag 精确 0/stale0 — 典型 两端一起凝固 最危险态; activate 一次全解(pid1024); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照9s online90/stale0; 75s 后 lag179, web_once 第13141/13142轮 均非发布窗(off=251s/11s) 未手发; 实拉 200/76032B now03:32:06 last_bar03:25 rows8107(+11) today42(+11); 到达间隔61min; 重启间隔02:11→02:37=26min(异常短, 重启发生在上轮 activate 后4分钟)"
+  "note": "仅 b 级（连续六轮）：准点 03:43:13，boot02:52:15(uptime3056s=50.9min，btime 一致)，清表相位上界四轮单调：12.3→35.5→45.7→50.9min；cron0+daemon0+哨兵0(watchdog1)，快照5s，台々8min，lag59stale0 → activate pid985；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发；★上轮 lag 119→159 的抬升已被证为非趋势：本轮回落 59→91，health 三读均 ok，节拍解释成立；发布锁 absent；重启间隔 01:57:32→02:52:15=54.9min"
 }
