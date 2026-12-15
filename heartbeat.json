@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 22:22",
-  "source": "seed-05",
-  "online_now": "2026-12-15 22:18:39",
-  "online_lag_sec": 103,
-  "ledger_last": "2026-12-15 22:15",
+  "ts_cst": "2026-12-15 22:38:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 22:37:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 22:25",
   "crontab_lines": 19,
-  "note": "crit→ok:触发22:14:42(晚约9分);boot22:10:40 uptime240s 四组件0/0/0/0,b+c命中;activate(哨兵1007/watchdog911)后 cron19 台账6分 data19s,但 online540/stale1 自测真实566>300 → d命中;.deploy_env 被回写184信封(今日第3次),抽credential90重写(600);flock发布一次 7719534503493602539 finished(zip3043987B/44),线上回正 rows8044/22:10/267 真lag103;⚠22:20:09本地导出曾产残缺payload(rows6847/12-11 18:30/today0),web_once正处于非发布窗off11s未复发而上板未成,22:21:10自愈 rows8045/22:15/268 — 竞态型单轮自愈,若恰逢发布窗会直接推残缺板;两旗皆空"
+  "note": "OK 清表第22例(重启型, 连续十六轮): boot22:30:05/uptime247s, cron0+daemon0+哨兵0(watchdog1), 快照121s+台账9min(未越线)/online0stale0 完全正常 → c 类与 online 均不命中, 仅 a/b 暴露(第5例"指标全绿组件归零", 且线上精确同步0秒); activate 一次全解(pid1005); 凭据 credential 重写 600/178B/90字/json_leak=False; lag 150→179 属节流窗(off11s/72s 非发布窗), 再等100s 第12876轮常规复发推 7719539761162357965 至 lag0/stale0 完全同步, 全程未手发; 实拉 200/133639B now22:37:04/last_bar22:30/rows8048/today271; 本轮22:34到达间隔59min; 重启间隔21:33→22:30=57min"
 }
