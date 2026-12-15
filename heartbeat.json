@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 06:43:53",
-  "source": "seed-43",
-  "online_now": "2026-12-16 06:42:04",
-  "online_lag_sec": 91,
-  "ledger_last": "2026-12-16 06:35",
+  "ts_cst": "2026-12-16 06:54:25",
+  "source": "seed-53",
+  "online_now": "2026-12-16 06:52:04",
+  "online_lag_sec": 99,
+  "ledger_last": "2026-12-16 06:45",
   "crontab_lines": 19,
-  "note": "仅 b 级（连续九轮）：准点 06:43:14，boot06:23:17(uptime1196s=19.9min)；清表相位六轮样本 12.3/25.3/35.5/45.7/50.9/55.6/19.9min — 均匀覆盖全小时、零趋势，彻底坐实随机落点；cron0+daemon0+哨兵0(watchdog1)，快照4s，台々8min，lag61stale0 → activate pid982；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发；发布锁 absent；health 三读均 ok；重启间隔 05:17:52→06:23:17=65.4min；he侧本轮发现清表第30例、重启间隔 119min，并记 health 的 local_now 缓存达 4min、lag 读数系统性偏乐观，应把 lag<300 的判定打一个 30—60s 安全余量"
+  "note": "06:53:14 准点 crit（a+b）：cron0/daemon0/哨兵0(watchdog1)，boot06:30:40 uptime1354s=22.6min，recent_reboot=FALSE（22.6>15min 窗口故不报，但 boot 由 05:29:47→06:30:40 实际上已重启，重启间隔 60.9min）→ 连续第 6 例清表，且连续两轮都是 reboot 后 22.6/23.4min 相近落点（叠加 seed-43 侧 19.9min，三侧本轮全在 20–24min 带内，需观察是否为新子带）；初检 online 60s → 刷凭据（184 信封取 credential/178B/600）+ activate pid1141，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 13s，lag 99s/stale0 连读两次一致。内容线上 rows8147/06:45/82/55835B 与本地 8147/06:45/82/55835B 字节完全相等，22 键，仅时间型字段差异；rows 8135→8147=+12 根(60min) 连续第 7 次精确；台账尾 NUL=0/末行 17 字段。★第 3 例鉴权失效：06:32:15（13301 轮紧急补发 lag=301s gap=299s，release_id 7719661664493849784），13303 轮 06:37:13 常规复发即自愈。▶ 原“每 6h/:47 固定窗口”假设已被本例证伪（本例 06:32 不在 :47）；新事实：3/3 失效全部落在“数据断裂约 300s 后的第一次追平发布”（lag=301 或 gap≈298），且均在 5min 内自愈、零 flag 残留；待验机制猜测：长期断数据后重传时 .deploy_env 被并发重写/令牌读取时机，而非令牌本身过期；web_once.log 鉴权失效累计 1250"
 }
