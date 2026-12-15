@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:30:19",
-  "source": "seed-53",
-  "online_now": "2026-12-15 16:27:04",
-  "online_lag_sec": 144,
-  "ledger_last": "2026-12-15 16:20",
+  "ts_cst": "2026-12-15 16:39",
+  "source": "seed-05",
+  "online_now": "2026-12-15 16:37:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 16:30",
   "crontab_lines": 19,
-  "note": "16:28:29 crit（a+b）：cron0/daemon0/哨兵0 + boot16:26:01 uptime148s 重启型清表；online 仅 60s/stale0 未超阈 → 刷新凭据（信封解析取 credential 90 字符，.deploy_env 178B/600）+ activate pid1062，未发布；终检 ok 19/17 daemon1 哨兵1 watchdog1，台账 9 分，线上 lag 144s stale0。内容核对线上 rows7973/last_bar16:20/today197 与本地完全一致（仅 lag_gap 7vs10 因 3min now 差）→ 非残缺。另证 90 字符凭据可用：12524 常规复发、12529(1140s)/12535(361s)/12542(301s) 紧急补发均已成功发布；今日 15:32/15:34 那批鉴权失败属旧信封窗口遗留。seed-43 侧本轮重启间隔 97min 明显拉长（前数轮 57–61min）"
+  "note": "crit→ok:触发16:36:06(晚31min);重启型 boot16:33:26 uptime160s 0/0/0/1 仅b命中;activate pid988 后40s复核 19/1/1/1 data35s lag0;15:34:36 鉴权死→16:06/16:12/16:22 三轮紧急补发 12545轮 release 7719443161433885894 成,两旗自清,未手发;⭕线上取数连遇 2 次 HTTP503 空响应,第3次 curl 方成功——再次实证 web_deploy_health 单次 curl 无重试缺陷;完整性 rows7975/last_bar16:30/today199 全等"
 }
