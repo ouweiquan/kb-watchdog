@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 09:20",
-  "source": "seed-05",
-  "online_now": "2026-12-15 09:17:49",
-  "online_lag_sec": 75,
-  "ledger_last": "2026-12-15 09:10",
+  "ts_cst": "2026-12-15 09:31",
+  "source": "seed-13",
+  "online_now": "2026-12-15 09:30:06",
+  "online_lag_sec": 58,
+  "ledger_last": "2026-12-15 09:25",
   "crontab_lines": 19,
-  "note": "crit→ok:触发09:17:28(晚12min=次短偏移);重启型 boot09:14:14 uptime194s 四组件0/0/0/0 兼b+c(台账12min快照438s) d未命中(181stale0);activate pid1135(台账9min);近期无99991661,08:47/08:53两轮紧急补发无鑑权报错→令牌存活;09:17:57第12144轮自解lag645,未刷未发;完整性 rows7887/last_bar09:10/today111全等,真实lag~115s"
+  "note": "OK 重启型清表第15例:09:26:28 crit(uptime125s/boot09:24:22/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照16s/台账09:20 6分/online61stale0)→activate pid982全解;复核09:27:35 lag120且落后一根K;web_once 09:30:13紧急补发失败(dial tcp 127.0.0.2:443 refused 落.deploy_fail.flag)→lag302stale1;flock内手发1次→7719337241591696563 finished,flag消,复核lag58stale0,cmp仅now差58s;本段首例手发;触发09:26间隔48min"
 }
