@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 04:35:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 04:33:37",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 04:25",
+  "ts_cst": "2026-12-16 04:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-16 04:42:05",
+  "online_lag_sec": 90,
+  "ledger_last": "2026-12-16 04:35",
   "crontab_lines": 19,
-  "note": "OK 清表第28例(重启型, 连续二十二轮): boot04:02:11/uptime1862s(31m02s), cron0+daemon0+哨兵0(watchdog1); c类未命中(台账8min/快照64s)但线上stale1越线359s; activate 一次全解(pid1021); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核时 lag 反升至452s/stale1, web_once 第13194轮 紧急补发(lag=452s gap=451s 不等窗口) → 7719630829584944152 → lag0/stale0; 终态 reasons空(19/17 daemon1 哨兵1 watchdog1 台账9min 快照28s); 实拉 200/80557B now04:33:37 last_bar04:25 rows8119(+12) today54(+12); health 的 local_now 有缓存(报04:33:37而实际04:34:05), lag0 读数需配合快照 age 与 rows 增长确认; 到达间隔61min; 重启间隔02:37→04:02=85min(26/55/56/85 序列无规律)"
+  "note": "仅 b 级（连续七轮）：准点 04:43:13，boot03:47:37(uptime3334s=55.6min，btime 一致)，清表相位五轮单调上行：12.3→35.5→45.7→50.9→55.6min，已与 60min 探活周期重合 → “清表相位”概念正式失效，应改为“每小时一次的随机落点事件”（待批项 ④ 定性要再改写）；cron0+daemon0+哨兵0(watchdog1)，快照3s，台々8min，lag59stale0 → activate pid992；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发（lag59→90）；发布锁 absent；health 三读均 ok；重启间隔 02:52:15→03:47:37=55.4min，而 seed-33 侧本轮为 85min（序列 26/55/56/85 无规律），重启节奏本身也开始发散"
 }
