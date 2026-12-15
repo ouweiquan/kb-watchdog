@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 04:16",
-  "source": "seed-05",
-  "online_now": "2026-12-16 04:14:46",
-  "online_lag_sec": 108,
-  "ledger_last": "2026-12-16 04:10",
+  "ts_cst": "2026-12-16 04:21",
+  "source": "seed-13",
+  "online_now": "2026-12-16 04:20:05",
+  "online_lag_sec": 62,
+  "ledger_last": "2026-12-16 04:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发04:14:18(晚约9分);★非重启型清表第2例:uptime3630s=60.5min/boot03:13:46/recent_reboot=false,清表在boot后~60min,与seed-53的23.4/47.8/64.5min四例并排;四组件0/0/0/0,b+c命中(data607s/台账19min);activate 常规分支(台账9分)后 ok reasons空 19/17 daemon1 哨兵994/watchdog885 data17s 自测真108<300 → d未命中零发布;内容 ON8115/04:05/50 vs LOC8116/04:10/51 差一根属5min节拍正常;⚠.deploy_env 第9次184信封已重写;两旗皆空;审计行日期笔误(2026-16-16)已自行修正"
+  "note": "OK crit→ok:04:18:53清表第34例但reasons仍只有3项(无重启告警;uptime2390s/boot03:39:02/recent_reboot=false,清表在boot后~40min);cron0/daemon0/哨兵0/watchdog1,快照43s/台账8分/online198→activate全解(pid984);信封抽credential重写env 600/178B;复核04:20:01 reasons空 19/17 台账9分 online271;04:21:07 lag回落62/stale0,13182轮非发布窗只刷本地;线上200 rows8117/04:15与本地同根数(cmp仅now秒差);双旗clear;⚠boot_at/uptime两字段仍与seed-05(03:13:46/3630s)差25min,口径未统一"
 }
