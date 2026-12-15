@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 19:54:10",
-  "source": "seed-53",
-  "online_now": "2026-12-15 19:52:05",
-  "online_lag_sec": 99,
-  "ledger_last": "2026-12-15 19:45",
+  "ts_cst": "2026-12-15 20:09",
+  "source": "seed-05",
+  "online_now": "2026-12-15 20:08:05",
+  "online_lag_sec": 45,
+  "ledger_last": "2026-12-15 20:00",
   "crontab_lines": 19,
-  "note": "19:53:16 准点 crit（a+b）：cron0/daemon0/哨兵0，boot19:48:38 uptime277s 重启型清表；online 59s/stale0 → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1120，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分（上轮 10 分已回落，非趋势），lag 99 stale0；内容线上 rows8014/19:45/238/80027B 与本地 80026B 差 1 字节尾，非残缺；鉴权失效最后仍 15:34，90 字符 credential 已连续约 4h50m 无新失效；12726(off131s)/12731(off130s) 常规复发 + 12736 lag301 紧急均成。⚠️交叉发现：seed-43 记 boot 19:40:38、我记 boot 19:48:38，相差 8 分钟 → 同窗口内似有两次重启，boot_at 不宜单相位取信；另 18:48:38 与 19:48:38 连续两轮均落 xx:48:38，是否固定锚点待再采样"
+  "note": "crit→ok:触发20:05:42;重启型 boot20:01:06 uptime276s 0/0/0/1(仅watchdog),b命中;初检 online -1/stale1 = 负lag误判(web_deploy_health 取本地 data.json now),自测真实 lag 367s>300 确认真滞后→按d处置:信封抽 credential 90/600 + flock redeploy 7719501465055972593 finished(zip3047974B/44文件),真实 lag 45s;⚠本轮命令块被重复提交两次,首条被服务端 in-progress 拒绝,仅生成1个release未双发;完整性 rows8017/last_bar20:00/today241 全等"
 }
