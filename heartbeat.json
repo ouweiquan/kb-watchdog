@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 09:39:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 09:36:05",
-  "online_lag_sec": 144,
-  "ledger_last": "2026-12-15 09:30",
+  "ts_cst": "2026-12-15 09:46:00",
+  "source": "seed-43",
+  "online_now": "2026-12-15 09:45:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 09:40",
   "crontab_lines": 19,
-  "note": "OK 清表第9例(重启型, 连续三轮): boot09:35:25/uptime163s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1存活pid864); 快照59s/台々8min/online59stale0 四项指标均未越线, 唯一命中项是组件缺失本身 → 按 c/d 阈值会完全漏判, 只能靠 a/b 抓住; activate pid986 一次解全; 未手发, web_once 自追 7719338570591259896 使 online09:36:05/lag144stale0; 复核 ok(19/17 daemon1 sentinel1 watchdog1); 实拉 200/102736B now09:36:05/last_bar09:30/rows7891/today115根; 无 .deploy_fail.flag 与 auth flag; 本轮09:38到达, 与上轮08:54间隔44min(相位继续漂移); 重启间隔08:49→09:35=46min; 备注: :13 侧 09:30 曾因 dial tcp 127.0.0.2:443 refused 落 deploy_fail.flag 并手发一次, 本侧未受影响"
+  "note": "b+d 双命中但 d 自愈：准点到达09:43:13，boot09:42:00/uptime72s/重启型清表(距上轮08:52:37=49min)，cron0+daemon0+哨兵0(watchdog1独活pid863)，台々8min，快照4s，online419stale1 → activate pid978；复核 19/17 但 lag449stale1；查 release 全 finished 无在途，最新 7719338570591259896 created09:36:17 finished09:36:29 而线上 now 钉 09:36:05 = finished≠可见(cron 死时节拍断)→ 按断档型等一个节拍，web_once 推 7719340887147416768 后 lag0stale0，未手发；实拉 200/103470B now09:45:04 last_bar09:40/today6 与本地完全相等；无 flag，发布锁 absent"
 }
