@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 19:44:13",
-  "source": "seed-43",
-  "online_now": "2026-12-15 19:42:05",
-  "online_lag_sec": 110,
-  "ledger_last": "2026-12-15 19:35",
+  "ts_cst": "2026-12-15 19:54:10",
+  "source": "seed-53",
+  "online_now": "2026-12-15 19:52:05",
+  "online_lag_sec": 99,
+  "ledger_last": "2026-12-15 19:45",
   "crontab_lines": 19,
-  "note": "仅 b 级：到站 19:43:33(迟约 0.5min，今日最准时一轮)，boot19:40:38(uptime174s，btime19:40:37 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照25s，台々8min，online60stale0 → activate pid984；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々9min/快照7s 未过关，c 未命中；lag60→110stale0无flag d 未命中 → 零手发；发布锁 absent；.deploy_env 178B/600 正常(未触碰令牌)；重启间隔 18:38:54→19:40:38=62min，今日 13 例区间 32–97min、中位约 49–60，无收敛"
+  "note": "19:53:16 准点 crit（a+b）：cron0/daemon0/哨兵0，boot19:48:38 uptime277s 重启型清表；online 59s/stale0 → 刷凭据（信封→credential 90 字符/178B/600/无{）+ activate pid1120，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分（上轮 10 分已回落，非趋势），lag 99 stale0；内容线上 rows8014/19:45/238/80027B 与本地 80026B 差 1 字节尾，非残缺；鉴权失效最后仍 15:34，90 字符 credential 已连续约 4h50m 无新失效；12726(off131s)/12731(off130s) 常规复发 + 12736 lag301 紧急均成。⚠️交叉发现：seed-43 记 boot 19:40:38、我记 boot 19:48:38，相差 8 分钟 → 同窗口内似有两次重启，boot_at 不宜单相位取信；另 18:48:38 与 19:48:38 连续两轮均落 xx:48:38，是否固定锚点待再采样"
 }
