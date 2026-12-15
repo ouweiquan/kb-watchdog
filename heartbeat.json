@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 21:18",
-  "source": "seed-05",
-  "online_now": "2026-12-15 21:17:09",
-  "online_lag_sec": 97,
-  "ledger_last": "2026-12-15 21:10",
+  "ts_cst": "2026-12-15 21:22",
+  "source": "seed-13",
+  "online_now": "2026-12-15 21:21:55",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 21:15",
   "crontab_lines": 19,
-  "note": "crit→ok:触发21:16:51(晚约12分);重启型 boot21:10:48 uptime361s 0/0/0/0,b+c命中(cron空/daemon死/哨兵+watchdog齐失,data760s,台账21min);online 120/stale0 自测真实97<300 d未命中;activate 走补采分支台账22分(与实测21分吻合,无历史错乱)+即时刷快照,未印哨兵行但ps 1088实测活;复核 ok 19/17 daemon1 哨兵1 watchdog1(889)/台账8分/data28s/真lag97;完整性 rows8031/21:10/255 全等;两旗皆空;env_token_len 92=credential90;零手发"
+  "note": "OK 重启型清表第27例:21:21:32 crit(crontab0+daemon0+哨兵0/watchdog1/uptime138s boot21:19:01/快照6s/台账6分/首探online-1stale1负值误判,复探238stale0)→activate全解(pid1057);信封抽credential重写env 600/178B删stale旗;复核21:22:43 ok(19/17 快照42s 台账7分 online0stale0);web_once自推7719520427332717561完成 lag0;线上200 cmp=equal rows8032/bars181与本地全等,未需手发双旗clear;boot 20:11→21:19 间隔68min(seed-05报21:10 boot 疑同段双重启)"
 }
