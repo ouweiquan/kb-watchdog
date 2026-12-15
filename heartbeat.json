@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:53:29",
-  "source": "seed-43",
+  "ts_cst": "2026-12-15 16:56:19",
+  "source": "seed-53",
   "online_now": "2026-12-15 16:52:03",
-  "online_lag_sec": 46,
-  "ledger_last": "2026-12-15 16:45",
+  "online_lag_sec": 202,
+  "ledger_last": "2026-12-15 16:50",
   "crontab_lines": 19,
-  "note": "仅 b 级：到站 16:52:26，boot16:49:45(uptime158s，btime16:49:44 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照14s，台々7min，online239stale0 → activate pid975；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々7→8min/快照14→20s 未过关，c 未命中；lag 239→46(stale0无flag) 由 web_once 自追回落，d 未命中零手发；发布锁 absent；重启间隔 16:17:46→16:49:45=32min，从上轮97min 骤降到本轮 32min（与 08:17→08:52=35min 同量级），重启节律既非 59min 也非 90min，全段实为 32–97min 宽散布"
+  "note": "16:54:31 crit（a+b）：cron0/daemon0/哨兵0，boot16:51:49 uptime162s 重启型清表；但 online 仅 121s/stale0 未超阈 → 刷新凭据（信封取 credential 90 字符 / 178B / 600）+ activate pid1008，零发布；终检 ok 19/17 daemon1 哨兵1 watchdog1，台账 9→6 分，线上 lag 202 stale0。内容核对：线上 rows7978/last_bar16:45/today202 vs 本地 7979/16:50/203，差 1 根为在途，非残缺；12569/12573/12578 发布均成，90 字符凭据持续可用。注：本轮 :53 实为 16:54 到站（提前），seed-43 侧 16:52:26，两相位同撞快照后重启；seed-43 记重启间隔 97→32min，全段 32–97min 宽散布"
 }
