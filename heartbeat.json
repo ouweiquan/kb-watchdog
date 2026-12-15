@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 09:31",
-  "source": "seed-13",
-  "online_now": "2026-12-15 09:30:06",
-  "online_lag_sec": 58,
-  "ledger_last": "2026-12-15 09:25",
+  "ts_cst": "2026-12-15 09:39:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 09:36:05",
+  "online_lag_sec": 144,
+  "ledger_last": "2026-12-15 09:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第15例:09:26:28 crit(uptime125s/boot09:24:22/recent_reboot=true/cron0+daemon0+哨兵0/watchdog1/快照16s/台账09:20 6分/online61stale0)→activate pid982全解;复核09:27:35 lag120且落后一根K;web_once 09:30:13紧急补发失败(dial tcp 127.0.0.2:443 refused 落.deploy_fail.flag)→lag302stale1;flock内手发1次→7719337241591696563 finished,flag消,复核lag58stale0,cmp仅now差58s;本段首例手发;触发09:26间隔48min"
+  "note": "OK 清表第9例(重启型, 连续三轮): boot09:35:25/uptime163s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1存活pid864); 快照59s/台々8min/online59stale0 四项指标均未越线, 唯一命中项是组件缺失本身 → 按 c/d 阈值会完全漏判, 只能靠 a/b 抓住; activate pid986 一次解全; 未手发, web_once 自追 7719338570591259896 使 online09:36:05/lag144stale0; 复核 ok(19/17 daemon1 sentinel1 watchdog1); 实拉 200/102736B now09:36:05/last_bar09:30/rows7891/today115根; 无 .deploy_fail.flag 与 auth flag; 本轮09:38到达, 与上轮08:54间隔44min(相位继续漂移); 重启间隔08:49→09:35=46min; 备注: :13 侧 09:30 曾因 dial tcp 127.0.0.2:443 refused 落 deploy_fail.flag 并手发一次, 本侧未受影响"
 }
