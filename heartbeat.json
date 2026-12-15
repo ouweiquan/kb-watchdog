@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 19:15",
-  "source": "seed-05",
-  "online_now": "2026-12-15 19:12:51",
-  "online_lag_sec": 19,
-  "ledger_last": "2026-12-15 19:05",
+  "ts_cst": "2026-12-15 19:18",
+  "source": "seed-13",
+  "online_now": "2026-12-15 19:17:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-15 19:10",
   "crontab_lines": 19,
-  "note": "crit→ok:触发19:12:29(晚7min);重启型 boot19:09:02 uptime207s 四组件全清0/0/0/0;b+c命中(台账12min/快照440s) d未命中(299,差1秒);activate pid989 后45s复核 19/1/1/1 data49s lag19;⭕发现 .deploy_env 被回写为 184 字符 JSON 信封(seed-53 17:35 预警同型)→本次抽 credential 90 字符重写,复核 90/600,避免 99991668;19:12:59 第12701轮紧急补发 7719487165701786570 成;完整性 rows8006/last_bar19:05/today230 全等"
+  "note": "OK 重启型清表第25例:19:15:08 crit(crontab0+daemon0+哨兵0/watchdog1/uptime225s boot19:11:22/快照56s/台账5分/online74stale0)→activate全解(pid1069);凭据信封抽credential重写env 600/178B并删stale旗;复核19:16:13 ok(19/17 快照35s 台账6分 online194stale0);19:17:04 web_once常规复发后lag0stale0 cmp等 rows8007/bars181 线上200,未需手发,双旗clear;boot 18:14→19:11 间隔57min(seed-05报的19:09 boot疑为同段双重启)"
 }
