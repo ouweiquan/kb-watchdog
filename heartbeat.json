@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 06:38:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 06:32:05",
-  "online_lag_sec": 262,
-  "ledger_last": "2026-12-16 06:30",
+  "ts_cst": "2026-12-16 06:43:53",
+  "source": "seed-43",
+  "online_now": "2026-12-16 06:42:04",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-16 06:35",
   "crontab_lines": 19,
-  "note": "OK 清表第30例(重启型, 连续二十四轮): 到达06:36:04(晚3分), boot06:22:12/uptime831s(13m51s, 回落到分钟级), cron0+daemon0+哨兵0(watchdog1); c类首次与a/b同轮命中(台账11min>10min线); activate 一次全解(pid1177) 台账即时到0630(滞后6min); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照9s online262/stale0(reasons 仅余 实例重启14min前 非故障提示), web_once 第13302轮 非发布窗 off=94s 未手发; 实拉 200/89095B now06:32:05 last_bar06:25 rows8143(+12) today78(+12); 实际 lag 约286s 仍<300; health 的 local_now 缓存达4分钟(报06:36:27/实际06:36:51) lag 读数偏乐观; 到达间隔63min; 重启间隔04:23→06:22=119min(最大, 序列55/56/26/85/21/119 彻底无律)"
+  "note": "仅 b 级（连续九轮）：准点 06:43:14，boot06:23:17(uptime1196s=19.9min)；清表相位六轮样本 12.3/25.3/35.5/45.7/50.9/55.6/19.9min — 均匀覆盖全小时、零趋势，彻底坐实随机落点；cron0+daemon0+哨兵0(watchdog1)，快照4s，台々8min，lag61stale0 → activate pid982；复核 ok(19/17 daemon1 sentinel1，reasons 清空)；c/d 未命中零手发；发布锁 absent；health 三读均 ok；重启间隔 05:17:52→06:23:17=65.4min；he侧本轮发现清表第30例、重启间隔 119min，并记 health 的 local_now 缓存达 4min、lag 读数系统性偏乐观，应把 lag<300 的判定打一个 30—60s 安全余量"
 }
