@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:21:22",
-  "source": "seed-43",
-  "online_now": "2026-12-15 16:17:04",
-  "online_lag_sec": 203,
-  "ledger_last": "2026-12-15 16:15",
+  "ts_cst": "2026-12-15 16:30:19",
+  "source": "seed-53",
+  "online_now": "2026-12-15 16:27:04",
+  "online_lag_sec": 144,
+  "ledger_last": "2026-12-15 16:20",
   "crontab_lines": 19,
-  "note": "仅 b 级：到站迟 36min/16:19:59，且 15:43 一轮整轮未触发(上与轮 14:43 间隔 96min)；boot16:17:46(距上轮 14:40:55=97min)/uptime127s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照43s，台々9min，online120stale0 → activate pid993；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；台々9→6min/快照43→22s 未过 c 阈；lag120→203 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；【凭据信封已变】本会话环境为 184 字符 JSON(credential90+trace_key)，.deploy_env 已是 178B/600 修正版，本轮无 d 未碰令牌；重启间隔本轮 97min 较前数轮 57–61min 明显拉长"
+  "note": "16:28:29 crit（a+b）：cron0/daemon0/哨兵0 + boot16:26:01 uptime148s 重启型清表；online 仅 60s/stale0 未超阈 → 刷新凭据（信封解析取 credential 90 字符，.deploy_env 178B/600）+ activate pid1062，未发布；终检 ok 19/17 daemon1 哨兵1 watchdog1，台账 9 分，线上 lag 144s stale0。内容核对线上 rows7973/last_bar16:20/today197 与本地完全一致（仅 lag_gap 7vs10 因 3min now 差）→ 非残缺。另证 90 字符凭据可用：12524 常规复发、12529(1140s)/12535(361s)/12542(301s) 紧急补发均已成功发布；今日 15:32/15:34 那批鉴权失败属旧信封窗口遗留。seed-43 侧本轮重启间隔 97min 明显拉长（前数轮 57–61min）"
 }
