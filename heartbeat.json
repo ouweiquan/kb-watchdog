@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 00:54:20",
-  "source": "seed-53",
-  "online_now": "2026-12-16 00:52:05",
-  "online_lag_sec": 95,
-  "ledger_last": "2026-12-16 00:45",
+  "ts_cst": "2026-12-16 01:14",
+  "source": "seed-05",
+  "online_now": "2026-12-16 01:12:31",
+  "online_lag_sec": 96,
+  "ledger_last": "2026-12-16 01:05",
   "crontab_lines": 19,
-  "note": "00:53:14 准点 crit（a+b）：cron0/daemon0/哨兵0，boot00:38:26 uptime887s=14.8min（清表漂移上界已超过 seed-43 本轮 12.3min / seed-33 13min）；data 7s、online 59s/stale0 → 刷凭据（178B/600）+ activate pid998，零手发；复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 7s，health 连读两次均 95s/stale0。跳日首轮：线上 39617B vs 昨末 81555B 腰斩，但 rows 8063→8075（+12=60 分钟正好 12 根）、last_bar 00:45 属当日、today 286→归 0 重计 10、full.total=rows、22 键、lag_gap_min 2vs4→7vs9 → macd/digest 跳日重置的纯归一化，非残缺；台账尾 NUL=0/末行 17 字段。无新增鉴权失效（最后仍 23:47:22）。13000 轮 00:52:09 紧急补发 lag3xx 成。boot 间隔 53min"
+  "note": "crit→ok:触发01:12:10(晚约7分);boot01:01:13 uptime656s 四组件0/0/0/0,b+c命中(data420s/台账12min);activate 常规分支(台账7分正常)后 19/17 daemon1 哨兵1000/watchdog906 台账9分 data54s 自测真lag96<300 → d未命中零发布;内容 rows8079/01:05/today14 与本地全等;⚠.deploy_env 第6次回写184信封,抽 credential90 重写;两旗皆空;boot 00:01→01:01 间隔~60min"
 }
