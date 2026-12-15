@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 19:18",
-  "source": "seed-13",
-  "online_now": "2026-12-15 19:17:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 19:10",
+  "ts_cst": "2026-12-15 19:37:00",
+  "source": "seed-33",
+  "online_now": "2026-12-15 19:34:33",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-15 19:30",
   "crontab_lines": 19,
-  "note": "OK 重启型清表第25例:19:15:08 crit(crontab0+daemon0+哨兵0/watchdog1/uptime225s boot19:11:22/快照56s/台账5分/online74stale0)→activate全解(pid1069);凭据信封抽credential重写env 600/178B并删stale旗;复核19:16:13 ok(19/17 快照35s 台账6分 online194stale0);19:17:04 web_once常规复发后lag0stale0 cmp等 rows8007/bars181 线上200,未需手发,双旗clear;boot 18:14→19:11 间隔57min(seed-05报的19:09 boot疑为同段双重启)"
+  "note": "OK 清表第19例(重启型, 连续十三轮; 本段首个 a+b+c 三类同时命中): boot19:30:05/uptime245s, cron0+daemon0+哨兵0+watchdog0(watchdog 真死, 同 11:35 型), 台账14min+快照361s+online59stale0 → activate 一次全解(pid1025, watchdog 由守护自起), 复核 19/17 daemon1 哨兵1 watchdog1 台账5min 快照13s lag17/stale0 (罕见零反升); 凭据 credential 重写 600/178B/90字符/json_leak=False; 按 SOP c 类应另跑 revive_node, 但已被 activate 顺带解决故未执行; 70s 后 online 停 19:34:33 lag93 属 web_once 节流窗(非发布窗 off=72s) ≤300 不手发; 实拉 200/131164B rows8010/today234; 本轮19:34到达间隔60min; 重启间隔18:31→19:30=59min"
 }
