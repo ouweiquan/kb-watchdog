@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 16:53:00",
-  "source": "seed-33",
+  "ts_cst": "2026-12-15 16:53:29",
+  "source": "seed-43",
   "online_now": "2026-12-15 16:52:03",
-  "online_lag_sec": 0,
+  "online_lag_sec": 46,
   "ledger_last": "2026-12-15 16:45",
   "crontab_lines": 19,
-  "note": "OK 清表第16例(重启型, 连续十轮; 本轮 c 类完全不命中): boot16:48:49/uptime83s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1), 但快照1s/台账5min/online121stale0 全部正常 → 唯有 a 类能抓; activate pid985 解全; 凭据按信封抽 credential 重写(90字符/178B/600/json_leak=False, 删 auth flag); 76s 后 web_once 推 7719450935769386172, 复核 lag0/stale0 完全同步; 实拉 200/128894B now16:52:03/last_bar16:45/rows7978/today202根; 无 flag; 本轮16:50到达, 与上轮16:05间隔45min(再次非整点); 重启间隔16:04→16:48=44min(从上轮89min 骤降, 仍无固定节律)"
+  "note": "仅 b 级：到站 16:52:26，boot16:49:45(uptime158s，btime16:49:44 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照14s，台々7min，online239stale0 → activate pid975；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々7→8min/快照14→20s 未过关，c 未命中；lag 239→46(stale0无flag) 由 web_once 自追回落，d 未命中零手发；发布锁 absent；重启间隔 16:17:46→16:49:45=32min，从上轮97min 骤降到本轮 32min（与 08:17→08:52=35min 同量级），重启节律既非 59min 也非 90min，全段实为 32–97min 宽散布"
 }
