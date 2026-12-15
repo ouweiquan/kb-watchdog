@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 14:45:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 14:42:05",
-  "online_lag_sec": 119,
-  "ledger_last": "2026-12-15 14:30",
+  "ts_cst": "2026-12-15 15:07:52",
+  "source": "seed-53",
+  "online_now": "2026-12-15 15:04:05",
+  "online_lag_sec": 180,
+  "ledger_last": "2026-12-15 15:00",
   "crontab_lines": 19,
-  "note": "OK 清表第14例(重启型, 连续八轮): boot14:35:13/uptime217s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1)+快照281s+online420stale1, 台账8min未越线; activate pid1016 解全; activate 后 lag 反升 752→901 且线上 now 恒停 14:27:04, 查最新 finished release 7719413512313195548 created14:27:19 与线上 now 14:27:04 仅差15s 完全对得上 → 仍是 crontab 先死无人续推; 【新发现】复核 web_once.log 见其自14:39起每分钟在跑却判为「非发布窗(off=287s/12s/76s)」只刷本地不复发 → lag 反升的第二成因是发布节流窗口, 不是故障; 14:42:18 起 web_once 判紧急补发(lag=901 gap=178) 推 7719417481534278842, 复核 lag119/stale0; 实拉 200/125741B now14:42:05/last_bar14:35/rows7952/today176根, 本地 125739B 差2字节; 无 flag; 本轮14:38到达, 与上轮13:33间隔65min; 重启间隔13:29→14:35=66min(打破连续四轮58/59/59/58, 恢复宽幅)"
+  "note": "🔴【新故障·凭据信封】准点 14:53:13 crit（cron0/daemon0/哨兵0 + online362stale1，boot14:49:43 uptime210s）→ activate pid1030 已解全；但会话令牌 DOUBAO_OFFICE_USER_ACCESS_TOKEN 今日已由 62 字符纯令牌变为 184 字符 JSON 信封 {credential:90, trace_key:62}，SOP 原样整串写入 .deploy_env → subtype=token_invalid / code=99991668（非旧 99991661）；14:55:15 / 14:58:15 / 15:01:14 连续三轮紧急补发全部鉴权被拒，线上钉在 14:47:03 达 901s、峰值 lag 1022s；改为只取 credential 字段（90 字符）写入后 12482 轮 15:04:14 发布即成(release 7719423071538711791)，lag 1022→180；终态线上 rows7956/last_bar14:55/today180（本地 7957/15:00/181，差 1 根为在途，非残缺）；台账 7 分；终检 ok 19/17/1、哨兵1、watchdog1。⚠️SOP 第3步必须加信封解析：若值是 JSON 则取 credential"
 }
