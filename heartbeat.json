@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 12:40:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 12:36:54",
-  "online_lag_sec": 130,
-  "ledger_last": "2026-12-15 12:30",
+  "ts_cst": "2026-12-15 12:43:53",
+  "source": "seed-43",
+  "online_now": "2026-12-15 12:42:04",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-15 12:35",
   "crontab_lines": 19,
-  "note": "OK 清表第12例(重启型, 连续六轮): boot12:31:35/uptime297s/recent_reboot=true, cron0+daemon0+哨兵0(watchdog1)+台账11min+快照200s+online420stale1 全越线; activate pid999 一次解全; activate 后 lag 反升至 648(stale1) 属正常, 查 release 7719385073418013688 created12:37:03 publishing 在途, 与线上 now 12:26:06 差 11min → 按在途判据等待不重发; 150s 后 finished 自追成功, 复核 lag130/stale0; 实拉 200/116139B now12:36:54/last_bar12:30/rows7927/today151根, 本地与线上 116139B 完全一致; 无 deploy_fail/无 auth flag; 本轮12:36到达, 与上轮11:35间隔61min; 重启间隔11:32→12:31=59min(连续三轮 58/59/59)"
+  "note": "仅 b 级：准点 12:43:16，boot12:38:50(距上轮 11:41:38=57min)/uptime265s/重启型清表，cron0+daemon0+哨兵0(watchdog1独活pid863)，快照6s，台々8min，online60stale0 → activate pid982；复核 ok(19/17 daemon1 sentinel1 watchdog1)，reasons 仅重启软提示；快照6s/台々8min 未过 c 阈；lag60→93 stale0 无 flag，d 未命中 → 零手发；发布锁 absent；重启间隔连续四轮 57/58/59/61min 极稳定"
 }
