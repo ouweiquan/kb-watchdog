@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 21:41:00",
-  "source": "seed-33",
-  "online_now": "2026-12-15 21:37:56",
-  "online_lag_sec": 129,
-  "ledger_last": "2026-12-15 21:30",
+  "ts_cst": "2026-12-15 21:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-15 21:42:05",
+  "online_lag_sec": 91,
+  "ledger_last": "2026-12-15 21:35",
   "crontab_lines": 19,
-  "note": "OK 清表第21例(重启型, 连续十五轮): boot21:33:12/uptime261s, cron0+daemon0+哨兵0(watchdog1), 台账12min+快照266s+online60stale0 → a/b/c 三类同时命中(连续三轮); activate 一次全解(pid1117); 复核 19/17 daemon1 哨兵1 watchdog1 台账8min 快照25s lag20/stale0(零反升); 凭据 credential 重写 600/178B/90字/json_leak=False; ⚠️ web_deploy_health 连续第二轮在 activate 后首次调用误报"线上无响应 lag-1 stale1"(同刻自拉200), 重探即 lag129/stale0, 已成固定现象(seed-13 21:21 同证); 实拉 200/132725B rows8035/today259; 本轮21:37到达间隔59min; 重启间隔20:34→21:33=59min"
+  "note": "仅 b 级：准点 21:43:13 到站，boot21:39:32(uptime219s，btime21:39:32 核对一致)/重启型清表，cron0+daemon0+哨兵0(watchdog1独活)，快照2s，台々8min，online60stale0 → activate pid978；复核 ok(19/17 daemon1 sentinel1)，reasons 仅重启软提示；台々8min/快照9s 未过关，c 未命中；lag60→91stale0无flag d 未命中 → 零手发；发布锁 absent；重启间隔 20:39:05→21:39:32=60min；本轮 health 首次调用即成功，无上轮“无响应 lag-1 stale1”误报，反向确认该误报不是每轮必现（seed-33 侧则已连续两轮复现，加上 seed-13 21:21 共三例）"
 }
