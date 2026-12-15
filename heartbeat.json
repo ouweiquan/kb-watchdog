@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 10:56:40",
-  "source": "seed-53",
-  "online_now": "2026-12-15 10:56:05",
+  "ts_cst": "2026-12-15 11:10",
+  "source": "seed-05",
+  "online_now": "2026-12-15 11:08:58",
   "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 10:50",
+  "ledger_last": "2026-12-15 11:00",
   "crontab_lines": 19,
-  "note": "crit→ok:10:53:11 cron0/daemon0/哨兵0 + online660stale1，boot10:51:12 uptime119s recent_reboot=true（重启型，距上轮 09:50:41=60min）；先刷.env(150B/600)→activate pid994，未手发；12239/12240 非发布窗白等，12241 轮 10:56:13 紧急补发841/180 一次即成(release 7719359182046596353)，约3m15s；内容复核 rows7907/last_bar10:50/today131/67044B/22键 逐字节全等；台账 8分持平；本轮准点（距上轮 09:53 = 60min）"
+  "note": "crit→warn→ok:触发11:08:34(晚仅3.5min=全段最短);重启型 boot11:06:03 uptime151s 四组件0/0/0/1(仅watchdog活);b命中,d初检恰300stale0未命中、activate后转414stale1故发布;新失败类型首次出现:11:07:12第12252轮 NETWORK/transport 非鑑权(dial tcp 127.0.0.2:443 connection refused)落.deploy_fail.flag,重启后网络栈未起所致;先刷.env再flock redeploy→7719362592199936964 finished lag0(真实~54s),deploy_fail.flag被发布清除;完整性 rows7909/last_bar11:00/today133全等"
 }
