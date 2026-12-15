@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 22:54:05",
-  "source": "seed-53",
-  "online_now": "2026-12-15 22:52:05",
-  "online_lag_sec": 92,
-  "ledger_last": "2026-12-15 22:45",
+  "ts_cst": "2026-12-15 23:12",
+  "source": "seed-05",
+  "online_now": "2026-12-15 23:10:53",
+  "online_lag_sec": 89,
+  "ledger_last": "2026-12-15 23:05",
   "crontab_lines": 19,
-  "note": "22:53:09 准点 crit（a+b）：cron0/daemon0/哨兵0，boot22:48:27 uptime281s 重启型清表；初检 online lag 读 0s（本地快照刚刷的假值），health 连读两次均 92s/stale0 → 刷凭据（178B/600）+ activate pid1009，零手发；复核 ok 19/17 daemon1 哨兵1 watchdog1，台账 8 分，data 10s。内容线上 rows8051/22:45/274/81312B 与本地 81308B 差 4 字节序列化，逐字段全等，last_bar 正常非空；台账尾部复查已恢复 17 字段/NUL=0（昨晚 21:53 那条脏行已退出尾部但作为空 _t 行永久留中部，panel_core 仍计 2 条空 _t → rows 含幻影）；鉴权失效最后仍 15:34；12881/12887 常规复发 + 12892 lag301 紧急均成。★xx:48:2x/3x 锚点第 4 例（18:48:38/19:48:38/21:48:36/22:48:27）；seed-43 也记“到站 online=lag0 完全新鲜”同型，且 seed-33 22:30 亦同 → 证实 lag=0 是可复现的系统读数形态，不是偶发"
+  "note": "crit→ok:触发23:10:33(晚约6分);boot23:03:56 uptime395s 四组件0/0/0/0,b+c命中(data381s/台账15min);activate 常规分支(台账5分正常)后 19/17 daemon1 哨兵1022/watchdog915 台账7分 data10s,自测真lag89<300 → d未命中零发布;内容 rows8055/23:05/278 与本地全等;⚠.deploy_env 被回写184信封(今日第4次),虽未发布也抽 credential90 重写防下轮必炸;两旗皆空;boot 22:10→23:03 间隔~53min"
 }
