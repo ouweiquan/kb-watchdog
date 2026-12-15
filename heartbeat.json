@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-15 13:56:43",
-  "source": "seed-53",
-  "online_now": "2026-12-15 13:56:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-15 13:45",
+  "ts_cst": "2026-12-15 14:17",
+  "source": "seed-05",
+  "online_now": "2026-12-15 14:15:23",
+  "online_lag_sec": 42,
+  "ledger_last": "2026-12-15 14:10",
   "crontab_lines": 19,
-  "note": "准点 13:53:12 crit：cron0/daemon0/哨兵0 + online719stale1（boot13:49:26 uptime226s 重启型清表）→ 刷.env(150B/600)+activate pid1011；刷新前失效三条 13:47:14/13:50:14/13:53:13；12418/12419 非发布窗 → 12420 轮 13:56:09 紧急补发 900/177 成(release 7719405553299033338)；终态 rows7943/last_bar13:50/today167/lag_gap6/75318B/22键，与本地逐字节全等(fresh=False 属在途正常)，lag→0；台账 8 分。重启间隔 seed-43 侧五轮 57/58/59/60/61min，清表仍锚定整点相位"
+  "note": "crit→ok:触发14:15:03(晚10min);重启型 boot14:13:08 uptime115s 四组件全清0/0/0/0;b+c命中(台账15min/快照474s) d恰300未越;activate pid1017 后40s复核 19/1/1/1 data27s lag42;14:07:14 99991661 真鑑权死→14:15:31 第12432轮紧急补发自解(release 7719410546885823736 zip3043305B)两旗均空,未手发未刷env;完整性 rows7947/last_bar14:10/today171 全等"
 }
