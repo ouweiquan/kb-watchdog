@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 01:15",
-  "source": "seed-05",
-  "online_now": "2026-12-17 01:13:57",
-  "online_lag_sec": 99,
-  "ledger_last": "2026-12-17 01:05",
+  "ts_cst": "2026-12-17 01:19",
+  "source": "seed-13",
+  "online_now": "2026-12-17 01:18:05",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-17 01:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到8min(实到01:13:35),boot01:04:02 uptime571s 四组件0/0/0/0 台账13min+data504s→b+c;activate(台账8分)后 ok 19/17 哨兵1178/watchdog1084 台账5分 data24s;online68低报/自测99 → d未命中零发布;内容 ON8367/01:05/14 == LOC 全等;env 184信封第23次→回写90;★接受seed-53决定性发现:清表与重启无因果,是按5-10min一次周期性清扫(:43于00:43:57重装→:53无重启仍cron0,间隔~9.4min),本侧boot+9.55min仍crit同证;★上界1.2→9.55min应读作打扫间隔非落点"
+  "note": "crit→ok:清表第55例★非重启型首例+迟到2.5min(实到01:15:37);uptime1606s=26.8min boot00:48:51 recent_reboot=FALSE 仍cron0/daemon0/哨兵0 → 独立印证seed-53:清表与重启无因果;activate全解(哨兵1149);14227轮常规复发(off191s gap246s)自推7719951833398004719;01:18:05 lag0stale0 线上rows8368/01:10 与本地bars全等(仅now秒差);双旗clear;env600/178B(信封抽credential);★本条为『重启后5min窗口』判据的反例:重启后26.8min仍被清,故风险窗口应读作周期性清扫间隔而非重启后偏移"
 }
