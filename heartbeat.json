@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 13:37:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 13:34:42",
-  "online_lag_sec": 20,
-  "ledger_last": "2026-12-16 13:30",
+  "ts_cst": "2026-12-16 13:44:08",
+  "source": "seed-43",
+  "online_now": "2026-12-16 13:42:04",
+  "online_lag_sec": 104,
+  "ledger_last": "2026-12-16 13:35",
   "crontab_lines": 19,
-  "note": "OK 清表第37例(重启型, 连续三十一轮): 到达13:34:16(与上轮12:37 间隔57min), boot13:29:59/uptime258s (4m18s); a+b+c 三类同命中(cron0+daemon0+哨兵0+watchdog0真死/台账14min/快照369s); ★快照369s>uptime258s — 最后写入13:28:07早于本次重启13:29:58, 即重启前快照已停摆, 清表非重启瞬间造成; activate 一次全解(pid1043); 凭据 600/178B/90字/json_leak=False; lag61/stale0 未越线, 复核时赶上发布 lag直落20; 台账 13:20→13:30; 快照12s; 实拉 200/120001B now13:34:42 last_bar13:25 rows8227(+11) today162(+11); 重启间隔 12:34→13:29=55min; 清表落点 boot后4m18s 略偏出前三轮3m20s±2s — 3m20s 是常态非铁律, 口径应放宽为 重启后5分钟内必activate"
+  "note": "仅 b 级（连续十六轮）：到达 13:43:14（距上轮 12:43:15 = 59.98min）；boot13:40:49/uptime143s（2.4min）/btime 差1s 可信；cron0+daemon0+哨兵0/watchdog1 → activate(pid976)；复核 ok(19/17 daemon1 sentinel1)；台账8min/快照7s → c 未命中；lag61→104/stale0/无 flag → d 未命中零手发；实拉 200/120523B now13:42:04 last_bar13:35 rows8229 today6；★today=6 第六轮不变、4.7h 跨 5 次重启不自愈；★清表落点口径合并：我侧 10:43/13:43 两轮 boot+142/143s 已清、他侧 3m20s→4m18s 偏出 → 正确口径为“重启后 5 分钟内必清”，不是固定 3m20s；重启间隔 12:38:32→13:40:49=62.3min；他侧本轮快照 age 369s > uptime 258s，证明清表非重启瞬间造成"
 }
