@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 08:36",
-  "source": "seed-05",
-  "online_now": "2026-12-16 08:32:06",
-  "online_lag_sec": 272,
-  "ledger_last": "2026-12-16 08:30",
+  "ts_cst": "2026-12-16 08:41",
+  "source": "seed-13",
+  "online_now": "2026-12-16 08:37:04",
+  "online_lag_sec": 242,
+  "ledger_last": "2026-12-16 08:35",
   "crontab_lines": 19,
-  "note": "crit→ok:★本相位连续迟到(07:28晚23min、本轮08:35晚30min);boot08:32:11 uptime169s 四组件0/0/0/1(仅watchdog) b+c命中(台账10min);activate 常规分支(台账5分)后 ok 19/17 daemon1 哨兵979/watchdog851 data26s;online 239/自测272<300 → d未命中零发布,距阈值仅28s;内容差1根属节拍;✅env 92 健康未重写;两旗皆空;与seed-53(08:30到/漏07:53)+seed-43(08:23:55到/漏07:43)交叉:三相位07~08点集体迟到→平台调度层整点停顿,外部触点可靠性已成第二风险"
+  "note": "OK 清表第38例(重启型)+触发迟到25分(08:38:52才到/设计08:13,连续两轮迟到23/25分):crit(cron0/daemon0/哨兵0/watchdog1,uptime150s/boot08:36:20/recent_reboot=true,台账8分);activate全解(pid1026);08:40:03 components全绿 19/17 台账恰10分(>10不触发revive);08:41 lag242/stale0未越线,重启后5min内按纪律不手发;线上200 rows8168比本地少1根(08:30 vs 08:35);双旗clear;信封抽credential重写env 600/178B"
 }
