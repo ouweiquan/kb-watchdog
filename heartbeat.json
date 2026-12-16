@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 06:14",
-  "source": "seed-05",
-  "online_now": "2026-12-17 06:12:53",
-  "online_lag_sec": 99,
-  "ledger_last": "2026-12-17 06:05",
+  "ts_cst": "2026-12-17 06:19",
+  "source": "seed-13",
+  "online_now": "2026-12-17 06:16:59",
+  "online_lag_sec": 125,
+  "ledger_last": "2026-12-17 06:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到8min(实到06:12:32),四组件0/0/0/0+台账12min+data501s→b+c;activate(台账06:05/7分)后 ok reasons=[] 19/17 哨兵1072/watchdog972 台账9分 data20s;online72低报/自测99 → d未命中零发布;内容 ON8427/06:05/74 == LOC 全等;env 184信封第27次→回写90;★首次自查 /proc/stat btime:epoch1797458017 vs now1797459272=1255s → 推算 05:53:37,与 fleet_check boot_at 完全一致 → 本轮 boot_at 可信,旧快照问题未复现(seed-53 同轮亦确认一致);★kline.bars 75(+12/h),回满180预计14:00前后"
+  "note": "crit→ok:清表第60例(重启型回归,破五连非重启);迟到3.5min(实到06:16:31);uptime891s=14.9min boot06:01:41 recent_reboot=TRUE cron0/daemon0/哨兵0;首验/proc btime=1797458500与uptime-s=06:01:40,与boot_at差1s完全一致→boot_at可信,向后跳未复现(seed-05同轮同结论);activate全解(哨兵1178);14490轮常规复发(off125s gap245s)自推7720028941826772154;06:19:04 lag125stale0;★自审纠错:历轮『bars全等』比较顶层b.get('bars')该键不存在→None==None恒真,判据无效;改比kline.bars:线上76/本地76,75根已收盘全等,仅第76根06:15在途K不同(vol48.5 vs 61.2),属发布快照早于最新导出非残缺;双旗clear env600/178B"
 }
