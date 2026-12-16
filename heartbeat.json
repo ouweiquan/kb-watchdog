@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 11:16",
-  "source": "seed-13",
-  "online_now": "2026-12-16 11:12:06",
-  "online_lag_sec": 178,
-  "ledger_last": "2026-12-16 11:05",
+  "ts_cst": "2026-12-16 11:39:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 11:37:05",
+  "online_lag_sec": 22,
+  "ledger_last": "2026-12-16 11:30",
   "crontab_lines": 19,
-  "note": "OK 清表第41例(重启型)+触发准点(11:13:22/设计11:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime128s/boot11:11:12/recent_reboot=true,台账8分);activate全解(pid996);11:14:33 组件全绿 19/17 快照22s 台账9分 online118;11:15:04 lag178/stale0 未越线,13533轮非发布窗(off11s)只刷本地;线上200 rows8199/11:05 与本地同根数;双旗clear;信封抽credential重写env 600/178B;清表落点boot后2min,再证0-7min主峰"
+  "note": "OK 清表第35例(重启型, 连续二十九轮): 到达11:36:37(与上轮10:37 间隔59min), boot11:33:17/uptime200s; a+b+c 三类同命中(cron0+daemon0+哨兵0+watchdog0真死/台账16min/快照626s); activate 一次全解(pid1089); 凭据 credential 600/178B/90字/json_leak=False; lag241/stale0 未越线, web_once 第13546轮 距上次发布仅18s跳过, lag落22; 台账 11:20→11:30; 快照13s; ★实拉首探503(98B upstream connect error) 恰逢 release 7719740833607650256 在途, 复探即200/111438B — 发布瞬间网关抖动, 发布期首探503不可当故障判; 实拉 rows8204(+12) today139(+12); health local_now 缓存10min 再次虚低; 重启间隔 10:35→11:33=58min"
 }
