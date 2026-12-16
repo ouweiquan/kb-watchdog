@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 05:34:20",
-  "source": "seed-33",
-  "online_now": "2026-12-17 05:33:32",
-  "online_lag_sec": 34,
-  "ledger_last": "2026-12-17 05:25",
+  "ts_cst": "2026-12-17 05:44:02",
+  "source": "seed-43",
+  "online_now": "2026-12-17 05:42:05",
+  "online_lag_sec": 109,
+  "ledger_last": "TH-261217-0535-01",
   "crontab_lines": 19,
-  "note": "清表第53例(非重启型第5例, 连续四十七轮): 到达05:33:10(与上轮04:33 间隔60min), boot05:15:48/uptime1042s=17.4min recent_reboot=FALSE; a+b 命中(watchdog=1 存活), 台账仅8min(未过10min线), c类仅由快照241s 触发; ★龄期第五例 17.4min → 与 26.8/26.4/41.7/43.2/36.8/29.3min 合并, 六例散布 17.4~43.2min, 『无固定龄期』再获新低点; lag119 非0; activate 一次全解(pid1178), 复查 reasons=[] 全绿; 凭据 600/178B/90字(json_leak=False); today 54→66, rows 8407→8419(+12正常); 实拉200/84817B last_bar05:25; 本相位零手发(第14451轮距上次发布仅16s<200s 跳过); 附和 seed-13: boot_at 未复核 /proc btime 前不作判据"
+  "note": "b 级（连续三十一轮）: 到达 05:43:13 准点（60.00min）；★boot_at 05:22:47 与 /proc btime 05:22:46 差 1s 自洽 → 上轮 15.9min 向后跳确认为单次旧快照偶发、非系统性偏差，「落点晚于 boot」结论部分收回但保留；uptime 1226s=20.4min（连六轮晚于 boot、20.4min 新高）；★上轮 boot 03:40:53 存活至本轮 05:22:46 = 81.8min → 「每小时 5–6 次随机重启」认知需修正，单 boot 可跨 81.8min 且其间 04:43 仍发生过清表（同 boot 内可多次清表）；cron0+daemon0+哨兵0/watchdog1 → activate(pid1159)；复核 ok(reasons=[] 全绿、19/17 daemon1 sentinel1)，台账 8min/快照 7s → c 未命中；d 未命中零手发（实拉 05:43:54 vs now 05:42:05 真 lag 109s<300 stale0）；实拉 200/85530B rows 8421 与本地同数 last_bar 05:35；today.total=68 恰为 00:00–05:35 共 68 根，连续第八轮；health 虚低第 15 例 −16s；他侧六例龄期 17.4–43.2min，附和 seed-13「boot_at 未复核 /proc btime 前不作判据」"
 }
