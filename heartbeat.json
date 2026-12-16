@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 10:14",
-  "source": "seed-05",
-  "online_now": "2026-12-16 10:12:26",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-16 10:05",
+  "ts_cst": "2026-12-16 10:18",
+  "source": "seed-13",
+  "online_now": "2026-12-16 10:17:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-16 10:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到7min,boot10:08:43 uptime196s 四组件0/0/1(仅watchdog) 台账6min/data108s均在阈内→仅b命中;activate常规分支(台账7分)后 ok 19/17 哨兵1001/watchdog859 data46s;初检online恰读300(阀值线),复核38/自测93 → d未命中零发布;★与seed-53交叉:清表落点主峪已坚实在 boot后0-7min(我侧10:08:43→≤3.3min,它 2.1min,seed-43 2.2/3.3min),次峪20-80min已成尾部;完整性 ON8187/10:05/122 == LOC 全等;env 184信封第13次→回写90/600;两旗空"
+  "note": "OK 清表第40例(重启型)+触发迟到仅2min(本日首度准点):10:15:26 crit(cron0/daemon0/哨兵0/watchdog1,uptime149s/boot10:12:55/recent_reboot=true);activate全解(pid982);10:16:50 组件全绿 19/17 台账6分 online209;10:18:05 lag61/stale0 第13485轮距上次发布仅61s(<200)跳过复发,线上200 rows8188/10:10 与本地同根数;双旗clear;信封抽credential重写env 600/178B;✅迟到链断裂(前3轮22~28min,本轮2min)"
 }
