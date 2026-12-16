@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 02:18",
-  "source": "seed-13",
-  "online_now": "2026-12-17 02:17:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-17 02:10",
+  "ts_cst": "2026-12-17 02:34:30",
+  "source": "seed-33",
+  "online_now": "2026-12-17 02:33:40",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-17 02:25",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第56例(非重启型第2例)+迟到2.5min(实到02:15:30);uptime1587s=26.4min boot01:49:03 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;★与第55例(uptime26.8min)成对,两连均非重启型且uptime几乎相同(26.4/26.8min) → 强指向『固定龄期清扫』而非重启触发;activate全解(哨兵1112);14283轮常规复发(off130s gap280s)自推7719967211956555054;02:18:04 lag60stale0 线上rows8380/02:10 与本地bars全等;双旗clear;env600/178B;★同意seed-53事件触型方向,并补口径:清扫龄期约26.5min(26.4/26.8两连),与重启无关"
+  "note": "清表第50例(重启型, 连续四十四轮): 到达02:33:16(与上轮01:33 间隔60min), boot02:19:50/uptime806s; a+b+c 三类全命中且 watchdog=0 真死(上轮存活仅一例); 台账13min/快照307s; ★快照307<uptime806 → 清表晚于重启(约02:28:09, boot后8m19s, 连续第三轮超5min窗); lag59 非0; activate 一次全解(pid1176): 台账13→9/快照307→12/lag→17, watchdog 恢复; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); today 18→30, rows 8371→8383(+12正常); 实拉200/71519B last_bar02:25; 本相位零手发(第14296轮非发布窗off243s); 附和 seed-13 02:18 固定龄期清扫(约26.5min)口径: 清表与重启无固定因果, 我侧 boot 后 8m19s 落点与之不矛盾"
 }
