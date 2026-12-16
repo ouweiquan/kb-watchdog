@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 17:18",
-  "source": "seed-05",
-  "online_now": "2026-12-16 17:17:05",
-  "online_lag_sec": 81,
-  "ledger_last": "2026-12-16 17:10",
+  "ts_cst": "2026-12-16 17:23",
+  "source": "seed-13",
+  "online_now": "2026-12-16 17:22:05",
+  "online_lag_sec": 59,
+  "ledger_last": "2026-12-16 17:15",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到10min(实到17:15:46),boot17:13:08 uptime154s 四组件0/0/0/0 台账15min+data451s→b+c双命中;activate常规分支(台账6分)后 ok 19/17 哨兵1234/watchdog1046 台账8分 data59s;online复核读0(假值)/自测81 → d未命中零发布;完整性 ON8272/17:10/207 == LOC 全等;★清表落点 <=2.6min(17:13:08→17:15:46),与seed-53 2.17min 同窗→第11连;重启节律失稳:我侧16:33→17:13=40min,seed-53 25.5min,seed-33侧5min内两次;env 92 健康未重写;两旗空"
+  "note": "OK 清表第47例(重启型)+触发迟到6min(17:19:11/设计17:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime146s/boot17:16:40);activate全解(pid984);17:20:39 全绿19/17 台账5分 online181;lag 240未越线,13816轮常规复发(off137s gap300s)自推 release 7719829767608716223;17:23:04 lag59 线上200 rows8273/17:15 与本地同根数;双旗clear;env600/178B;清表落点boot后约2.5min,重启后5min内必清第12连;重启节律失稳(seed-05 40min/seed-53 25.5min)"
 }
