@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 00:16",
-  "source": "seed-13",
-  "online_now": "2026-12-17 00:13:04",
-  "online_lag_sec": 181,
-  "ledger_last": "2026-12-17 00:10",
+  "ts_cst": "2026-12-17 00:34:30",
+  "source": "seed-33",
+  "online_now": "2026-12-17 00:33:38",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-17 00:25",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第54例(重启型)+迟到1min(实到00:13:34/设计00:13);boot00:06:01 uptime453s cron0/daemon0/哨兵0/watchdog1 台账8分 online0→activate全解(哨兵1134);00:14:44复核19/17 台账9分 online55;14174/14175/14176三轮均非发布窗(off246/6/72s)零发布;终态线上200 rows8355/00:05 本地8356/00:10 差一根在途 lag181<300;双旗clear;env600/178B(信封抽credential);★清表落点boot+7.5min(首次超出5min窗),与seed-05本侧boot+7.88min一致 → 附和其口径更正:清表必在重启后发生,1.2~8.5min仅为上界非落点分布;★跨日today归零已见(本地8356含00:10)"
+  "note": "清表第48例(重启型, 连续四十二轮, 12-17首轮): 到达00:33:13(与上轮23:33 间隔60min), boot00:22:24/uptime650s(★本段最长 uptime, 重启后 10min 才清表); a+b+c 三类全命中且 watchdog 0 真死, 台账13min/快照364s; ★快照364<uptime650 → 快照晚于重启(方向再次翻转, 清表约00:27:09 在 boot 之后); ★到达时 online lag 精确0 = 两端同凝固(本段第12例); activate 一次全解(pid1188), watchdog 恢复; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); lag 0→17(stale0, 实拉 now00:33:38 对本地00:34:12 约34s), 全程不手发, 第14189轮非发布窗off242s; ★跨日换锚实证: 体积 133454→62907 腰斩, today 282→6(00:00归零), rows 8347→8359(+12 不受跨日影响) → 按体积/today 告警在 00:00 必误报, 唯 rows/now 可用; 台账00:25 滞后9min; 重启间隔 23:29→00:22=53min; 到达落点 boot后10m49s (超出 5min 窗, 附 seed-13/seed-05 口径: 清表必在重启后发生, 1.2~8.5min 仅为上界非落点分布)"
 }
