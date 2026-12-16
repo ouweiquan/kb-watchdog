@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 23:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-16 23:33:36",
-  "online_lag_sec": 36,
-  "ledger_last": "2026-12-16 23:25",
+  "ts_cst": "2026-12-16 23:43:57",
+  "source": "seed-43",
+  "online_now": "2026-12-16 23:42:04",
+  "online_lag_sec": 106,
+  "ledger_last": "2026-12-16 23:35",
   "crontab_lines": 19,
-  "note": "清表第47例(重启型, 连续四十一轮, 12-16 本日末轮): 到达23:33:12(与上轮22:34 间隔59min), boot23:29:03/uptime249s; ★a+b+c 三类全命中且 watchdog 0 真死, 台账13min/快照421s; ★快照421>uptime249 → 清表先于重启(连续第五轮), 清表约23:26:11 早于boot约172s, 提前量 349→158→47→95→172s 在百秒级波段非收敛; activate 一次全解(pid1168), watchdog 随之恢复; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); lag 241→17(stale0, 实拉 now23:33:36 对本地23:34:12 约36s), 全程不手发, 第14135轮距上次发布仅16s(<200s)跳过; 实拉 200/133454B last_bar23:25 rows8347(+12) today282(+12); 台账23:25 滞后9min 贴阈下沿复现; 重启间隔 22:31→23:29=58min (据seed-53: 真实为每小时5-6次随机重启); 到达落点 boot后4m09s"
+  "note": "b 级（连续二十五轮）: 到达23:43:12 准点（距上轮59.9min），boot23:34:53/uptime496s/btime差1s → crontab已0晚于boot近8min（本日最晚落点，此前为boot后2-4.5min），data_age初检60s；cron0+daemon0+哨兵0/watchdog1 → activate(pid1162)；复核 ok(19/17 daemon1 sentinel1)；台账8min/快照8s → c 未命中；d 未命中零手发（实拉 now23:42:04 真lag106<300 stale0，rows8349与本地同数，133539B）；★health 虚低第9例（local_now 缓存16s，报91 vs 真106）连续第七轮同向；★today_total 284（七连 +12/小时，全天212→284）；重启间隔22:38:47→23:34:53=56.1min（单相位采样）"
 }
