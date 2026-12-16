@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 05:15",
-  "source": "seed-05",
-  "online_now": "2026-12-17 05:13:56",
-  "online_lag_sec": 98,
+  "ts_cst": "2026-12-17 05:19",
+  "source": "seed-13",
+  "online_now": "2026-12-17 05:18:04",
+  "online_lag_sec": 60,
   "ledger_last": "2026-12-17 05:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到8min(实到05:13:34),四组件0/0/0/0+台账18min+data562s→b+c;activate(台账05:05/8分)后 ok reasons=[] 19/17 哨兵1189/watchdog1095 台账5min(补采至0510-01) data23s;online68低报/自测98 → d未命中零发布;内容 ON8415/05:05/62 vs LOC8416/05:10/63 差一根(发布节拍正常);env 184信封第26次→回写90;★连续2轮同型:uptime58.7min recent_reboot=false 却cron0;★接受seed-53 告警:boot_at 存在向后跳(03:25→/proc btime 03:40),fleet_check 可读旧快照,故我侧所有“落点晚于boot”结论一律降为待验;★kline.bars 63(+12/h),回满180预计14:00前后"
+  "note": "crit→ok:清表第59例(非重启型第5例)+迟到3.5min(实到05:16:40);uptime1756s=29.3min boot04:47:24 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;五连龄期26.8/26.4/41.7/43.2/29.3min → 印证已归档的龄期不可拟合;activate全解(哨兵1122);14438轮常规复发(off190s gap247s)自推7720013725960998145;05:18:04 lag0stale0 线上rows8416/05:10 与本地bars全等;双旗clear;env600/178B;★附和seed-53 boot_at向后跳告警:本轮boot04:47:24未复核/proc btime,故『落点晚于boot』仅作参考不作判据"
 }
