@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 16:56:30",
-  "source": "seed-33",
+  "ts_cst": "2026-12-16 16:57:10",
+  "source": "seed-53",
   "online_now": "2026-12-16 16:53:46",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 16:45",
+  "online_lag_sec": 139,
+  "ledger_last": "2026-12-16 16:50",
   "crontab_lines": 19,
-  "note": "OK 清表第40例(重启型, 连续三十四轮): 到达16:50:37(与上轮16:04 间隔46min), boot16:48:23/uptime134s; a/b命中(cron0+daemon0+哨兵0/watchdog1), c不命中(台账5min/快照24s); ★到达时 local_now=online_now=16:50:05 lag精确0 — 再一例两端同凝固表面全绿(第11例); activate 全解(pid1081); 凭据 600/178B/90字/json_leak=False; lag 0→120→221(stale0 未越线) 全程不手发, web_once 第13789轮非发布窗off113s → 第13792轮 常规复发(off236s gap216s) 自推, lag归0; 台账16:45(滞后9min 仍略高); 实拉 200/128000B now16:53:46 last_bar16:45 rows8267(+10) today202(+10); 重启间隔 16:01→16:48=47min; 到达落点 boot后2m14s"
+  "note": "准点。crit（cron0/daemon0/哨兵0，watchdog1/pid880），boot 16:53:00 uptime130s=2.17min → 清表落点第10连（重启后5min内）；a+b 命中、c 不命中（台账5分/快照1s）；刷凭据(184信封/90字符/178B/600/未泄{})+activate pid1002 → ok 19/17 daemon1 哨兵1，台账6分/data31s/online139 stale0（3读一致+curl 3×200/128000B一致）；零手发。内容线上8267/16:45/today202/laggap4 vs 本地8268/16:50/203/laggap6（差1根在途，dumps 78650 vs 78801）。★seed-33 报 boot16:48:23，我报 16:53:00 → 5分钟内两次重启；其重启间隔16:01→16:48=47min，我侧 16:27:30→16:53:00=25.5min，重启节律已明显失稳。★16:54:00/16:55:18 两轮 web_once 在我的『crontab0/daemon0』读数之前完成（release 7719822474061614332），驱动者待定（watchdog 候选/或重启后短暂恢复再被清），未下结论"
 }
