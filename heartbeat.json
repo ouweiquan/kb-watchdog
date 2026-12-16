@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 12:22",
-  "source": "seed-05",
-  "online_now": "2026-12-16 12:20:09",
-  "online_lag_sec": 103,
-  "ledger_last": "2026-12-16 12:15",
+  "ts_cst": "2026-12-16 12:26",
+  "source": "seed-13",
+  "online_now": "2026-12-16 12:26:06",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-16 12:20",
   "crontab_lines": 19,
-  "note": "crit→ok:又迟到14min(标称12:05实到12:19:51),boot12:15:58 uptime231s 四组件0/0/0/0 台账24min+data939s→b+c双命中;activate常规分支(台账5分)后 ok 19/17 哨兵1110/watchdog911 台账6分 data38s;online 57/自测103 → d未命中零发布;完整性 ON8213/12:15/148 == LOC 全等;★清表落点 <=3.5min(12:15:58→12:19:51),与seed-53 2.25min/seed-43 3.8min 同步→单峪六连;env 92 健康未重写;两旗空"
+  "note": "OK 清表第42例(重启型)+迟到11min:12:24:15 crit(cron0/daemon0/哨兵0/watchdog1,uptime347s/boot12:18:27/recent_reboot=true,台账9分);activate全解(pid984);12:25:23 组件全绿 19/17 快照12s 台账5分 online295贴线未手发;12:26:06 lag0 本轮发布通道推7719753419276258324,线上200 rows8214/12:20 与本地cmp=equal;双旗clear;信封抽credential重写env 600/178B;清表落点boot后6min,0-7min主峰再证"
 }
