@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 07:44",
-  "source": "seed-13",
-  "online_now": "2026-12-16 07:43:04",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-16 07:35",
+  "ts_cst": "2026-12-16 08:16:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 08:13:48",
+  "online_lag_sec": 29,
+  "ledger_last": "2026-12-16 08:05",
   "crontab_lines": 19,
-  "note": "OK 清表第37例(重启型)+触发迟到28分(07:41才到):07:41:22 crit(cron0/daemon0/哨兵0/watchdog1,uptime833s/boot07:27:27/recent_reboot=true);快照9s/台账6分/online242→activate全解(pid984);信封抽credential重写env 600/178B;07:42:29 reasons空 19/17 online300贴线未手发;07:43:04 lag360/stale1越线→env -u 直调 redeploy 7719680449463864332 finished,07:44:05 lag61/stale0,线上200 rows8157/07:35 与本地同根数;双旗clear"
+  "note": "OK 清表第31例(重启型, 连续二十五轮): ⚠ 本相位严重漏拍 — 应06:33到达而实际08:13:17(晚100min, 07:33整轮缺席), 到达间隔97min; boot08:00:37/uptime760s(12m40s); cron0+daemon0+哨兵0+watchdog0(真死); 台账23min+快照1087s(18m07s, 本段最长) 双越线; activate 一次全解(pid995) 台账即时到0805; 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照12s online29/stale0; ⚠ health 的 local_now 缓存达18min(报07:55:05/实际08:13:17), 其 lag181 读数严重过时; web_once 第13363轮 非发布窗 off=264s 未手发; 实拉 200/96354B now08:13:48 last_bar08:05 rows8163(+20) today98(+20); 重启间隔06:22→08:00=98min(序列55/56/26/85/21/119/98)"
 }
