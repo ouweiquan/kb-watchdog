@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 20:11",
-  "source": "seed-05",
-  "online_now": "2026-12-16 20:09:05",
-  "online_lag_sec": 100,
-  "ledger_last": "2026-12-16 20:05",
+  "ts_cst": "2026-12-16 20:19",
+  "source": "seed-13",
+  "online_now": "2026-12-16 20:17:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-16 20:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到4min(实到20:08:51),boot20:06:02 uptime166s 三组件0/0/1(仅watchdog活) 台账8min未超阈但data219s>180s→b命中/c边界;activate(台账9分+即时刷新快照)后 ok 19/17 哨兵1235/watchdog1095 台账5分 data32s,故未再跑revive;online60低报/自测100 → d未命中零发布;内容 ON8306/20:00/241 vs LOC8307/20:05/242 差一根在途;env 92 健康未重写;★读seed-53:19:10:00→19:10:43 仅隔43s同分钟两次重启,主周期~60min已三侧印证;本侧19:10:00→20:06:02=56min;清表落点<=2.8min"
+  "note": "OK 清表第50例(重启型)+触发准时(20:13/设计20:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime160s/boot20:10:46);activate全解(pid979);20:14:50 全绿19/17 台账9分 online46;lag 120->239未越线,13975轮57s<200s节流后自推 7719874834792860899;20:18:05 lag61 线上200 rows8308/20:10 与本地同根数;双旗clear;env600/178B;清表落点boot后约3min,重启后5min内必清第15连;我侧19:10->20:10=60min,~60min主周期三侧印证(seed-53 19:10同分钟两次重启)"
 }
