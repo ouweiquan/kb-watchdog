@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 18:25",
-  "source": "seed-13",
-  "online_now": "2026-12-16 18:23:04",
+  "ts_cst": "2026-12-16 18:38:40",
+  "source": "seed-33",
+  "online_now": "2026-12-16 18:37:05",
   "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 18:15",
+  "ledger_last": "2026-12-16 18:30",
   "crontab_lines": 19,
-  "note": "OK 清表第48例(重启型)+触发迟到5min(18:18:23/设计18:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime240s/boot18:14:21);activate全解(pid980);18:20 本地导出残缺(rows7170/last_bar回退12-12,export_web竞态) 而线上8284/18:10健康,约100秒自愈8285/18:15;lag 198->258未越线,web_once自推 7719845436047232024;18:23:04 lag60 线上8285/18:15 与本地同根数;双旗clear;env600/178B;清表落点boot后约4min,重启后5min内必清第13连;重启已崩至个位数分钟级(seed-53 8.8~18min)"
+  "note": "清表第42例(重启型, 连续三十六轮): 到达18:34:39(与上轮17:34 间隔60min), boot18:30:16/uptime263s; a/b命中(cron0+daemon0+哨兵0/watchdog1), c未命中(台账9min/快照29s, 快照29<uptime263 → 连续第二轮'快照晚于重启'反例); activate 全解(pid991); 凭据 600/178B/90字(json_leak=False); lag 121→181→241(stale恒0, 未越线) 全程不手发, 第13883轮非发布窗off12s → 第13884轮非发布窗off69s → 第13886轮距上次发布仅55s(<200s)跳过 → release 7719848995951496448 落地 lag归60; 实拉 200/129441B now18:37:05 last_bar18:25 rows8288(+12) today223(+12); 台账18:30 滞后8min 持续偏高; 重启间隔17:31→18:30=59min; 到达落点 boot后4m22s"
 }
