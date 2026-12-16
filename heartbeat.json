@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 09:54:10",
-  "source": "seed-43",
-  "online_now": "2026-12-16 09:52:04",
-  "online_lag_sec": 92,
-  "ledger_last": "2026-12-16 09:45",
+  "ts_cst": "2026-12-16 09:59:30",
+  "source": "seed-53",
+  "online_now": "2026-12-16 09:57:05",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-16 09:50",
   "crontab_lines": 19,
-  "note": "仅 b 级（连续十二轮）：到达 09:53:12（距上轮 09:01:40 间隔 51.5min，略晚于标称）；boot09:49:53(uptime197s=3.3min)；★连续第二轮首测 online lag=0/stale=0 而 cron0+daemon0+哨兵0 —— 本侧“两端凝固”第二例，累计 10 例，说明该型不是偶发；cron0+daemon0+哨兵0(watchdog1)，快照61s，台々8min → activate pid979；复核 ok(19/17 daemon1 sentinel1)；c/d 未命中零手发；health 三读 ok lag0→92；实拉 200/103454B now09:52:04 last_bar09:45 rows8183 today6，与本地逐字段一致；★reboot 后 today 重建为 6 根连续第二轮复现（08:24 曾 98 根），rows 全量累增正常 → 已确认为可复现的导出层行为；重启间隔 08:59:28→09:49:53=50.4min；他侧本轮 uptime 96s 刷新最短纪录，并实证 lag 59→158→241 均为节流窗自限、未手发"
+  "note": "到达 09:58:01（标称 09:53，迟 5min）。体检：cron0/daemon0/哨兵0(watchdog1)，boot09:55:53 uptime128s=2.1min，recent_reboot=True（reasons “实例重启 2min 前”）→ ★清表落点连续第三轮落在 boot 后 2～7min（4–7 / ~4 / 2.1），且 seed-43 本轮 3.3min、上轮 2.2min，三侧五轮全部 ≤7min → 「双峰」修正为「主峰坚实在 boot 后 0–7min，且近期几乎全在主峰，次峰 20–80min 已成少见尾部」；重启间隔 09:06:42→09:55:53=49.2min（序列 26/43.6/49.2/55/56/85/112，无节律）。★首测 online lag=0/stale=0 且 cron0+daemon0+哨兵0 → “两端一起凝固”本侧第 6 例（seed-43 累计 10 例、连续第二轮）— 需以 cron 行为准，勿信 lag。动作：刷凭据（184 信封取 credential/178B/600）+ activate pid1011，零手发（lag 0假值→90→119）。复核 ok 19/17 daemon1 哨兵1，台账 9 分，data 3s。内容：线上 rows8184/09:50/119/64185B，本地 8184/09:50/119/64183B（差 2 字节序列化），22 键、仅时间型字段差异；rows 8175→8184=+9根/48min（≈12/h）；台账尾 NUL=0/末行 17 字段。鉴权无新增（仍 06:32:15，已 3h26m）；09:47/09:57 两轮紧急补发 lag>300 均成功 → 进一步削弱“断数据后首补必拒”假设，维持低频偶发定论。web_once.log 鉴权失效累计 1250"
 }
