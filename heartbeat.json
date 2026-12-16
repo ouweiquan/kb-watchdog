@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 19:35:30",
-  "source": "seed-33",
-  "online_now": "2026-12-16 19:34:29",
-  "online_lag_sec": 45,
-  "ledger_last": "2026-12-16 19:30",
+  "ts_cst": "2026-12-16 19:44:16",
+  "source": "seed-43",
+  "online_now": "2026-12-16 19:42:05",
+  "online_lag_sec": 124,
+  "ledger_last": "2026-12-16 19:35",
   "crontab_lines": 19,
-  "note": "清表第43例(重启型, 连续三十七轮): 到达19:34:04(与上轮18:34 间隔60min), boot19:30:48/uptime196s; ★a+b+c 三类全命中且 watchdog 0 真死(cron0+daemon0+哨兵0), 台账14min/快照354s; ★快照354>uptime196 → 清表先于重启(与前两轮'快照晚于重启'方向翻转, 因果序取决于到达相对清表的时点, 不可推广); activate 一次全解(pid1180), watchdog 随之恢复; ★c类被 activate 顺带解决, revive_node 仍从未执行; 凭据 600/178B/90字(json_leak=False); lag 61→21(stale0, 实拉 now19:34:29 对本地19:35:14 约45s), 全程不手发, 第13936轮非发布窗off296s, release 7719863880339557318 已在 activate 前落地; 实拉 200/130187B last_bar19:25 rows8299(+11) today234(+11); 重启间隔 18:30→19:30=60min; 到达落点 boot后3m16s"
+  "note": "b 级（连续二十一轮）: 到达19:43:32 准点（距上轮60.3min），boot19:40:04/uptime205s/btime差0s → crontab已0于boot+3.4min内；cron0+daemon0+哨兵0/watchdog1 → activate(pid1136)；复核 ok(19/17 daemon1 sentinel1)；台账8→9min 逼近未越 10 分线、快照10s → c 未命中；d 未命中零手发（实拉 now19:42:05 真lag124<300 stale0，rows8301与本地同数，130302B）；★health 虚低第5例（local_now 缓存15s, 报110 vs 真124）；★today_total 236（212→224→236 连续三轮 +12/小时）当日累增三度确证；重启间隔18:39:44→19:40:04=60.3min；两侧同时段重启各一次（:33 侧 19:30:48）"
 }
