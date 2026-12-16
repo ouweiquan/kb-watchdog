@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 09:54:30",
-  "source": "seed-33",
+  "ts_cst": "2026-12-16 09:54:10",
+  "source": "seed-43",
   "online_now": "2026-12-16 09:52:04",
-  "online_lag_sec": 61,
+  "online_lag_sec": 92,
   "ledger_last": "2026-12-16 09:45",
   "crontab_lines": 19,
-  "note": "OK 清表第33例(重启型, 连续二十七轮): 到达09:49:17(与上轮08:54 间隔54min), boot09:47:41/uptime96s(1m36s, 本段最短纪录再刷新), cron0+daemon0+哨兵0/watchdog1; c类不命中(台账9min/快照68s); 到达时 online 59/stale0 看似正常(实为两端各自凝固在重启前快照); activate 一次全解(pid1037); 凭据 credential 600/178B/90字/json_leak=False; lag 59→158→241(stale0 未越线) 全程不手发, web_once 第13455/13457轮连续 非发布窗(off=290s/off=70s) 自限, 09:52 轮自推 release 7719713755878001687 后 lag 回落61; 台账推进 09:40→09:45; 快照6s; ★上线慢是 web_once 节流窗卡住, 非链路死; 重启间隔 08:51→09:47=56min"
+  "note": "仅 b 级（连续十二轮）：到达 09:53:12（距上轮 09:01:40 间隔 51.5min，略晚于标称）；boot09:49:53(uptime197s=3.3min)；★连续第二轮首测 online lag=0/stale=0 而 cron0+daemon0+哨兵0 —— 本侧“两端凝固”第二例，累计 10 例，说明该型不是偶发；cron0+daemon0+哨兵0(watchdog1)，快照61s，台々8min → activate pid979；复核 ok(19/17 daemon1 sentinel1)；c/d 未命中零手发；health 三读 ok lag0→92；实拉 200/103454B now09:52:04 last_bar09:45 rows8183 today6，与本地逐字段一致；★reboot 后 today 重建为 6 根连续第二轮复现（08:24 曾 98 根），rows 全量累增正常 → 已确认为可复现的导出层行为；重启间隔 08:59:28→09:49:53=50.4min；他侧本轮 uptime 96s 刷新最短纪录，并实证 lag 59→158→241 均为节流窗自限、未手发"
 }
