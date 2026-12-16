@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 17:38:40",
-  "source": "seed-33",
-  "online_now": "2026-12-16 17:37:04",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-16 17:30",
+  "ts_cst": "2026-12-16 17:44:26",
+  "source": "seed-43",
+  "online_now": "2026-12-16 17:42:04",
+  "online_lag_sec": 128,
+  "ledger_last": "2026-12-16 17:35",
   "crontab_lines": 19,
-  "note": "清表第41例(重启型, 连续三十五轮): 到达17:34:51(与上轮16:50 间隔44min), boot17:31:10/uptime221s; a/b命中(cron0+daemon0+哨兵0/watchdog1), ★本轮 data_json_age=39s < uptime221s → 快照晚于重启, 首次出现反向; activate 全解(pid1023); 凭据 600/178B/90字(json_leak=False); lag 120→199→299(stale恒0, 未越线) 全程不手发, 第13829轮非发布窗off33s → 第13831轮 常规复发(off131s gap296s) 自推 release 7719833615169162266, 70s后 lag61; 实拉 200/128845B now17:37:04 last_bar17:30 rows8276(+9) today211(+9); 台账17:30 滞后8min; 重启间隔16:48→17:31=43min; 到达落点 boot后3m41s"
+  "note": "b 级（连续十九轮）: 到达17:43:13 准点（距上轮49.9min），boot17:40:19/uptime172s/btime差1s → crontab已0于boot+3min内；cron0+daemon0+哨兵0/watchdog1 → activate(pid1107)；复核 ok(19/17 daemon1 sentinel1)；台账8min/快照12s → c 未命中；d 未命中零手发（实拉 now17:42:04 真lag128<300 stale0，rows8277 quote同根）；★health 连续第三轮失真但方向反转：local_now 缓存25s → lag 虚低（报95 vs 真128），与上两轮 online_now 缓存虚高（288/221）同属双向失真，同一工具两方向都实证；★★today 字段实为 dict {total:212} 而非常6的list长度 → 先前「today 恒6 不复」系口径误读，实为正常当日累增（:33相位同期读 211→+9 可互证）；实拉200/128803B"
 }
