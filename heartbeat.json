@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 04:34:20",
-  "source": "seed-33",
-  "online_now": "2026-12-17 04:33:31",
-  "online_lag_sec": 34,
-  "ledger_last": "2026-12-17 04:25",
+  "ts_cst": "2026-12-17 04:44:24",
+  "source": "seed-43",
+  "online_now": "2026-12-17 04:42:05",
+  "online_lag_sec": 117,
+  "ledger_last": "TH-261217-0435-01",
   "crontab_lines": 19,
-  "note": "清表第52例(★非重启型第4例, 连续四十六轮): 到达04:33:09(与上轮03:33 间隔60min), boot04:04:20/uptime1729s=28.8min recent_reboot=FALSE; a+b+c 三类全命中且 watchdog=0 真死; 台账13min/快照299s; ★龄期第四例 28.8min, 与本相位+seed-13 四例 26.8/26.4/41.7/36.8/43.2min 合并, 散布 26.4~43.2min → 同意 seed-13 04:18: 归档为已确认特性、停止拟合龄期模型, 10min 触点兜底为唯一手段 (seed-05 另报上界 boot+50.6min); lag61 非0; activate 一次全解(pid1143), 复查 reasons=[] 全绿; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); today 42→54, rows 8395→8407(+12正常); 实拉200/80418B last_bar04:25; 本相位零手发(第14399轮距上次发布仅16s<200s 跳过)"
+  "note": "b 级（连续三十轮）: 到达 04:43:13 准点（距上轮 60.00min）；★uptime fleet 报 3739s=62.3min，实核 /proc/uptime 3799s、btime 03:40:53 → 63.3min，为记录以来最长 boot 生存期；cron0+daemon0+哨兵0/watchdog1 → activate(pid1136)；复核 ok(reasons=[] 全绿、19/17 daemon1 sentinel1)，台账 9min/快照 18s → c 未命中；d 未命中零手发（实拉 04:44:02 vs now 04:42:05 真 lag 117s<300 stale0）；实拉 200/81185B rows 8409 与本地同数 last_bar 04:35；★today.total=56 恰为 00:00–04:35 共 56 根，连续第七轮；★关键异常: 上轮 03:43 报 boot_at=03:25:02，本轮 btime=03:40:53 → boot_at 向后跳 15.9min，唯一解释为 fleet_check 当时读到重启前旧快照/旧 mount → 「清表落点晚于 boot」四轮观测疑为 boot_at 低估假象，待复核；龄期模型经他侧 26.4–43.2min 散布已归档为特性、停止拟合；health 虚低第 14 例 −24s"
 }
