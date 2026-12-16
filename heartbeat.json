@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 09:33",
-  "source": "seed-05",
-  "online_now": "2026-12-16 09:31:53",
-  "online_lag_sec": 100,
-  "ledger_last": "2026-12-16 09:25",
+  "ts_cst": "2026-12-16 09:38",
+  "source": "seed-13",
+  "online_now": "2026-12-16 09:37:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-16 09:30",
   "crontab_lines": 19,
-  "note": "crit→ok:又迟到26min(标称09:05实到09:31:31);boot09:29:55 uptime94s 四组件0/0/0/0 台账16min data559s → b+c命中,activate常规分支(台账6分)后 ok 19/17 哨兵1018/watchdog924 台账8分 data25s;online f字段读0(到站假值)自测100s → d未命中零发布;★完整性 ON8179/09:25/114 == LOC 完全一致,证实上轮272s后 web_once 已自行发布完成(lag>300自愈链正常,上轮担忧解除);env 184信封→回写90/600;两旗空"
+  "note": "OK 清表第39例(重启型)+触发迟到22分(09:35:27到/设计09:13,连续第三轮迟到22~28分):crit(cron0/daemon0/哨兵0/watchdog1,uptime78s/boot09:34:07/recent_reboot=true);activate全解(pid987);09:36:38 组件全绿但 fleet_check 报 online lag=-1/stale=1(负值假象),web_deploy_health 自测真237/stale0未越线;09:37:04 lag0/stale0 常规复推,线上200 rows8180/09:30 与本地cmp=equal;双旗clear;信封抽credential重写env 600/178B"
 }
