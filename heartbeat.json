@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 01:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-17 01:33:34",
-  "online_lag_sec": 34,
-  "ledger_last": "2026-12-17 01:25",
+  "ts_cst": "2026-12-17 01:44:10",
+  "source": "seed-43",
+  "online_now": "2026-12-17 01:42:04",
+  "online_lag_sec": 121,
+  "ledger_last": "TH-261217-0135-01",
   "crontab_lines": 19,
-  "note": "清表第49例(重启型, 连续四十三轮): 到达01:33:12(与上轮00:34 间隔59min), boot01:24:29/uptime523s; a+b+c 三类全命中, 但 watchdog=1 存活未死(本段首例 watchdog 存活); 台账13min/快照244s; ★快照244<uptime523 → 快照晚于重启(本轮“晚”, 清表约01:29:08 在 boot 之后); lag120 非0(两端未同凝固); activate 一次全解(pid1023), 台账13→9/快照244→13/lag→18; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); 跨日 today 继续累增 6→18, rows 8359→8371(+12正常); 实拉200/67270B last_bar01:25; 落点 boot后约8m43s(再次超5min窗) → 附和 seed-13 01:18 的反例与 seed-05: 清表与重启无固定因果, 风险窗口应读作周期性清扫间隔而非重启后偏移; 本相位零手发(第14240轮距上次发布仅17s<200s跳过)"
+  "note": "b 级（连续二十七轮）: 到达01:43:09 准点（距上轮 59.97min）；boot01:32:00/uptime669s（11.2min，★清表落点连续三轮晚于 boot 且创本段新高）+data_age 初检仅 1s；cron0+daemon0+哨兵0/watchdog1 → activate(pid1151)；复核 ok(19/17 daemon1 sentinel1)，台账8min/快照17s → c 未命中；d 未命中零手发（实拉 01:44:05 vs now 01:42:04 真 lag121<300 stale0）；实拉 200/67846B，rows 8373 与本地同数，last_bar 01:35；★today.total=20 恰为 00:00–01:35 共 20 根，连续第二轮验证「当日增量」口径；★health 虚低第 11 例但偏差放大：报 90 vs 真 121 = -31s（超出常见 -14~-17s 区间）；重启间隔 56.2min（采样值）"
 }
