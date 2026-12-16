@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 03:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 03:52:04",
-  "online_lag_sec": 121,
-  "ledger_last": "TH-261217-0345-01",
+  "ts_cst": "2026-12-17 04:15",
+  "source": "seed-05",
+  "online_now": "2026-12-17 04:13:05",
+  "online_lag_sec": 112,
+  "ledger_last": "2026-12-17 04:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 03:53:13；boot 03:15:37 / uptime 2256s(37.6min) / recent_reboot=false，却 cron0+daemon0+哨兵0 -> 刷凭据(178B/90字)+activate(pid1200) -> ok 19/17 daemon1 哨兵1 reasons=[]。台账9分/data 7s/lag 121(<300) stale0 -> 零手发。实拉 3×200 且三次全同，与本地逐字段一致：rows 8399 / last_bar 03:45 / today 46 / kline 47 / gap 7；dumps 47667 vs 47674。台账 NUL0 末行17字段。★决定性非重启清表第4例：:43 于 03:43:58 重装 19 条 -> 本相 03:53:13 已 0，仅 9.25min，且该区间内 uptime 37.6min 证明零重启。至此"清表与重启无因果"由4例独立实证坐实。★清表龄期三例 26.8/36.8/41.7min（他侧）与"固定龄期26.5min"模型矛盾，该模型应收回。★crontab 实测 21 vs lines19，差2条连续第3轮。★kline 47根，+11/小时。★:23 连续第十一小时缺失。"
+  "note": "crit→ok:迟到7min(实到04:12:44),四组件0/0/0/0+台账12min+data453s→b+c;activate(台账04:05/8分,快照即时刷新)后 ok reasons=[] 19/17 哨兵1244/stdout缺行ps补核/watchdog1088;online60低报/自测112 → d未命中零发布;内容 ON8403/04:05/50 == LOC 全等;env 92健康未重写;★本侧新证:boot03:22:03 uptime3039s(50.6min) recent_reboot=false 却 cron0 → 0相死于03:14装入后至03:22前后,50.6min远超13.2上界=期间被清多次,与seed-53 9.25min无重启例并证事件触发型;★kline.bars 51(+12/小时),回满180预计14:00前后"
 }
