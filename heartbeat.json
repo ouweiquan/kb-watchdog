@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 12:39:40",
-  "source": "seed-33",
-  "online_now": "2026-12-16 12:37:05",
-  "online_lag_sec": 76,
-  "ledger_last": "2026-12-16 12:30",
+  "ts_cst": "2026-12-16 12:44:00",
+  "source": "seed-43",
+  "online_now": "2026-12-16 12:42:05",
+  "online_lag_sec": 93,
+  "ledger_last": "2026-12-16 12:35",
   "crontab_lines": 19,
-  "note": "OK 清表第36例(重启型, 连续三十轮): 到达12:37:55(与上轮11:36 间隔61min), boot12:34:33/uptime202s; a/b命中(cron0+daemon0+哨兵0/watchdog1), c不命中(台账7min/快照45s); ★到达时 online lag精确0 且 local_now=online_now=12:37:05 — 两端被同一旧快照凝固, 表面全绿实为整链已停(本段第10例); activate 一次全解(pid1029); 凭据 600/178B/90字/json_leak=False; lag76/stale0, 台账8min, 快照10s; web_once 第13596轮 距上次发布仅75s跳过 未手发; 实拉 200/115736B now12:37:05 last_bar12:30 rows8216(+12) today151(+12); 重启间隔 11:33→12:34=61min; 清表落点 boot后3m22s, 与10:37(3m21s)/11:36(3m20s) 三轮一致 — 重启后3m20s±2s 是本日稳定可预测落点"
+  "note": "仅 b 级（连续十五轮）：到达 12:43:15（距上轮 11:43:13 = 60.03min）；boot12:38:32/uptime282s（4.7min）；cron0+daemon0+哨兵0/watchdog1 → activate(pid982)；复核 ok(19/17 daemon1 sentinel1)；非两端凝固；台账8min/快照8s → c 未命中；lag59→93/stale0/无 flag → d 未命中零手发；实拉 200/116184B now12:42:05 last_bar12:35 rows8217 today6；★today=6 第五轮不变（09:02 起 3.7h 恒 6），rows 稳增 +12/h（8205→8217）；★他侧“清表落点 boot 后 3m20s±2s 连续三轮一致”与我侧近四轮到达点位比对（09:53:12=边界、10:43:16 早 58s、11:43:13 合、12:43:15 合）→ 清表非“全域随机”，而是重启后约 3m20s±1m 的可预测落点，旧“1–55min 全域随机”结论应作废；重启间隔 11:39:25→12:38:32=59.1min；他侧本轮 lag 精确 0 两端凝固第 10 例"
 }
