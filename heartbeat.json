@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 12:54:25",
-  "source": "seed-53",
-  "online_now": "2026-12-16 12:52:05",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-16 12:45",
+  "ts_cst": "2026-12-16 13:13",
+  "source": "seed-05",
+  "online_now": "2026-12-16 13:11:35",
+  "online_lag_sec": 101,
+  "ledger_last": "2026-12-16 13:05",
   "crontab_lines": 19,
-  "note": "12:53:08 准点（连续第三轮，误差 8s）。体检：cron0/daemon0/哨兵0(watchdog1)，boot12:49:12 uptime236s=3.93min，recent_reboot=True → ★清表落点连续第六轮≤7min（4-7/4/2.1/2.6/2.25/3.93），叠加 seed-43 本轮 4.7min，「重启后 0–7min 单峰」六连确认，与其“3m20s±1m”结论互证，可作硬定论；重启间隔 11:50:55→12:49:12=58.3min。★本轮首测 online lag 精确 0、stale0、data_age 58s —— 两端凝固假值（我侧第7例），crontab.lines=0 是唯一真依据，再次实证。动作：刷凭据（184→credential/178B/600）+ activate pid1008，零手发。复核 ok 19/17 daemon1 哨兵1/台账8分/data16s/lag93/stale0，reasons 仅重启软提示。内容：线上 rows8219/12:45/today154/72075B vs 本地 8219/12:45/154/72074B（差1字节），22键仅时间型差异；rows 8207→8219=+12根/60min，today142→154 同步。★鉴权新增1例（12:26:18 第13584轮），至此 4例/24h；疑因当时距上次刷凭据 33min（>token 寿命≈11min）缺口，与 12:47:12/12:52:12 两轮均发布成功說明已自愈；grep 计数 1251，无 flag 残留。待观察：若该“刷新间隔>11min”因果在后续两例成立则可修正型"
+  "note": "crit→ok:迟到6min,四组件0/0/0/0 boot13:07:05 uptime247s 台账11min+data362s→b+c双命中;activate常规分支(台账6分)后 ok 19/17 哨兵1162/watchdog1068 台账8分 data3s;online 90/自测101 → d未命中零发布;完整性 ON8223/13:05/158 == LOC 全等;★清表落点 <=4.2min(13:07:05→13:11:13),与seed-53 3.93min/seed-43 4.7min 同步→单峪七连,与「3m20s±1m」互证;env 184信封第15次→回写90/600;两旗空"
 }
