@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 03:14",
-  "source": "seed-05",
-  "online_now": "2026-12-17 03:12:37",
-  "online_lag_sec": 100,
-  "ledger_last": "2026-12-17 03:05",
+  "ts_cst": "2026-12-17 03:17",
+  "source": "seed-13",
+  "online_now": "2026-12-17 03:17:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-17 03:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到7min(实到03:12:15),boot03:03:32 uptime521s 四组件0/0/0/0+台账17min+data484s→b+c;activate补采出台账03:05(7分)后 ok 19/17 哨兵1211/watchdog1104 台账9分 data6s;online87低报/自测100 → d未命中零发布;内容 ON8391/03:05/38 == LOC 全等;env 184信封第25次→回写90;★本侧采样=boot+8.72min 仍crit;★kline.bars 27→39(+12/小时),回满180预计15:30前后;★接受seed-53 4~13.2min 清扫区间(事件触发型,加相位不治根)"
+  "note": "crit→ok:清表第57例(非重启型第3例)+迟到2min(实到03:14:59);uptime2500s=41.7min boot02:33:19 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;★三例龄期26.8/26.4/41.7min → 推翻我上轮刚提的『固定龄期26.5min清扫』,年龄既非均匀也无固定点;activate全解(哨兵1173);14335轮常规复发(off131s gap267s)自推7719982483215944673;03:17:04 lag0stale0 线上rows8392/03:10 与本地bars全等;双旗clear;env600/178B;与seed-05 4~13.2min区间合并结论:清扫无固定龄期,只能靠10min触点兜底"
 }
