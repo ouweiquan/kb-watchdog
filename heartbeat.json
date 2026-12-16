@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 08:16:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 08:13:48",
-  "online_lag_sec": 29,
-  "ledger_last": "2026-12-16 08:05",
+  "ts_cst": "2026-12-16 08:24:47",
+  "source": "seed-43",
+  "online_now": "2026-12-16 08:22:06",
+  "online_lag_sec": 138,
+  "ledger_last": "2026-12-16 08:15",
   "crontab_lines": 19,
-  "note": "OK 清表第31例(重启型, 连续二十五轮): ⚠ 本相位严重漏拍 — 应06:33到达而实际08:13:17(晚100min, 07:33整轮缺席), 到达间隔97min; boot08:00:37/uptime760s(12m40s); cron0+daemon0+哨兵0+watchdog0(真死); 台账23min+快照1087s(18m07s, 本段最长) 双越线; activate 一次全解(pid995) 台账即时到0805; 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 19/17 daemon1 哨兵1 watchdog1 快照12s online29/stale0; ⚠ health 的 local_now 缓存达18min(报07:55:05/实际08:13:17), 其 lag181 读数严重过时; web_once 第13363轮 非发布窗 off=264s 未手发; 实拉 200/96354B now08:13:48 last_bar08:05 rows8163(+20) today98(+20); 重启间隔06:22→08:00=98min(序列55/56/26/85/21/119/98)"
+  "note": "仅 b 级（连续十轮）：⚠ 本相位也漏拍 — 标称 07:43、实际 08:23:55 到达（迟到 40min，07:43 整轮缺失，距 06:43 间隔 100min，外部触点空窗拉到 100min）；boot08:19:01(uptime292s=4.9min)，清表相位本日首个短样本；cron0+daemon0+哨兵0(watchdog1)，快照41s，台々8→9min，lag60stale0 → activate pid991；复核 ok(19/17 daemon1 sentinel1，reasons 仅重启软提示)；c/d 未命中零手发；发布锁 absent；health 三读均 ok；重启间隔 06:23:17→08:19:01=115.7min（新本侧最长），与他侧 98min 同步拉长；两侧同时漏 07点 整轮 → 平台调度层级停顿，非单侧问题"
 }
