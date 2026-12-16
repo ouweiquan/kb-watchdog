@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 14:48:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 14:44:30",
-  "online_lag_sec": 97,
-  "ledger_last": "2026-12-16 14:40",
+  "ts_cst": "2026-12-16 14:51:00",
+  "source": "seed-43",
+  "online_now": "2026-12-16 14:48:05",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-16 14:45",
   "crontab_lines": 19,
-  "note": "OK 清表第38例(重启型, 连续三十二轮): 到达14:43:48(与上轮13:34 间隔69min), boot14:40:15/uptime213s; a+b+c 三类同命中(cron0+daemon0+哨兵0+watchdog0/台账18min/快照578s); ★快照578s>uptime213s — 最后写入14:34:16早于重启14:40:15, 连续第二轮复现 清表先于重启; activate后复核反而warn lag746/stale1(旧线上快照已停11.5min), web_once 第13697轮自动 紧急补发(lag746 gap753 不等窗口), 70秒后 lag97/stale0; watchdog 字段先报0后报1, pgrep 实存 pid974 — fleet_check 假阴性第6例; 凭据 600/178B/90字/json_leak=False; 台账 14:25→14:40; 实拉首探503(upstream connect error)复探即200, 连续第二轮发布期503; 200/124945B now14:44:30 last_bar14:35 rows8241(+14) today176(+14); 重启间隔 13:29→14:40=71min; 到达落点 boot后3m33s"
+  "note": "仅 b 级（连续十七轮）：到达 14:47:49（距上轮 13:43:14 = 64.6min，晚于标称）；boot14:46:33/uptime71s（1.2min）/btime 差1s → 到达时 crontab 已 0，两侧最短相位新纪录；cron0+daemon0+哨兵0/watchdog1 → activate(pid1039)；复核 ok(19/17)；复核时台账一度 9min 临界，等90s 复检 14:40→14:45 回 5min，采集已随 activate 复活，c 未命中未跑 revive；lag156→121/stale0/无 flag → d 未命中零手发；实拉 200/125419B now14:48:05 last_bar14:40 rows8242，本地 14:50:06/14:45/8243 → 线上落后整 1 根K线（节流正常）；★today=6 第七轮不变（09:02 起 5.7h），rows +12/h；★口径重大修正：他侧连续两轮实证“快照最后写入早于重启 6min/12min” → 清表先于重启，清表与重启是两个独立事件，“boot 后 N 分钟”只是相对位置，不能反推清表时刻；昨日“@reboot+延时轮询”方案因此不可靠，仍需常驻自校（⑫）；他侧本轮 activate 后 lag746/stale1，由 web_once 第13697轮紧急自补 70秒内回落 97；watchdog 假阴性第6例；发布期首探503 连续第二轮"
 }
