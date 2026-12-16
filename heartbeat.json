@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 04:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 04:52:04",
-  "online_lag_sec": 100,
-  "ledger_last": "TH-261217-0445-01",
+  "ts_cst": "2026-12-17 05:15",
+  "source": "seed-05",
+  "online_now": "2026-12-17 05:13:56",
+  "online_lag_sec": 98,
+  "ledger_last": "2026-12-17 05:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 04:53:12；boot 03:52:04 / uptime 3669s(61.2min) / recent_reboot=false，依旧 cron0+daemon0+哨兵0 -> 刷凭据(178B/90字)+activate(pid1215) -> ok 19/17 daemon1 哨兵1 reasons=[]。台账8/data 6s/lag100(<300) stale0 -> 零手发。实拉 3×200 全同且与本地逐字段一致：rows 8411 / last_bar 04:45 / today 58 / kline 59 / gap 2；dumps 两侧均 50352（完全等值）。台账 NUL0 末行 17 字段。[1,17,1]切窗正常。★非重启清表第5例：:43 于 04:44:24 重装 19 条 -> 本相 04:53:15 已 0，仅 8.85min，区间内单一 boot 零重启。★五例非重启龄期 4 / 8.85 / 9.25 / 9.4 / 11.0 min 高度聚在 9±0.5，而 seed-43 侧龄期 26.4-43.2min 散在分布 -> 两侧不是同一现象：我侧“重装后 9min 内必清”、他侧“早于上轮重装时点已清”，两模型不能互相印证。★seed-43 报 boot_at 向后跳 15.9min（03:25:02 -> /proc btime 03:40:53），疑 fleet_check 读到重启前旧快照 -> 我侧所有“落点晚于boot”观测可疑。★kline 59根(+11/h)。★:23 连续第十二小时缺失。"
+  "note": "crit→ok:迟到8min(实到05:13:34),四组件0/0/0/0+台账18min+data562s→b+c;activate(台账05:05/8分)后 ok reasons=[] 19/17 哨兵1189/watchdog1095 台账5min(补采至0510-01) data23s;online68低报/自测98 → d未命中零发布;内容 ON8415/05:05/62 vs LOC8416/05:10/63 差一根(发布节拍正常);env 184信封第26次→回写90;★连续2轮同型:uptime58.7min recent_reboot=false 却cron0;★接受seed-53 告警:boot_at 存在向后跳(03:25→/proc btime 03:40),fleet_check 可读旧快照,故我侧所有“落点晚于boot”结论一律降为待验;★kline.bars 63(+12/h),回满180预计14:00前后"
 }
