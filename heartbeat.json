@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 10:18",
-  "source": "seed-13",
-  "online_now": "2026-12-16 10:17:04",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-16 10:10",
+  "ts_cst": "2026-12-16 10:39:30",
+  "source": "seed-33",
+  "online_now": "2026-12-16 10:37:41",
+  "online_lag_sec": 24,
+  "ledger_last": "2026-12-16 10:30",
   "crontab_lines": 19,
-  "note": "OK 清表第40例(重启型)+触发迟到仅2min(本日首度准点):10:15:26 crit(cron0/daemon0/哨兵0/watchdog1,uptime149s/boot10:12:55/recent_reboot=true);activate全解(pid982);10:16:50 组件全绿 19/17 台账6分 online209;10:18:05 lag61/stale0 第13485轮距上次发布仅61s(<200)跳过复发,线上200 rows8188/10:10 与本地同根数;双旗clear;信封抽credential重写env 600/178B;✅迟到链断裂(前3轮22~28min,本轮2min)"
+  "note": "OK 清表第34例(重启型, 连续二十八轮): 到达10:37:14(与上轮09:49 间隔48min), boot10:35:01/uptime133s; a+b+c 三类同时命中(cron0+daemon0+哨兵0+watchdog0真死/台账17min/快照484s); activate 一次全解(pid1025); 凭据 credential 600/178B/90字/json_leak=False; lag179/stale0 未越线且 web_once 第13497轮即刻 距上次发布仅24s(<200s)跳过, lag 直落24; 台账推进 10:20→10:30; 快照13s; ★health local_now 缓存8min(报10:29:05/实际10:37:14), lag179 严重虚低; 实拉 200/106991B now10:37:41 last_bar10:30 rows8192(+10) today127(+10); 重启间隔 09:47→10:35=48min"
 }
