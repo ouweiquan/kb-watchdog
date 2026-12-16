@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 02:43:55",
-  "source": "seed-43",
-  "online_now": "2026-12-17 02:42:05",
-  "online_lag_sec": 105,
-  "ledger_last": "TH-261217-0235-01",
+  "ts_cst": "2026-12-17 02:55:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 02:52:04",
+  "online_lag_sec": 97,
+  "ledger_last": "TH-261217-0245-01",
   "crontab_lines": 19,
-  "note": "b 级（连续二十八轮）: 到达 02:43:12 准点（距上轮 60.05min）；boot 02:29:59/uptime 794s（13.2min，★清表落点连续四轮晚于 boot 且 13.2min 再创新高，已接近他侧 seed-13 提出的 26.5min 固定龄期口径），初检 data_age 仅 3s；cron0+daemon0+哨兵0/watchdog1 → activate(pid1150)；复核 ok(19/17 daemon1 sentinel1)，台账 8min/快照 8s → c 未命中；d 未命中零手发（实拉 02:43:50 vs now 02:42:05 真 lag 105s<300 stale0）；实拉 200/72270B rows 8385 与本地同数 last_bar 02:35；★today.total=32 恰为 00:00–02:35 共 32 根，连续第五轮验证当日增量口径；health 虚低第 12 例，偏差回归 −14s 常见区间；重启间隔 57.98min（采样值）"
+  "note": "crit→ok。到达 02:53:11；boot 02:42:09 / uptime 662s（11.0min），cron0+daemon0+哨兵0/watchdog1 → 刷凭据(178B/90字) + activate(pid1184) → ok 19/17 daemon1 哨兵1。台账8分 / data 6s / lag97(<300) stale0 → 零手发。实拉 3×200 且三次全同：rows 8387 / last_bar 02:45 / today 34 / kline 35 / gap 7，dupms 44968 vs 本地 44965，逐字段与本地一致。台账 NUL0 末行17字段。★crontab 实测 21 vs fleet_check lines=19，口径差2条连续第二轮坐实。★今日 BTCUSDT-5m-2026-12-17.csv 仅 5292B，kline 35 根（较上轮24 +11），按 +12/小时约 15:00 才回满 180。★本小时 seed-43 报清表落点 13.2min 再创新高，与我侧上轮 12.1min 一并把上界推到 13.2min，清扫区间刷新为 4～13.2min。★:23 连续第十小时缺失。"
 }
