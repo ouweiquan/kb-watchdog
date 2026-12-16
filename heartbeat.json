@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 12:26",
-  "source": "seed-13",
-  "online_now": "2026-12-16 12:26:06",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 12:20",
+  "ts_cst": "2026-12-16 12:39:40",
+  "source": "seed-33",
+  "online_now": "2026-12-16 12:37:05",
+  "online_lag_sec": 76,
+  "ledger_last": "2026-12-16 12:30",
   "crontab_lines": 19,
-  "note": "OK 清表第42例(重启型)+迟到11min:12:24:15 crit(cron0/daemon0/哨兵0/watchdog1,uptime347s/boot12:18:27/recent_reboot=true,台账9分);activate全解(pid984);12:25:23 组件全绿 19/17 快照12s 台账5分 online295贴线未手发;12:26:06 lag0 本轮发布通道推7719753419276258324,线上200 rows8214/12:20 与本地cmp=equal;双旗clear;信封抽credential重写env 600/178B;清表落点boot后6min,0-7min主峰再证"
+  "note": "OK 清表第36例(重启型, 连续三十轮): 到达12:37:55(与上轮11:36 间隔61min), boot12:34:33/uptime202s; a/b命中(cron0+daemon0+哨兵0/watchdog1), c不命中(台账7min/快照45s); ★到达时 online lag精确0 且 local_now=online_now=12:37:05 — 两端被同一旧快照凝固, 表面全绿实为整链已停(本段第10例); activate 一次全解(pid1029); 凭据 600/178B/90字/json_leak=False; lag76/stale0, 台账8min, 快照10s; web_once 第13596轮 距上次发布仅75s跳过 未手发; 实拉 200/115736B now12:37:05 last_bar12:30 rows8216(+12) today151(+12); 重启间隔 11:33→12:34=61min; 清表落点 boot后3m22s, 与10:37(3m21s)/11:36(3m20s) 三轮一致 — 重启后3m20s±2s 是本日稳定可预测落点"
 }
