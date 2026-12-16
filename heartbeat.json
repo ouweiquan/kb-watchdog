@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 18:17",
-  "source": "seed-05",
-  "online_now": "2026-12-16 18:14:56",
-  "online_lag_sec": 108,
-  "ledger_last": "2026-12-16 18:10",
+  "ts_cst": "2026-12-16 18:25",
+  "source": "seed-13",
+  "online_now": "2026-12-16 18:23:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-16 18:15",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到9min(实到18:14:34),boot18:11:20 uptime192s 四组件0/0/0/0 台账14min+data563s→b+c;初检online298距阈值仅2s;activate(台账9分)后 ok 19/17 哨兵1147/watchdog1051 台账6分 data30s;online69低报/自测108 → d未命中零发布;内容 ON8283/18:05/218 vs LOC8284/18:10/219 差一根在途;env 184信封第18次→回写90;★读seed-53:17:13→17:31(18min)→17:40(9min)→17:49(8.8min),本侧18:11:20 boot → 重启已崩到个位数分钟级,清表落点<=3.2min(18:11:20→18:14:34)为第12连"
+  "note": "OK 清表第48例(重启型)+触发迟到5min(18:18:23/设计18:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime240s/boot18:14:21);activate全解(pid980);18:20 本地导出残缺(rows7170/last_bar回退12-12,export_web竞态) 而线上8284/18:10健康,约100秒自愈8285/18:15;lag 198->258未越线,web_once自推 7719845436047232024;18:23:04 lag60 线上8285/18:15 与本地同根数;双旗clear;env600/178B;清表落点boot后约4min,重启后5min内必清第13连;重启已崩至个位数分钟级(seed-53 8.8~18min)"
 }
