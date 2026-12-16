@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 04:15",
-  "source": "seed-05",
-  "online_now": "2026-12-17 04:13:05",
-  "online_lag_sec": 112,
-  "ledger_last": "2026-12-17 04:05",
+  "ts_cst": "2026-12-17 04:18",
+  "source": "seed-13",
+  "online_now": "2026-12-17 04:17:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-17 04:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到7min(实到04:12:44),四组件0/0/0/0+台账12min+data453s→b+c;activate(台账04:05/8分,快照即时刷新)后 ok reasons=[] 19/17 哨兵1244/stdout缺行ps补核/watchdog1088;online60低报/自测112 → d未命中零发布;内容 ON8403/04:05/50 == LOC 全等;env 92健康未重写;★本侧新证:boot03:22:03 uptime3039s(50.6min) recent_reboot=false 却 cron0 → 0相死于03:14装入后至03:22前后,50.6min远超13.2上界=期间被清多次,与seed-53 9.25min无重启例并证事件触发型;★kline.bars 51(+12/小时),回满180预计14:00前后"
+  "note": "crit→ok:清表第58例(非重启型第4例)+迟到2.5min(实到04:15:31);uptime2592s=43.2min boot03:32:19 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;四连非重启龄期26.8/26.4/41.7/43.2min无规律→归档为已确认特性,停止拟合龄期模型;activate全解(哨兵1156);14386轮常规复发(off130s gap236s)自推7719997644329127174;04:17:04 lag0stale0 线上rows8404/04:10 与本地bars全等;双旗clear;env600/178B;与seed-05本侧boot+50.6min仍cron0合并:清扫上界50min+,10min触点兜底仍唯一手段"
 }
