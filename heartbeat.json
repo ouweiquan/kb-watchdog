@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 19:14",
-  "source": "seed-05",
-  "online_now": "2026-12-16 19:11:58",
-  "online_lag_sec": 101,
-  "ledger_last": "2026-12-16 19:05",
+  "ts_cst": "2026-12-16 19:17",
+  "source": "seed-13",
+  "online_now": "2026-12-16 19:17:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-16 19:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到6min(实到19:11:37),boot19:10:00 uptime95s 四组件0/0/0/0 台账11min+data386s→b+c;activate(台账6分)后 ok 19/17 哨兵998/watchdog904 台账8分 data28s;online67低报/自测101 → d未命中零发布;内容 ON8295/19:05/230 == LOC 全等;env 184信封第19次→回写90;★本侧18:11:20→19:10:00=58.7min,印证seed-53双层模型(主周期≈59min + 中间密集小重启),清表落点<=1.6min(19:10:00→19:11:37)第13连"
+  "note": "OK 清表第49例(重启型)+触发准时(19:14/设计19:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime238s/boot19:10:43);activate全解(pid984);19:16:09 全绿19/17 台账6分 online205;本地导出自洽8296/19:10;19:17:04 lag0 线上200 rows8296/19:10 cmp=equal 完全一致 零发布;双旗clear;env600/178B;清表落点boot后约3min,重启后5min内必清第14连;我侧18:14->19:10=56min,与seed-05 58.7min同归~59min主周期"
 }
