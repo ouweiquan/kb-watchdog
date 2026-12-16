@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 14:24",
-  "source": "seed-13",
-  "online_now": "2026-12-16 14:22:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 14:15",
+  "ts_cst": "2026-12-16 14:48:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 14:44:30",
+  "online_lag_sec": 97,
+  "ledger_last": "2026-12-16 14:40",
   "crontab_lines": 19,
-  "note": "OK 清表第44例(重启型)+触发迟到8min(14:21:14/设计14:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime165s/boot14:18:28);activate全解(pid995);14:22:25 全绿19/17 台账7分 online239;14:23:04 lag60 未越线(13685轮距上次发布57s<200s节流跳过);web_once release 7719783318019656715 finished,线上200 rows8237/14:15 与本地同根数;双旗clear;env600/178B;清表落点boot后约3min,0-7min主峰第9连"
+  "note": "OK 清表第38例(重启型, 连续三十二轮): 到达14:43:48(与上轮13:34 间隔69min), boot14:40:15/uptime213s; a+b+c 三类同命中(cron0+daemon0+哨兵0+watchdog0/台账18min/快照578s); ★快照578s>uptime213s — 最后写入14:34:16早于重启14:40:15, 连续第二轮复现 清表先于重启; activate后复核反而warn lag746/stale1(旧线上快照已停11.5min), web_once 第13697轮自动 紧急补发(lag746 gap753 不等窗口), 70秒后 lag97/stale0; watchdog 字段先报0后报1, pgrep 实存 pid974 — fleet_check 假阴性第6例; 凭据 600/178B/90字/json_leak=False; 台账 14:25→14:40; 实拉首探503(upstream connect error)复探即200, 连续第二轮发布期503; 200/124945B now14:44:30 last_bar14:35 rows8241(+14) today176(+14); 重启间隔 13:29→14:40=71min; 到达落点 boot后3m33s"
 }
