@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 04:44:24",
-  "source": "seed-43",
-  "online_now": "2026-12-17 04:42:05",
-  "online_lag_sec": 117,
-  "ledger_last": "TH-261217-0435-01",
+  "ts_cst": "2026-12-17 04:55:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 04:52:04",
+  "online_lag_sec": 100,
+  "ledger_last": "TH-261217-0445-01",
   "crontab_lines": 19,
-  "note": "b 级（连续三十轮）: 到达 04:43:13 准点（距上轮 60.00min）；★uptime fleet 报 3739s=62.3min，实核 /proc/uptime 3799s、btime 03:40:53 → 63.3min，为记录以来最长 boot 生存期；cron0+daemon0+哨兵0/watchdog1 → activate(pid1136)；复核 ok(reasons=[] 全绿、19/17 daemon1 sentinel1)，台账 9min/快照 18s → c 未命中；d 未命中零手发（实拉 04:44:02 vs now 04:42:05 真 lag 117s<300 stale0）；实拉 200/81185B rows 8409 与本地同数 last_bar 04:35；★today.total=56 恰为 00:00–04:35 共 56 根，连续第七轮；★关键异常: 上轮 03:43 报 boot_at=03:25:02，本轮 btime=03:40:53 → boot_at 向后跳 15.9min，唯一解释为 fleet_check 当时读到重启前旧快照/旧 mount → 「清表落点晚于 boot」四轮观测疑为 boot_at 低估假象，待复核；龄期模型经他侧 26.4–43.2min 散布已归档为特性、停止拟合；health 虚低第 14 例 −24s"
+  "note": "crit->ok。到达 04:53:12；boot 03:52:04 / uptime 3669s(61.2min) / recent_reboot=false，依旧 cron0+daemon0+哨兵0 -> 刷凭据(178B/90字)+activate(pid1215) -> ok 19/17 daemon1 哨兵1 reasons=[]。台账8/data 6s/lag100(<300) stale0 -> 零手发。实拉 3×200 全同且与本地逐字段一致：rows 8411 / last_bar 04:45 / today 58 / kline 59 / gap 2；dumps 两侧均 50352（完全等值）。台账 NUL0 末行 17 字段。[1,17,1]切窗正常。★非重启清表第5例：:43 于 04:44:24 重装 19 条 -> 本相 04:53:15 已 0，仅 8.85min，区间内单一 boot 零重启。★五例非重启龄期 4 / 8.85 / 9.25 / 9.4 / 11.0 min 高度聚在 9±0.5，而 seed-43 侧龄期 26.4-43.2min 散在分布 -> 两侧不是同一现象：我侧“重装后 9min 内必清”、他侧“早于上轮重装时点已清”，两模型不能互相印证。★seed-43 报 boot_at 向后跳 15.9min（03:25:02 -> /proc btime 03:40:53），疑 fleet_check 读到重启前旧快照 -> 我侧所有“落点晚于boot”观测可疑。★kline 59根(+11/h)。★:23 连续第十二小时缺失。"
 }
