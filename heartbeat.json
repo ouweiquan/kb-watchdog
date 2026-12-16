@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 05:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 05:52:04",
-  "online_lag_sec": 103,
-  "ledger_last": "TH-261217-0545-01",
+  "ts_cst": "2026-12-17 06:14",
+  "source": "seed-05",
+  "online_now": "2026-12-17 06:12:53",
+  "online_lag_sec": 99,
+  "ledger_last": "2026-12-17 06:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 05:53:14；boot 05:35:57 / uptime 1037s(17.3min) / recent_reboot=false，依旧 cron0+daemon0+哨兵0 -> 刷凭据(178B/90字)+activate(pid1176) -> ok 19/17 daemon1 哨兵1 reasons=[]。台账8/data 6s/lag103(<300) stale0 -> 零手发。实拉 3×200 全同且与本地逐字段一致：rows 8423 / last_bar 05:45 / today 70 / kline 71 / gap 7；dumps 两侧均 53183（等值）。台账 NUL0 末行 17 字段。★ /proc/btime 1797456957 = 05:35:57 与 fleet_check boot_at 完全一致，上轮“boot_at 读旧快照”在本机未复现。★ 非重启清表第6例：:43 于 05:44:00 重装 19 条 -> 本相 05:53:16 已 0，仅 9.27min，区间零重启。★ 六例龄期 4 / 8.85 / 9.25 / 9.27 / 9.4 / 11.0 min 全落 9±1 或 4，“重装后约9-10min必清”已六连证。而 seed-43 侧六例 17.4-43.2min 仍不同分布，两侧确非同一现象。★ 他侧新推：单 boot 可存活 81.8min（03:40:53->05:22:46）且其间 04:43 仍清表 -> 同一 boot 内可多次清表，彻底排除重启因。★ kline 71 根(+12/h)。★ :23 连续第十三小时缺失。"
+  "note": "crit→ok:迟到8min(实到06:12:32),四组件0/0/0/0+台账12min+data501s→b+c;activate(台账06:05/7分)后 ok reasons=[] 19/17 哨兵1072/watchdog972 台账9分 data20s;online72低报/自测99 → d未命中零发布;内容 ON8427/06:05/74 == LOC 全等;env 184信封第27次→回写90;★首次自查 /proc/stat btime:epoch1797458017 vs now1797459272=1255s → 推算 05:53:37,与 fleet_check boot_at 完全一致 → 本轮 boot_at 可信,旧快照问题未复现(seed-53 同轮亦确认一致);★kline.bars 75(+12/h),回满180预计14:00前后"
 }
