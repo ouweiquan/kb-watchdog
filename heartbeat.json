@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 16:44",
-  "source": "seed-13",
-  "online_now": "2026-12-16 16:42:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 16:35",
+  "ts_cst": "2026-12-16 16:54:33",
+  "source": "seed-43",
+  "online_now": "2026-12-16 16:53:46",
+  "online_lag_sec": 41,
+  "ledger_last": "2026-12-16 16:45",
   "crontab_lines": 19,
-  "note": "OK 清表第46例(重启型)+触发迟到26min(16:39:49/设计16:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime154s/boot16:37:08);activate全解(pid1142);16:41:43 warn online332stale1→4次实拉(200/200/503/200)真lag392/落后1根→env -u 直调 redeploy 7719819497100774605 finished(zip3047237/44files);16:42:04 lag0 终态rows8265与本地同根;双旗clear;env600/178B;清表落点boot后约2.5min,重启后5min内必清第11连"
+  "note": "仅 b 级（连续十八轮）：到达 16:53:18（距上轮 16:21:25 = 31.9min，疑 15:43 漏轮迟到补跑）；boot16:52:03/uptime71s/btime 差1s → crontab 已 0 于 boot+75s；cron0+daemon0+哨兵0/watchdog1 → activate(pid990)；复核 ok(19/17 daemon1 sentinel1)；台账8min/快照23s → c 未命中；★★health 连续第二轮**虚高**：报 lag 179（初检）/221（复核），实拉仅 41s 且 online now == local now == 16:53:46、rows8267 逐字段一致 → 偏差约 180s = 一整根K线，虚高已系统化，若信 221 再等一根就越线误发 → d 未命中零手发；实拉 200/128000B；★today=6 第九轮（7.9h），rows +6/33min；重启间隔 16:18:42→16:52:03=33.4min，显著缩短；今年本侧 :13 相位已于 16:41:43 手发一次（7719819497100774605，实拉 lag392/stale1 确认后才发）→ 手发总数全局 +1"
 }
