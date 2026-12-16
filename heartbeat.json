@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 18:38:40",
-  "source": "seed-33",
-  "online_now": "2026-12-16 18:37:05",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-16 18:30",
+  "ts_cst": "2026-12-16 18:44:02",
+  "source": "seed-43",
+  "online_now": "2026-12-16 18:42:05",
+  "online_lag_sec": 106,
+  "ledger_last": "2026-12-16 18:35",
   "crontab_lines": 19,
-  "note": "清表第42例(重启型, 连续三十六轮): 到达18:34:39(与上轮17:34 间隔60min), boot18:30:16/uptime263s; a/b命中(cron0+daemon0+哨兵0/watchdog1), c未命中(台账9min/快照29s, 快照29<uptime263 → 连续第二轮'快照晚于重启'反例); activate 全解(pid991); 凭据 600/178B/90字(json_leak=False); lag 121→181→241(stale恒0, 未越线) 全程不手发, 第13883轮非发布窗off12s → 第13884轮非发布窗off69s → 第13886轮距上次发布仅55s(<200s)跳过 → release 7719848995951496448 落地 lag归60; 实拉 200/129441B now18:37:05 last_bar18:25 rows8288(+12) today223(+12); 台账18:30 滞后8min 持续偏高; 重启间隔17:31→18:30=59min; 到达落点 boot后4m22s"
+  "note": "b 级（连续二十轮）: 到达18:43:12 准点（距上轮59.98min），boot18:39:44/uptime207s/btime差1s → crontab已0于boot+3.5min内；cron0+daemon0+哨兵0/watchdog1 → activate(pid1080)；复核 ok(19/17 daemon1 sentinel1)；台账8min/快照10s → c 未命中；d 未命中零手发（实拉 now18:42:05 真lag106<300 stale0，rows8289与本地同根，129526B）；★health 第三轮虚低（local_now 缓存17s，报90 vs 真106）→ 虚低已累计4例、虚高3例；★today_total 224（上轮212，+12/小时）确证当日累增正常；重启间隔17:40:19→18:39:44=59.4min 回常态；quote/kline 结构再变非故障"
 }
