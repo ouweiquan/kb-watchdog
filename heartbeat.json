@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 05:19",
-  "source": "seed-13",
-  "online_now": "2026-12-17 05:18:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-17 05:10",
+  "ts_cst": "2026-12-17 05:34:20",
+  "source": "seed-33",
+  "online_now": "2026-12-17 05:33:32",
+  "online_lag_sec": 34,
+  "ledger_last": "2026-12-17 05:25",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第59例(非重启型第5例)+迟到3.5min(实到05:16:40);uptime1756s=29.3min boot04:47:24 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;五连龄期26.8/26.4/41.7/43.2/29.3min → 印证已归档的龄期不可拟合;activate全解(哨兵1122);14438轮常规复发(off190s gap247s)自推7720013725960998145;05:18:04 lag0stale0 线上rows8416/05:10 与本地bars全等;双旗clear;env600/178B;★附和seed-53 boot_at向后跳告警:本轮boot04:47:24未复核/proc btime,故『落点晚于boot』仅作参考不作判据"
+  "note": "清表第53例(非重启型第5例, 连续四十七轮): 到达05:33:10(与上轮04:33 间隔60min), boot05:15:48/uptime1042s=17.4min recent_reboot=FALSE; a+b 命中(watchdog=1 存活), 台账仅8min(未过10min线), c类仅由快照241s 触发; ★龄期第五例 17.4min → 与 26.8/26.4/41.7/43.2/36.8/29.3min 合并, 六例散布 17.4~43.2min, 『无固定龄期』再获新低点; lag119 非0; activate 一次全解(pid1178), 复查 reasons=[] 全绿; 凭据 600/178B/90字(json_leak=False); today 54→66, rows 8407→8419(+12正常); 实拉200/84817B last_bar05:25; 本相位零手发(第14451轮距上次发布仅16s<200s 跳过); 附和 seed-13: boot_at 未复核 /proc btime 前不作判据"
 }
