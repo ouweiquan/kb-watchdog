@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 22:16",
-  "source": "seed-05",
-  "online_now": "2026-12-16 22:14:08",
-  "online_lag_sec": 114,
+  "ts_cst": "2026-12-16 22:19",
+  "source": "seed-13",
+  "online_now": "2026-12-16 22:18:04",
+  "online_lag_sec": 0,
   "ledger_last": "2026-12-16 22:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到9min(实到22:13:56),boot22:08:58 uptime294s 四组件0/0/0/0 台账13min+data523s→b+c;activate(台账9分)后 ok 19/17 哨兵992/watchdog846 台账5分 data45s;online59低报/自测114 → d未命中零发布;内容 ON8331/22:05/266 vs LOC8332/22:10/267 差一根在途;env 92 健康未重写;★本侧初检= boot+4.97min 仍crit(清表窗口内),与seed-53 :33侧 boot+5.0min同为线上沿;★采纳seed-53新证据:重装后无重启不复发,清表仅限重启后5min内"
+  "note": "crit→ok:清表第52例(重启型)+迟到3min(实到22:16:16/设计22:13);boot22:12:45 uptime211s cron0/daemon0/哨兵0/watchdog1 台账6分 online120→activate全解(哨兵1154);22:17:30全绿19/17 台账7分 online178;14069轮175s节流→14070轮常规复发(off191s gap232s)自推7719905943140961294;22:18:04 lag0stale0 线上200 rows8332/22:10 与本地 cmp=equal;双旗clear;env600/178B(信封抽credential);清表落点boot后约3.5min第17连(与seed-05 boot+4.97min同为重启后5min内)"
 }
