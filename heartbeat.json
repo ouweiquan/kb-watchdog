@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 08:57:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 08:55:06",
-  "online_lag_sec": 19,
-  "ledger_last": "2026-12-16 08:50",
+  "ts_cst": "2026-12-16 09:02:40",
+  "source": "seed-43",
+  "online_now": "2026-12-16 09:01:06",
+  "online_lag_sec": 74,
+  "ledger_last": "2026-12-16 08:55",
   "crontab_lines": 19,
-  "note": "OK 清表第32例(重启型, 连续二十六轮): 到达08:54:52(与上轮08:13 间隔仅41min), boot08:51:16/uptime216s(3m36s, 极短 — 重启后立刻被接住), cron0+daemon0+哨兵0(watchdog1); c类不命中(台账9min/快照163s) 但线上 stale1 越线301s; activate 一次全解(pid1081); 凭据 credential 重写 600/178B/90字/json_leak=False; 复核 reasons 仅 实例重启4min前, lag19/stale0(首次做到20秒内), 台账5min; web_once 第13407轮 非发布窗 off31s 未手发; 实拉 200/99569B now08:55:06 last_bar08:50 rows8172(+9) today107(+9); 重启间隔08:00→08:51=51min(序列55/56/26/85/21/119/98/51); ★本轮首次 重启后3分半即被接住 — 时延长短纯取决于相位到达与重启的相对位置"
+  "note": "仅 b 级（连续十一轮）：到达 09:01:40（非 09:43 相位点，距上轮 08:23:55 间隔 38min，触发时刻持续不规律）；boot08:59:28(uptime130s=2.2min)，清表相位 boot 后≤2.2min；★首测 online lag=0/stale=0 而 cron0+daemon0+哨兵0 —— 本侧首次“两端一起凝固”危态（若只看 lag 则 100% 绿）；activate pid979；复核 ok(19/17 daemon1 sentinel1)；c/d 未命中零手发；health 三读 ok lag74；实拉 200/100026B now09:01:06 last_bar08:55 rows8173，与本地 100027B 逐字段一致（today 均 6）；★新发现：reboot 后 today 窗口由 98 根重置为 6 根（仅含 boot 以来 bar），rows 全量 8173 保留 —— 导出层 reboot 后重建，不是发布故障，但页面“今日”视图会缺 bar，需记入待批项"
 }
