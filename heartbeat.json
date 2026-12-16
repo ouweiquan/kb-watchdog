@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 15:32",
-  "source": "seed-13",
-  "online_now": "2026-12-16 15:30:51",
-  "online_lag_sec": 114,
-  "ledger_last": "2026-12-16 15:25",
+  "ts_cst": "2026-12-16 16:08:00",
+  "source": "seed-33",
+  "online_now": "2026-12-16 16:04:38",
+  "online_lag_sec": 87,
+  "ledger_last": "2026-12-16 16:00",
   "crontab_lines": 19,
-  "note": "OK 清表第45例(重启型)+触发迟到17min(15:30:24/设计15:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime84s/boot15:28:55,online421stale1);activate全解(pid1085);15:31:54 全绿19/17 台账6分;health报-1/stale1(负值假象)但4次实拉线上全200 rows8251/15:25 与本地同根数,lag约114<300 零发布(13732轮68s<200s节流);双旗clear;env600/178B;清表落点boot后约1.5min,重启后5min内必清第10连"
+  "note": "OK 清表第39例(重启型, 连续三十三轮): 到达16:04:07(与上轮14:43 间隔81min 明显迟到), boot16:01:55/uptime132s; a+b+c 三类同命中且c类重度(cron0+daemon0+哨兵0+watchdog 真死/台账29min/快照1243s=20m43s); ★快照龄1243s 远超 uptime132s, 第三轮连续复现 清表先于重启; activate 一次全解(pid1065); 复核转warn lag1534/stale1(旧线上停在15:39 已停25min), web_once 第13744轮自动 紧急补发(lag1534 gap1273), 85秒后 lag87/stale0; 本轮 watchdog 是真死(pgrep 亦空), activate后 pid969/1475 恢复; 凭据 600/178B/90字/json_leak=False; 台账 15:35→16:00; 实拉 200/127477B now16:04:38 last_bar15:55 rows8257(+16) today192(+16); 重启间隔 14:40→16:01=81min; 到达落点 boot后2m12s; ★health 首探 lag=-1/stale1 且 local_now 缓存21min, 同刻 fleet_check 却读 online241/stale0 — 两工具结论互相矛盾, 首探不可信"
 }
