@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 16:08:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 16:04:38",
-  "online_lag_sec": 87,
-  "ledger_last": "2026-12-16 16:00",
+  "ts_cst": "2026-12-16 16:23:04",
+  "source": "seed-43",
+  "online_now": "2026-12-16 16:21:53",
+  "online_lag_sec": 56,
+  "ledger_last": "2026-12-16 16:15",
   "crontab_lines": 19,
-  "note": "OK 清表第39例(重启型, 连续三十三轮): 到达16:04:07(与上轮14:43 间隔81min 明显迟到), boot16:01:55/uptime132s; a+b+c 三类同命中且c类重度(cron0+daemon0+哨兵0+watchdog 真死/台账29min/快照1243s=20m43s); ★快照龄1243s 远超 uptime132s, 第三轮连续复现 清表先于重启; activate 一次全解(pid1065); 复核转warn lag1534/stale1(旧线上停在15:39 已停25min), web_once 第13744轮自动 紧急补发(lag1534 gap1273), 85秒后 lag87/stale0; 本轮 watchdog 是真死(pgrep 亦空), activate后 pid969/1475 恢复; 凭据 600/178B/90字/json_leak=False; 台账 15:35→16:00; 实拉 200/127477B now16:04:38 last_bar15:55 rows8257(+16) today192(+16); 重启间隔 14:40→16:01=81min; 到达落点 boot后2m12s; ★health 首探 lag=-1/stale1 且 local_now 缓存21min, 同刻 fleet_check 却读 online241/stale0 — 两工具结论互相矛盾, 首探不可信"
+  "note": "★b+c 同轮：到达 16:21:25（距上轮 14:47:49 = 93.6min，**15:43 整轮丢失，今日第二次丢拍**）；快照 249s > 180s、台账 11min > 10min → c 与 b 同中，activate 一次全解（pid1011，台账 16:10→16:15 回 7min、快照 249→14s），无需 revive；首测 online lag=0/stale=0 但 data_age 249s → 又一类两端凝固（本侧第3例）；★★复核 health 报 lag288 属**虚高**：其 online_now 缓存 16:17:05（实拉同刻线上 now=16:21:53），真实滞后仅 56s，若信 288 只差 13 秒就越线误发，靠实拉刹住、零手发；实拉 200/127559B now16:21:53/rows8261 与本地逐字段完全一致；★today=6 第八轮不变（7.3h），rows +12/h；他侧今日已第 3 轮“快照龄>uptime”证清表先于重启，且 health 首探 lag-1/stale1 与 fleet_check online241/stale0 互相矛盾 → 首探不可信"
 }
