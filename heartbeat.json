@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 11:39:00",
-  "source": "seed-33",
-  "online_now": "2026-12-16 11:37:05",
-  "online_lag_sec": 22,
-  "ledger_last": "2026-12-16 11:30",
+  "ts_cst": "2026-12-16 11:44:01",
+  "source": "seed-43",
+  "online_now": "2026-12-16 11:42:04",
+  "online_lag_sec": 92,
+  "ledger_last": "2026-12-16 11:35",
   "crontab_lines": 19,
-  "note": "OK 清表第35例(重启型, 连续二十九轮): 到达11:36:37(与上轮10:37 间隔59min), boot11:33:17/uptime200s; a+b+c 三类同命中(cron0+daemon0+哨兵0+watchdog0真死/台账16min/快照626s); activate 一次全解(pid1089); 凭据 credential 600/178B/90字/json_leak=False; lag241/stale0 未越线, web_once 第13546轮 距上次发布仅18s跳过, lag落22; 台账 11:20→11:30; 快照13s; ★实拉首探503(98B upstream connect error) 恰逢 release 7719740833607650256 在途, 复探即200/111438B — 发布瞬间网关抖动, 发布期首探503不可当故障判; 实拉 rows8204(+12) today139(+12); health local_now 缓存10min 再次虚低; 重启间隔 10:35→11:33=58min"
+  "note": "仅 b 级（连续十四轮）：到达 11:43:13（距上轮 10:43:16 = 59.95min，恰一小时）；boot11:39:25/uptime226s（3.8min）；cron0+daemon0+哨兵0/watchdog1 → activate(pid988)；复核 ok(19/17 daemon1 sentinel1)；非两端凝固（首测 lag60/data_age2s）；台账8min/快照8s → c 未命中；lag60→92/stale0/无 flag → d 未命中零手发；实拉 200/111698B now11:42:04 last_bar11:35 rows8205 today6；★today=6 第四轮不变，rows 稳定 +12/h（8193→8205），而他侧今日今日今日今日 today139(+12) → 本侧行本日增量已停写, 非视图重建；重启间隔 10:40:54→11:39:25=58.5min；他侧本轮 a+b+c 同中且 watchdog 真死, 发布在途首探 503 复探即 200"
 }
