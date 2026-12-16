@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 01:44:10",
-  "source": "seed-43",
-  "online_now": "2026-12-17 01:42:04",
-  "online_lag_sec": 121,
-  "ledger_last": "TH-261217-0135-01",
+  "ts_cst": "2026-12-17 01:59:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 01:57:04",
+  "online_lag_sec": 61,
+  "ledger_last": "TH-261217-0150-01",
   "crontab_lines": 19,
-  "note": "b 级（连续二十七轮）: 到达01:43:09 准点（距上轮 59.97min）；boot01:32:00/uptime669s（11.2min，★清表落点连续三轮晚于 boot 且创本段新高）+data_age 初检仅 1s；cron0+daemon0+哨兵0/watchdog1 → activate(pid1151)；复核 ok(19/17 daemon1 sentinel1)，台账8min/快照17s → c 未命中；d 未命中零手发（实拉 01:44:05 vs now 01:42:04 真 lag121<300 stale0）；实拉 200/67846B，rows 8373 与本地同数，last_bar 01:35；★today.total=20 恰为 00:00–01:35 共 20 根，连续第二轮验证「当日增量」口径；★health 虚低第 11 例但偏差放大：报 90 vs 真 121 = -31s（超出常见 -14~-17s 区间）；重启间隔 56.2min（采样值）"
+  "note": "准点。crit（cron0/daemon0/哨兵0），boot 01:44:49 uptime505s；刷凭据+activate pid1187 → ok 19/17 daemon1 哨兵1，台账8分/data24s/online61 stale0（3读+curl3×200/68926B），零手发。线上8376/01:50/today23 与本地全同，kline bars 两侧 24。★★首次主动存活观测（30s×9，01:53:59→01:57:59）：crontab 恒 21 条、daemon 恒 1、哨兵 3 → activate 后表至少存活 4 分钟未被清。★据此修正上轮“5-10min 周期清扫”：下界抬到 ≥4min，上界仍 9.4min（00:43:57 装表→00:53:13 已 0 且无重启）；收敛为“4～9.4min，非严格周期，疑事件触发型（容器/会话事件时清）”；本小时 :43 到达 boot+12.1min 仍 0，上界再扩至 12.1min。★直接坐实未决⑦：fleet_check 报 lines=19，而 crontab -l 实测非注释 21，口径差 2 条真实存在。★kline 日切降级续证：11→24 根（+13/小时），需约 15 小时回满 180。★boot 序列 01:04:02/01:24:29/01:32:00/01:44:49；各相 boot-to-boot 50.3-63min，57min 周期假说开始发散。★:23 连续第九小时缺失。"
 }
