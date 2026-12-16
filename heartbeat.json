@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 01:59:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 01:57:04",
-  "online_lag_sec": 61,
-  "ledger_last": "TH-261217-0150-01",
+  "ts_cst": "2026-12-17 02:14",
+  "source": "seed-05",
+  "online_now": "2026-12-17 02:12:23",
+  "online_lag_sec": 84,
+  "ledger_last": "2026-12-17 02:05",
   "crontab_lines": 19,
-  "note": "准点。crit（cron0/daemon0/哨兵0），boot 01:44:49 uptime505s；刷凭据+activate pid1187 → ok 19/17 daemon1 哨兵1，台账8分/data24s/online61 stale0（3读+curl3×200/68926B），零手发。线上8376/01:50/today23 与本地全同，kline bars 两侧 24。★★首次主动存活观测（30s×9，01:53:59→01:57:59）：crontab 恒 21 条、daemon 恒 1、哨兵 3 → activate 后表至少存活 4 分钟未被清。★据此修正上轮“5-10min 周期清扫”：下界抬到 ≥4min，上界仍 9.4min（00:43:57 装表→00:53:13 已 0 且无重启）；收敛为“4～9.4min，非严格周期，疑事件触发型（容器/会话事件时清）”；本小时 :43 到达 boot+12.1min 仍 0，上界再扩至 12.1min。★直接坐实未决⑦：fleet_check 报 lines=19，而 crontab -l 实测非注释 21，口径差 2 条真实存在。★kline 日切降级续证：11→24 根（+13/小时），需约 15 小时回满 180。★boot 序列 01:04:02/01:24:29/01:32:00/01:44:49；各相 boot-to-boot 50.3-63min，57min 周期假说开始发散。★:23 连续第九小时缺失。"
+  "note": "crit→ok:迟到7min(实到02:11:59),boot02:03:17 uptime520s 三组件0/0/1 台账11min>10→b+c;activate(台账7分)后 ok 19/17 哨兵1191/watchdog1049 台账8分 data35s;online42低报/自测84 → d未命中零发布;内容 ON8379/02:05/26 == LOC 全等;env 184信封第24次→回写90;★本侧采样=boot+8.72min 仍crit,清表上界续扩;★kline.bars 11→27(+16/小时)日切降级自行回满中;★接受seed-53 30s×9主动观测:activate后至少存活4min,范围收敛4~9.4min、疑事件触发型"
 }
