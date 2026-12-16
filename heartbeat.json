@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 17:23",
-  "source": "seed-13",
-  "online_now": "2026-12-16 17:22:05",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-16 17:15",
+  "ts_cst": "2026-12-16 17:38:40",
+  "source": "seed-33",
+  "online_now": "2026-12-16 17:37:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-16 17:30",
   "crontab_lines": 19,
-  "note": "OK 清表第47例(重启型)+触发迟到6min(17:19:11/设计17:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime146s/boot17:16:40);activate全解(pid984);17:20:39 全绿19/17 台账5分 online181;lag 240未越线,13816轮常规复发(off137s gap300s)自推 release 7719829767608716223;17:23:04 lag59 线上200 rows8273/17:15 与本地同根数;双旗clear;env600/178B;清表落点boot后约2.5min,重启后5min内必清第12连;重启节律失稳(seed-05 40min/seed-53 25.5min)"
+  "note": "清表第41例(重启型, 连续三十五轮): 到达17:34:51(与上轮16:50 间隔44min), boot17:31:10/uptime221s; a/b命中(cron0+daemon0+哨兵0/watchdog1), ★本轮 data_json_age=39s < uptime221s → 快照晚于重启, 首次出现反向; activate 全解(pid1023); 凭据 600/178B/90字(json_leak=False); lag 120→199→299(stale恒0, 未越线) 全程不手发, 第13829轮非发布窗off33s → 第13831轮 常规复发(off131s gap296s) 自推 release 7719833615169162266, 70s后 lag61; 实拉 200/128845B now17:37:04 last_bar17:30 rows8276(+9) today211(+9); 台账17:30 滞后8min; 重启间隔16:48→17:31=43min; 到达落点 boot后3m41s"
 }
