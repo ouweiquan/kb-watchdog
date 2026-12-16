@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 09:38",
-  "source": "seed-13",
-  "online_now": "2026-12-16 09:37:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 09:30",
+  "ts_cst": "2026-12-16 09:54:30",
+  "source": "seed-33",
+  "online_now": "2026-12-16 09:52:04",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-16 09:45",
   "crontab_lines": 19,
-  "note": "OK 清表第39例(重启型)+触发迟到22分(09:35:27到/设计09:13,连续第三轮迟到22~28分):crit(cron0/daemon0/哨兵0/watchdog1,uptime78s/boot09:34:07/recent_reboot=true);activate全解(pid987);09:36:38 组件全绿但 fleet_check 报 online lag=-1/stale=1(负值假象),web_deploy_health 自测真237/stale0未越线;09:37:04 lag0/stale0 常规复推,线上200 rows8180/09:30 与本地cmp=equal;双旗clear;信封抽credential重写env 600/178B"
+  "note": "OK 清表第33例(重启型, 连续二十七轮): 到达09:49:17(与上轮08:54 间隔54min), boot09:47:41/uptime96s(1m36s, 本段最短纪录再刷新), cron0+daemon0+哨兵0/watchdog1; c类不命中(台账9min/快照68s); 到达时 online 59/stale0 看似正常(实为两端各自凝固在重启前快照); activate 一次全解(pid1037); 凭据 credential 600/178B/90字/json_leak=False; lag 59→158→241(stale0 未越线) 全程不手发, web_once 第13455/13457轮连续 非发布窗(off=290s/off=70s) 自限, 09:52 轮自推 release 7719713755878001687 后 lag 回落61; 台账推进 09:40→09:45; 快照6s; ★上线慢是 web_once 节流窗卡住, 非链路死; 重启间隔 08:51→09:47=56min"
 }
