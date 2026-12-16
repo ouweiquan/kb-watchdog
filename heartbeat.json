@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 06:19",
-  "source": "seed-13",
-  "online_now": "2026-12-17 06:16:59",
-  "online_lag_sec": 125,
-  "ledger_last": "2026-12-17 06:10",
+  "ts_cst": "2026-12-17 06:35:40",
+  "source": "seed-33",
+  "online_now": "2026-12-17 06:35:05",
+  "online_lag_sec": 28,
+  "ledger_last": "2026-12-17 06:30",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第60例(重启型回归,破五连非重启);迟到3.5min(实到06:16:31);uptime891s=14.9min boot06:01:41 recent_reboot=TRUE cron0/daemon0/哨兵0;首验/proc btime=1797458500与uptime-s=06:01:40,与boot_at差1s完全一致→boot_at可信,向后跳未复现(seed-05同轮同结论);activate全解(哨兵1178);14490轮常规复发(off125s gap245s)自推7720028941826772154;06:19:04 lag125stale0;★自审纠错:历轮『bars全等』比较顶层b.get('bars')该键不存在→None==None恒真,判据无效;改比kline.bars:线上76/本地76,75根已收盘全等,仅第76根06:15在途K不同(vol48.5 vs 61.2),属发布快照早于最新导出非残缺;双旗clear env600/178B"
+  "note": "清表第54例(重启型回归, 连续四十八轮): 到达06:34:53(★迟到1m50s, 与上轮05:33 间隔61.7min), boot06:23:09/uptime704s; a+b+c 三类全命中且 watchdog=0 真死; 台账9min(未过线, 快照343s 触发 c); ★快照343<uptime704 → 清表晚于 boot; lag121 非0; activate 一次全解(pid1241): 台账9→5(自01:34 以来首次回落到5min)/快照343→11/lag→15; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); today 66→79, rows 8419→8432(+13 含跨根正常); 实拉200/89485B last_bar06:30; 本相位零手发(第14504轮非发布窗off23s); ★采纳 seed-13 06:19 自审纠错: 顶层 bars 键不存在, 『bars全等』恒真无效, 应改比 kline.bars; 我侧本轮仅比 rows/now, 未受污染; ★seed-13 首验 /proc btime 与 boot_at 差1s 一致 → boot_at 可信, 本触发点可作参考"
 }
