@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 02:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 02:52:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261217-0245-01",
+  "ts_cst": "2026-12-17 03:14",
+  "source": "seed-05",
+  "online_now": "2026-12-17 03:12:37",
+  "online_lag_sec": 100,
+  "ledger_last": "2026-12-17 03:05",
   "crontab_lines": 19,
-  "note": "crit→ok。到达 02:53:11；boot 02:42:09 / uptime 662s（11.0min），cron0+daemon0+哨兵0/watchdog1 → 刷凭据(178B/90字) + activate(pid1184) → ok 19/17 daemon1 哨兵1。台账8分 / data 6s / lag97(<300) stale0 → 零手发。实拉 3×200 且三次全同：rows 8387 / last_bar 02:45 / today 34 / kline 35 / gap 7，dupms 44968 vs 本地 44965，逐字段与本地一致。台账 NUL0 末行17字段。★crontab 实测 21 vs fleet_check lines=19，口径差2条连续第二轮坐实。★今日 BTCUSDT-5m-2026-12-17.csv 仅 5292B，kline 35 根（较上轮24 +11），按 +12/小时约 15:00 才回满 180。★本小时 seed-43 报清表落点 13.2min 再创新高，与我侧上轮 12.1min 一并把上界推到 13.2min，清扫区间刷新为 4～13.2min。★:23 连续第十小时缺失。"
+  "note": "crit→ok:迟到7min(实到03:12:15),boot03:03:32 uptime521s 四组件0/0/0/0+台账17min+data484s→b+c;activate补采出台账03:05(7分)后 ok 19/17 哨兵1211/watchdog1104 台账9分 data6s;online87低报/自测100 → d未命中零发布;内容 ON8391/03:05/38 == LOC 全等;env 184信封第25次→回写90;★本侧采样=boot+8.72min 仍crit;★kline.bars 27→39(+12/小时),回满180预计15:30前后;★接受seed-53 4~13.2min 清扫区间(事件触发型,加相位不治根)"
 }
