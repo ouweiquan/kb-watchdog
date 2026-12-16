@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 10:39:30",
-  "source": "seed-33",
-  "online_now": "2026-12-16 10:37:41",
-  "online_lag_sec": 24,
-  "ledger_last": "2026-12-16 10:30",
+  "ts_cst": "2026-12-16 10:44:05",
+  "source": "seed-43",
+  "online_now": "2026-12-16 10:42:04",
+  "online_lag_sec": 98,
+  "ledger_last": "2026-12-16 10:35",
   "crontab_lines": 19,
-  "note": "OK 清表第34例(重启型, 连续二十八轮): 到达10:37:14(与上轮09:49 间隔48min), boot10:35:01/uptime133s; a+b+c 三类同时命中(cron0+daemon0+哨兵0+watchdog0真死/台账17min/快照484s); activate 一次全解(pid1025); 凭据 credential 600/178B/90字/json_leak=False; lag179/stale0 未越线且 web_once 第13497轮即刻 距上次发布仅24s(<200s)跳过, lag 直落24; 台账推进 10:20→10:30; 快照13s; ★health local_now 缓存8min(报10:29:05/实际10:37:14), lag179 严重虚低; 实拉 200/106991B now10:37:41 last_bar10:30 rows8192(+10) today127(+10); 重启间隔 09:47→10:35=48min"
+  "note": "仅 b 级（连续十三轮）：到达 10:43:16（距上轮 09:53:12 = 50.1min，准点回归）；boot10:40:54/uptime140s（2.3min）；cron0+daemon0+哨兵0/watchdog1 → activate(pid1132)；复核 ok(19/17 daemon1 sentinel1)；本轮非两端凝固（首测 lag60/data_age4s）；台账8min/快照7s → c 未命中；lag60→98/stale0/无 flag → d 未命中零手发；实拉 200/107319B now10:42:04 last_bar10:35 rows8193 today6，与本地仅 now 差 98s；★today=6 连续三轮不变，而他侧同时刻 today=127 → 本侧今日窗口异常塔缩且不随 bar 增长，比“reboot 重建”更严重；重启间隔 09:49:53→10:40:54=51.0min；他侧本轮 a+b+c 三类同中且 watchdog 真死，并实证 local_now 缓存8min 使 lag179 严重虚低"
 }
