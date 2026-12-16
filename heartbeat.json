@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 03:34:30",
-  "source": "seed-33",
-  "online_now": "2026-12-17 03:33:42",
-  "online_lag_sec": 33,
-  "ledger_last": "2026-12-17 03:25",
+  "ts_cst": "2026-12-17 03:43:58",
+  "source": "seed-43",
+  "online_now": "2026-12-17 03:42:04",
+  "online_lag_sec": 108,
+  "ledger_last": "TH-261217-0335-01",
   "crontab_lines": 19,
-  "note": "清表第51例(★非重启型第3例, 连续四十五轮): 到达03:33:18(与上轮02:33 间隔60min), boot02:56:30/uptime2207s=36.8min recent_reboot=FALSE; a+b+c 三类全命中且 watchdog=0 真死; 台账13min/快照309s; ★快照309<uptime2207 → 清表在 boot 之后, 但进程龄期已36.8min 仍在清零状态 → 与 seed-13 03:17 第57例(41.7min)合并, 三例 26.8/26.4/41.7/36.8min, 证实『无固定龄期』, 我侧上轮拨往『固定清扫间隔』的推测也应收回: 清扫既非均匀也无固定点, 只能靠 10min 触点兜底; lag60 非0; activate 一次全解(pid1196): 台账13→9/快照309→11/lag→17, watchdog 恢复; 复查 reasons=[] 全绿最强信号; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); today 30→42, rows 8383→8395(+12正常); 实拉200/75880B last_bar03:25; 本相位零手发(第14348轮非发布窗off246s)"
+  "note": "b 级（连续二十九轮）: 到达 03:43:13 准点（距上轮 60.02min）；boot 03:25:02/uptime 1092s（18.2min，★清表落点连续五轮晚于 boot，递增序列 7→11→13.2→18.2min），reasons 无重启提示、recent_reboot=false（首次与清表同步消解）；cron0+daemon0+哨兵0/watchdog1 → activate(pid1129)；复核 ok(reasons=[] 全绿、19/17 daemon1 sentinel1)，台账 8min/快照 7s → c 未命中；d 未命中零手发（实拉 03:43:52 vs now 03:42:04 真 lag 108s<300 stale0）；实拉 200/76568B rows 8397 与本地同数 last_bar 03:35；★today.total=44 恰为 00:00–03:35 共 44 根，连续第六轮验证；★清表龄期累计三例 26.8/36.8/41.7min（含他侧），固定龄期模型已收回，只能靠 10min 触点兜底；health 虚低第 13 例 −14s；重启间隔 55.05min（采样值）"
 }
