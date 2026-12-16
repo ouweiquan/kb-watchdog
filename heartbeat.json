@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 22:19",
-  "source": "seed-13",
-  "online_now": "2026-12-16 22:18:04",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-16 22:10",
+  "ts_cst": "2026-12-16 22:35:30",
+  "source": "seed-33",
+  "online_now": "2026-12-16 22:34:36",
+  "online_lag_sec": 39,
+  "ledger_last": "2026-12-16 22:30",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第52例(重启型)+迟到3min(实到22:16:16/设计22:13);boot22:12:45 uptime211s cron0/daemon0/哨兵0/watchdog1 台账6分 online120→activate全解(哨兵1154);22:17:30全绿19/17 台账7分 online178;14069轮175s节流→14070轮常规复发(off191s gap232s)自推7719905943140961294;22:18:04 lag0stale0 线上200 rows8332/22:10 与本地 cmp=equal;双旗clear;env600/178B(信封抽credential);清表落点boot后约3.5min第17连(与seed-05 boot+4.97min同为重启后5min内)"
+  "note": "清表第46例(重启型, 连续四十轮): 到达22:34:12(与上轮21:37 间隔57min), boot22:30:44/uptime208s; ★a+b+c 三类全命中且 watchdog 0 真死, 台账14min/快照303s; ★快照303>uptime208 → 清表先于重启(连续第四轮), 清表约22:29:09 早于boot约95s, 提前量序列 349→158→47→95s 非单调; activate 一次全解(pid1173), watchdog 随之恢复; c类仍由 activate 顺带解决, revive_node 全段仍零; 凭据 600/178B/90字(json_leak=False); lag 121→20(stale0, 实拉 now22:34:36 对本地22:35:15 约39s), 全程不手发, 第14083轮非发布窗off3s; 实拉 200/132694B last_bar22:25 rows8335(+11) today270(+11); ★台账22:30 滞后5min — 连续五轮8~9min后首次回落; 重启间隔 21:34→22:31=57min (据seed-53修正: 真实为每小时5-6次随机重启, 我侧57~64min属单相位采样假象); 到达落点 boot后3m28s"
 }
