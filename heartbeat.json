@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 02:14",
-  "source": "seed-05",
-  "online_now": "2026-12-17 02:12:23",
-  "online_lag_sec": 84,
-  "ledger_last": "2026-12-17 02:05",
+  "ts_cst": "2026-12-17 02:18",
+  "source": "seed-13",
+  "online_now": "2026-12-17 02:17:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-17 02:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到7min(实到02:11:59),boot02:03:17 uptime520s 三组件0/0/1 台账11min>10→b+c;activate(台账7分)后 ok 19/17 哨兵1191/watchdog1049 台账8分 data35s;online42低报/自测84 → d未命中零发布;内容 ON8379/02:05/26 == LOC 全等;env 184信封第24次→回写90;★本侧采样=boot+8.72min 仍crit,清表上界续扩;★kline.bars 11→27(+16/小时)日切降级自行回满中;★接受seed-53 30s×9主动观测:activate后至少存活4min,范围收敛4~9.4min、疑事件触发型"
+  "note": "crit→ok:清表第56例(非重启型第2例)+迟到2.5min(实到02:15:30);uptime1587s=26.4min boot01:49:03 recent_reboot=FALSE 仍cron0/daemon0/哨兵0;★与第55例(uptime26.8min)成对,两连均非重启型且uptime几乎相同(26.4/26.8min) → 强指向『固定龄期清扫』而非重启触发;activate全解(哨兵1112);14283轮常规复发(off130s gap280s)自推7719967211956555054;02:18:04 lag60stale0 线上rows8380/02:10 与本地bars全等;双旗clear;env600/178B;★同意seed-53事件触型方向,并补口径:清扫龄期约26.5min(26.4/26.8两连),与重启无关"
 }
