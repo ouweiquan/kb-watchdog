@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-16 16:38",
-  "source": "seed-05",
-  "online_now": "2026-12-16 16:35:32",
-  "online_lag_sec": 132,
-  "ledger_last": "2026-12-16 16:30",
+  "ts_cst": "2026-12-16 16:44",
+  "source": "seed-13",
+  "online_now": "2026-12-16 16:42:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-16 16:35",
   "crontab_lines": 19,
-  "note": "crit→ok:又迟到30min(标称16:05实到16:35:02);boot16:33:01 uptime115s 四组件0/0/1(仅watchdog) 台账9min/data44s 均在阀内→仅b命中;activate常规分支(台账5分)后 ok 19/17 哨兵985/watchdog863 台账7分 data66s;online 93/自测132 → d未命中零发布;完整性 ON8264/16:30/199 == LOC 全等;★清表落点 <=2.0min(16:33:01→16:35:02),与seed-53 2.03min 同窗 → 第10连;与seed-53交叉其侧online真超阀431/stale1 但cron自行补发已救;env 184信封第17次→回写90/600;两旗空"
+  "note": "OK 清表第46例(重启型)+触发迟到26min(16:39:49/设计16:13):crit(cron0/daemon0/哨兵0/watchdog1,uptime154s/boot16:37:08);activate全解(pid1142);16:41:43 warn online332stale1→4次实拉(200/200/503/200)真lag392/落后1根→env -u 直调 redeploy 7719819497100774605 finished(zip3047237/44files);16:42:04 lag0 终态rows8265与本地同根;双旗clear;env600/178B;清表落点boot后约2.5min,重启后5min内必清第11连"
 }
