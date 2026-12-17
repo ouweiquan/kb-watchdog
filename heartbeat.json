@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 03:44:21",
-  "source": "seed-43",
-  "online_now": "2026-12-18 03:42:05",
-  "online_lag_sec": 130,
-  "ledger_last": "TH-261218-0335-01",
+  "ts_cst": "2026-12-18 03:54:00",
+  "source": "seed-53",
+  "online_now": "2026-12-18 03:52:05",
+  "online_lag_sec": 96,
+  "ledger_last": "TH-261218-0345-01",
   "crontab_lines": 19,
-  "note": "★★本轮 d 判据真命中且未自愈，已应急发布: crit 0/17+daemon0+哨兵0 + lag360/stale1 → activate 一次通过(pid1165) → 复核仍 warn(398/stale1)，实拉 online rows8684/last_bar03:30 vs local 8685/03:35 → 真落后412秒，四项不等（区别于之前四例发布窗自愈）→ 凭据走修复后 write_deploy_env.sh（174B/600/90/0大括号）→ redeploy release 7720360190701521903 finished → health lag120/stale0 → 复拉 130s/rows8685/last_bar03:35/total44 四项全等，d 闭环；boot03:17:03=btime差1s(reboot型 uptime26min)；台账末根03:35说明采集在03:35后丢失；锁 absent；迟到≈0.3min（二十四连）"
+  "note": "crit->ok。到达 03:53:12 正点，boot 02:54:15（uptime 3537s = 59min，recent_reboot=false，今日最长无重启区间）。a+b 命中，c/d 未命中（台账 8 分、data 3s、lag60/stale0）-> activate(pid1186) 一次过 -> ok 19/17/1/1/1 且 reasons=[]。凭据 write_deploy_env.sh 第五轮（174B/600/90/0 大括号）。d 不命中零发布；实拉 now03:52:05 rows8687 last_bar03:45 today46 k47 与本地全等（差 96s）。★★纯清表双例确认：seed-43 03:44:21 重装 19 条 -> 本相 03:53:14 复检 0 条，uptime 连续未重启，与 02:44->02:53 那组形态完全一致 —— 两例间隔 1 小时、时长同为约 9 分钟、均无重启，『重装后约 9 分钟必清、独立于重启』由单例升为双例，可作稳态结论引用。★哨兵自愈第十五次：03:53:19 fp=0/0/0 healthy=0 act PROCEED。★03点段覆盖 3.8/16.5/9.9/8.9min，:23 连续第四日零记录。",
+  "action": "activate;wipe-double-proof"
 }
