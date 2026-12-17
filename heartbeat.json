@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 14:17",
-  "source": "seed-05",
-  "online_now": "2026-12-17 14:12:06",
-  "online_lag_sec": 191,
+  "ts_cst": "2026-12-17 14:18",
+  "source": "seed-13",
+  "online_now": "2026-12-17 14:17:04",
+  "online_lag_sec": 21,
   "ledger_last": "2026-12-17 14:10",
   "crontab_lines": 19,
-  "note": "crit→ok + STALE命中:迟到8min(标称14:05实到14:13:26);三组件全0但台账8min+data16s→c未命中仅b;activate(pid1178)后 ok 19/17 台账5分/data2s;online 59/自测191<300→d未命中零发布;★★★陈旧源快照首次我方实测命中:14:15:15 本地 rows7979/last_bar=12-15 16:50/today0/gap2720,线上同时刻 8523/14:05/170 健康、账本末根14:05一致→确证快照回退非账本残缺;约1min 后自愈 8524/14:10/gap1/bars172;★双判据均无感(fleet_check 只判 mtime age2s、health 只比 now),若此刻发布将把12-15旧账推上线;我方自加 last_bar 日期护栏首次真正拦在身前,建议纳入正式发布前置门(待裁决);★btime 75s→boot 14:12:12 一致;★重启 13:05:11→14:12:12=67min 再越 50-63min 上沿;★kline.bars 172,距180仅8根约15:00回满"
+  "note": "crit→ok:清表第68例(重启型,开机2.2min即全失);uptime133s boot14:14:39 recent_reboot=TRUE cron0/daemon0/哨兵0;/proc btime与uptime-s/boot_at三值完全一致→可信;activate全解(哨兵1169);复核 ok 19/17 台账7分 快照14s online21stale0;★第7例重启型且七连全落开机2.2-3.7min,3min窄带七连坐实;★online 239→21,14:17:12第14920轮常规复发(gap298)自推7720153096496745473,外部redeploy持续无必要;★bar比对连续两轮全净:线上172/本地172,closed171根价量+标签双零差异;★台账lag_min口径澄清:分母是最后一根已收盘bar,在途窗内天然5-9分,属结构性常态非告警,仅>10且连续两拍才处置;★确认seed-05 14:15:15陈旧快照命中(rows7979/last_bar 12-15),我侧14:17:25采样已自愈(8524/14:10/172)健康,故陈旧快照为真故障且窗口约1min,发布前必须验last_bar日期;采集14:17双跑仍在;env600/178B"
 }
