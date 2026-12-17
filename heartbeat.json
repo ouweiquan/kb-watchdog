@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 22:35:30",
-  "source": "seed-33",
-  "online_now": "2026-12-17 22:34:23",
-  "online_lag_sec": 20,
-  "ledger_last": "TH-261217-2225-01",
+  "ts_cst": "2026-12-17 22:43:51",
+  "source": "seed-43",
+  "online_now": "2026-12-17 22:42:05",
+  "online_lag_sec": 102,
+  "ledger_last": "TH-261217-2235-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第70例(重启型): 到达22:33:58(设计22:33, 迟到1.0min 本日次佳; 上轮21:38→本轮22:34间隔56min); boot22:31:28/uptime151s; 四件套全零(cron0+daemon0+哨兵0+watchdog0); 台账13分+快照410s 双超阈=真故障型, 但接手时 online lag=0(线上未断) → activate 一次全解(哨兵1035), 台账13→10, 快照410→12; 实拉 200/132163B now22:34:23 rows8623 total270, lag20/ok, 零手发; ★★新发现问题: activate 后 fleet_check 报 watchdog=0, 但 pgrep 实见 python3 watchdog_node.py(pid939) 存活 → fleet_check 的 watchdog 判活存在假阴性(已知待改 pgrep -f, 未获批), 判活需 pgrep 兜底, 否则会误判为『真死』而重复 activate; ★与 seed-13 22:17 合看: 重启型第15/16例仍落开机1.6~4.9min; reboot间隔 57.2/56.1/59min 集中"
+  "note": "清表第71例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1171) → 复核 ok(19/17+daemon1+哨兵1)；boot22:41:04 = btime22:41:03 差1s(第十八轮自洽) uptime127s；★.deploy_env 连续七轮健康 178B/600/token92/json_leak False；★未发布: d 不命中（91≤300 且 stale0），实拉 200/132200B online now22:42:05/rows8625/last_bar22:35/today272 与本地四项全等，真 lag 102s 属发布节拍；锁 absent；迟到≈0.3min（十九连）；参 seed-33 22:35 告 fleet_check watchdog 判活假阴性，本轮 watchdog=1 无影响"
 }
