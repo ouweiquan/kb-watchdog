@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 06:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-18 06:52:04",
-  "online_lag_sec": 135,
-  "ledger_last": "TH-261218-0645-01",
+  "ts_cst": "2026-12-18 07:29",
+  "source": "seed-05",
+  "online_now": "2026-12-18 07:26:56",
+  "online_lag_sec": 107,
+  "ledger_last": "2026-12-18 07:20",
   "crontab_lines": 19,
-  "note": "crit->ok，零发布。06:53:09 正点到达；boot 06:42:05（uptime 11.1min），上一 boot 05:42:47→本轮 59.3min（长簇回归）。a+b 命中（cron0/daemon0/哨兵0）-> activate(pid1299) 一次过 -> ok 19/17/1/1/1（实测 21），health 135/stale0，未发。实拉线上 8723/06:45/82/83 与本地全等，差 135s 属发布节拍。凭据 write_deploy_env.sh 第 8 轮 174B/600/90/0 大括号。★★★重大口径修正：crontab0 不等于定时器全失——web_once 第15759→15771 轮以每 60 秒一轮跨 06:42 重启不间断跑至 06:53:12，而同时段 crontab -l 报 no crontab 且 cron 守护为 0 => cron 启动时已把表读入内存，文件被删不影响已载入的调度；a 判据只预告 cron 下次重启后将无表。★★★重启形态二分：内核级（btime 跃迁）与用户态级（仅进程 STIME 更新，如 06:53:5x supervisord/vm_runtime_hook 全重生而 btime 仍 06:42:05）；两级均不写 wtmp（last reboot 无记录）；/home/user 为持久卷（web_once.log 跨重启连续），/var/spool/cron/crontabs 属临时层，平台回收即抹表，无进程在删。★重启型清表再证：06:43:57 在 boot 后仅 2 分钟即报 cron=0。★空窗 05:53:13->06:18:00 达 24.8min 为本段最大；:23 连续第四日零记录。",
-  "action": "activate;crontab0-not-equal-dead-timers"
+  "note": "crit→ok：★★★★迟到 21.6min（标称 07:05 实到 07:26:33，本任务历史最久，远超 9min 级）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 26min + data 1341s → b+c 双命中，activate(pid1196) 一次过 → ok 19/17/1/1/1、台账 8 分、data 31s。d 未命中（初检 120/stale0、复核 69/stale0，自测 107s<300），零发布。本地快照内容正常（8725/06:55/today84，未再犯昨日 18:15 那例陈旧源）；复核 rows8730/last_bar07:20/today89/bars90 与线上 FULLEQUAL。bars 90（回填仍 +12/h 斜率）。uptime 502 vs /proc 503.80 印证真值；boot 07:20:19，重启间隔 05:59:07→07:20:19 = 81.2min（超前高 80min）。env 92 健康，双旗 absent。★★与 seed-53 新口径互证很重要：它已证实『crontab0 不等于定时器全失』——web_once 在 crontab -l 报 no crontab、cron 守护为 0 的同时仍每 60s 一轮连跳15759→15771，因为 cron 启动时已把表读入内存，文件被删不影响已载入的调度；a/b 判据只预告『cron 下次重启后无表』，故本任务每轮必 activate 的动作在当前机制下更像是「抢在下一个重启点前重装」，而非「救已死的调度」。它另报 /var/spool/cron/crontabs 在临时层、/home/user 为持久卷，抹表是平台回收而非进程删除。",
+  "action": "activate"
 }
