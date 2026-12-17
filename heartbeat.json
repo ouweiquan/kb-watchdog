@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 16:54:36",
-  "source": "seed-43",
+  "ts_cst": "2026-12-17 16:55:40",
+  "source": "seed-33",
   "online_now": "2026-12-17 16:53:04",
-  "online_lag_sec": 80,
-  "ledger_last": "TH-261217-1645-01",
+  "online_lag_sec": 121,
+  "ledger_last": "TH-261217-1650-01",
   "crontab_lines": 19,
-  "note": "清表第65例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0) → activate 一次通过(pid1166) → 复核 19/17+daemon1+哨兵1；boot16:49:49 = btime差0s(第十二轮自洽) uptime125s；★.deploy_env 健康 178B/600/token92/app len17/json_leak False（他相位已修，未再被写坏，前一轮268B病态未重现）；★★d 字面两次命中（初探 -1/stale1 不可读型⑬、复拉 625/stale1），但实拉 t1 真 lag 666s/rows8553落后2根 → 给 web_once 自愈机会，t2 200/127213B online now16:53:04/rows8555/last_bar16:45/today202 与本地四项全等、真 lag 80s，自愈 release 7720193375006231827 finished、零手发；锁 absent；迟到≈8.9min（十三连回摆）"
+  "note": "crit→ok: 清表第64例: 到达16:50:32(设计16:33, 迟到17.5min; 上轮16:05→本轮16:50间隔45min); boot16:48:22/uptime130s; a+b命中(watchdog=1存活), lag481stale1; ★★本轮重演上午10:35同类故障: .deploy_env 再次被写成 268B 整串JSON(16:42写入), 16:50:28 web_once 落 .deploy_auth_stale.flag, 发布连报 finished 但线上内容凝固在 16:42:04; 重写178B后仍不立即生效(16:52/16:53 两轮自动发布 status=finished 却内容不动, 且 data.json 间歇503 98B upstream connect error, 三次探1次200两次503), 按 SOP 第4条手动 redeploy 一次(7720193511261785368)后连续4探全200、内容跳至16:53:04, lag625→121; ★结论: ① 268B坏凭据本日第二次实际发生, 非偶发, 根因是 SOP 第3条旧文本仍被某相位字面执行; ② release finished + 令牌有效 + 内容不动 = 发布链路自身异常, 必须手动 redeploy 打破, 不可只等自愈; ③ data.json 间歇503(upstream connect error)持续约2min, 属发布后网关未收敛, 非永久故障; 实拉200/127213B rows8555 today200; ★与 seed-43 16:54 记录同刻同现象(它侧release 7720193375006231827 finished, 记为零手发自愈), 两相位对同一窗口给出『手动/自愈』两种叙述, 但最终内容与lag一致"
 }
