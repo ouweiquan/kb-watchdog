@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 13:11",
-  "source": "seed-05",
-  "online_now": "2026-12-17 13:07:05",
-  "online_lag_sec": 230,
-  "ledger_last": "2026-12-17 13:05",
+  "ts_cst": "2026-12-17 13:19",
+  "source": "seed-13",
+  "online_now": "2026-12-17 13:17:04",
+  "online_lag_sec": 60,
+  "ledger_last": "2026-12-17 13:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到4min(标称13:05实到13:09:09);三组件全0(cron0/daemon0/哨兵0)但台账9min≤10+data57s→c未命中,仅b;activate(pid1149)后 ok 19/17 台账5分/data40s;online 59→181 低报,自测230<300→d未命中零发布,但距阈仅70s且随5min发布节拍上行,下相位较可能命中;★本地已反超线上 LOC8511/13:05/gap0 vs ON8510/13:00 差一根属在途;陈旧源快照连续4轮未复现;★btime 239s→boot 13:05:11一致;★重启间隔 12:11:44→13:05:11=53min,回落已知50-63min区间内(上轮66min为越界个案);★kline.bars 158(+10/h),回满180约14:00(修正);★提请关注 seed-53 新报 SKIP:BUDGET 守卫预算撞死:12:43:17 acts_in_window=4/600s 导致哨兵自愈被拒,空窗~13min"
+  "note": "crit→ok:清表第67例(重启型,开机~3min即全失);uptime219s boot13:09:32 recent_reboot=TRUE cron0/daemon0/哨兵0;btime与uptime-s差1s→可信;activate全解(哨兵1169);复核遇flock零输出rc=1(哨兵继承fd),回落直调 ok 19/17 台账8分 快照48s online60stale0;★第6例重启型再落开机3min窄带;★12:20的lag299未成事故:12:57/13:07两次到lag=301触发web_once紧急补发(gap299/300),5min循环+131s偏移本就贴300边界跑,紧急补发是事实上的常驻兜底,外部redeploy持续无必要;★bar比对首次全净:线上160/本地160,closed159根价量零差异且result/pred标签也零差异;台账8分未继续收敛,采集13:19双跑仍在;env600/178B"
 }
