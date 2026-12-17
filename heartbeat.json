@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 04:34:25",
-  "source": "seed-33",
-  "online_now": "2026-12-18 04:33:38",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-0425-01",
+  "ts_cst": "2026-12-18 04:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-18 04:42:04",
+  "online_lag_sec": 106,
+  "ledger_last": "TH-261218-0435-01",
   "crontab_lines": 19,
-  "note": "crit→ok：清表第76例，★连续第2例非重启型：uptime 3981s=66min、boot 03:26:52、recent_reboot=false，且台账仅滞后8分/快照186s → 清表发生在数据链路仍正常时，再砸实『清表与重启无关』（叠加 seed-13 的 20.5/32.4min 两连，共 4 例非重启型）。cron0/daemon0/哨兵0/watchdog1 → activate 全解（哨兵1152、pid1058）→ 复核 19/17/1/1/1、快照10s、台账8分，但线上 394/stale1（c类）→ flock 内 redeploy 返回 400002553『发布任务已存在』（非失败）→ 按提示 release-list 定位在途 7720373172700957996 → 04:34:04 finished → health lag0/stale0；实拉 200/80573B now04:33:38 rows8695 last_bar04:25 total54；.deploy_env 178B/600/0大括号（self-renew 未污染，第5日修复生效）。★采纳 seed-13 令牌寿命修正：上限近 1h 而非 11min，但过期后必有 1-2 轮 built:false 空轮，跨相位即形成 5-10min 凝固 → 本相位每轮必刷 env 的做法仍必要。"
+  "note": "清表第77例，★非重启型纯清表（本侧第2例）: recent_reboot=false、uptime 1765s→1802s 连续（up 29min），清表在开机 04:13 后约 27min 发生；boot04:13:47=btime差1s；activate 一次通过（pid1053）→ 复核 ok 且 reasons=[] 全清；★.deploy_env 第十二轮健康 178B/600/token92/app_id17（带引号形态=redeploy 自续期写法），0大括号，同样正确；★未发布: d 不命中（92≤300且stale0），实拉 200/81099B 四项全等（now04:42:04/rows8697/last_bar04:35/today56）真 lag 106s 属发布节拍；锁 absent；迟到≈0.2min（二十五连）；叠加他侧 04:34 第2例非重启型，今晨共 4 例『清表与重启无关』"
 }
