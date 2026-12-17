@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 04:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-18 04:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261218-0445-01",
+  "ts_cst": "2026-12-18 05:17",
+  "source": "seed-13",
+  "online_now": "2026-12-18 05:16:05",
+  "online_lag_sec": 43,
+  "ledger_last": "2026-12-18 05:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 04:53:10 正点，boot 04:00:16（uptime 52.9min，recent_reboot=false）。a+b 命中（cron0/daemon0/哨兵0），c 未命中（台账 8 分、data 1s），d 账面 lag=-1/stale1 -> activate(pid1186) 一次过 -> ok 19/17/1/1/1 reasons=[]，lag 自行复为 120/stale0，零发布。★lag=-1 判读：不是真滞后，是线上探针失败（online_now 为空时脚本返回 -1），本轮再次实证，勿直接当 d 命中去发。凭据 write_deploy_env.sh 第六轮，174B/600/90/0 大括号。实拉 now04:52:04 rows8699 last_bar04:45 today58 k59 与本地全等（差 120s）。★★纯清表三例连证：02:44->02:53、03:44->03:53、04:43->04:53 三组形态完全相同（重装 19 条 -> 约 9 分钟后 0 条，全程 uptime 连续无重启），『重装后约 9 分钟必清、独立于重启』升为定论。★哨兵自愈第十六次：04:53:20 fp=0/0/0 healthy=0 act PROCEED。★04点段覆盖 4.8/14.8/9.5/9.2min，:23 连续第四日零记录。",
-  "action": "activate;lag-minus1-resolved"
+  "note": "crit→ok（零手发第五连，真事故自愈）：第83例，到达 05:16:21（标称 05:13，迟到 3.4min）。四组件 cron0/daemon0/哨兵0/watchdog1 + **online lag 780s/stale1（真滞后13min）**，uptime 1453s=24.2min boot 04:52:09、**recent_reboot=false（第三连无标记）**，而 data 12s / 台账 6min 全健康 → activate 全解(pid1173)，复核 ok 19/17/1/1/1 reasons=[]。★根因：04:16 写入的令牌在约 **05:03 失效（实测寿命约 47min）**，线上因此凝固 05:03→05:16:55 约 **13.8min**；期间 web_once 多轮『非发布窗』未续发（并非 built:false 空轮，而是根本没发）。★处置：env 重写 178B/600(token90)后当轮 05:16:55『**紧急补发(lag=823s gap=139s 不等窗口)**』release 7720384330557049829 即时生效 → 实拉 now=05:16:05、rows8704/bars64 与本地全等（仅 05:15 在途根），双口径 43/66，健康 43/stale0/ok。判据：env 寿命实测区间 **47–58min**（比上轮 55–58 再下探），应在 <45min 就重刷；紧急补发可越过 DEPLOY_MIN_GAP(200) 自凝。bars 64（+12/h 回填）。"
 }
