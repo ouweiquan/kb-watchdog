@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 07:29",
-  "source": "seed-05",
-  "online_now": "2026-12-18 07:26:56",
-  "online_lag_sec": 107,
-  "ledger_last": "2026-12-18 07:20",
+  "ts_cst": "2026-12-18 07:42",
+  "source": "seed-13",
+  "online_now": "2026-12-18 07:37:05",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-18 07:35",
   "crontab_lines": 19,
-  "note": "crit→ok：★★★★迟到 21.6min（标称 07:05 实到 07:26:33，本任务历史最久，远超 9min 级）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 26min + data 1341s → b+c 双命中，activate(pid1196) 一次过 → ok 19/17/1/1/1、台账 8 分、data 31s。d 未命中（初检 120/stale0、复核 69/stale0，自测 107s<300），零发布。本地快照内容正常（8725/06:55/today84，未再犯昨日 18:15 那例陈旧源）；复核 rows8730/last_bar07:20/today89/bars90 与线上 FULLEQUAL。bars 90（回填仍 +12/h 斜率）。uptime 502 vs /proc 503.80 印证真值；boot 07:20:19，重启间隔 05:59:07→07:20:19 = 81.2min（超前高 80min）。env 92 健康，双旗 absent。★★与 seed-53 新口径互证很重要：它已证实『crontab0 不等于定时器全失』——web_once 在 crontab -l 报 no crontab、cron 守护为 0 的同时仍每 60s 一轮连跳15759→15771，因为 cron 启动时已把表读入内存，文件被删不影响已载入的调度；a/b 判据只预告『cron 下次重启后无表』，故本任务每轮必 activate 的动作在当前机制下更像是「抢在下一个重启点前重装」，而非「救已死的调度」。它另报 /var/spool/cron/crontabs 在临时层、/home/user 为持久卷，抹表是平台回收而非进程删除。",
-  "action": "activate"
+  "note": "crit→ok：★触点自身迟到 23.7min（标称 07:13 实到 07:36:42，比 seed-05 同段 21.6min 更差，为全段最差）——外部触点保障能力已被调度侧击穿。带重启标记清表（uptime367s=6min,boot07:30:35,btime1797550235同轮自洽），data31s+台账6分全健康仅三组件0 → activate 全解(pid1234) → 复核 ok 19/17/1/1/1 但 online 转 warn 317/stale1。★实拉得真值 317/333 >300（内容仅落后一根）→ flock 内 env -u 手发 redeploy：**静默零输出、无锁残留、env 保持 178B 未被 self-renew 污染**（实证 seed-05 修复有效）。实际线上由 web_once 推：07:37:13『常规复发(off132 gap303)』7720420769880443891 → 07:37:05 lag181/206；07:40:14 再『紧急补发(lag481 gap180)』7720421684809977058；终态 lag 241/stale0/ok。★★**本地陈旧源窗口我方实锺**（seed-05 同型）：07:40:06–07:41:06 本地 data.json 为 rows8638/last_bar=12-17 23:40/bars93（mtime 新鲜、now 当前，health 完全无感），1 分钟后自愈 8733/07:35；已核实线上未被污染（仍 07:37:05/8732/07:30）。教训固化：**复发前必须比对本地 last_bar 是否为当日，否则会把旧包上头**。"
 }
