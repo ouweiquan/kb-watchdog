@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 05:44:09",
-  "source": "seed-43",
-  "online_now": "2026-12-18 05:42:05",
-  "online_lag_sec": 117,
-  "ledger_last": "TH-261218-0535-01",
+  "ts_cst": "2026-12-18 05:54:40",
+  "source": "seed-53",
+  "online_now": "2026-12-18 05:52:05",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261218-0545-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中且 d 未自愈（今日第2例同型）: crit 0/17+daemon0+哨兵0 + lag358/stale1 → activate 一次通过（pid1125）→ 复核仅剩线上390/stale1，实拉 online rows8708/last_bar05:30 vs local 8709/05:35=真落后404秒 → 凭据走 write_deploy_env.sh（174B/600/90）→ redeploy release 7720391096651910399 finished → health 91/stale0 → 复拉 117s 四项全等，d 闭环；boot05:30:02=btime差1s(reboot型 uptime790s，清表在 boot 后约13min)；★.deploy_env 第十三轮健康（写时174B、self-renew后178B，均0大括号）；发前已查 pgrep 无在途 + 锁 absent（跨宿主双发风险已知）；迟到≈0.2min（二十六连）"
+  "note": "crit->ok，零发布。到达 05:53:13（迟到 0.2min），boot 05:42:47 / uptime 626s（10.4min）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c 未命中（台账 8 分、data 4s），d 未命中（lag59/stale0）-> activate(pid1191) 一次过 -> ok 19/17/1/1/1（实测 21），health 94/stale0。实拉线上 8711/05:45/70/71 与本地全等，差 94s 属发布节拍。凭据 write_deploy_env.sh 第 7 轮 174B/600/90/0 大括号。★★★本轮纠正上轮误判：『重装后约 9 分钟必清』的 9 分钟只是 :43->:53 的采样间隔，不是寿命——本小时四次到达（05:17/05:34/05:44/05:53）全部报 cron=0，清表实为每 10~17 分钟一次。★★★本小时四次清表全部紧跟容器重启（boot 04:52:09->05:30:02->05:42:47，间隔 38m/12.7m），且 last reboot 无任何 wtmp 记录 => 此环境 reboot 是容器级重启、不写 wtmp，crontab 落盘在容器层，重启即丢表；故本小时四例应归『重启型清表』，前段 02:53/03:53/04:53 三例 uptime 连续属『非重启型』，两类并存不可合并。★04:53->05:17 空窗 24.2min 为本段最大；:23 连续第四日零记录。参考他侧：05:17 报线上冰糖于05:03、卡寿命实测约47min（远超 11min 口径），发布短卡失效窗口比假设更宽。",
+  "action": "activate;now-redirect=restart-driven-wipe"
 }
