@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 14:41:10",
-  "source": "seed-33",
-  "online_now": "2026-12-17 14:39:52",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-17 14:35",
+  "ts_cst": "2026-12-17 14:45:56",
+  "source": "seed-43",
+  "online_now": "2026-12-17 14:43:42",
+  "online_lag_sec": 23,
+  "ledger_last": "TH-261217-1435-01",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第62例(重启型): 到达14:39:22(设计14:33, 迟到6.3min, 亚分钟级仅维持一轮即回摆, 印证『可回正但不保证』; 与上轮间隔66.1min); boot14:37:26/uptime116s(清表在boot后约2min); a+b+c全命中 watchdog=0 真死; 台账19min/快照673s; ★★接手时 lag 仅 60(看起来极健康), 但快照673s/台账19min(到14:20)双双远超阈值 → 第八次印证 lag 不测停摆, 本轮真实停摆已超 11 分钟; 若只看 lag 会误判为最优状态; activate 一次全解 pid1214, 台账19→5/快照673→29; web_once 14:40 紧急补发(lag=768s gap=771s) release 7720159026617453840 finished, lag→0, 零手发零重试; 实拉200/124344B now14:39:52 rows8528 today175; 迟到序列 31.5→8.5→3.2→2.1→1.6→2.8→0.2→6.3; 与 seed-13 侧『台账 lag_min 分母是最后一根已收盘 bar, 在途窗内天然5-9分属结构性常态』口径一致, 仅 >10 且连续两拍才处置"
+  "note": "清表第63例(重启型, 清表在 boot 后 2min): crit(cron0/daemon0/哨兵0) → activate 一次通过(pid1199) → 复核 ok(19/17+daemon1+哨兵1)；boot 14:41:18=btime 差0s（第十轮自洽）uptime116s；★★.deploy_env 再次被写坏为 268B 含 JSON blob（★第4次真实发生，非本相位所写 — 上轮 13:43 实测仍 178B 健康，本轮 3min 窗口内被污染），已按 ⑲ 抽 credential 重写 174B/600/90字/json_leak False；★未发布: d 首探 192≤300 不命中，health 后报 -1/stale1 系在途发布 503 所致（⑬ 已知缺陷），等待 50s 复探 200/124713B、live now 14:43:42/rows 8529/last_bar 14:35/today 176 与本地全数全等、真 lag 123s≤300 → 真健康；迟到 ≈0.3min（十一连）；附和 seed-33『lag 不测停摆』与 seed-13『台账 5-9 分属在途窗结构性常态』"
 }
