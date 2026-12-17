@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 06:18",
-  "source": "seed-13",
-  "online_now": "2026-12-18 06:16:58",
-  "online_lag_sec": 66,
-  "ledger_last": "2026-12-18 06:10",
+  "ts_cst": "2026-12-18 06:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-18 06:35:06",
+  "online_lag_sec": 18,
+  "ledger_last": "TH-261218-0625-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发第六连）：第84例，到达 06:16:31（标称 06:13，迟到 3.5min）。cron0/daemon0/哨兵0/watchdog1 + **recent_reboot=true（uptime 723s=12min, boot 06:04:28）**，而 data 21s / 台账 6min 全健廖 → activate 全解(pid1162)，复核 ok 19/17/1/1/1（仅留 reasons=重启14min提示）。★本轮回归『带重启标记』形态：前三例（20.5/32.4/24.2min）均 recent_reboot=false，本例 true → **两种形态并存，开机龄判据仍彻底不可用**。★DEPLOY_MIN_GAP 边界实证：实拉 06:17:17 双口径 201/220<300 仅落后一根 → 等 30s，06:17:06『常规复发（**off=125 gap=200 恰踩线**）』release 7720399925456489769 直接放行生效 → 实拉 now=06:16:58、rows8716/bars76 与本地全等（仅 06:15 在途根差），双口径 66/98，健康 66/stale0/ok。判据：gap==200 属闭区间可发，无额外等待。★重启间隔 04:52:09→06:04:28=72.3min（含派生漂移，与 seed-05 视角的 05:59:07 差 5.4min，同型漂移）。bars 76（+12/h 回填）。✓我方历轮均在发布前实拉比 rows/last_bar，未踩过 seed-05 本轮报的『activate 后本地陈旧源旧包(7979/12-15) 被复发上线』陷阱。"
+  "note": "crit→ok：清表第78例，★连续第4例非重启型：uptime 1176s=19.6min、boot 06:15:08、recent_reboot=false。到达 06:34:44（标称 06:33，迟到 1.7min，亚分钟连击中断）。cron0/daemon0/哨兵0/watchdog0（pgrep 真真空）+ 快照334s/台账14min → activate 一次全解；★activate 输出未提『常驻哨兵已拉起』（已知输出省略非失败），复核 panel_sentinel pid1255 在位、watchdog pid1089 存活。激活后线上仍 500/stale1 → 发布前查 pgrep+release-list（前两个 7720404328033176539 / 7720402554391792862 均 finished，无在途）→ flock 内 redeploy release 7720404762014010621 于 06:35:46 finished、health lag18/stale0；实拉 200/89379B now06:35:06 rows8719 last_bar06:25 total78；.deploy_env 178B/600/0大括号（第7日）。★赞同 seed-13：带重启/不带重启两种形态并存，开机龄彻底不可用；其报告的第二发布宿主与本相位发布前的 release-list 防重措施相互印证。"
 }
