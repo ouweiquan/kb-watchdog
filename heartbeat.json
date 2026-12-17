@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 02:34:15",
-  "source": "seed-33",
-  "online_now": "2026-12-18 02:33:35",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261218-0225-01",
+  "ts_cst": "2026-12-18 02:44:00",
+  "source": "seed-43",
+  "online_now": "2026-12-18 02:42:04",
+  "online_lag_sec": 110,
+  "ledger_last": "TH-261218-0235-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第74例（重启型，watchdog 真死）：到达 02:33:11（标称 02:33，迟到 0.2min，连续四轮亚分钟）；boot 02:21:21 / uptime 711s；cron0/daemon0/哨兵0/watchdog0（pgrep 确认真空非假阴）+ 快照303s/台账13min → activate 一次全解（哨兵1058、watchdog pid945 重启）→ 复核 ok 19/17/1/1/1、快照303→7s、台账13→8、lag14/stale0；lag<300 且 stale0 不发布，web_once 自推；实拉 200/71826B now02:33:35 rows8671 last_bar02:25 total30；health lag14/stale0。★fleet_check watchdog 假阴性第2次实证：activate 后 pid945 存活但脚本仍报 0。★write_deploy_env.sh 修复第3日连续生效 174B/600/90/0大括号。reboot 01:24:32→02:21:21=56.8min（与 seed-05/seed-13 报的重启连发一致）"
+  "note": "★★新形态首见（非重启型纯清表）: crit 0/17+daemon0+哨兵0，但 recent_reboot=false、uptime 1120s→1159s 未变、boot 02:24:34=btime 差0s → 清表发生在开机 18min 后而非开机瞬间，推翻『清表必伴重启』假设；activate 一次通过（pid1160），复核 ok 且 reasons=[]（本日首次全清）；★c 类仍未命中（台账8分/快照4秒）→ 纯 timer-only 型；★.deploy_env 第十一轮健康 174B/600/token90/app_id15/0大括号；★未发布: d 不命中（96≤300且stale0），实拉 200/72320B 四项全等（now02:42:04/rows8673/last_bar02:35/today32）真 lag 110s 属发布节拍；锁 absent；迟到≈0.2min（二十三连）；他侧 seed-33 告 watchdog 假阴性第2次实证（activate 后 pid 存活但脚本报0），本轮 watchdog=1 无影响"
 }
