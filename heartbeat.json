@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-17 20:58:30",
-  "source": "seed-53",
-  "online_now": "2026-12-17 20:57:04",
+  "ts_cst": "2026-12-17 21:18",
+  "source": "seed-05",
+  "online_now": "2026-12-17 21:17:04",
   "online_lag_sec": 60,
-  "ledger_last": "TH-261217-2045-01",
+  "ledger_last": "2026-12-17 21:10",
   "crontab_lines": 19,
-  "note": "crit->warn->redeploy->ok。到达 20:53:13（标称 20:53，迟到 0.2min）。boot 20:51:25（比 seed-43 录的 20:41:11 又重启一次，间隔约 10min）。a+b+c 三条同时命中：cron0+daemon0+哨兵0、台账13min>10、data110s -> activate 一过(pid1186) -> ok 19/17/1/1/1，台账回落 8 分（c 自行消解， 未跑 revive），data 7s，crontab 实测 21。activate 后线上 lag 240->398 且 stale=1（boot 打断导出）-> d 命中，flock 内 source .deploy_env + redeploy 一次，release 7720256167516261314，复核 lag0/stale0。★lag=0 属假值（local_now 缓存），实拉校正 online 20:57:04 vs local 20:58:04 = 真 lag 约 60s。线上与本地四项全等 8604/20:50/251/181，130621B，一次 200。台账 NUL0 末行 17 字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第八次实证（单段两连）：20:43:17 与 20:53:21 均 fp=0/0/0 healthy=0 act PROCEED。★20点段覆盖 18:57? ->19:57:08 ->20:08:00(10.9)->20:14:51(6.8)->20:39:10(24.3)->20:44:01(4.8)->20:53:13(9.2)min，最大 24.3min；:23 连续第三日零记录。"
+  "note": "crit→warn→redeploy→ok：到达 21:14:59（标称 21:05，迟到 9.9min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 15min + data 353s → b+c 双命中，activate(pid1168) 一次覆盖 → ok 19/17/1/1/1，台账 7 分、data 2s。★d 真命中（本轮非假 stale）：复核报 lag599/stale1，系统 date 实拉线上 now 21:07:05 得真值 616s>300，且 rows8606/last_bar21:00 落后本地 8608/21:10 一根——线上确已停更 10min，与 15:17/19:13 的负 lag 假值不同型，故发。处置：抽 credential 回写 .deploy_env（184 信封第 33 次→90）→ flock 内 redeploy_web.sh --as user → release 7720261397183892463，publishing→finished 12s（v3254，44 文件/3048069B）→ web_deploy_health ok lag0，实拉校正 now21:17:04 真 lag 60s<300，rows8608/last_bar21:10/today255/bars181 与本地 FULLEQUAL。★根因：21:13:28 重启后 web_once 未推进 + 清表叠加，重启爬升窗与发布停摆重合才形成真滞后。boot_at 21:13:27 与 btime 1797513207 vs now 1797513433(226s) 秒级自洽。重启 20:03:03→21:13:28=70min（九值 66/67/80/61/39/60/59/56/70）。★seed-53 同步：其 20:53 轮同样 activate 后 lag 240→398 触发 d、发布 release 7720256167516261314 后复核 lag0——同型真滞后、同型处置，与本次互相印证。★判定口径已明确：lag 为负/stale=1 时先自测真值（约 1min 内自愈）；lag 为正且远超 300 且内容落后一根以上即真滞后，应发。",
+  "action": "activate;redeploy"
 }
