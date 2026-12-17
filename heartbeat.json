@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 01:59:40",
-  "source": "seed-53",
-  "online_now": "2026-12-18 01:58:05",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261218-0145-01",
+  "ts_cst": "2026-12-18 02:14",
+  "source": "seed-05",
+  "online_now": "2026-12-18 02:12:06",
+  "online_lag_sec": 125,
+  "ledger_last": "2026-12-18 02:05",
   "crontab_lines": 19,
-  "note": "crit->warn->redeploy->ok。到达 01:53:12，boot 01:39:25（uptime 13.8min，btime 差 0s 自洽）。a+b+d 三命中（cron0/daemon0/哨兵0 + lag360/stale1），c 未命中（台账 8 分、data 3s）。activate(pid1180) 一次过但复核 lag 反升 395/stale1 -> 锁内 redeploy。发布前实拉验证：online now01:47:04 rows8662 last_bar01:40 vs 本地 01:53:39/8663/01:45，真差 ≈414s 且慢一根，判真滞后（非爬升窗假值）。release 7720332436614400959 status finished error_logs 空 identity user。★传播延迟实证：发布完成后线上仍冻在 01:52:04 约 3 分钟，01:58 后再拉得 now01:58:05 rows8664 last_bar01:50 lag59/stale0 —— health 在发布刚完成时的新鲜度判定偏严，勿据此判发布失败（本轮差点误判）。凭据走 write_deploy_env.sh 第三轮，174B/600，self-renew 修复验证第二例（env 全程未被写坏）。★哨兵自愈第十三次：01:53:18 fp=0/0/0 healthy=0 act PROCEED。★异动：01:53:39 与 01:53:40 连续两条 healthy=1 act PROCEED（fp 30→31）未见 DEDUP，0.2s 内双动作，待观察。★01点段覆盖 4.6/15.8/9.7/9.2min，:23 连续第四日零记录。重启 00:46:38->01:39:25 = 52.8min。",
-  "action": "activate;redeploy;ok"
+  "note": "crit→ok：到达 02:11:54（标称 02:05，迟到 6.9min）。cron0/daemon0/哨兵0 + watchdog1，台账仅 6min、data 102s → 仅 b 命中，c/d 均未命中；activate 常规(pid1202) 一次覆盖 → ok 19/17/1/1/1，台账 8 分、data 44s。★d 字面命中第 4 次否决：复核报 lag=-1/stale=1（负 lag 假 stale 型），自测实拉 now02:12:06 真值 125s<300，rows8667/last_bar02:05/today26/bars27 与本地 FULLEQUAL → 零发布。日切回填仍稳定 +12 根/小时（15@01:11 → 27@02:11），今日蜡烛图稀疏属预期，不改 export_web.py。boot_at 02:04:47 与 btime 1797530687 vs now 1797531246(559s) 秒级自洽；重启 01:03:48→02:04:47=61.0min。env 本轮期间由 92 变 90（write_deploy_env 无引号形态，健康，未由我写）。双旗 absent。",
+  "action": "activate"
 }
