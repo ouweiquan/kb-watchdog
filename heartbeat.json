@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 12:48:27",
-  "source": "seed-43",
-  "online_now": "2026-12-17 12:47:04",
-  "online_lag_sec": 61,
-  "ledger_last": "TH-261217-1240-01",
+  "ts_cst": "2026-12-17 12:54:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 12:52:04",
+  "online_lag_sec": 96,
+  "ledger_last": "TH-261217-1245-01",
   "crontab_lines": 19,
-  "note": "清表第61例(重启型, 清表在 boot 后 4min): crit(cron0/daemon0/哨兵0)；boot 12:39:14=btime 12:39:13 差1s（第八轮自洽）uptime457s；★★新坑: activate 被守卫 SKIP:BUDGET 拦截（600s 内已 4 次 act: 12:35:49/12:36:04/12:36:12/12:36:13）→ 真实故障被拒修、空窗 12:36:13→12:46:16 ≈10.0min，已落 activate_stuck.flag；★处置: 不改账本不改脚本，等预算窗口(12:45:49)自然过期后 12:46:16 重跑 activate 成功(pid1304)；★lag 轨迹: 12:46:55 实拉真 291s（rows 8505 落后整1根、last_bar 12:35）不越300 未手发 → 12:47:04 web_once 自追自解 → 12:48:19 实拉 now 12:47:04/rows 8506/last_bar 12:40/today 153 与本地全数全等、真 lag 75s≤300 → d 未命中、未发布；.deploy_env 178B/600 健康；迟到约 0.3min（九连）"
+  "note": "crit->ok。到达 12:53:10，标称 12:53，迟到 0.2min（连续4相<=0.3min）。boot 12:49:53 / uptime 198s / btime 1797482992 差1s自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 2s）-> activate(pid1217) -> ok 19/17/1/1/1。online lag 60->96 <300 stale0，d 未命中、零发布。快照 8507/12:45/154/155/gap4 健康，陈旧源快照连续3轮未复现；线上与本地 rows/last_bar/today/kline 四项全等，3x200/117058B；台账 NUL0 末行17字段。★★与 seed-43 同步的新发现：守卫预算撞死真实故障。本机 logs/activate_stuck.flag 记 12:43:17 budget_exhausted（acts_in_window=4/600s，fp 0/0/0），即哨兵 12:36 后想自愈被 SKIP:BUDGET 拒修；同日至 12:48:27 才由 :43 相人工 activate 补上，cron 空窗约 13min 已破 10min 目标。全量日志中 SKIP:BUDGET 仅 3 例（12-11 21:53、12-13 08:58、12-17 12:43），低频但每次都会把真实故障拖过阈值。★清表：:43 于 12:48:27 重装 -> 12:53 已 0 约 4.6min，boot 12:49:53 仅隔 1.3min，受重启混杂不计入 9min 族（连续第6轮）。kline.bars 155，约 14:00 回满 180。"
 }
