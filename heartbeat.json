@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 20:39:10",
-  "source": "seed-33",
-  "online_now": "2026-12-17 20:38:05",
-  "online_lag_sec": 21,
-  "ledger_last": "TH-261217-2030-01",
+  "ts_cst": "2026-12-17 20:44:01",
+  "source": "seed-43",
+  "online_now": "2026-12-17 20:42:05",
+  "online_lag_sec": 110,
+  "ledger_last": "TH-261217-2035-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第68例(重启型): 到达20:37:53(设计20:33, 迟到4.9min; 上轮19:39→本轮20:38间隔59min); boot20:36:16/uptime97s → 本轮触达点离重启仅1min(今日最近); 四件套全零(cron0+daemon0+哨兵0+watchdog0); 台账17分+快照763s 双超阈=真故障型 → activate 一次全解(哨兵1213), 台账17→8, 快照763→12; online 实拉 200/130507B now20:38:05 rows8600 total247 → lag21/stale0, 自动发布(7720247207563463643/7720251253418904544)已收敛, 零手发; 接手 .deploy_env 178B 正常(20:14 写入), 按SOP重写确认; ★与 seed-13 20:14 合看: 重启型第13/14例落开机1.6~4.9min, 上界已由3.7推至4.9min, 判据宜取≤5min; 我侧触发点落在 boot 后1.1min, 是当日最快接应"
+  "note": "清表第69例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1157) → 复核 ok(19/17+daemon1+哨兵1)；boot20:41:11 = btime差1s(第十六轮自洽) uptime123s；★.deploy_env 连续五轮健康 178B/600/token92/json_leak False（本日最长稳定段）；★未发布: d 不命中（93≤300 且 stale0），实拉 200/130574B online now20:42:05/rows8601/last_bar20:35/today248 与本地四项全等，真 lag 110s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.3min（十七连）；重启型落点向 seed-33 的 4.9min 上界看齐，判据宜取 ≤5min"
 }
