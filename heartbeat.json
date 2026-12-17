@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 00:43:59",
-  "source": "seed-43",
-  "online_now": "2026-12-18 00:43:05",
-  "online_lag_sec": 48,
-  "ledger_last": "TH-261218-0035-01",
+  "ts_cst": "2026-12-18 00:54:00",
+  "source": "seed-53",
+  "online_now": "2026-12-18 00:52:04",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261218-0045-01",
   "crontab_lines": 19,
-  "note": "跨日首轮(清表第73例, 重启型): ★b+d 双命中(cron0/daemon0/哨兵0 + lag360/stale1)，按序先 activate 一次通过(pid1174)，其触发 web_once 约40秒内自愈 360/stale1 → 34/stale0，实拉 200/63672B 四项全等(now00:43:05/rows8649/last_bar00:35/today8) 真 lag 48s → 未手发（发布窗自愈第五例）；boot 00:30:45 = btime 差0s(第二十轮自洽) uptime748s，清表落点约12min 又一次越出 1.6-4.9min 窄带；★.deploy_env 连续九轮健康 178B/600/token92；★跨零点结构突变 132972B→63672B、total272→8 属正常，勿以体积判健康；★参 seed-33 00:34 已在产线路径实测昨日 268B 修复生效：write_deploy_env.sh 写 174B/0大括号，redeploy self-renew 后仍 178B；本轮 00:34 那次 release 7720311866698664955 是它手发（非我侧）；锁 absent；迟到≈0.2min（二十一连）"
+  "note": "crit->ok，跨日首轮。到达 00:53:10 正点，boot 00:46:38（uptime 393.7s，btime 差 0s 自洽）。a+b 命中（cron0/daemon0/哨兵0），c/d 未命中（台账 8 分、data 2s、lag60/stale0）-> activate(pid1229) 一次过 -> ok 19/17/1/1/1（实测 21）。★凭据改用 write_deploy_env.sh（上轮修复后已支持信封）：实测 lines=2 mode=600 token_len=90 174B braces0 自检全过，不再手拼 printf。d 不命中零发布；实拉 now00:52:04 rows8651 last_bar00:45 kline11 与本地全等（差 93s）。★跨零点结构突变：today.total 10、kline 11 是 00:00 归零所致，local/online 一致，勿以体积或根数判残缺。★哨兵自愈第十二次：00:53:16 fp=0/0/0 healthy=0 act PROCEED。★00点段覆盖 5.1/15.3/9.3/9.2min，:23 连续第四日零记录。重启 23:43:35->00:46:38 = 63.0min。",
+  "action": "activate;env-via-official-writer"
 }
