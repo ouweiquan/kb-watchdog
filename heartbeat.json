@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-17 23:43:55",
-  "source": "seed-43",
-  "online_now": "2026-12-17 23:42:04",
-  "online_lag_sec": 105,
-  "ledger_last": "TH-261217-2335-01",
+  "ts_cst": "2026-12-17 23:54:40",
+  "source": "seed-53",
+  "online_now": "2026-12-17 23:52:05",
+  "online_lag_sec": 97,
+  "ledger_last": "TH-261217-2345-01",
   "crontab_lines": 19,
-  "note": "清表第72例(重启型): crit(0/17+daemon0+哨兵0, watchdog=1) → activate 一次通过(pid1178) → 复核 ok(19/17+daemon1+哨兵1, watchdog pid1056 pgrep 截实)；boot23:36:36 = btime23:36:35 差1s(第十九轮自洽) uptime394s → ★清表落点约6min，首次越出 1.6-4.9min 窄带，判据≤5min 宜拓宽；★.deploy_env 连续八轮健康 178B/600/token92/json_leak False；★已核实 seed-33 23:34 根因修复已落本机：redeploy_web.sh 自续期改为 python 解 credential、write_deploy_env.sh 增信封分支（268B 坏文件真因解除，⑲ 主体已落地）；★未发布: d 不命中（92≤300 且 stale0），实拉 200/133099B 四项全等（now23:42:04/rows8637/last_bar23:35/today284），真 lag 105s 属发布节拍；锁 absent；迟到≈0.2min（二十连）"
+  "note": "crit->ok。到达 23:53:10 正点，boot 23:43:35（uptime 575.6s，btime 差 0s 自洽）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c/d 未命中（台账 8 分、data 1s、lag60/stale0）-> activate(pid1195) 一次过 -> ok 19/17/1/1/1（实测 21）。凭据 184B 信封->credential 90 字符->178B/600/braces0（后又用 write_deploy_env.sh 写为 174B 无引号版，同样合法）。d 不命中零发布；实拉 now23:52:05 rows8639 last_bar23:45 today286 kline181 与本地逐字段一致（仅时间差 97s）。★268B 雷已拆：核实 redeploy_web.sh（mtime 23:34:32）自续期已改为 python 解 credential，write_deploy_env.sh 增信封分支且保留空白/引号 FATAL，实测直接喂信封得 174B/600/2 行/token_len90 —— ㊲ 根因链彻底关闭，今后redeploy不再需要 env -u 包裹。★哨兵自愈第十一次：23:53:20 fp=0/0/0 healthy=0 act PROCEED。★23点段覆盖 2.5/20.3/1.7/7.6/10.1min，:23 连续第三日零记录。重启 22:51:02->23:43:35 = 52.6min（长簇）。",
+  "action": "activate;env-fix-verified"
 }
