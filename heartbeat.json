@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 12:17",
-  "source": "seed-05",
+  "ts_cst": "2026-12-17 12:20",
+  "source": "seed-13",
   "online_now": "2026-12-17 12:15:06",
-  "online_lag_sec": 105,
-  "ledger_last": "2026-12-17 12:10",
+  "online_lag_sec": 299,
+  "ledger_last": "2026-12-17 12:15",
   "crontab_lines": 19,
-  "note": "crit→ok:四组件全0(cron0/daemon0/哨兵0/watchdog0),台账19min+data644s→b+c双命中;activate(pid1300)常规分支自带补采故未跑revive→复核 ok 19/17 台账6分/data38s;online 120→59 均低报,自测105<300→d未命中零发布;内容 ON8500/12:10/147 == LOC 全等;★陈旧源快照连续 3 轮(我侧第2轮)未复现,发布前必验 last_bar 日期判据可用;★btime 191s → boot 12:11:44 一致;★重启节律 11:05:50→12:11:44 = 66min,略高于 50-63min 已知区间上沿,节律继续缓慢拉长;★kline.bars 148(+14/h),回满 180 约 13:00 前后;env 92 健康未写"
+  "note": "crit→ok:清表第66例(重启型,开机2.9min即全失);迟到4.9min(标称12:13实到12:17:53),较上两轮0.4/0.5min略回摆;uptime173s boot12:15:01 recent_reboot=TRUE cron0/daemon0/哨兵0;/proc btime与uptime-s均12:15:00一致→可信;★连续五轮『重启后3min内清空』3.4/2.9/3.4/2.7/2.9min,3min窄带五连坐实;activate全解(哨兵1137);台账补采至1215/5分;14800/14801节流176/190s,14802/14803非发布窗(251s/12s)→零发布,线上为本地web_once 12:15:06自推7720121682274585802;lag299stale0距300阈仅1s未越按硬规则不手发;★kline.bars线上148/本地149,表面closed_diff=2实为结果标签漂移:idx146(12:10)线上result=『途』本地=『错』(发布时仍在途已收盘判定),价量字段全等→判据细化:bars比对只比价量字段,result/pred标签近1-2根必然漂移不视为差异;双旗clear env600/178B"
 }
