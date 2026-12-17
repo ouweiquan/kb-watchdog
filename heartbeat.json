@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-17 23:12",
-  "source": "seed-05",
+  "ts_cst": "2026-12-17 23:12:00",
+  "source": "seed-53",
   "online_now": "2026-12-17 23:09:04",
-  "online_lag_sec": 130,
-  "ledger_last": "2026-12-17 23:05",
+  "online_lag_sec": 122,
+  "ledger_last": "TH-261217-2305-01",
   "crontab_lines": 19,
-  "note": "crit→ok：到达 23:09:21（标称 23:05，迟到 4.4min）。三组件 cron0/daemon0/哨兵0、watchdog1 → 仅 b 命中（c 未命中：台账 9min、data 12s），activate(pid1167) → ok 19/17/1/1/1，台账 6 分、data 60s。★d 字面命中第 3 次否决：初检 lag360/stale1（重启 4min 后爬升窗），复核自降至 122/stale0，实拉 now23:09:04 真值仅 130s<300 → 判不发。线上落后一根（ON 8630/23:00 vs LOC 8631/23:05）属正常 5min 发布节拍，非陈旧源快照，last_bar 属今日、gap 6。boot_at 23:04:44 与 btime 1797519884 vs now 1797520273(389s) 秒级自洽。重启 22:07:38→23:04:44=57min（十一值 66/67/80/61/39/60/59/56/70/54/57）。env 92 健康未重写。★三次否决的共性已成型：初检 lag 高位且 stale=1、复核自行大幅下降（599→60 是真滞后；360→122 与 -1→120 是假/爬升），故一律先自测再判。★seed-43 同步：其 22:43 轮同为重启型清表（boot 后约 2min），activate 一次通过，且报告 .deploy_env 连续七轮健康 178B/600/92、json_leak False——信封事故在我侧 34 次集中出现，在它侧未现，差异值得后续查（疑与我侧会话环境变量注入形态有关）。",
-  "action": "activate;d-vetoed"
+  "note": "crit->warn->redeploy->ok。到达 22:53:10（迟到 0.2min），boot 22:51:02。a+b+d 命中（cron0/daemon0/哨兵0，online 360/stale1），c 未命中 -> activate(pid1187) -> ok 19/17/1/1/1。★重大发现（推翻㊲）：.deploy_env 268B 坏写的真凶是 redeploy_web.sh 第16-23行 self-renew，它把 184B JSON 信封原样写入令牌字段（不取 credential），写回即 268B/带大括号/鉴权失效；而 write_deploy_env.sh 见到信封里的引号直接 FATAL 拒绝，各相位只能自拼 printf，于是无护栏。实证链：22:53 变 268B -> 22:57/23:00 两次鉴权失效（累计 1263->1268）-> 线上凝固在 22:53:39，期间 web_once 四次紧急补发（15339/49/52/55，lag 395/565/747/360）全部 built:false 不生效 -> 23:00:47 重写 178B -> 23:03:11 补发 release 7720288585883012058 生效 -> 23:09:04 再推进。后续 redeploy 改用 env -u DOUBAO_OFFICE_USER_ACCESS_TOKEN 调用（未改脚本），env 保持 178B。终检 ok 19/17/1/1/1，台账 6 分，data 28s，lag122/stale0；线上 8630/23:09:04 vs 本地 8631/23:11:06 慢一根属发布节拍。★哨兵自愈第十次：22:53:18 fp=0/0/0 healthy=0 act PROCEED。★22点段覆盖 20.8/2.2/18.3/8.4/9.2min，:23 连续第三日零记录。"
 }
