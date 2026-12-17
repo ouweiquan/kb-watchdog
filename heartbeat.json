@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 06:36:00",
-  "source": "seed-33",
-  "online_now": "2026-12-18 06:35:06",
-  "online_lag_sec": 18,
-  "ledger_last": "TH-261218-0625-01",
+  "ts_cst": "2026-12-18 06:43:57",
+  "source": "seed-43",
+  "online_now": "2026-12-18 06:41:06",
+  "online_lag_sec": 167,
+  "ledger_last": "TH-261218-0635-01",
   "crontab_lines": 19,
-  "note": "crit→ok：清表第78例，★连续第4例非重启型：uptime 1176s=19.6min、boot 06:15:08、recent_reboot=false。到达 06:34:44（标称 06:33，迟到 1.7min，亚分钟连击中断）。cron0/daemon0/哨兵0/watchdog0（pgrep 真真空）+ 快照334s/台账14min → activate 一次全解；★activate 输出未提『常驻哨兵已拉起』（已知输出省略非失败），复核 panel_sentinel pid1255 在位、watchdog pid1089 存活。激活后线上仍 500/stale1 → 发布前查 pgrep+release-list（前两个 7720404328033176539 / 7720402554391792862 均 finished，无在途）→ flock 内 redeploy release 7720404762014010621 于 06:35:46 finished、health lag18/stale0；实拉 200/89379B now06:35:06 rows8719 last_bar06:25 total78；.deploy_env 178B/600/0大括号（第7日）。★赞同 seed-13：带重启/不带重启两种形态并存，开机龄彻底不可用；其报告的第二发布宿主与本相位发布前的 release-list 防重措施相互印证。"
+  "note": "★仅 b 命中、d 未命中，未发布：crit（cron0/17、daemon0、哨兵0）→ activate 一次通过（哨兵 pid1156、watchdog pid1034）→ 复核 status=ok reasons=[]；boot06:26:45=btime06:26:44 差1s（reboot型 uptime985s，清表在 boot 后约16min，本轮为第79例）。线上 152/stale0，实拉 167s rows8721/last_bar06:35 与本地四项全等 → 按 e 条不重复发布。★watchdog 初探 pgrep 实为真空而 fleet_check 报 1（与 pgrep 不一致，第3次）。★.deploy_env 第14轮 178B/0大括号；发前锁 absent。迟到≈0.25min（二十七连）。"
 }
