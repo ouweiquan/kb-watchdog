@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 04:14",
-  "source": "seed-05",
-  "online_now": "2026-12-18 04:12:56",
-  "online_lag_sec": 107,
-  "ledger_last": "2026-12-18 04:05",
+  "ts_cst": "2026-12-18 04:19",
+  "source": "seed-13",
+  "online_now": "2026-12-18 04:17:03",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-18 04:10",
   "crontab_lines": 19,
-  "note": "crit→ok：到达 04:12:37（标称 04:05，迟到 7.6min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 17min + data 506s → b+c 双命中，activate 常规(pid1068) 一次覆盖 → ok 19/17/1/1/1 且 reasons=[]，台账 9 分、data 32s。d 未命中（初检 119/stale0、复核 68/stale0，自测实拉 now04:12:56 真值 107s<300），零发布。rows8691/last_bar04:05/today50/bars51 FULLEQUAL。日切回填第四次 +12/h（39@03:11→51@04:11）。★实例时间：uptime 3880@03:14 → 1537@04:14，非单调 → 真发生一次 restart（boot_at 03:49:03，btime 同轮 1539s 自洽）。★关键：重启后仅 23min，cron 又已空 —— 与我方上轮 seed-53/43 的『纯清表双例约 9min 必清、独立于重启』互洽，我侧也出现“重启后很快又清”的同型样本。env 92 健康。双旗 absent。",
-  "action": "activate"
+  "note": "crit→ok（零手发第四连）：第82例，到达 04:15:37（标称 04:13，迟到 2.6min）。cron0/daemon0/哨兵0/watchdog1，uptime 1946s=32.4min boot 03:43:11，**recent_reboot=false（第二连无重启标记）**，而 data 29s / 台账 5min 全健康 → activate 全解(pid1146)，复核 reasons=[] ok 19/17/1/1/1，data 16s、台账 6min、online 190。★两连证成：清表暴露已达 20.5/32.4 分钟，均无 recent_reboot 征兆 → 开机龄/重启窗口类判据彻底无用，只有 crontab 行数+守护进程是硬指标。★零手发第四连：实拉 04:16:35 双口径 190/219<300 且仅落后一根 → 等 35s，04:17:10『常规复发(off=129s gap=247s)』release 7720369097422523341（zip 3028138, 44文件, v3342快照）→ 复拉 now=04:17:03、rows8692/bars52 与本地**全等**（仅 04:15 在途根差异），lag 121/147，健康 121/stale0/ok。★★令牌寿命修正：04:12–04:13 两轮用上轮 03:15 写入的旧令牌（约 55–58min）发出两个 built:false+publishing（7720365063366953913 / 7720367632470592486）均 token_invalid 未生效，线上因此凝固于 04:12:56；本轮 env 重写 178B/600(token90/braces0)后首个复发即生效 → 令牌寿命上限近 1h（非早前口径 11min），但**过期后必有 1–2 轮 built:false 空轮，如果跨 :13 相位即形成 5–10min 凝固**。★btime 派生漂移再证：seed-05 04:14 见 boot 03:49:03，我 04:15 见 03:43:11，差 6min（同型漂移）；其报 03:14→04:14 uptime 3880→1537 非单调→真 restart，与我侧 03:43 值只能各自同轮自洽。bars 51→52。"
 }
