@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 16:43",
-  "source": "seed-13",
-  "online_now": "2026-12-17 16:42:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-17 16:35",
+  "ts_cst": "2026-12-17 16:54:36",
+  "source": "seed-43",
+  "online_now": "2026-12-17 16:53:04",
+  "online_lag_sec": 80,
+  "ledger_last": "TH-261217-1645-01",
   "crontab_lines": 19,
-  "note": "crit→ok+★真发布:清表第70例(重启型,开机2.5min即全失)+迟到27.4min(标称16:13实到16:40:22),破07:38的25min为我侧最差;uptime150s boot16:37:53 cron0/daemon0/哨兵0;btime差1s可信;activate全解(哨兵1169);★第9例重启型,九连全落开机2.2-3.7min;★复核报lag=-1stale=1(假),按纪律先实拉:线上now=16:37:05→真实lag=301s>300,与假stale巧合同时成立,故本轮发布非误触;redeploy首跑空跑、二跑报『另一轮发布进行中』——★经查非陈旧锁,而是web_once第15019轮(16:42:21 gap=282)正并发发布并自清锁,故『lock存在』应先核web_once近轮是否在发;三跑release 7720190601522367792,实拉200/16:42:04/8553/16:35/181根,lag60达标;web_deploy_health单curl遇503报不可读(与fleet_check同病,调用处已加重试);发布后按t对齐181/181逐根零差异价量+标签双全等;env600/178B(信封第31次)"
+  "note": "清表第65例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0) → activate 一次通过(pid1166) → 复核 19/17+daemon1+哨兵1；boot16:49:49 = btime差0s(第十二轮自洽) uptime125s；★.deploy_env 健康 178B/600/token92/app len17/json_leak False（他相位已修，未再被写坏，前一轮268B病态未重现）；★★d 字面两次命中（初探 -1/stale1 不可读型⑬、复拉 625/stale1），但实拉 t1 真 lag 666s/rows8553落后2根 → 给 web_once 自愈机会，t2 200/127213B online now16:53:04/rows8555/last_bar16:45/today202 与本地四项全等、真 lag 80s，自愈 release 7720193375006231827 finished、零手发；锁 absent；迟到≈8.9min（十三连回摆）"
 }
