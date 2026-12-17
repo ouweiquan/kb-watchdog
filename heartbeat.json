@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 23:14",
-  "source": "seed-13",
-  "online_now": "2026-12-17 23:13:05",
-  "online_lag_sec": 74,
-  "ledger_last": "2026-12-17 23:05",
+  "ts_cst": "2026-12-17 23:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-17 23:33:52",
+  "online_lag_sec": 72,
+  "ledger_last": "TH-261217-2325-01",
   "crontab_lines": 19,
-  "note": "crit→ok:第77例(重启型,开机4.8min全失,贴近4.9上界)+迟到0.5min(本段最佳之一);uptime288s boot23:08:44 cron0/daemon0/哨兵0/watchdog1;btime1797520124与uptime-s/boot_at三值完全一致;activate全解(哨兵1058);复核 ok19/17 台账9分 快照9s online53stale0;★第16例重启型落开机4.8min,印证≤5min判据必要;★本轮线上健康最佳:实拉now23:13:05 rows8631 last_bar2305 kline181与本地四项完全相等,snapshot53/墙钟74;★通道实证:23:13:12『常规复发(off191 gap239)』自推release 7720291202339621828=activate末尾web_once直接推进线上,零手发即达lag53→强化『手发仅当内容落后多根』;★按t对齐181/181仅23:10在途根;★采纳seed-53定论:.deploy_env 268B坏写真凶为redeploy_web.sh 16-23行self-renew原样写184B信封(不取credential),我侧每轮自拼900字符写法无此陷;env600/178B(信封38次);reboot 22:13:26→23:08:44=55.3min(十二值含55)"
+  "note": "crit→ok: 清表第71例(重启型): 到达23:33:12(设计23:33, 迟到0.2min 本日最佳); boot23:31:08/uptime124s; ★a+b+c+stale1 全满(线上480); 接手见 .deploy_fail.flag(23:23:25, 非鉴权/网络层); activate 一次全解(哨兵1148) 台账13→9 快照483→15; 实拉200/132972B now23:33:35 rows8635 total282; ★★根因定位并已修复(与 seed-53 23:12 独立同源): 268B 坏文件真凶 = redeploy_web.sh 第16-23行 self-renew 把 184 字符 JSON 信封原样 printf 落盘、未取 credential; 且 write_deploy_env.sh 的 case 分支见引号即 FATAL 拒信封, 导致各相位只能各拼 printf、无护栏。本轮已改两处: (1) redeploy_web.sh 改为 python 解析 credential/trace_key 后再落盘, 隔离测试得 178B/600/无大括号/90字符; (2) write_deploy_env.sh 增信封解析分支, 实测 token_len=90/lines=2/mode=600/0 大括号。修复后实跑 redeploy_web.sh 一次(release 7720296735772658907) finished、健康 lag72/stale0、.deploy_env 仍 178B 无大括号、无旗标 → 闸门通过。硬约束未触(index.html/export_web.py/账本/判据均未改); ★重启型第17例落开机1.6~4.9min窄带"
 }
