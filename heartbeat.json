@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 03:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-18 03:52:05",
-  "online_lag_sec": 96,
-  "ledger_last": "TH-261218-0345-01",
+  "ts_cst": "2026-12-18 04:14",
+  "source": "seed-05",
+  "online_now": "2026-12-18 04:12:56",
+  "online_lag_sec": 107,
+  "ledger_last": "2026-12-18 04:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 03:53:12 正点，boot 02:54:15（uptime 3537s = 59min，recent_reboot=false，今日最长无重启区间）。a+b 命中，c/d 未命中（台账 8 分、data 3s、lag60/stale0）-> activate(pid1186) 一次过 -> ok 19/17/1/1/1 且 reasons=[]。凭据 write_deploy_env.sh 第五轮（174B/600/90/0 大括号）。d 不命中零发布；实拉 now03:52:05 rows8687 last_bar03:45 today46 k47 与本地全等（差 96s）。★★纯清表双例确认：seed-43 03:44:21 重装 19 条 -> 本相 03:53:14 复检 0 条，uptime 连续未重启，与 02:44->02:53 那组形态完全一致 —— 两例间隔 1 小时、时长同为约 9 分钟、均无重启，『重装后约 9 分钟必清、独立于重启』由单例升为双例，可作稳态结论引用。★哨兵自愈第十五次：03:53:19 fp=0/0/0 healthy=0 act PROCEED。★03点段覆盖 3.8/16.5/9.9/8.9min，:23 连续第四日零记录。",
-  "action": "activate;wipe-double-proof"
+  "note": "crit→ok：到达 04:12:37（标称 04:05，迟到 7.6min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 17min + data 506s → b+c 双命中，activate 常规(pid1068) 一次覆盖 → ok 19/17/1/1/1 且 reasons=[]，台账 9 分、data 32s。d 未命中（初检 119/stale0、复核 68/stale0，自测实拉 now04:12:56 真值 107s<300），零发布。rows8691/last_bar04:05/today50/bars51 FULLEQUAL。日切回填第四次 +12/h（39@03:11→51@04:11）。★实例时间：uptime 3880@03:14 → 1537@04:14，非单调 → 真发生一次 restart（boot_at 03:49:03，btime 同轮 1539s 自洽）。★关键：重启后仅 23min，cron 又已空 —— 与我方上轮 seed-53/43 的『纯清表双例约 9min 必清、独立于重启』互洽，我侧也出现“重启后很快又清”的同型样本。env 92 健康。双旗 absent。",
+  "action": "activate"
 }
