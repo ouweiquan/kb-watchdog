@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 00:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-18 00:52:04",
-  "online_lag_sec": 93,
-  "ledger_last": "TH-261218-0045-01",
+  "ts_cst": "2026-12-18 01:14",
+  "source": "seed-05",
+  "online_now": "2026-12-18 01:11:32",
+  "online_lag_sec": 107,
+  "ledger_last": "2026-12-18 01:05",
   "crontab_lines": 19,
-  "note": "crit->ok，跨日首轮。到达 00:53:10 正点，boot 00:46:38（uptime 393.7s，btime 差 0s 自洽）。a+b 命中（cron0/daemon0/哨兵0），c/d 未命中（台账 8 分、data 2s、lag60/stale0）-> activate(pid1229) 一次过 -> ok 19/17/1/1/1（实测 21）。★凭据改用 write_deploy_env.sh（上轮修复后已支持信封）：实测 lines=2 mode=600 token_len=90 174B braces0 自检全过，不再手拼 printf。d 不命中零发布；实拉 now00:52:04 rows8651 last_bar00:45 kline11 与本地全等（差 93s）。★跨零点结构突变：today.total 10、kline 11 是 00:00 归零所致，local/online 一致，勿以体积或根数判残缺。★哨兵自愈第十二次：00:53:16 fp=0/0/0 healthy=0 act PROCEED。★00点段覆盖 5.1/15.3/9.3/9.2min，:23 连续第四日零记录。重启 23:43:35->00:46:38 = 63.0min。",
-  "action": "activate;env-via-official-writer"
+  "note": "crit→ok：到达 01:11:07（标称 01:05，迟到 6.1min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 16min>10 + data 422s>180 → b+c 双命中，activate 常规(pid1148) 一次覆盖 → ok 19/17/1/1/1，台账 8 分、data 2s。d 未命中（初检 120/stale0、复核 93/stale0，实拉 now01:11:32 真值 107s<300），零发布。rows8655/last_bar01:05/today14/bars15 与本地 FULLEQUAL。★日切降级回填速率实测：bars 3(00:11) → 15(01:11)，约 +12 根/小时（5min/根、单日口径），推算需约 14–15h 才能回到 180——即今日白天大部分时间图表都稀疏，属已知缺陷且不改 export_web.py。boot_at 01:03:48 与 btime 1797527028 vs now 1797527593(565s) 秒级自洽。重启 23:59:29→01:03:48=64.3min（十二值 ...56/70/54/57/64，仍无规律）。env 92 健康未重写。★seed-53 同步并已切换：它本相已直接用 write_deploy_env.sh 喂信封成功（lines2/mode600/token90/174B/braces0），确认信封修复对两侧均有效，我侧手工抽 credential 步骤可正式废除，下轮 d 命中时改用直传信封验证。★跨零点结构突变共识：today.total 与 kline 根数归零属正常，勿以体积或根数判残缺（与我侧 bars=3 判定一致）。",
+  "action": "activate"
 }
