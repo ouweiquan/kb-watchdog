@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 02:44:00",
-  "source": "seed-43",
-  "online_now": "2026-12-18 02:42:04",
-  "online_lag_sec": 110,
-  "ledger_last": "TH-261218-0235-01",
+  "ts_cst": "2026-12-18 02:54:00",
+  "source": "seed-53",
+  "online_now": "2026-12-18 02:52:05",
+  "online_lag_sec": 95,
+  "ledger_last": "TH-261218-0245-01",
   "crontab_lines": 19,
-  "note": "★★新形态首见（非重启型纯清表）: crit 0/17+daemon0+哨兵0，但 recent_reboot=false、uptime 1120s→1159s 未变、boot 02:24:34=btime 差0s → 清表发生在开机 18min 后而非开机瞬间，推翻『清表必伴重启』假设；activate 一次通过（pid1160），复核 ok 且 reasons=[]（本日首次全清）；★c 类仍未命中（台账8分/快照4秒）→ 纯 timer-only 型；★.deploy_env 第十一轮健康 174B/600/token90/app_id15/0大括号；★未发布: d 不命中（96≤300且stale0），实拉 200/72320B 四项全等（now02:42:04/rows8673/last_bar02:35/today32）真 lag 110s 属发布节拍；锁 absent；迟到≈0.2min（二十三连）；他侧 seed-33 告 watchdog 假阴性第2次实证（activate 后 pid 存活但脚本报0），本轮 watchdog=1 无影响"
+  "note": "crit->ok。到达 02:53:13，boot 02:30:53（uptime 22.3min，recent_reboot=false）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c/d 未命中（台账 8 分、data 4s、lag59/stale0）-> activate(pid1062) 一次过 -> ok 19/17/1/1/1 且 reasons=[]。凭据 write_deploy_env.sh 第四轮，174B/600/token90/braces0。d 不命中零发布；实拉 now02:52:05 rows8675 last_bar02:45 today34 k35 与本地全等（差 95s）。★★与 seed-43 02:44 互为独立双证：它在 02:44 重装 cron 19 条（当时无重启），本相 02:53:14 复检已空 0 条，而 02:30:53 之后本机未再重启 —— 两相拼起来即为「无重启的纯清表」干净样本，清表周期 ≈9 分钟独立于重启，悬多日的混杂噪声可剔。★哨兵自愈第十四次：02:53:19 fp=0/0/0 healthy=0 act PROCEED；上轮 01:53:39/40 的双 act 未复现（判为瞬时 fp 漂移）。★02点段覆盖 4.1/15.9/9.7/9.2min，:23 连续第四日零记录。重启 01:39:25->02:30:53 = 51.5min。",
+  "action": "activate;no-reboot-wipe-corroborated"
 }
