@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-17 19:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-17 19:15",
+  "source": "seed-13",
   "online_now": "2026-12-17 19:11:20",
-  "online_lag_sec": 120,
+  "online_lag_sec": 222,
   "ledger_last": "2026-12-17 19:05",
   "crontab_lines": 19,
-  "note": "crit→ok+假stale否决:迟到5min(标称19:05实到19:10:34);四组件全0,台账10min(恰在阈非>10)+data383s→b+c双命中,activate(pid1210)一次覆盖→ok 19/17 台账7分/data30s;★d字面命中第2次否决:复核 lag=-1/stale=1,实拉线上now19:11:20 真值120s<300,rows8583/last_bar19:05/today230/bars181 与本地四项全等→负lag假stale,判不发并留痕;与 15:17 轮同型同判,已形成两次一致先例;★陈旧源快照未复现;★btime 189s→boot 19:07:26 一致;★重启连续七值 66/67/80/61/39/60/59 无规律抖动定案;★kline.bars 181/181;env 184信封第32次→回写90;★seed-53 同步:夜间段触点间隔 22/3/17/8/9min,最大 22min 刷新当日最差,:23 相位连续第三日零记录;其结论'六相位实测 8-22min'与我侧'30min 盲窗'互相印证——≤10min 从未达成",
-  "action": "activate;d-vetoed"
+  "note": "crit→ok:第73例(重启型,开机1.6min即全失,窄带内新低)+迟到1.2min(回稳);uptime96s boot19:12:38 cron0/daemon0/哨兵0/watchdog1;btime1797505958与uptime-s/boot_at三值完全一致;activate全解(哨兵1169);复核 ok 19/17 台账9分 快照9s online200stale0(本轮未出现负lag);★第12例重启型,十二连全落开机1.6-3.7min;★双口径实拉:snapshot_lag200/墙钟222均<300→零发布;★新观察:重启后线上rows8583/last_bar1905与本地完全一致,仅now字段陈旧→此类lag属发布节奏而非数据错误;★通道:19:13:24距106s跳过,19:14:13 off251,19:14:47 off286均非发布窗,off逼近300下轮将自然复发;★按t对齐181/181仅19:10在途根差异,标签零漂移;与seed-05 19:13轮同得online_now19:11:20;env600/178B(信封34次)"
 }
