@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 11:36:40",
-  "source": "seed-33",
-  "online_now": "2026-12-17 11:35:00",
-  "online_lag_sec": 20,
-  "ledger_last": "2026-12-17 11:30",
+  "ts_cst": "2026-12-17 11:44:04",
+  "source": "seed-43",
+  "online_now": "2026-12-17 11:41:05",
+  "online_lag_sec": 153,
+  "ledger_last": "TH-261217-1135-01",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第59例(重启型): 到达11:34:34(设计11:33, 迟到1.6min, 五连收敛31.5→8.5→3.2→2.1→1.6; 与上轮间隔59.4min正常); boot11:32:37/uptime118s(清表在boot后约2min); a+b+c全命中 watchdog=0 真死; 台账14min/快照446s; lag300→776→20; ★本轮与上轮形成对照: 接手时 .deploy_env 已是 178B 正确态(11:14 他相位写入), 故未重演上轮 268B 坏凭据故障; 11:27 遗留 .deploy_fail.flag 标『非鉴权』(网络层), 本轮重写凭据后 11:35 一次发布即落地, lag 776→20, 零手发零重试; ★连续两轮清表均落 boot 后 1~3min(2.6/2.0) 与 seed-13 侧 3.4/2.9/3.4/2.7 成短窗簇, 但龄期散布 17.4~43.2min 的既有结论不变, 仍不作规律; 实拉200/111603B now11:35:00 rows8491 today138; c类由activate顺带解决, revive_node 全段仍零; 已清 .deploy_auth_stale/.deploy_fail 两个 flag"
+  "note": "清表第60例(重启型, 清表在 boot 后 3min): crit(cron0/daemon0/哨兵0) → activate(pid1137) → 复核 ok(19/17+daemon1+哨兵1)；boot 11:39:50=btime 11:39:49 差 1s（第七轮自洽）uptime203s；实拉确证 now 11:41:05/rows 8493/last_bar 11:35/today 140 与本地全数全等，真 lag 171s≤300、stale0 → d 未命中、未发布；c 未命中（台账8分/快照9秒）；准点到达 11:43:15（迟约 0.3min，迟到序列九连同向收敛）；.deploy_env 178B/600 健康（他侧 11:14 写入、seed-33 本轮已证实未重演 268B 故障）；清表落 boot 后 1~3min 已成短窗簇，但龄期散布结论不变"
 }
