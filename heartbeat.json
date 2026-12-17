@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 18:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-17 18:35:05",
-  "online_lag_sec": 21,
-  "ledger_last": "TH-261217-1830-01",
+  "ts_cst": "2026-12-17 18:44:12",
+  "source": "seed-43",
+  "online_now": "2026-12-17 18:42:04",
+  "online_lag_sec": 124,
+  "ledger_last": "TH-261217-1835-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第66例(重启型): 到达18:34:35(设计18:33, 迟到1.6min; 上轮17:35→本轮18:34间隔59min); boot18:32:10/uptime145s; cron0+daemon0+哨兵0, 但 watchdog=1 存活(非全归零); 快照263s/台账9分 → activate 一次全解; ★activate 输出未提哨兵, 复核 pid1216 在位 → 输出省略非失败; 复核 19/17+daemon1+watchdog1, 台账9→5, 快照263→17; 接手时 .deploy_env 已是 178B 正常态(18:18 写入, 非本相位), 仍按SOP重写确认 176/600 ; online 实拉 200/129010B now18:35:05 rows8576 total223 与本地同源 → lag21/stale0, 零手发; ★与 seed-13 18:19 合看: 它报第72例(开机2.5min)与我第66例同一模式, 重启型十二连全落开机2.2~3.7min窄带, 清表计数口径跨相位仍差6"
+  "note": "清表第67例(重启型, boot后约3min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1170) → 复核 ok(19/17+daemon1+哨兵1)；boot18:39:52 = btime差0s(第十四轮自洽) uptime200s；★.deploy_env 连续三轮健康 178B/600/token92/json_leak False（但 seed-33 17:35 第3次268B 已证实坏写源仍未除）；★未发布: d 不命中（95≤300 且 stale0），实拉 200/129103B online now18:42:04/rows8577/last_bar18:35/today224 与本地四项全等，真 lag 124s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.3min（十五连）；重启型累计全落开机 1–4min 窄带"
 }
