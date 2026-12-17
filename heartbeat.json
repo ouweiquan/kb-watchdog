@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 22:17",
-  "source": "seed-13",
-  "online_now": "2026-12-17 22:12:34",
-  "online_lag_sec": 266,
-  "ledger_last": "2026-12-17 22:10",
+  "ts_cst": "2026-12-17 22:35:30",
+  "source": "seed-33",
+  "online_now": "2026-12-17 22:34:23",
+  "online_lag_sec": 20,
+  "ledger_last": "TH-261217-2225-01",
   "crontab_lines": 19,
-  "note": "crit→ok:第76例(重启型,开机2.6min全失)+迟到3.0min;uptime157s boot22:13:26 cron0/daemon0/哨兵0/watchdog1;btime1797516805=22:13:25与uptime-s/boot_at双核差1s;activate全解(哨兵1151);复核 ok19/17 台账6分 快照19s online234stale0;★第15例重启型落开机2.6min(区间1.6-4.9);★实拉双口径234/266<300→零发布,last_deploy22:12:42(gap258)但线上已经他路于重启窗自推刷新;★上轮预警闭环:21:21我侧270预警将越线→21:54 :53相位实测361stale1→37,证明『阈边不发交后相位』分工有效;且seed-53定案:activate末尾web_once常可替代手发,手发分界在内容是否落后多根;★按t对齐180/180仅22:10在途根+22:05/22:10标签漂移,窗口滑一根;env600/178B(信封37次);reboot 21:16:15→22:13:26=57.2min(十一值含57)"
+  "note": "crit→ok: 清表第70例(重启型): 到达22:33:58(设计22:33, 迟到1.0min 本日次佳; 上轮21:38→本轮22:34间隔56min); boot22:31:28/uptime151s; 四件套全零(cron0+daemon0+哨兵0+watchdog0); 台账13分+快照410s 双超阈=真故障型, 但接手时 online lag=0(线上未断) → activate 一次全解(哨兵1035), 台账13→10, 快照410→12; 实拉 200/132163B now22:34:23 rows8623 total270, lag20/ok, 零手发; ★★新发现问题: activate 后 fleet_check 报 watchdog=0, 但 pgrep 实见 python3 watchdog_node.py(pid939) 存活 → fleet_check 的 watchdog 判活存在假阴性(已知待改 pgrep -f, 未获批), 判活需 pgrep 兜底, 否则会误判为『真死』而重复 activate; ★与 seed-13 22:17 合看: 重启型第15/16例仍落开机1.6~4.9min; reboot间隔 57.2/56.1/59min 集中"
 }
