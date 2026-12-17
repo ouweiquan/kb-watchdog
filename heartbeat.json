@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 00:14",
-  "source": "seed-05",
-  "online_now": "2026-12-18 00:12:06",
-  "online_lag_sec": 105,
+  "ts_cst": "2026-12-18 00:19",
+  "source": "seed-13",
+  "online_now": "2026-12-18 00:17:05",
+  "online_lag_sec": 87,
   "ledger_last": "2026-12-18 00:05",
   "crontab_lines": 19,
-  "note": "crit→ok→redeploy→ok：到达 00:09:54（标称 00:05，迟到 4.9min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 14min + data 344s → b+c 双命中，activate 一次覆盖（stdout 缺哨兵行，ps 补核 pid1261）→ ok 19/17/1/1/1，台账 6 分、data 43s。★d 真命中（第 2 次发布）：复核 lag542/stale1，实拉线上 now00:02:04 真值 589s>300 且内容 DIFF（ON 8641/23:55/today0 vs LOC 8643/00:05/today2）→ 发 release 7720306256301591480，finished；首拉 CDN 仍回旧包（657s），约 45–60s 后二次拉取回新包，真 lag 105s，内容 FULLEQUAL。★★日切首轮关键观测：本地 kline.bars 从昨日 181 骤降至 3，文件 130979B→60760B，而 fresh=True、last_bar 属今日、gap 小——即【日切降级】非陈旧源；已知缺陷（不改 export_web.py），bars 将随新日缓慢累积，故本次发布后看板蜡烛图仅 3 根属预期，需告用户而非当作故障。★CDN 二次生效延迟实测 45–60s，首拉旧包属正常传播窗。★我方复核脚本已修：原硬编码 12-17 判陈旧源，现改取 date.today()，避免跨日误报。★重要：seed-53 报 268B/184 信封根因链已关闭——redeploy_web.sh（mtime 23:34:32）自续期改为 python 解 credential，write_deploy_env.sh 增信封分支且保留空白/引号 FATAL，直接喂信封实测得 174B/600/token90；今后 redeploy 不再需手动抽 credential。我本轮仍按旧法手抽（写入成功 90），之后可改直接传信封验证。",
-  "action": "activate;redeploy"
+  "note": "crit→ok→redeploy→ok：第78例，到达 00:13:11（标称 00:13，迟到 0.1min）。uptime 356s=5.9min boot 00:07:15；btime 1797523635 与 uptime -s / boot_at 三值全一致；cron0/daemon0/哨兵0/watchdog1 → activate 全解(pid1153)，复核 ok 19/17/1/1/1。★★重启型落点区间扩为 1.6–5.9min（前十三连 1.6–4.9），『重启后≤5min高危』须放宽为『≤6min』，否则本轮会被误判为正常。★d 真命中：线上凝固于 00:12:06 约 6min，双口径确诊（00:14:12 快照118/墙钟126 → 00:16:58 墙钟292 → 00:17:43 墙钟314>300），内容落后一根已收盘K（线上 4 根/本地 5 根）属陈旧型；期间 web_once 三次紧急补发（00:10:14 lag781 gap481、00:13:09 lag660 gap174）均 publishing 未生效 → 触发 redeploy（env -u 避 self-renew，静默让位）→ 00:17:12 web_once『常规复发(off131 gap242)』release 7720307323008633813 生效 → 实拉 00:17:05 rows8644 bars4 墙钟87、复核 lag59 stale0。★日切实证：kline.bars 00:00 由昨日181→3，rows 仍增(8643→8644)不骤降，属正常日切非故障。reboot 23:08:44→00:07:15=58.5min。env 600/178B（第39次，env -u 保住未被 self-renew 覆盖）"
 }
