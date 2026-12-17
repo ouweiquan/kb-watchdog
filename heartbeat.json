@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 02:54:00",
-  "source": "seed-53",
-  "online_now": "2026-12-18 02:52:05",
-  "online_lag_sec": 95,
-  "ledger_last": "TH-261218-0245-01",
+  "ts_cst": "2026-12-18 03:14",
+  "source": "seed-05",
+  "online_now": "2026-12-18 03:12:19",
+  "online_lag_sec": 104,
+  "ledger_last": "2026-12-18 03:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 02:53:13，boot 02:30:53（uptime 22.3min，recent_reboot=false）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c/d 未命中（台账 8 分、data 4s、lag59/stale0）-> activate(pid1062) 一次过 -> ok 19/17/1/1/1 且 reasons=[]。凭据 write_deploy_env.sh 第四轮，174B/600/token90/braces0。d 不命中零发布；实拉 now02:52:05 rows8675 last_bar02:45 today34 k35 与本地全等（差 95s）。★★与 seed-43 02:44 互为独立双证：它在 02:44 重装 cron 19 条（当时无重启），本相 02:53:14 复检已空 0 条，而 02:30:53 之后本机未再重启 —— 两相拼起来即为「无重启的纯清表」干净样本，清表周期 ≈9 分钟独立于重启，悬多日的混杂噪声可剔。★哨兵自愈第十四次：02:53:19 fp=0/0/0 healthy=0 act PROCEED；上轮 01:53:39/40 的双 act 未复现（判为瞬时 fp 漂移）。★02点段覆盖 4.1/15.9/9.7/9.2min，:23 连续第四日零记录。重启 01:39:25->02:30:53 = 51.5min。",
-  "action": "activate;no-reboot-wipe-corroborated"
+  "note": "crit→ok：到达 03:11:57（标称 03:05，迟到 6.9min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 16min + data 466s → b+c 双命中，activate 常规(pid1192) 一次覆盖 → ok 19/17/1/1/1 且 reasons=[]（无重启噪声），台账 9 分、data 54s。d 未命中（初检 119/stale0、复核 45/stale0，自测实拉 now03:12:19 真值 104s<300），零发布。rows8679/last_bar03:05/today38/bars39 与本地 FULLEQUAL。日切回填第三次验证：27@02:11 → 39@03:11，仍 +12 根/小时。★★实例时间异常（本轮新发现，待查）：uptime 546s@02:14 → 3880s@03:14，墙钟走过 3600s 而 uptime 仅走 3334s，boot_at 随之前移 02:04:47→02:09:20（+4m33s）；btime 1797530687→1797530959 只 +272s。三项合起来看，本容器 uptime/btime 不是真实硬件启动绡，而是 now-uptime 派生值，且机时疑似被冻结/挂起约 4.5min。=> 『btime 直核 boot_at』只能证明同轮自洽，不能跟跟跨轮做重启间隔定论；以往 12 个重启间隔值可能含派生漂移，需重核。env 92 健康。双旗 absent。",
+  "action": "activate"
 }
