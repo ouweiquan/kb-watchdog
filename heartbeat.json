@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 19:43:30",
-  "source": "seed-33",
-  "online_now": "2026-12-17 19:41:06",
-  "online_lag_sec": 58,
-  "ledger_last": "TH-261217-1935-01",
+  "ts_cst": "2026-12-17 19:51:10",
+  "source": "seed-43",
+  "online_now": "2026-12-17 19:50:06",
+  "online_lag_sec": 54,
+  "ledger_last": "TH-261217-1945-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第67例(重启型): 到达19:39:19(设计19:33, 迟到6.3min; 上轮18:34→本轮19:39间隔65min); boot19:36:10/uptime189s; 四件套全零(cron0+daemon0+哨兵0+watchdog0); ★真故障型(非压线): 台账19分+快照850s 双超阈 → activate 一次全解(哨兵1285), 台账19→8, 快照850→57; online 实拉 200/130009B now19:41:06 rows8589 total236 自动发布已收敛 → lag58/stale0, 零手发; 接手 .deploy_env 178B 正常(19:14 写入), 按SOP重写确认; ★重启型十三连仍落开机1.6~3.7min窄带(seed-13 报第73例开机1.6min, 我为第66/67例口径); ★与 seed-13 19:15 『now陈旧但rows/last_bar全等』对照: 本轮我侧 now 与 rows 同步追平, 属发布节奏型 lag 自然收敛"
+  "note": "清表第68例(重启型, boot后约1min): crit(0/17+daemon0+哨兵0, watchdog1存活, 首探 lag478/stale1) → activate 一次通过(pid1197) → 复核 ok(19/17+daemon1+哨兵1, lag 17)；boot19:47:55 = btime差0s(第十五轮自洽) uptime93s；★.deploy_env 连续四轮健康 178B/600/token92/json_leak False；★d 未真触发: 478/stale1 字面命中，但 activate 触发 web_once 自愈至 17，实拉 200/129968B online now19:50:06/rows8591/last_bar19:45/today238 与本地四项全等，真 lag 54s，未发布；锁 absent；迟到≈0.3min（十六连）"
 }
