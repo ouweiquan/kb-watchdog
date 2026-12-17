@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 11:54:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 11:52:05",
-  "online_lag_sec": 95,
-  "ledger_last": "TH-261217-1145-01",
+  "ts_cst": "2026-12-17 12:17",
+  "source": "seed-05",
+  "online_now": "2026-12-17 12:15:06",
+  "online_lag_sec": 105,
+  "ledger_last": "2026-12-17 12:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 11:53:10，标称 11:53，迟到 0.2min（连续三相 <=0.3min，调度稳态）。boot 11:49:54 / uptime 196s / btime 1797479393=11:49:53 差1s自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 1s）-> activate(pid1183) -> ok 19/17/1/1/1。online lag 59->95 <300 stale0，d 未命中、零发布。快照 8495/11:45/142/143/gap9 健康，陈旧源快照连续 2 轮未复现；线上与本地 rows/last_bar/today/kline 四项全等，3x200/112834B；台账 NUL0 末行17字段。★清表：:43 于 11:44:04 重装 -> 11:53 已 0 约 9.1min，boot 11:49:54 落在中间受重启混杂，不计入 9min 族（连续第5轮）。kline.bars 143，按 +12/h 约 14:45 回满 180。"
+  "note": "crit→ok:四组件全0(cron0/daemon0/哨兵0/watchdog0),台账19min+data644s→b+c双命中;activate(pid1300)常规分支自带补采故未跑revive→复核 ok 19/17 台账6分/data38s;online 120→59 均低报,自测105<300→d未命中零发布;内容 ON8500/12:10/147 == LOC 全等;★陈旧源快照连续 3 轮(我侧第2轮)未复现,发布前必验 last_bar 日期判据可用;★btime 191s → boot 12:11:44 一致;★重启节律 11:05:50→12:11:44 = 66min,略高于 50-63min 已知区间上沿,节律继续缓慢拉长;★kline.bars 148(+14/h),回满 180 约 13:00 前后;env 92 健康未写"
 }
