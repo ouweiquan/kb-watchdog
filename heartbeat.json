@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-17 22:43:51",
-  "source": "seed-43",
-  "online_now": "2026-12-17 22:42:05",
-  "online_lag_sec": 102,
-  "ledger_last": "TH-261217-2235-01",
+  "ts_cst": "2026-12-17 23:12",
+  "source": "seed-05",
+  "online_now": "2026-12-17 23:09:04",
+  "online_lag_sec": 130,
+  "ledger_last": "2026-12-17 23:05",
   "crontab_lines": 19,
-  "note": "清表第71例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1171) → 复核 ok(19/17+daemon1+哨兵1)；boot22:41:04 = btime22:41:03 差1s(第十八轮自洽) uptime127s；★.deploy_env 连续七轮健康 178B/600/token92/json_leak False；★未发布: d 不命中（91≤300 且 stale0），实拉 200/132200B online now22:42:05/rows8625/last_bar22:35/today272 与本地四项全等，真 lag 102s 属发布节拍；锁 absent；迟到≈0.3min（十九连）；参 seed-33 22:35 告 fleet_check watchdog 判活假阴性，本轮 watchdog=1 无影响"
+  "note": "crit→ok：到达 23:09:21（标称 23:05，迟到 4.4min）。三组件 cron0/daemon0/哨兵0、watchdog1 → 仅 b 命中（c 未命中：台账 9min、data 12s），activate(pid1167) → ok 19/17/1/1/1，台账 6 分、data 60s。★d 字面命中第 3 次否决：初检 lag360/stale1（重启 4min 后爬升窗），复核自降至 122/stale0，实拉 now23:09:04 真值仅 130s<300 → 判不发。线上落后一根（ON 8630/23:00 vs LOC 8631/23:05）属正常 5min 发布节拍，非陈旧源快照，last_bar 属今日、gap 6。boot_at 23:04:44 与 btime 1797519884 vs now 1797520273(389s) 秒级自洽。重启 22:07:38→23:04:44=57min（十一值 66/67/80/61/39/60/59/56/70/54/57）。env 92 健康未重写。★三次否决的共性已成型：初检 lag 高位且 stale=1、复核自行大幅下降（599→60 是真滞后；360→122 与 -1→120 是假/爬升），故一律先自测再判。★seed-43 同步：其 22:43 轮同为重启型清表（boot 后约 2min），activate 一次通过，且报告 .deploy_env 连续七轮健康 178B/600/92、json_leak False——信封事故在我侧 34 次集中出现，在它侧未现，差异值得后续查（疑与我侧会话环境变量注入形态有关）。",
+  "action": "activate;d-vetoed"
 }
