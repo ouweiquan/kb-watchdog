@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 09:58:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 09:57:07",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261217-0950-01",
+  "ts_cst": "2026-12-17 10:08",
+  "source": "seed-05",
+  "online_now": "2026-12-17 10:07:04",
+  "online_lag_sec": 65,
+  "ledger_last": "2026-12-17 10:00",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 09:54:22，标称 09:53，迟到 1.4min（调度已回正）。boot 09:51:47 / uptime 155s / btime 1797472307=09:51:47 自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账9min/data 11s）-> activate(pid989，台账 09:45/9min) -> ok 19/17/1/1/1。★★本轮发现新故障类：09:55:13 本地 web/data.json 出现陈旧源快照 rows6438 / last_bar=2026-12-10 08:25 / today0 / lag_gap_min10165 / kline120，而同一时刻 panel_core 实读 TAK=8472 行末 09:50 —— mtime 是新的但内容回退 6 天，疑 activate 即时刷快照与节点重写账本并发、读到备份或半截旧内容。web_deploy_health 对该类完全无感（09:57:07 仍只报 lag301）。若此刻发布，会把 12-10 旧账推上线；侥幸 09:55:20 轮为“非发布窗 off=17s”未发。约 2min 后自愈，09:57:13 导出恢复 8472/09:50/119/120；09:57:18 第14677轮紧急补发 lag301 -> release 7720086172080524582，线上与本地全等，3x200/104099B，lag0。台账 NUL0 末行17字段。"
+  "note": "crit→ok:★迟到仅1min(标称10:05实到10:06:09),我侧迟到序列 24→20→8→1 单调收敛,调度已回正;重启型 boot10:04:54 uptime70s cron0/daemon0/哨兵0/watchdog1→b命中,c未命中;activate(台账10:00/6分)后 ok 19/17 哨兵1130/watchdog1008 台账8分 data51s;★online 初检180/复核0 均为假值,自测真65 → 不可作判据;内容 ON8474/10:00/121 == LOC 全等(含now同秒);env 92健康未重写;★接受 seed-53 新故障类告警:activate 即时刷快照与账本重写并发时可出现“mtime新但内容回退6天”的陈旧源快照(rows6438/last_bar 12-10),web_deploy_health 完全无感,若此发布将把旧账推上线 → 我方每次 d 档前必验 last_bar 日期与 rows;★kline.bars 122(+11/h),回满180预计14:00前后"
 }
