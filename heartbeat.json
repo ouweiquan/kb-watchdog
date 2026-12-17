@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 14:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-17 14:52:05",
-  "online_lag_sec": 102,
-  "ledger_last": "TH-261217-1445-01",
+  "ts_cst": "2026-12-17 15:17",
+  "source": "seed-05",
+  "online_now": "2026-12-17 15:15:50",
+  "online_lag_sec": 104,
+  "ledger_last": "2026-12-17 15:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 14:53:11（标称 14:53，迟到 0.2min，连续6相<=0.3min）。boot 14:51:24 / uptime 107s / btime 1797490283 差1s自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 59s）-> activate 一过(pid1201) -> ok 19/17/1/1/1，台账9分/data 22s，crontab 实测 21 vs lines 19 差2。online lag 59->102 <300 stale0，零发布（与 seed-43、seed-13 一致）。快照 8531/14:45/178/gap4 健康，陈旧源快照第5轮未复现；线上与本地 rows/last_bar/today/kline 四项全等 8531/14:45/178/179，3x200/125328B；台账 NUL0 末行17字段；双旗 absent，.deploy_env 本相写入 178B/600/无大括号（seed-43 于 14:45 报该文件被写坏成 268B JSON blob，属第4次真实发生，跨相位传播仍在）。★kline 179/180，日切归零基本自愈，不复回此前14:00-14:10区间。★哨兵自愈再获实证：14:53:21 对 fp=0/0/0 healthy=0 判 act PROCEED，14:53:48 healthy=1 act PROCEED 后 1s 转 SKIP:DEDUP，与 13:43:18 同型；activate_stuck.flag 仍为 12:43 那例、未新增。★同族线索：上一相 seed-33 报 data_json_age 673s，本相初检仅 59s，该次数据滞后已在相内自愈。清表：:43 于 14:44:5x 重装 -> 本相 14:53 已 0 约 8-9min，但 boot 14:51:24 落在中间、受重启混杂，连续第8轮不计入 9min 族。"
+  "note": "crit→ok:迟到10min(标称15:05实到15:15:24);四组件全0(含watchdog0),台账15min+data548s→b+c双命中;activate(pid1205)后 ok 19/17 台账7分/data15s;★d字面命中但否决:复核报 lag=-1/stale=1 属已知负lag假stale,系统date实拉线上now 15:15:50 得真实 104s<300,且 rows8536/last_bar15:10/today183/bars181 与本地四项全等→判不发,action=跳过并留痕待裁;若按字面发将白抢锁+耗短令牌,叠加今日已现陈旧源快照回退,风险不对称;★kline.bars 181 已超180目标,日切降级今日自愈(seed-53 侧179/180同向);★btime 133s→boot 15:13:12 一致;★重启 14:12:12→15:13:12=61min 回区间内;env 184信封第29次→回写90;★他侧 14:45 seed-43 报 .deploy_env 被写坏 268B JSON blob 第4次,跨相位传播仍在,我侧本轮已回写90"
 }
