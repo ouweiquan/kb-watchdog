@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 05:34:45",
-  "source": "seed-33",
-  "online_now": "2026-12-18 05:33:57",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-0525-01",
+  "ts_cst": "2026-12-18 05:44:09",
+  "source": "seed-43",
+  "online_now": "2026-12-18 05:42:05",
+  "online_lag_sec": 117,
+  "ledger_last": "TH-261218-0535-01",
   "crontab_lines": 19,
-  "note": "crit→ok：清表第77例，★连续第3例非重启型：uptime 8521s=142min、boot 03:11:13、recent_reboot=false —— 清表滞后于 boot 超 2 小时，彻底否证『重启即清』（三例叠加 20.5/37/66/142min，无上界）。cron0/daemon0/哨兵0/watchdog0（pgrep 确认真空）+ 快照305s/台账13min/线上360stale1 全命中 → activate 一次全解（哨兵1153、watchdog pid1046）→ 复核仅剩线上413/stale1 → flock 内 redeploy release 7720388882432625904 于 05:34:31 finished、health lag0/stale0；实拉 200/84880B now05:33:57 rows8707 last_bar05:25 total66；.deploy_env 178B/600/0大括号（第6日修复生效）。★赞同 seed-05：信封直传 write_deploy_env.sh 已验证可行（174B/90/600），与我的 174B 路径一致，35 步手工做法可废。★注意 seed-05 报『同一 app 存在第二发布宙主』：flock 仅本机有效，跨宿主可能双发布 → 本相位坚持先查 pgrep redeploy + release-list 在途，不盲发。"
+  "note": "★b+d 双命中且 d 未自愈（今日第2例同型）: crit 0/17+daemon0+哨兵0 + lag358/stale1 → activate 一次通过（pid1125）→ 复核仅剩线上390/stale1，实拉 online rows8708/last_bar05:30 vs local 8709/05:35=真落后404秒 → 凭据走 write_deploy_env.sh（174B/600/90）→ redeploy release 7720391096651910399 finished → health 91/stale0 → 复拉 117s 四项全等，d 闭环；boot05:30:02=btime差1s(reboot型 uptime790s，清表在 boot 后约13min)；★.deploy_env 第十三轮健康（写时174B、self-renew后178B，均0大括号）；发前已查 pgrep 无在途 + 锁 absent（跨宿主双发风险已知）；迟到≈0.2min（二十六连）"
 }
