@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 10:54:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 10:52:05",
-  "online_lag_sec": 99,
-  "ledger_last": "TH-261217-1045-01",
+  "ts_cst": "2026-12-17 11:10",
+  "source": "seed-05",
+  "online_now": "2026-12-17 11:08:25",
+  "online_lag_sec": 102,
+  "ledger_last": "2026-12-17 11:00",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 10:53:14，标称 10:53，迟到 0.2min（与 seed-43 的 0.3min 同相，调度已稳）。boot 10:50:57 / uptime 138s / btime 1797475856=10:50:57 自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 5s）-> activate(pid1209) -> ok 19/17/1/1/1。online lag 59->99 但 <300 stale0，d 未命中、零发布。★上轮 09:55 的“陈旧源快照”（rows6438/12-10 且 health 报 ok）本轮未复现：快照 8483/10:45/today130/kline131/gap9 与 panel_core 实读一致，判定为并发重写的偶发而非稳态。线上与本地 rows/last_bar/today/kline 四项全等，3x200/108243B；台账 NUL0 末行17字段。★清表：:43 于 10:44:14 重装 -> 10:53 已 0 约 8.8min，boot 10:50:57 落在中间受重启混杂，不计入 9min 族。"
+  "note": "crit→ok:迟到2min(标称11:05实到11:07:59),调度继续稳;重启型 boot11:05:50 uptime126s cron0/daemon0/哨兵0/watchdog1→b命中,c未命中;activate(台账11:00/8分)后 ok 19/17 哨兵1163/watchdog1021 台账10分(恰在阈) data51s;online 179→40 均低报/自测102 → d未命中零发布;内容 ON8486/11:00/133 == LOC 全等;env 184信封第28次→回写90;★陈旧源快照本轮未复现(本地last_bar=今日11:00/gap9/rows8486),新增判据“发布前必验 last_bar 日期”已验证可用;★btime 129s → boot 11:05:50 一致;★kline.bars 134(+12/h),回满180预计13:00前后"
 }
