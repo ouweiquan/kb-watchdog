@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 13:54:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 13:52:05",
-  "online_lag_sec": 96,
-  "ledger_last": "TH-261217-1345-01",
+  "ts_cst": "2026-12-17 14:17",
+  "source": "seed-05",
+  "online_now": "2026-12-17 14:12:06",
+  "online_lag_sec": 191,
+  "ledger_last": "2026-12-17 14:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 13:53:11，标称 13:53，迟到 0.2min（连续5相<=0.3min）。boot 13:50:33 / uptime 158s / btime 1797486633 自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 3s）-> activate(pid1040) -> ok 19/17/1/1/1。online lag 60->96 <300 stale0，d 未命中、零发布（与 seed-43、seed-13 的“外部 redeploy 持续无必要”一致）。快照 8519/13:45/166/167/gap4 健康，陈旧源快照连续4轮未复现；线上与本地 rows/last_bar/today/kline 四项全等，3x200/121103B；台账 NUL0 末行17字段。★判断修正：查 activate_actions.jsonl 发现哨兵 13:43:18 已对 fp=0/0/0 healthy=0 判 act PROCEED，即自愈路径本身在跑（非“未实现”）；13:33:39 与 13:43:41 的 SKIP 均为 SKIP:DEDUP（healthy=1 的重复动作）。故结论改为“哨兵自愈已可用，唯一硬缺口是 SKIP:BUDGET 会在 600s/4 次后挡住真实故障”（3 例：12-11 21:53、12-13 08:58、12-17 12:43），建议 healthy=0 时豁免预算。★清表：:43 于 13:44:03 重装 -> 13:53 已 0 约 9.0min，boot 13:50:33 落在中间受重启混杂，不计入 9min 族（连续第7轮）。kline.bars 167，约 14:00-14:10 回满 180。"
+  "note": "crit→ok + STALE命中:迟到8min(标称14:05实到14:13:26);三组件全0但台账8min+data16s→c未命中仅b;activate(pid1178)后 ok 19/17 台账5分/data2s;online 59/自测191<300→d未命中零发布;★★★陈旧源快照首次我方实测命中:14:15:15 本地 rows7979/last_bar=12-15 16:50/today0/gap2720,线上同时刻 8523/14:05/170 健康、账本末根14:05一致→确证快照回退非账本残缺;约1min 后自愈 8524/14:10/gap1/bars172;★双判据均无感(fleet_check 只判 mtime age2s、health 只比 now),若此刻发布将把12-15旧账推上线;我方自加 last_bar 日期护栏首次真正拦在身前,建议纳入正式发布前置门(待裁决);★btime 75s→boot 14:12:12 一致;★重启 13:05:11→14:12:12=67min 再越 50-63min 上沿;★kline.bars 172,距180仅8根约15:00回满"
 }
