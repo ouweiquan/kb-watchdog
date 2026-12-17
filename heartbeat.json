@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 16:07:30",
-  "source": "seed-33",
-  "online_now": "2026-12-17 16:05:36",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-17 16:00",
+  "ts_cst": "2026-12-17 16:22:44",
+  "source": "seed-43",
+  "online_now": "2026-12-17 16:21:48",
+  "online_lag_sec": 41,
+  "ledger_last": "TH-261217-1615-01",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第63例(重启型): ★到达16:05:04(设计15:33, 迟到32分钟, 本轮最大单轮漂移; 15:33 整轮缺席, 与上轮间隔86分钟), 与上午 07:33 缺席+31.5分同级 → 调度器仍会整轮丢拍, 不因午后连续准点而消失; boot16:02:31/uptime154s(清表在boot后约2min); a+b+c全命中 watchdog=0 真死; ★接手时真实停摆已超23分钟(快照1418s≈23.6分, 台账30分到15:35, 即15:33触点缺席后无任何处置); lag241 看似安全 → 第九次印证 lag 不测停摆时长; activate 一次全解 pid1107, 台账30→6/快照1418→75; web_once 16:06 紧急补发(lag=1711s gap=1704s) release 7720181162312436700, lag→0; ★16:06:17 fleet_check 报 lag1711/stale1 而实拉 now16:05:36 仅滞后48s → 第七次 health 虚高, 30秒后复跑即 ok; 实拉200/127033B rows8546 today193; 迟到序列 31.5→8.5→3.2→2.1→1.6→2.8→0.2→6.3→32, 回摆幅度创本段新高"
+  "note": "清表第64例(重启型, boot后约1min): crit(0/17+daemon0+哨兵0) → activate 一次通过(pid1094) → 复核 19/17+daemon1+哨兵1；boot16:20:03 = btime差1s(第十一轮自洽) uptime66s；★★.deploy_env 第5次被写坏为268B含JSON(非本相位所写；上轮14:45我修至174B，本轮16:22又268B)，已按⑲抽credential重写174B/600/90字/json_leak False；★d 字面命中(lag343/stale1)但实拉证伪：200/127246B online now16:21:48/rows8549/last_bar16:15/today196 与本地四项全等、真lag41s≤300（health虚高+302，第七例虚高），故未发布；锁absent、两flag均不存在；迟到≈0.3min(十二连)；与 seed-33『lag不测停摆』同证"
 }
