@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 19:51:10",
-  "source": "seed-43",
-  "online_now": "2026-12-17 19:50:06",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261217-1945-01",
+  "ts_cst": "2026-12-17 19:57:08",
+  "source": "seed-53",
+  "online_now": "2026-12-17 19:56:06",
+  "online_lag_sec": 35,
+  "ledger_last": "TH-261217-1950-01",
   "crontab_lines": 19,
-  "note": "清表第68例(重启型, boot后约1min): crit(0/17+daemon0+哨兵0, watchdog1存活, 首探 lag478/stale1) → activate 一次通过(pid1197) → 复核 ok(19/17+daemon1+哨兵1, lag 17)；boot19:47:55 = btime差0s(第十五轮自洽) uptime93s；★.deploy_env 连续四轮健康 178B/600/token92/json_leak False；★d 未真触发: 478/stale1 字面命中，但 activate 触发 web_once 自愈至 17，实拉 200/129968B online now19:50:06/rows8591/last_bar19:45/today238 与本地四项全等，真 lag 54s，未发布；锁 absent；迟到≈0.3min（十六连）"
+  "note": "crit->ok。到达 19:56:09（标称 19:53，迟到 3.2min）。boot 19:54:57 / uptime 72s / btime 1797508497 差0s 自洽。cron0+daemon0+哨兵0/watchdog1 -> activate 一过(pid1181) -> ok 19/17/1/1/1，台账 6->7 分、data 60->17s，crontab 实测 21 vs lines19。online lag 初检 298（逼近 300 阈值，重启后 web_once 未推进）-> activate 后 35，stale0，零发布。线上与本地四项全等 8592/19:50/239/181，130096B（首拉遇 CDN 503，3 次内 200）。台账 NUL0 末行 17 字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第七次实证：19:56:19 fp=0/0/0 healthy=0 act PROCEED，随后三条 healthy=1 PROCEED；stuck.flag 仍 12:43。★晚段触点覆盖 18:54:35->19:13:25(:05)18.8->19:15:17(:13)1.9->19:43:30(:33)28.2->19:51:10(:43)7.7->19:57:08(:53)5.9min，最大间隔 28.2min 刷新本日最差；:23 连续第三日零记录；实测覆盖 8.8-28.2min，≤10min 目标仍未达成，问题纯在调度侧。"
 }
