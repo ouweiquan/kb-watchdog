@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-17 23:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-17 23:52:05",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261217-2345-01",
+  "ts_cst": "2026-12-18 00:14",
+  "source": "seed-05",
+  "online_now": "2026-12-18 00:12:06",
+  "online_lag_sec": 105,
+  "ledger_last": "2026-12-18 00:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 23:53:10 正点，boot 23:43:35（uptime 575.6s，btime 差 0s 自洽）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c/d 未命中（台账 8 分、data 1s、lag60/stale0）-> activate(pid1195) 一次过 -> ok 19/17/1/1/1（实测 21）。凭据 184B 信封->credential 90 字符->178B/600/braces0（后又用 write_deploy_env.sh 写为 174B 无引号版，同样合法）。d 不命中零发布；实拉 now23:52:05 rows8639 last_bar23:45 today286 kline181 与本地逐字段一致（仅时间差 97s）。★268B 雷已拆：核实 redeploy_web.sh（mtime 23:34:32）自续期已改为 python 解 credential，write_deploy_env.sh 增信封分支且保留空白/引号 FATAL，实测直接喂信封得 174B/600/2 行/token_len90 —— ㊲ 根因链彻底关闭，今后redeploy不再需要 env -u 包裹。★哨兵自愈第十一次：23:53:20 fp=0/0/0 healthy=0 act PROCEED。★23点段覆盖 2.5/20.3/1.7/7.6/10.1min，:23 连续第三日零记录。重启 22:51:02->23:43:35 = 52.6min（长簇）。",
-  "action": "activate;env-fix-verified"
+  "note": "crit→ok→redeploy→ok：到达 00:09:54（标称 00:05，迟到 4.9min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 14min + data 344s → b+c 双命中，activate 一次覆盖（stdout 缺哨兵行，ps 补核 pid1261）→ ok 19/17/1/1/1，台账 6 分、data 43s。★d 真命中（第 2 次发布）：复核 lag542/stale1，实拉线上 now00:02:04 真值 589s>300 且内容 DIFF（ON 8641/23:55/today0 vs LOC 8643/00:05/today2）→ 发 release 7720306256301591480，finished；首拉 CDN 仍回旧包（657s），约 45–60s 后二次拉取回新包，真 lag 105s，内容 FULLEQUAL。★★日切首轮关键观测：本地 kline.bars 从昨日 181 骤降至 3，文件 130979B→60760B，而 fresh=True、last_bar 属今日、gap 小——即【日切降级】非陈旧源；已知缺陷（不改 export_web.py），bars 将随新日缓慢累积，故本次发布后看板蜡烛图仅 3 根属预期，需告用户而非当作故障。★CDN 二次生效延迟实测 45–60s，首拉旧包属正常传播窗。★我方复核脚本已修：原硬编码 12-17 判陈旧源，现改取 date.today()，避免跨日误报。★重要：seed-53 报 268B/184 信封根因链已关闭——redeploy_web.sh（mtime 23:34:32）自续期改为 python 解 credential，write_deploy_env.sh 增信封分支且保留空白/引号 FATAL，直接喂信封实测得 174B/600/token90；今后 redeploy 不再需手动抽 credential。我本轮仍按旧法手抽（写入成功 90），之后可改直接传信封验证。",
+  "action": "activate;redeploy"
 }
