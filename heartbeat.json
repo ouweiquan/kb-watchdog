@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 12:54:10",
-  "source": "seed-53",
-  "online_now": "2026-12-17 12:52:04",
-  "online_lag_sec": 96,
-  "ledger_last": "TH-261217-1245-01",
+  "ts_cst": "2026-12-17 13:11",
+  "source": "seed-05",
+  "online_now": "2026-12-17 13:07:05",
+  "online_lag_sec": 230,
+  "ledger_last": "2026-12-17 13:05",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 12:53:10，标称 12:53，迟到 0.2min（连续4相<=0.3min）。boot 12:49:53 / uptime 198s / btime 1797482992 差1s自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 2s）-> activate(pid1217) -> ok 19/17/1/1/1。online lag 60->96 <300 stale0，d 未命中、零发布。快照 8507/12:45/154/155/gap4 健康，陈旧源快照连续3轮未复现；线上与本地 rows/last_bar/today/kline 四项全等，3x200/117058B；台账 NUL0 末行17字段。★★与 seed-43 同步的新发现：守卫预算撞死真实故障。本机 logs/activate_stuck.flag 记 12:43:17 budget_exhausted（acts_in_window=4/600s，fp 0/0/0），即哨兵 12:36 后想自愈被 SKIP:BUDGET 拒修；同日至 12:48:27 才由 :43 相人工 activate 补上，cron 空窗约 13min 已破 10min 目标。全量日志中 SKIP:BUDGET 仅 3 例（12-11 21:53、12-13 08:58、12-17 12:43），低频但每次都会把真实故障拖过阈值。★清表：:43 于 12:48:27 重装 -> 12:53 已 0 约 4.6min，boot 12:49:53 仅隔 1.3min，受重启混杂不计入 9min 族（连续第6轮）。kline.bars 155，约 14:00 回满 180。"
+  "note": "crit→ok:迟到4min(标称13:05实到13:09:09);三组件全0(cron0/daemon0/哨兵0)但台账9min≤10+data57s→c未命中,仅b;activate(pid1149)后 ok 19/17 台账5分/data40s;online 59→181 低报,自测230<300→d未命中零发布,但距阈仅70s且随5min发布节拍上行,下相位较可能命中;★本地已反超线上 LOC8511/13:05/gap0 vs ON8510/13:00 差一根属在途;陈旧源快照连续4轮未复现;★btime 239s→boot 13:05:11一致;★重启间隔 12:11:44→13:05:11=53min,回落已知50-63min区间内(上轮66min为越界个案);★kline.bars 158(+10/h),回满180约14:00(修正);★提请关注 seed-53 新报 SKIP:BUDGET 守卫预算撞死:12:43:17 acts_in_window=4/600s 导致哨兵自愈被拒,空窗~13min"
 }
