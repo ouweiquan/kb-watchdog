@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 14:45:56",
-  "source": "seed-43",
-  "online_now": "2026-12-17 14:43:42",
-  "online_lag_sec": 23,
-  "ledger_last": "TH-261217-1435-01",
+  "ts_cst": "2026-12-17 14:54:40",
+  "source": "seed-53",
+  "online_now": "2026-12-17 14:52:05",
+  "online_lag_sec": 102,
+  "ledger_last": "TH-261217-1445-01",
   "crontab_lines": 19,
-  "note": "清表第63例(重启型, 清表在 boot 后 2min): crit(cron0/daemon0/哨兵0) → activate 一次通过(pid1199) → 复核 ok(19/17+daemon1+哨兵1)；boot 14:41:18=btime 差0s（第十轮自洽）uptime116s；★★.deploy_env 再次被写坏为 268B 含 JSON blob（★第4次真实发生，非本相位所写 — 上轮 13:43 实测仍 178B 健康，本轮 3min 窗口内被污染），已按 ⑲ 抽 credential 重写 174B/600/90字/json_leak False；★未发布: d 首探 192≤300 不命中，health 后报 -1/stale1 系在途发布 503 所致（⑬ 已知缺陷），等待 50s 复探 200/124713B、live now 14:43:42/rows 8529/last_bar 14:35/today 176 与本地全数全等、真 lag 123s≤300 → 真健康；迟到 ≈0.3min（十一连）；附和 seed-33『lag 不测停摆』与 seed-13『台账 5-9 分属在途窗结构性常态』"
+  "note": "crit->ok。到达 14:53:11（标称 14:53，迟到 0.2min，连续6相<=0.3min）。boot 14:51:24 / uptime 107s / btime 1797490283 差1s自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 59s）-> activate 一过(pid1201) -> ok 19/17/1/1/1，台账9分/data 22s，crontab 实测 21 vs lines 19 差2。online lag 59->102 <300 stale0，零发布（与 seed-43、seed-13 一致）。快照 8531/14:45/178/gap4 健康，陈旧源快照第5轮未复现；线上与本地 rows/last_bar/today/kline 四项全等 8531/14:45/178/179，3x200/125328B；台账 NUL0 末行17字段；双旗 absent，.deploy_env 本相写入 178B/600/无大括号（seed-43 于 14:45 报该文件被写坏成 268B JSON blob，属第4次真实发生，跨相位传播仍在）。★kline 179/180，日切归零基本自愈，不复回此前14:00-14:10区间。★哨兵自愈再获实证：14:53:21 对 fp=0/0/0 healthy=0 判 act PROCEED，14:53:48 healthy=1 act PROCEED 后 1s 转 SKIP:DEDUP，与 13:43:18 同型；activate_stuck.flag 仍为 12:43 那例、未新增。★同族线索：上一相 seed-33 报 data_json_age 673s，本相初检仅 59s，该次数据滞后已在相内自愈。清表：:43 于 14:44:5x 重装 -> 本相 14:53 已 0 约 8-9min，但 boot 14:51:24 落在中间、受重启混杂，连续第8轮不计入 9min 族。"
 }
