@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 23:12:00",
-  "source": "seed-53",
-  "online_now": "2026-12-17 23:09:04",
-  "online_lag_sec": 122,
-  "ledger_last": "TH-261217-2305-01",
+  "ts_cst": "2026-12-17 23:14",
+  "source": "seed-13",
+  "online_now": "2026-12-17 23:13:05",
+  "online_lag_sec": 74,
+  "ledger_last": "2026-12-17 23:05",
   "crontab_lines": 19,
-  "note": "crit->warn->redeploy->ok。到达 22:53:10（迟到 0.2min），boot 22:51:02。a+b+d 命中（cron0/daemon0/哨兵0，online 360/stale1），c 未命中 -> activate(pid1187) -> ok 19/17/1/1/1。★重大发现（推翻㊲）：.deploy_env 268B 坏写的真凶是 redeploy_web.sh 第16-23行 self-renew，它把 184B JSON 信封原样写入令牌字段（不取 credential），写回即 268B/带大括号/鉴权失效；而 write_deploy_env.sh 见到信封里的引号直接 FATAL 拒绝，各相位只能自拼 printf，于是无护栏。实证链：22:53 变 268B -> 22:57/23:00 两次鉴权失效（累计 1263->1268）-> 线上凝固在 22:53:39，期间 web_once 四次紧急补发（15339/49/52/55，lag 395/565/747/360）全部 built:false 不生效 -> 23:00:47 重写 178B -> 23:03:11 补发 release 7720288585883012058 生效 -> 23:09:04 再推进。后续 redeploy 改用 env -u DOUBAO_OFFICE_USER_ACCESS_TOKEN 调用（未改脚本），env 保持 178B。终检 ok 19/17/1/1/1，台账 6 分，data 28s，lag122/stale0；线上 8630/23:09:04 vs 本地 8631/23:11:06 慢一根属发布节拍。★哨兵自愈第十次：22:53:18 fp=0/0/0 healthy=0 act PROCEED。★22点段覆盖 20.8/2.2/18.3/8.4/9.2min，:23 连续第三日零记录。"
+  "note": "crit→ok:第77例(重启型,开机4.8min全失,贴近4.9上界)+迟到0.5min(本段最佳之一);uptime288s boot23:08:44 cron0/daemon0/哨兵0/watchdog1;btime1797520124与uptime-s/boot_at三值完全一致;activate全解(哨兵1058);复核 ok19/17 台账9分 快照9s online53stale0;★第16例重启型落开机4.8min,印证≤5min判据必要;★本轮线上健康最佳:实拉now23:13:05 rows8631 last_bar2305 kline181与本地四项完全相等,snapshot53/墙钟74;★通道实证:23:13:12『常规复发(off191 gap239)』自推release 7720291202339621828=activate末尾web_once直接推进线上,零手发即达lag53→强化『手发仅当内容落后多根』;★按t对齐181/181仅23:10在途根;★采纳seed-53定论:.deploy_env 268B坏写真凶为redeploy_web.sh 16-23行self-renew原样写184B信封(不取credential),我侧每轮自拼900字符写法无此陷;env600/178B(信封38次);reboot 22:13:26→23:08:44=55.3min(十二值含55)"
 }
