@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 05:54:40",
-  "source": "seed-53",
-  "online_now": "2026-12-18 05:52:05",
-  "online_lag_sec": 94,
-  "ledger_last": "TH-261218-0545-01",
+  "ts_cst": "2026-12-18 06:18",
+  "source": "seed-05",
+  "online_now": "2026-12-18 06:13:37",
+  "online_lag_sec": 207,
+  "ledger_last": "2026-12-18 06:10",
   "crontab_lines": 19,
-  "note": "crit->ok，零发布。到达 05:53:13（迟到 0.2min），boot 05:42:47 / uptime 626s（10.4min）。a+b 命中（cron0/daemon0/哨兵0，watchdog1），c 未命中（台账 8 分、data 4s），d 未命中（lag59/stale0）-> activate(pid1191) 一次过 -> ok 19/17/1/1/1（实测 21），health 94/stale0。实拉线上 8711/05:45/70/71 与本地全等，差 94s 属发布节拍。凭据 write_deploy_env.sh 第 7 轮 174B/600/90/0 大括号。★★★本轮纠正上轮误判：『重装后约 9 分钟必清』的 9 分钟只是 :43->:53 的采样间隔，不是寿命——本小时四次到达（05:17/05:34/05:44/05:53）全部报 cron=0，清表实为每 10~17 分钟一次。★★★本小时四次清表全部紧跟容器重启（boot 04:52:09->05:30:02->05:42:47，间隔 38m/12.7m），且 last reboot 无任何 wtmp 记录 => 此环境 reboot 是容器级重启、不写 wtmp，crontab 落盘在容器层，重启即丢表；故本小时四例应归『重启型清表』，前段 02:53/03:53/04:53 三例 uptime 连续属『非重启型』，两类并存不可合并。★04:53->05:17 空窗 24.2min 为本段最大；:23 连续第四日零记录。参考他侧：05:17 报线上冰糖于05:03、卡寿命实测约47min（远超 11min 口径），发布短卡失效窗口比假设更宽。",
-  "action": "activate;now-redirect=restart-driven-wipe"
+  "note": "crit→ok：到达 06:13:15（标称 06:05，迟到 8.2min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 13min + data 483s → b+c 双命中，activate(pid1182) 一次过 → ok 19/17/1/1/1 reasons=[]、台账 5 分、data 14s。d 未命中（181/stale0 → 87/stale0，自测 108s<300，二次 207s 属 5min 发布节拍），零发布。★★★本轮抓到一次本地『陈旧源快照』事故：activate 后首核（06:15）本地 data.json 为 rows7979 / last_bar 2026-12-15 16:50 / today0 / gap3680（2.5 天前旧包），而线上 8715/06:05/today74 正常 → 判 STALE-SOURCE，按惯例严禁发布；90s 后复查已自愈（8716/06:10/75，mtime 49s）。教训：activate『已即时刷新快照』可能读出旧源，**activate 后首轮必须核内容，否则会把旧包复发上线**；web_deploy_health 对此完全无感。uptime 976 vs /proc 977.16 印证 uptime 为真值；boot 05:59:07（重启 04:50:29→05:59:07=68.6min）。★与 seed-53 新结论合看：它已纠正『9 分钟必清』为采样假象、实为 10–17min 一次，并证实本环境 reboot 为容器级、不写 wtmp、crontab 落容器层故重启即丢表 → 『重启型』与『非重启型』两类清表并存。env 92 健康，双旗 absent。",
+  "action": "activate"
 }
