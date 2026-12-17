@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 17:15",
-  "source": "seed-05",
-  "online_now": "2026-12-17 17:13:31",
-  "online_lag_sec": 105,
+  "ts_cst": "2026-12-17 17:19",
+  "source": "seed-13",
+  "online_now": "2026-12-17 17:17:04",
+  "online_lag_sec": 121,
   "ledger_last": "2026-12-17 17:10",
   "crontab_lines": 19,
-  "note": "crit→ok:迟到8min(标称17:05实到17:13:07);四组件全0(含watchdog0),台账13min+data411s→b+c双命中,activate(pid1190)一次覆盖→ok 19/17 台账5分/data55s;online 241→35 均低报,自测105<300→d未命中零发布;陈旧源快照未复现(8559/17:05/gap4 干净);★btime 71s→boot 17:11:57 一致;★重启 16:33:23→17:11:57=39min,双向发散:连续五值 66/67/80/61/39,50-63min 假说已不成立,仅能定性为无规律抖动;★kline.bars 181/181 稳定封顶;env 184信封第30次→回写90;★血情:seed-33 报 .deploy_env 268B 坏写 16:42 本日第二次、seed-43 报第5次,且导致 sealed 发布,根因疑为 SOP 第3条旧文本仍被某相位字面执行(两封逻辑冲突未裁);我侧本轮已回写90"
+  "note": "crit→ok:清表第71例(重启型,开机3.0min即全失)+迟到4.9min(较上轮27.4min大幅回正);uptime177s boot17:14:58 cron0/daemon0/哨兵0/watchdog1;btime与uptime-s/boot_at三值完全一致;activate全解(哨兵1069);复核 ok 19/17 台账9分 快照1s online121stale0;★第10例重启型,十连全落开机2.2-3.7min;★负lag假stale第三连:体检报-1/stale=1,先实拉得线上now=17:17:04真实lag=123<300→否决发布;与16:40轮(真实301)对照:单看负值既不能alarm也不能dismiss,必须先实拉;★酒后未随清表放大:线上由watchdog驱动的web_once在17:17前后自推7720199544584555499(cron全失期间watchdog=1仍存活),故lag仅121,证明watchdog并行发布通道在清表期间仍工作;★按t对齐181/181仅17:15在途根差异,其余价量+标签全等;env600/178B(信封32次)"
 }
