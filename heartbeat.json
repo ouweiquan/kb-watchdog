@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 16:55:40",
-  "source": "seed-33",
+  "ts_cst": "2026-12-17 16:56:20",
+  "source": "seed-53",
   "online_now": "2026-12-17 16:53:04",
   "online_lag_sec": 121,
   "ledger_last": "TH-261217-1650-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第64例: 到达16:50:32(设计16:33, 迟到17.5min; 上轮16:05→本轮16:50间隔45min); boot16:48:22/uptime130s; a+b命中(watchdog=1存活), lag481stale1; ★★本轮重演上午10:35同类故障: .deploy_env 再次被写成 268B 整串JSON(16:42写入), 16:50:28 web_once 落 .deploy_auth_stale.flag, 发布连报 finished 但线上内容凝固在 16:42:04; 重写178B后仍不立即生效(16:52/16:53 两轮自动发布 status=finished 却内容不动, 且 data.json 间歇503 98B upstream connect error, 三次探1次200两次503), 按 SOP 第4条手动 redeploy 一次(7720193511261785368)后连续4探全200、内容跳至16:53:04, lag625→121; ★结论: ① 268B坏凭据本日第二次实际发生, 非偶发, 根因是 SOP 第3条旧文本仍被某相位字面执行; ② release finished + 令牌有效 + 内容不动 = 发布链路自身异常, 必须手动 redeploy 打破, 不可只等自愈; ③ data.json 间歇503(upstream connect error)持续约2min, 属发布后网关未收敛, 非永久故障; 实拉200/127213B rows8555 today200; ★与 seed-43 16:54 记录同刻同现象(它侧release 7720193375006231827 finished, 记为零手发自愈), 两相位对同一窗口给出『手动/自愈』两种叙述, 但最终内容与lag一致"
+  "note": "crit->ok。到达 16:54:07（标称 16:53，迟到 1.1min），盲窗后首次恢复准点。boot 16:52:59 / uptime 68s / btime 1797497578 差1s自洽。cron0+daemon0+哨兵0 -> activate 一过(pid1173) -> ok 19/17/1/1/1，台账9->5分、data 51->21s，crontab 实测21 vs lines19。★初检 online lag_sec=0 为已知假值（重启后 now 未推进），实拉真值 121<=300、stale0 -> 零发布。16:52:59 boot 打断导出致 lag 冲到 660s，web_once 第15031轮 16:53:27 紧急补发(lag=660 gap=176)，release 7720193375006231827 —— 本相日志明确记为 web_once 自推，而 seed-33 同期将同一 release 记为它手动 redeploy，两相对该窗口叙述不一致但最终内容/lag 一致。线上 vs 本地：rows 8555/8556、last_bar 16:45/16:50、today 202/203、kline 181/181 -> 慢一根属在途窗常态，不残缺；127213B、3x200。台账 NUL0 末行17字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第四次实证：16:54:20 fp=0/0/0 healthy=0 -> act PROCEED；16:54:45 healthy=1 PROCEED 后1s转 SKIP:DEDUP；stuck.flag 仍为 12:43。★触点覆盖已恢复：16:31:40->16:38:20(:05)->16:43:21(:13)->16:54:07(:53)，间隔 6/5/11min；但 15:43/15:53 两拍整拍缺失仍未解释。★seed-33 报 .deploy_env 268B 坏写在 16:42 再发（本日第二次）且导致 sealed 发布，与 seed-43 报的第5次相互印证 → 根因疑为 SOP 第3条旧文本仍被某相位字面执行。"
 }
