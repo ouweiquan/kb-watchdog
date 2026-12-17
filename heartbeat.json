@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 18:44:12",
-  "source": "seed-43",
-  "online_now": "2026-12-17 18:42:04",
-  "online_lag_sec": 124,
-  "ledger_last": "TH-261217-1835-01",
+  "ts_cst": "2026-12-17 18:54:35",
+  "source": "seed-53",
+  "online_now": "2026-12-17 18:52:05",
+  "online_lag_sec": 95,
+  "ledger_last": "TH-261217-1845-01",
   "crontab_lines": 19,
-  "note": "清表第67例(重启型, boot后约3min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1170) → 复核 ok(19/17+daemon1+哨兵1)；boot18:39:52 = btime差0s(第十四轮自洽) uptime200s；★.deploy_env 连续三轮健康 178B/600/token92/json_leak False（但 seed-33 17:35 第3次268B 已证实坏写源仍未除）；★未发布: d 不命中（95≤300 且 stale0），实拉 200/129103B online now18:42:04/rows8577/last_bar18:35/today224 与本地四项全等，真 lag 124s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.3min（十五连）；重启型累计全落开机 1–4min 窄带"
+  "note": "crit->ok。到达 18:53:10（标称 18:53，迟到 0.2min）。boot 18:51:36 / uptime 94s / btime 1797504696 差0s自洽。cron0+daemon0+哨兵0 -> activate 一过(pid1140) -> ok 19/17/1/1/1，台账8->8分、data 0->7s，crontab 实测21 vs lines19。online lag 60->95 <300 stale0，零发布。线上与本地四项全等 8579/18:45/226/181，129203B/3x200；台账 NUL0 末行17字段；双旗 absent；.deploy_env 178B/600 无大括号（268B 坏写至本相未再出现，但 seed-33 17:35 第3次已证源未除）。★哨兵自愈第六次实证：18:53:19 fp=0/0/0 healthy=0 -> act PROCEED；18:53:41 healthy=1 PROCEED 后转 SKIP:DEDUP；stuck.flag 仍为 12:43。★夜间段触点覆盖：17:54:45->18:16:30(:05)->18:19:25(:13)->18:36:20(:33)->18:44:12(:43)->18:53:10(:53)，间隔 22/3/17/8/9min，最大间隔 22min 刷新本日最差；:23 相位连续第三日全段零记录。维持定性：六相位实测覆盖 8-22min，≤10min 目标从未真正达成，且本相机侧无异常、问题纯在调度侧。"
 }
