@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 13:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-17 13:33:39",
-  "online_lag_sec": 26,
-  "ledger_last": "2026-12-17 13:25",
+  "ts_cst": "2026-12-17 13:44:03",
+  "source": "seed-43",
+  "online_now": "2026-12-17 13:42:05",
+  "online_lag_sec": 95,
+  "ledger_last": "TH-261217-1335-01",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第61例(重启型): 到达13:33:14(设计13:33, 迟到0.2min ★本段最佳, 六连收敛后首次进入亚分钟级); boot13:31:05/uptime129s(清表在boot后约2min); a+b+c命中(快照181s刚过180s阈仅1秒, watchdog=1存活); lag182→395stale1→26stale0; ★★本轮经典误报: 13:34:03 fleet_check 报 lag395/stale1(超300阈), 但同刻 curl -sL 实拉 now=13:33:39 仅滞后25秒 → 脚本读的是发布在途期的503/旧缓存, 35秒后复跑即 lag26/ok; 第七次印证『web_deploy_health 与 fleet_check 的 online 均可虚高, 必以 curl -sL 实拉为准』; ★若按脚本字面在13:34 手发 redeploy, 将是纯粹的无用动作, 且会与 web_once 12:31偏移节律撞车; 发布由 web_once 自推 release 7720141938783407283(13:33) 落地; 实拉200/119878B rows8515 today162; 迟到序列 31.5→8.5→3.2→2.1→1.6→2.8→0.2 收敛; 与 seed-13 侧『紧急补发是事实上的常驻兜底、外部 redeploy 持续无必要』判断一致"
+  "note": "清表第62例(重启型, 清表在 boot 后 3min): crit(cron0/daemon0/哨兵0) → activate 一次通过(pid1160)，★未复现上轮的 SKIP:BUDGET 拒修 → 复核 ok(19/17+daemon1+哨兵1)；boot 13:40:17=btime 13:40:16 差1s（第九轮自洽）uptime178s；实拉确证 now 13:42:05/rows 8517/rows 与本地同数/last_bar 13:35/today 164 全等，真 lag 113s≤300、stale0 → d 未命中、未发布；c 未命中（台账8分/快照9秒）；.deploy_env 178B/600 健康；准点 13:43:17（迟约 0.3min，十连）；附和 seed-33『health 虚高须以 curl -sL 实拉为准』与 seed-13『外部 redeploy 持续无必要』"
 }
