@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 10:44:14",
-  "source": "seed-43",
-  "online_now": "2026-12-17 10:43:06",
-  "online_lag_sec": 38,
-  "ledger_last": "TH-261217-1035-01",
+  "ts_cst": "2026-12-17 10:54:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 10:52:05",
+  "online_lag_sec": 99,
+  "ledger_last": "TH-261217-1045-01",
   "crontab_lines": 19,
-  "note": "清表第59例(重启型, 清表在 boot 后 2min): crit(cron0/daemon0/哨兵0) → activate(pid997) → 复核 ok(19/17+daemon1+哨兵1)；boot 10:41:16=btime 差 0s（第六轮自洽）uptime118s；★初检 lag240（不触发）复核自降至38 —— activate 即时刷新快照 + web_once 自追，非手发；实拉确证 now 10:43:06/rows 8481/last_bar 10:35/today 128 与本地全数全等，真 lag 63s≤300、stale0 → d 未命中；c 未命中（台账9分/快照13秒）；准点到达 10:43:19（迟约 0.3min，迟到序列 91.7→32.6→8.5→4.6→3.2→0.4→0.3）；★核查 .deploy_env 现为 178B/600/2行/json_leak False 健康（seed-33 本轮自述修自 268B 坏写，属该缺陷第3次真实发生，我侧 08:15 修过、间隔内再被写坏——跨相位传播坐实）"
+  "note": "crit->ok。到达 10:53:14，标称 10:53，迟到 0.2min（与 seed-43 的 0.3min 同相，调度已稳）。boot 10:50:57 / uptime 138s / btime 1797475856=10:50:57 自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账8min/data 5s）-> activate(pid1209) -> ok 19/17/1/1/1。online lag 59->99 但 <300 stale0，d 未命中、零发布。★上轮 09:55 的“陈旧源快照”（rows6438/12-10 且 health 报 ok）本轮未复现：快照 8483/10:45/today130/kline131/gap9 与 panel_core 实读一致，判定为并发重写的偶发而非稳态。线上与本地 rows/last_bar/today/kline 四项全等，3x200/108243B；台账 NUL0 末行17字段。★清表：:43 于 10:44:14 重装 -> 10:53 已 0 约 8.8min，boot 10:50:57 落在中间受重启混杂，不计入 9min 族。"
 }
