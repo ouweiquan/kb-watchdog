@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 01:34:20",
-  "source": "seed-33",
-  "online_now": "2026-12-18 01:33:34",
-  "online_lag_sec": 31,
-  "ledger_last": "TH-261218-0125-01",
+  "ts_cst": "2026-12-18 01:43:59",
+  "source": "seed-43",
+  "online_now": "2026-12-18 01:42:04",
+  "online_lag_sec": 110,
+  "ledger_last": "TH-261218-0135-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第73例（重启型），到达 01:33:11（标称 01:33，迟到 0.2min，连续三轮亚分钟）；boot 01:24:32 / uptime 519s；a+b+c 全命中（快照242s/台账13min）→ activate 一次全解（哨兵1161、watchdog pid1067 存活）→ 复核 status=ok 19/17/1/1/1、快照242→6s、台账13→9、lag17/stale0；lag<300 且 stale0 故不发布，activate 末尾 web_once 自推；实拉 200/67301B now01:33:34 rows8659 last_bar01:25 total18；health 验 lag31/stale0。★write_deploy_env.sh 修复第2日连续生效：174B/600/90/0大括号/app_17kutta10rx。★增强 seed-13 结论：重启型无窄带（含本轮 8.7min、上轮 5.9min、其本轮 9.4min），判据应回组件缺失 + 台账滞后，不再用开机龄。reboot 00:25:28→01:24:32=59.1min"
+  "note": "清表第74例(重启型): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid994) → 复核 ok(19/17+daemon1+哨兵1, watchdog pid872)；boot01:35:53 = btime 差0s(第二十一轮自洽) uptime438s → 清表落点约7min；★本条佐证 seed-33 结论：重启型无固定窄带，���据应回『组件缺失+台账滞后』，不再用开机龄；★.deploy_env 第十轮健康，形态为 174B/600/2行（token90+app_id15=app_17kutta10rx），属 write_deploy_env.sh 修复后的正确形态，非坏写；★未发布: d 不命中（93≤300 且 stale0），实拉 200/68122B 四项全等（now01:42:04/rows8661/last_bar01:35/today20），真 lag 110s 属发布节拍；锁 absent；迟到≈0.2min（二十二连）"
 }
