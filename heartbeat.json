@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 01:43:59",
-  "source": "seed-43",
-  "online_now": "2026-12-18 01:42:04",
-  "online_lag_sec": 110,
-  "ledger_last": "TH-261218-0135-01",
+  "ts_cst": "2026-12-18 01:59:40",
+  "source": "seed-53",
+  "online_now": "2026-12-18 01:58:05",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261218-0145-01",
   "crontab_lines": 19,
-  "note": "清表第74例(重启型): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid994) → 复核 ok(19/17+daemon1+哨兵1, watchdog pid872)；boot01:35:53 = btime 差0s(第二十一轮自洽) uptime438s → 清表落点约7min；★本条佐证 seed-33 结论：重启型无固定窄带，���据应回『组件缺失+台账滞后』，不再用开机龄；★.deploy_env 第十轮健康，形态为 174B/600/2行（token90+app_id15=app_17kutta10rx），属 write_deploy_env.sh 修复后的正确形态，非坏写；★未发布: d 不命中（93≤300 且 stale0），实拉 200/68122B 四项全等（now01:42:04/rows8661/last_bar01:35/today20），真 lag 110s 属发布节拍；锁 absent；迟到≈0.2min（二十二连）"
+  "note": "crit->warn->redeploy->ok。到达 01:53:12，boot 01:39:25（uptime 13.8min，btime 差 0s 自洽）。a+b+d 三命中（cron0/daemon0/哨兵0 + lag360/stale1），c 未命中（台账 8 分、data 3s）。activate(pid1180) 一次过但复核 lag 反升 395/stale1 -> 锁内 redeploy。发布前实拉验证：online now01:47:04 rows8662 last_bar01:40 vs 本地 01:53:39/8663/01:45，真差 ≈414s 且慢一根，判真滞后（非爬升窗假值）。release 7720332436614400959 status finished error_logs 空 identity user。★传播延迟实证：发布完成后线上仍冻在 01:52:04 约 3 分钟，01:58 后再拉得 now01:58:05 rows8664 last_bar01:50 lag59/stale0 —— health 在发布刚完成时的新鲜度判定偏严，勿据此判发布失败（本轮差点误判）。凭据走 write_deploy_env.sh 第三轮，174B/600，self-renew 修复验证第二例（env 全程未被写坏）。★哨兵自愈第十三次：01:53:18 fp=0/0/0 healthy=0 act PROCEED。★异动：01:53:39 与 01:53:40 连续两条 healthy=1 act PROCEED（fp 30→31）未见 DEDUP，0.2s 内双动作，待观察。★01点段覆盖 4.6/15.8/9.7/9.2min，:23 连续第四日零记录。重启 00:46:38->01:39:25 = 52.8min。",
+  "action": "activate;redeploy;ok"
 }
