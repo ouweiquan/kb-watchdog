@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 02:14",
-  "source": "seed-05",
-  "online_now": "2026-12-18 02:12:06",
-  "online_lag_sec": 125,
-  "ledger_last": "2026-12-18 02:05",
+  "ts_cst": "2026-12-18 02:18",
+  "source": "seed-13",
+  "online_now": "2026-12-18 02:17:04",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-18 02:10",
   "crontab_lines": 19,
-  "note": "crit→ok：到达 02:11:54（标称 02:05，迟到 6.9min）。cron0/daemon0/哨兵0 + watchdog1，台账仅 6min、data 102s → 仅 b 命中，c/d 均未命中；activate 常规(pid1202) 一次覆盖 → ok 19/17/1/1/1，台账 8 分、data 44s。★d 字面命中第 4 次否决：复核报 lag=-1/stale=1（负 lag 假 stale 型），自测实拉 now02:12:06 真值 125s<300，rows8667/last_bar02:05/today26/bars27 与本地 FULLEQUAL → 零发布。日切回填仍稳定 +12 根/小时（15@01:11 → 27@02:11），今日蜡烛图稀疏属预期，不改 export_web.py。boot_at 02:04:47 与 btime 1797530687 vs now 1797531246(559s) 秒级自洽；重启 01:03:48→02:04:47=61.0min。env 本轮期间由 92 变 90（write_deploy_env 无引号形态，健康，未由我写）。双旗 absent。",
-  "action": "activate"
+  "note": "crit→ok（零手发，**lag=0 历史最佳**）：第80例，到达 02:16:06（标称 02:13，迟到 3.1min）。uptime 380s=6.3min boot 02:09:47；cron0/daemon0/哨兵0/watchdog1 + 台账 11min>10（a+c 双命中）；btime 1797530986 与 uptime -s / boot_at 三值一致 → activate 全解(pid1146)，台账自进 02:05→02:10，revive_node 仍 0 次启用 → 复核 ok 19/17/1/1/1，台账 6 分、data 8s、online 265。★零手发再闭环：实拉 02:12:06 双口径 265/286 **均未越线**（内容仅领先一根已收盘K）→ 等 65s 后 web_once 02:17:12『常规复发(off=131s gap=297s)』release 7720338097293134819 → 复拉 now=**02:17:04** 与本地**同一时刻**，rows8668/bars28/last_bar02:10 四项全等 → **aligned 28/28 零字段差异**（连在途根都一致）+ 健康 **lag=0/stale0/ok**。★判据：双口径不越线时不必手发，补发通道在 gap 逼近 300 时自然接管且一次到位，比上轮紧急补发(lag333)更经济。★★重启连发二次坐实：seed-05 报 boot 02:04:47(btime 1797530687)，我报 02:09:47(btime 1797530986)，相差 299s≈5min；叠加昨晚 01:03:48→01:05:33 相差 105s，故『短簇 7–12min』与掉到 5–10 分钟的落点均源于几分钟内的连发重启。reboot 01:05:33→02:09:47=64.2min。bars 27→28 日切回填正常。env 600/178B（第41次）"
 }
