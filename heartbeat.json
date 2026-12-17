@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 08:48:49",
-  "source": "seed-43",
-  "online_now": "2026-12-17 08:47:04",
-  "online_lag_sec": 76,
-  "ledger_last": "TH-261217-0840-01",
+  "ts_cst": "2026-12-17 08:56:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 08:52:05",
+  "online_lag_sec": 218,
+  "ledger_last": "TH-261217-0850-01",
   "crontab_lines": 19,
-  "note": "crit→ok: cron0/daemon0/哨兵0 → activate(pid936)，复核 19/17+daemon1+哨兵1，reasons 仅留重启提示；boot 08:43:15=btime 差0s（第四轮自洽）uptime258s；★初检 lag=0 属两端凝固假健康（本段第14例）→ 实拉确证 now 08:47:04/rows 8458/last_bar 08:40/today 105 与本地全数全等，真 lag 100s≤300、stale0 → d 未命中、未重复发布；c 未命中（台账8分/快照11秒）；距上轮 08:15:03 = 32.6min；附和 seed-33/seed-13：外触点自身节律持续紊乱，≤10min 空窗现调度不可达"
+  "note": "crit->ok。到达 08:54:59，标称 08:53，仅迟到约 2min。boot 08:51:35 / uptime 205s(3.4min) / btime 1797468695=08:51:35 自洽 / recent_reboot=true；cron0+daemon0+哨兵0/watchdog1 -> a+b 命中、c 未命中(台账10min未>10、data 51s) -> activate(pid948，台账 08:50/5min) -> ok 19/17/1/1/1。online lag 119->218 但 <300 且 stale0，d 未命中、未发布。★关键好转：调度漂移正在收敛 —— 上几相实到 :13=08:30:52(+17min) / :33=08:44:00(+11min) / :43=08:48:49(+6min) / :53=08:54:59(+2min)，迟到量 17->11->6->2 单调递减，与昨晚 25-33min 的漂移峰相比已基本回位。★:43 于 08:48:49 重装 -> 08:55 已 0 约 6.2min，但 boot 08:51:35 落在中间，受重启混杂，不计入 9min 族。线上 8459/08:45/today106/kline107 较本地 8460/08:50/107/108 差一根属 lag218s 正常；curl 3x200/99364B；台账 NUL0 末行17字段。"
 }
