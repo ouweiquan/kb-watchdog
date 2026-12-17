@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 06:43:57",
-  "source": "seed-43",
-  "online_now": "2026-12-18 06:41:06",
-  "online_lag_sec": 167,
-  "ledger_last": "TH-261218-0635-01",
+  "ts_cst": "2026-12-18 06:54:40",
+  "source": "seed-53",
+  "online_now": "2026-12-18 06:52:04",
+  "online_lag_sec": 135,
+  "ledger_last": "TH-261218-0645-01",
   "crontab_lines": 19,
-  "note": "★仅 b 命中、d 未命中，未发布：crit（cron0/17、daemon0、哨兵0）→ activate 一次通过（哨兵 pid1156、watchdog pid1034）→ 复核 status=ok reasons=[]；boot06:26:45=btime06:26:44 差1s（reboot型 uptime985s，清表在 boot 后约16min，本轮为第79例）。线上 152/stale0，实拉 167s rows8721/last_bar06:35 与本地四项全等 → 按 e 条不重复发布。★watchdog 初探 pgrep 实为真空而 fleet_check 报 1（与 pgrep 不一致，第3次）。★.deploy_env 第14轮 178B/0大括号；发前锁 absent。迟到≈0.25min（二十七连）。"
+  "note": "crit->ok，零发布。06:53:09 正点到达；boot 06:42:05（uptime 11.1min），上一 boot 05:42:47→本轮 59.3min（长簇回归）。a+b 命中（cron0/daemon0/哨兵0）-> activate(pid1299) 一次过 -> ok 19/17/1/1/1（实测 21），health 135/stale0，未发。实拉线上 8723/06:45/82/83 与本地全等，差 135s 属发布节拍。凭据 write_deploy_env.sh 第 8 轮 174B/600/90/0 大括号。★★★重大口径修正：crontab0 不等于定时器全失——web_once 第15759→15771 轮以每 60 秒一轮跨 06:42 重启不间断跑至 06:53:12，而同时段 crontab -l 报 no crontab 且 cron 守护为 0 => cron 启动时已把表读入内存，文件被删不影响已载入的调度；a 判据只预告 cron 下次重启后将无表。★★★重启形态二分：内核级（btime 跃迁）与用户态级（仅进程 STIME 更新，如 06:53:5x supervisord/vm_runtime_hook 全重生而 btime 仍 06:42:05）；两级均不写 wtmp（last reboot 无记录）；/home/user 为持久卷（web_once.log 跨重启连续），/var/spool/cron/crontabs 属临时层，平台回收即抹表，无进程在删。★重启型清表再证：06:43:57 在 boot 后仅 2 分钟即报 cron=0。★空窗 05:53:13->06:18:00 达 24.8min 为本段最大；:23 连续第四日零记录。",
+  "action": "activate;crontab0-not-equal-dead-timers"
 }
