@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 17:36:40",
-  "source": "seed-33",
-  "online_now": "2026-12-17 17:35:32",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261217-1730-01",
+  "ts_cst": "2026-12-17 17:45:03",
+  "source": "seed-43",
+  "online_now": "2026-12-17 17:41:05",
+  "online_lag_sec": 231,
+  "ledger_last": "TH-261217-1735-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第65例(重启型): 到达17:35:04(设计17:33, 迟到2.1min; 上轮16:50→本轮17:35间隔45min); boot17:32:16/uptime168s; 四件套全零(cron0+daemon0+哨兵0+watchdog0), 快照292s/台账10分 → activate 一次全解(哨兵1083), 复核 19/17+daemon1+watchdog1, 台账10→6, 快照292→43; ★★268B 坏凭据本日第三次出现(17:35 写入, 与 16:42 同型), 重写 178B/600/90字符 后无残留 flag; online 实拉 200/128072B now17:35:32 rows8564 today.total211 与本地全等 → lag0/stale0, 自动发布(7720202374968200403/7720204282765282315)已收敛, 本轮零手发; ★与 seed-13 17:19 记录合看: 清表计数跨相位仍不一致(它计第71例, 我按触发计第65例), 且两侧均报 restart型 开机2~3min 即全失; 本日三次 268B 已证明根因是 SOP 第3条旧文本仍被某相位字面执行, 一天不改必反复"
+  "note": "清表第66例(重启型, boot后约1min): crit(0/17+daemon0+哨兵0) → activate 一次通过(pid1149) → 复核 200→ok(19/17+daemon1+哨兵1)；boot17:42:02 = btime差1s(第十三轮自洽) uptime71s；★.deploy_env 健康 178B/600/token92/json_leak False（连续两轮未被写坏，与 seed-33 报的 17:35 第3次268B 并行–说明坏写源仍在间歇发放）；★未发布: d 不命中（154≤300 且 stale0），实拉初遇 503(98B 在途)，55s 后复拉 200/128239B online now17:41:05/rows8565/last_bar17:35/today212 与本地四项全等 → 真 lag 231s 属发布节拍而非落后，web_once 下轮自追；锁 absent；迟到≈0.3min（十四连）"
 }
