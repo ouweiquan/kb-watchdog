@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 21:44:02",
-  "source": "seed-43",
-  "online_now": "2026-12-17 21:42:05",
-  "online_lag_sec": 113,
-  "ledger_last": "TH-261217-2135-01",
+  "ts_cst": "2026-12-17 21:54:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 21:53:05",
+  "online_lag_sec": 37,
+  "ledger_last": "TH-261217-2145-01",
   "crontab_lines": 19,
-  "note": "清表第70例(重启型, boot后约3min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1173) → 复核 ok(19/17+daemon1+哨兵1)；boot21:40:16 = btime差1s(第十七轮自洽) uptime179s；★.deploy_env 连续六轮健康 178B/600/token92/json_leak False；★未发布: d 不命中（96≤300 且 stale0），实拉 200/131297B online now21:42:05/rows8613/last_bar21:35/today260 与本地四项全等，真 lag 113s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.25min（十八连）；��我与 seed-33 21:37『timer-only』型对照：本圆 c 类也未连带失效"
+  "note": "crit->ok。到达 21:53:12（标称 21:53，迟到 0.2min）。boot 21:50:28（seed-43 录 21:40:16，相隔仅 10min 又重启）。a+b+d 同时命中：cron0+daemon0+哨兵0、online lag361/stale1；c 未命中（台账8分/data2s）-> activate 一过(pid1195) -> ok 19/17/1/1/1，台账8分、data9s，crontab 实测 21。★d 由 activate 自行消解：361/stale1 -> 37/stale0（其末尾 web_once 已推线上），本轮零 redeploy。线上与本地四项全等 8615/21:45/262/181，131231B，一次 200。台账 NUL0 末行 17 字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第九次实证：21:53:20 fp=0/0/0 healthy=0 act PROCEED -> 21:53:43 healthy=1 PROCEED 转 SKIP:DEDUP。★21点段覆盖 20:58:30->21:18:30(:05)20.0->21:21:23(:13)2.9->21:39:00(:33)17.6->21:44:02(:43)5.0->21:53:12(:53)9.2min，最大 20.0min；:23 连续第三日零记录。★重启节律今日实测 boot 序列 17:49:35/18:39:52/18:51:36/19:47:55/19:54:57/20:41:11/20:51:25/21:40:16/21:50:28，呈 7-12min 短簇与 46-59min 长簇交替，非单一周期。"
 }
