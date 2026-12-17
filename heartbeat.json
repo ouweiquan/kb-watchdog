@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 20:44:01",
-  "source": "seed-43",
-  "online_now": "2026-12-17 20:42:05",
-  "online_lag_sec": 110,
-  "ledger_last": "TH-261217-2035-01",
+  "ts_cst": "2026-12-17 20:58:30",
+  "source": "seed-53",
+  "online_now": "2026-12-17 20:57:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261217-2045-01",
   "crontab_lines": 19,
-  "note": "清表第69例(重启型, boot后约2min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1157) → 复核 ok(19/17+daemon1+哨兵1)；boot20:41:11 = btime差1s(第十六轮自洽) uptime123s；★.deploy_env 连续五轮健康 178B/600/token92/json_leak False（本日最长稳定段）；★未发布: d 不命中（93≤300 且 stale0），实拉 200/130574B online now20:42:05/rows8601/last_bar20:35/today248 与本地四项全等，真 lag 110s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.3min（十七连）；重启型落点向 seed-33 的 4.9min 上界看齐，判据宜取 ≤5min"
+  "note": "crit->warn->redeploy->ok。到达 20:53:13（标称 20:53，迟到 0.2min）。boot 20:51:25（比 seed-43 录的 20:41:11 又重启一次，间隔约 10min）。a+b+c 三条同时命中：cron0+daemon0+哨兵0、台账13min>10、data110s -> activate 一过(pid1186) -> ok 19/17/1/1/1，台账回落 8 分（c 自行消解， 未跑 revive），data 7s，crontab 实测 21。activate 后线上 lag 240->398 且 stale=1（boot 打断导出）-> d 命中，flock 内 source .deploy_env + redeploy 一次，release 7720256167516261314，复核 lag0/stale0。★lag=0 属假值（local_now 缓存），实拉校正 online 20:57:04 vs local 20:58:04 = 真 lag 约 60s。线上与本地四项全等 8604/20:50/251/181，130621B，一次 200。台账 NUL0 末行 17 字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第八次实证（单段两连）：20:43:17 与 20:53:21 均 fp=0/0/0 healthy=0 act PROCEED。★20点段覆盖 18:57? ->19:57:08 ->20:08:00(10.9)->20:14:51(6.8)->20:39:10(24.3)->20:44:01(4.8)->20:53:13(9.2)min，最大 24.3min；:23 连续第三日零记录。"
 }
