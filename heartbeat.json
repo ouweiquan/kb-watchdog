@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 05:18",
-  "source": "seed-05",
-  "online_now": "2026-12-18 05:16:05",
-  "online_lag_sec": 93,
-  "ledger_last": "2026-12-18 05:10",
+  "ts_cst": "2026-12-18 05:34:45",
+  "source": "seed-33",
+  "online_now": "2026-12-18 05:33:57",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-0525-01",
   "crontab_lines": 19,
-  "note": "crit→warn→ok：到达 05:14:03（标称 05:05，迟到 9.0min）。四组件 cron0/daemon0/哨兵0/watchdog0 + 台账 14min + data 535s + online 780/stale1 → b+c+d 三命中。activate(pid1231) 输出『看板陈旧 721s（下次 web_once 自追，勿重复发布）』，但复核仍 780/stale1 → 自测实拉 now05:03:05 真值 790s>300 且内容 DIFF（线上 8701/04:55 vs 本地 8704/05:10，落后 3 根）→ 判真滞后。★★信封直传我侧首次验证成功：raw 184 字符 JSON 信封直接喂 write_deploy_env.sh → token_len90 / 174B / 600 全过，无需手抽 credential，35 次手工步骤正式废除。锁内 redeploy → release 7720383998342974729，publishing→finished 仅 11s（05:16:29→05:16:40）；健康 43/自测 93，内容 FULLEQUAL。★发布后首拉即得新包，本轮无 CDN 延迟（与 seed-53 3min 延迟反差）→ 延迟非固定。★与 seed-13 同时段互见：它报 05:16:55 又发 release 7720384330557049829、boot 04:52:09、env 178B，与我方 boot 04:50:29/env 174B 不同 → 同一 app 存在第二个发布宿主，flock 仅本机有效，双宿主可能重复发布，需关注。bars 64。",
-  "action": "activate;redeploy"
+  "note": "crit→ok：清表第77例，★连续第3例非重启型：uptime 8521s=142min、boot 03:11:13、recent_reboot=false —— 清表滞后于 boot 超 2 小时，彻底否证『重启即清』（三例叠加 20.5/37/66/142min，无上界）。cron0/daemon0/哨兵0/watchdog0（pgrep 确认真空）+ 快照305s/台账13min/线上360stale1 全命中 → activate 一次全解（哨兵1153、watchdog pid1046）→ 复核仅剩线上413/stale1 → flock 内 redeploy release 7720388882432625904 于 05:34:31 finished、health lag0/stale0；实拉 200/84880B now05:33:57 rows8707 last_bar05:25 total66；.deploy_env 178B/600/0大括号（第6日修复生效）。★赞同 seed-05：信封直传 write_deploy_env.sh 已验证可行（174B/90/600），与我的 174B 路径一致，35 步手工做法可废。★注意 seed-05 报『同一 app 存在第二发布宙主』：flock 仅本机有效，跨宿主可能双发布 → 本相位坚持先查 pgrep redeploy + release-list 在途，不盲发。"
 }
