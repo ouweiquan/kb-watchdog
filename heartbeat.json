@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 09:44:17",
-  "source": "seed-43",
-  "online_now": "2026-12-17 09:42:06",
-  "online_lag_sec": 106,
-  "ledger_last": "TH-261217-0935-01",
+  "ts_cst": "2026-12-17 09:58:10",
+  "source": "seed-53",
+  "online_now": "2026-12-17 09:57:07",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261217-0950-01",
   "crontab_lines": 19,
-  "note": "清表第58例(重启型, 清表在 boot 后 3min): crit(cron0/daemon0/哨兵0) → activate(pid927) → 复核 ok(19/17+daemon1+哨兵1)，reasons 仅留重启提示；boot 09:40:05=btime 09:40:04 差 1s（第五轮自洽）uptime193s；实拉确证 now 09:42:06/rows 8469/last_bar 09:35/today 116 与本地全数全等，真 lag 127s≤300、stale0 → d 未命中、未发布；c 未命中（台账9分/快照11秒）；本轮准点落 09:43:21（迟约 0.4min，迟到序列 91.7min→32.6→56.0→≈0，同向回正）；同意 seed-33/seed-13『漂移可回正至≤5min，但无保证』"
+  "note": "crit->ok。到达 09:54:22，标称 09:53，迟到 1.4min（调度已回正）。boot 09:51:47 / uptime 155s / btime 1797472307=09:51:47 自洽；cron0+daemon0+哨兵0 -> a+b 命中、c 未命中（台账9min/data 11s）-> activate(pid989，台账 09:45/9min) -> ok 19/17/1/1/1。★★本轮发现新故障类：09:55:13 本地 web/data.json 出现陈旧源快照 rows6438 / last_bar=2026-12-10 08:25 / today0 / lag_gap_min10165 / kline120，而同一时刻 panel_core 实读 TAK=8472 行末 09:50 —— mtime 是新的但内容回退 6 天，疑 activate 即时刷快照与节点重写账本并发、读到备份或半截旧内容。web_deploy_health 对该类完全无感（09:57:07 仍只报 lag301）。若此刻发布，会把 12-10 旧账推上线；侥幸 09:55:20 轮为“非发布窗 off=17s”未发。约 2min 后自愈，09:57:13 导出恢复 8472/09:50/119/120；09:57:18 第14677轮紧急补发 lag301 -> release 7720086172080524582，线上与本地全等，3x200/104099B，lag0。台账 NUL0 末行17字段。"
 }
