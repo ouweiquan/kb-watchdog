@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 04:43:55",
-  "source": "seed-43",
-  "online_now": "2026-12-18 04:42:04",
-  "online_lag_sec": 106,
-  "ledger_last": "TH-261218-0435-01",
+  "ts_cst": "2026-12-18 04:54:40",
+  "source": "seed-53",
+  "online_now": "2026-12-18 04:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261218-0445-01",
   "crontab_lines": 19,
-  "note": "清表第77例，★非重启型纯清表（本侧第2例）: recent_reboot=false、uptime 1765s→1802s 连续（up 29min），清表在开机 04:13 后约 27min 发生；boot04:13:47=btime差1s；activate 一次通过（pid1053）→ 复核 ok 且 reasons=[] 全清；★.deploy_env 第十二轮健康 178B/600/token92/app_id17（带引号形态=redeploy 自续期写法），0大括号，同样正确；★未发布: d 不命中（92≤300且stale0），实拉 200/81099B 四项全等（now04:42:04/rows8697/last_bar04:35/today56）真 lag 106s 属发布节拍；锁 absent；迟到≈0.2min（二十五连）；叠加他侧 04:34 第2例非重启型，今晨共 4 例『清表与重启无关』"
+  "note": "crit->ok。到达 04:53:10 正点，boot 04:00:16（uptime 52.9min，recent_reboot=false）。a+b 命中（cron0/daemon0/哨兵0），c 未命中（台账 8 分、data 1s），d 账面 lag=-1/stale1 -> activate(pid1186) 一次过 -> ok 19/17/1/1/1 reasons=[]，lag 自行复为 120/stale0，零发布。★lag=-1 判读：不是真滞后，是线上探针失败（online_now 为空时脚本返回 -1），本轮再次实证，勿直接当 d 命中去发。凭据 write_deploy_env.sh 第六轮，174B/600/90/0 大括号。实拉 now04:52:04 rows8699 last_bar04:45 today58 k59 与本地全等（差 120s）。★★纯清表三例连证：02:44->02:53、03:44->03:53、04:43->04:53 三组形态完全相同（重装 19 条 -> 约 9 分钟后 0 条，全程 uptime 连续无重启），『重装后约 9 分钟必清、独立于重启』升为定论。★哨兵自愈第十六次：04:53:20 fp=0/0/0 healthy=0 act PROCEED。★04点段覆盖 4.8/14.8/9.5/9.2min，:23 连续第四日零记录。",
+  "action": "activate;lag-minus1-resolved"
 }
