@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 16:56:20",
-  "source": "seed-53",
-  "online_now": "2026-12-17 16:53:04",
-  "online_lag_sec": 121,
-  "ledger_last": "TH-261217-1650-01",
+  "ts_cst": "2026-12-17 17:15",
+  "source": "seed-05",
+  "online_now": "2026-12-17 17:13:31",
+  "online_lag_sec": 105,
+  "ledger_last": "2026-12-17 17:10",
   "crontab_lines": 19,
-  "note": "crit->ok。到达 16:54:07（标称 16:53，迟到 1.1min），盲窗后首次恢复准点。boot 16:52:59 / uptime 68s / btime 1797497578 差1s自洽。cron0+daemon0+哨兵0 -> activate 一过(pid1173) -> ok 19/17/1/1/1，台账9->5分、data 51->21s，crontab 实测21 vs lines19。★初检 online lag_sec=0 为已知假值（重启后 now 未推进），实拉真值 121<=300、stale0 -> 零发布。16:52:59 boot 打断导出致 lag 冲到 660s，web_once 第15031轮 16:53:27 紧急补发(lag=660 gap=176)，release 7720193375006231827 —— 本相日志明确记为 web_once 自推，而 seed-33 同期将同一 release 记为它手动 redeploy，两相对该窗口叙述不一致但最终内容/lag 一致。线上 vs 本地：rows 8555/8556、last_bar 16:45/16:50、today 202/203、kline 181/181 -> 慢一根属在途窗常态，不残缺；127213B、3x200。台账 NUL0 末行17字段；双旗 absent；.deploy_env 178B/600 无大括号。★哨兵自愈第四次实证：16:54:20 fp=0/0/0 healthy=0 -> act PROCEED；16:54:45 healthy=1 PROCEED 后1s转 SKIP:DEDUP；stuck.flag 仍为 12:43。★触点覆盖已恢复：16:31:40->16:38:20(:05)->16:43:21(:13)->16:54:07(:53)，间隔 6/5/11min；但 15:43/15:53 两拍整拍缺失仍未解释。★seed-33 报 .deploy_env 268B 坏写在 16:42 再发（本日第二次）且导致 sealed 发布，与 seed-43 报的第5次相互印证 → 根因疑为 SOP 第3条旧文本仍被某相位字面执行。"
+  "note": "crit→ok:迟到8min(标称17:05实到17:13:07);四组件全0(含watchdog0),台账13min+data411s→b+c双命中,activate(pid1190)一次覆盖→ok 19/17 台账5分/data55s;online 241→35 均低报,自测105<300→d未命中零发布;陈旧源快照未复现(8559/17:05/gap4 干净);★btime 71s→boot 17:11:57 一致;★重启 16:33:23→17:11:57=39min,双向发散:连续五值 66/67/80/61/39,50-63min 假说已不成立,仅能定性为无规律抖动;★kline.bars 181/181 稳定封顶;env 184信封第30次→回写90;★血情:seed-33 报 .deploy_env 268B 坏写 16:42 本日第二次、seed-43 报第5次,且导致 sealed 发布,根因疑为 SOP 第3条旧文本仍被某相位字面执行(两封逻辑冲突未裁);我侧本轮已回写90"
 }
