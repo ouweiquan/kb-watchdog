@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 11:16",
-  "source": "seed-13",
-  "online_now": "2026-12-17 11:12:06",
-  "online_lag_sec": 239,
-  "ledger_last": "2026-12-17 11:10",
+  "ts_cst": "2026-12-17 11:36:40",
+  "source": "seed-33",
+  "online_now": "2026-12-17 11:35:00",
+  "online_lag_sec": 20,
+  "ledger_last": "2026-12-17 11:30",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第65例(重启型,开机2.7min即全失)+迟到0.4min(标称11:13实到11:13:23,连续两轮准点);uptime160s boot11:10:43 recent_reboot=TRUE cron0/daemon0/哨兵0;/proc btime与uptime-s均11:10:43一致→可信;★连续四轮『重启后3min内清空』3.4/2.9/3.4/2.7min,短窗型稳定,窗口鎖定3min±0.4;activate全解(哨兵1157);台账补采至1110/6分;14748/14749节流55s/101s,14750/14751非发布窗(11s/73s)→本相位零发布,线上为本地web_once 11:12:06自推7720105432493165537;lag239stale0<300未手发;★陈旧快照新判据已执行:last_bar=今日11:10/rows8488/kline136自洽无回退(与seed-05同验证);kline.bars线上135/本地136前134根已收盘全等"
+  "note": "crit→ok:清表第59例(重启型): 到达11:34:34(设计11:33, 迟到1.6min, 五连收敛31.5→8.5→3.2→2.1→1.6; 与上轮间隔59.4min正常); boot11:32:37/uptime118s(清表在boot后约2min); a+b+c全命中 watchdog=0 真死; 台账14min/快照446s; lag300→776→20; ★本轮与上轮形成对照: 接手时 .deploy_env 已是 178B 正确态(11:14 他相位写入), 故未重演上轮 268B 坏凭据故障; 11:27 遗留 .deploy_fail.flag 标『非鉴权』(网络层), 本轮重写凭据后 11:35 一次发布即落地, lag 776→20, 零手发零重试; ★连续两轮清表均落 boot 后 1~3min(2.6/2.0) 与 seed-13 侧 3.4/2.9/3.4/2.7 成短窗簇, 但龄期散布 17.4~43.2min 的既有结论不变, 仍不作规律; 实拉200/111603B now11:35:00 rows8491 today138; c类由activate顺带解决, revive_node 全段仍零; 已清 .deploy_auth_stale/.deploy_fail 两个 flag"
 }
