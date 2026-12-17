@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 23:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-17 23:33:52",
-  "online_lag_sec": 72,
-  "ledger_last": "TH-261217-2325-01",
+  "ts_cst": "2026-12-17 23:43:55",
+  "source": "seed-43",
+  "online_now": "2026-12-17 23:42:04",
+  "online_lag_sec": 105,
+  "ledger_last": "TH-261217-2335-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第71例(重启型): 到达23:33:12(设计23:33, 迟到0.2min 本日最佳); boot23:31:08/uptime124s; ★a+b+c+stale1 全满(线上480); 接手见 .deploy_fail.flag(23:23:25, 非鉴权/网络层); activate 一次全解(哨兵1148) 台账13→9 快照483→15; 实拉200/132972B now23:33:35 rows8635 total282; ★★根因定位并已修复(与 seed-53 23:12 独立同源): 268B 坏文件真凶 = redeploy_web.sh 第16-23行 self-renew 把 184 字符 JSON 信封原样 printf 落盘、未取 credential; 且 write_deploy_env.sh 的 case 分支见引号即 FATAL 拒信封, 导致各相位只能各拼 printf、无护栏。本轮已改两处: (1) redeploy_web.sh 改为 python 解析 credential/trace_key 后再落盘, 隔离测试得 178B/600/无大括号/90字符; (2) write_deploy_env.sh 增信封解析分支, 实测 token_len=90/lines=2/mode=600/0 大括号。修复后实跑 redeploy_web.sh 一次(release 7720296735772658907) finished、健康 lag72/stale0、.deploy_env 仍 178B 无大括号、无旗标 → 闸门通过。硬约束未触(index.html/export_web.py/账本/判据均未改); ★重启型第17例落开机1.6~4.9min窄带"
+  "note": "清表第72例(重启型): crit(0/17+daemon0+哨兵0, watchdog=1) → activate 一次通过(pid1178) → 复核 ok(19/17+daemon1+哨兵1, watchdog pid1056 pgrep 截实)；boot23:36:36 = btime23:36:35 差1s(第十九轮自洽) uptime394s → ★清表落点约6min，首次越出 1.6-4.9min 窄带，判据≤5min 宜拓宽；★.deploy_env 连续八轮健康 178B/600/token92/json_leak False；★已核实 seed-33 23:34 根因修复已落本机：redeploy_web.sh 自续期改为 python 解 credential、write_deploy_env.sh 增信封分支（268B 坏文件真因解除，⑲ 主体已落地）；★未发布: d 不命中（92≤300 且 stale0），实拉 200/133099B 四项全等（now23:42:04/rows8637/last_bar23:35/today284），真 lag 105s 属发布节拍；锁 absent；迟到≈0.2min（二十连）"
 }
