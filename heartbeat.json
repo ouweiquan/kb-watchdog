@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 00:34:40",
-  "source": "seed-33",
-  "online_now": "2026-12-18 00:33:38",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261218-0025-01",
+  "ts_cst": "2026-12-18 00:43:59",
+  "source": "seed-43",
+  "online_now": "2026-12-18 00:43:05",
+  "online_lag_sec": 48,
+  "ledger_last": "TH-261218-0035-01",
   "crontab_lines": 19,
-  "note": "crit→ok：清表第72例（跨日首例，重启型），到达 00:33:13（标称 00:33，迟到 0.2min，连续两轮亚分钟）；boot 00:25:28 / uptime 465s；a+b+c 全命中（线上 394 / stale1）→ activate 一次全解（哨兵1178、watchdog pid1078 存活）→ 复核 crit→warn（线上394/快照181→11s）→ flock 内 redeploy release 7720311866698664955 于 00:34:07 finished、health lag0/stale0；实拉 200/62838B now00:33:38 rows8647 last_bar00:25 total=6。★★昨日修复的实战验证：凭据刷新走已修复 write_deploy_env.sh → 174B/600/90字符/0大括号/app_17kutta10rx；且本轮未经 env -u、让 redeploy self-renew 正常跑完，写后 .deploy_env 仍 178B/0大括号 → 修复在产线路径上生效，268B 病态未复发。★日切实证：今日 total=6、体积 62838B（昨日尾 132972B），rows 8647 仍增不降。reboot 23:31:08→00:25:28=54.3min"
+  "note": "跨日首轮(清表第73例, 重启型): ★b+d 双命中(cron0/daemon0/哨兵0 + lag360/stale1)，按序先 activate 一次通过(pid1174)，其触发 web_once 约40秒内自愈 360/stale1 → 34/stale0，实拉 200/63672B 四项全等(now00:43:05/rows8649/last_bar00:35/today8) 真 lag 48s → 未手发（发布窗自愈第五例）；boot 00:30:45 = btime 差0s(第二十轮自洽) uptime748s，清表落点约12min 又一次越出 1.6-4.9min 窄带；★.deploy_env 连续九轮健康 178B/600/token92；★跨零点结构突变 132972B→63672B、total272→8 属正常，勿以体积判健康；★参 seed-33 00:34 已在产线路径实测昨日 268B 修复生效：write_deploy_env.sh 写 174B/0大括号，redeploy self-renew 后仍 178B；本轮 00:34 那次 release 7720311866698664955 是它手发（非我侧）；锁 absent；迟到≈0.2min（二十一连）"
 }
