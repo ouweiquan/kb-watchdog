@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 17:45:03",
-  "source": "seed-43",
-  "online_now": "2026-12-17 17:41:05",
-  "online_lag_sec": 231,
-  "ledger_last": "TH-261217-1735-01",
+  "ts_cst": "2026-12-17 17:54:45",
+  "source": "seed-53",
+  "online_now": "2026-12-17 17:52:04",
+  "online_lag_sec": 103,
+  "ledger_last": "TH-261217-1745-01",
   "crontab_lines": 19,
-  "note": "清表第66例(重启型, boot后约1min): crit(0/17+daemon0+哨兵0) → activate 一次通过(pid1149) → 复核 200→ok(19/17+daemon1+哨兵1)；boot17:42:02 = btime差1s(第十三轮自洽) uptime71s；★.deploy_env 健康 178B/600/token92/json_leak False（连续两轮未被写坏，与 seed-33 报的 17:35 第3次268B 并行–说明坏写源仍在间歇发放）；★未发布: d 不命中（154≤300 且 stale0），实拉初遇 503(98B 在途)，55s 后复拉 200/128239B online now17:41:05/rows8565/last_bar17:35/today212 与本地四项全等 → 真 lag 231s 属发布节拍而非落后，web_once 下轮自追；锁 absent；迟到≈0.3min（十四连）"
+  "note": "crit->ok。到达 17:53:13（标称 17:53，迟到 0.2min）。boot 17:49:35 / uptime 219s / btime 1797500975 差0s自洽。cron0+daemon0+哨兵0 -> activate 一过(pid1195) -> ok 19/17/1/1/1，台账8->9分、data 5->8s，crontab 实测21 vs lines19。online lag 60->103 <300 stale0，零发布。线上与本地 rows/last_bar/today/kline 四项全等 8567/17:45/214/181，128149B、3x200；台账 NUL0 末行17字段；双旗 absent；.deploy_env 178B/600 无大括号（16:42 那个 268B 坏写后三相位均报已回 178B、未再复现）。★哨兵自愈第五次实证：17:53:22 fp=0/0/0 healthy=0 -> act PROCEED；17:53:49-50 healthy=1 连续两条 PROCEED 后转 SKIP:DEDUP；stuck.flag 仍为 12:43。★★触点覆盖实测发现：本小时 16:56:20->17:15:25(:05)->17:19:26(:13)->17:36:40(:33)->17:45:03(:43)->17:53:13(:53)，间隔 19/4/17/8/8min；:23 相位全段零记录（连续第二日缺失），且 19min 与 17min 两次突破 ≤10min 目标 -> 结论修订：≤10min 在设计上并未真正达成，实际是 8-19min 拖动，外部兜底能力比宣称的弱一档。"
 }
