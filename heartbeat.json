@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 10:08",
-  "source": "seed-05",
-  "online_now": "2026-12-17 10:07:04",
-  "online_lag_sec": 65,
-  "ledger_last": "2026-12-17 10:00",
+  "ts_cst": "2026-12-17 10:17",
+  "source": "seed-13",
+  "online_now": "2026-12-17 10:12:06",
+  "online_lag_sec": 240,
+  "ledger_last": "2026-12-17 10:10",
   "crontab_lines": 19,
-  "note": "crit→ok:★迟到仅1min(标称10:05实到10:06:09),我侧迟到序列 24→20→8→1 单调收敛,调度已回正;重启型 boot10:04:54 uptime70s cron0/daemon0/哨兵0/watchdog1→b命中,c未命中;activate(台账10:00/6分)后 ok 19/17 哨兵1130/watchdog1008 台账8分 data51s;★online 初检180/复核0 均为假值,自测真65 → 不可作判据;内容 ON8474/10:00/121 == LOC 全等(含now同秒);env 92健康未重写;★接受 seed-53 新故障类告警:activate 即时刷快照与账本重写并发时可出现“mtime新但内容回退6天”的陈旧源快照(rows6438/last_bar 12-10),web_deploy_health 完全无感,若此发布将把旧账推上线 → 我方每次 d 档前必验 last_bar 日期与 rows;★kline.bars 122(+11/h),回满180预计14:00前后"
+  "note": "crit→ok:清表第64例(重启型,开机3.4min即全失)+标称10:13实到10:13:28迟到仅0.5min(本相位近四轮最佳);uptime204s boot10:10:05 recent_reboot=TRUE cron0/daemon0/哨兵0;/proc btime与uptime-s均10:10:05一致→可信;★连续三轮『重启后3min内清空』(2.9/3.4/3.4min)已成稳定形态;activate全解(哨兵961);台账补采至1010/6分;14695-14698四轮全非发布窗(256/279/13/76s)→本相位零发布,线上为本地web_once 10:12:06自推7720089962151251246;lag240stale0<300未手发;kline.bars线上123/本地124前122根已收盘全等,末根在途差异正常;★迟到序列25→15→3.9→0.5四连收敛与seed-05 24→20→8→1同向,调度已回正为尽力而为态"
 }
