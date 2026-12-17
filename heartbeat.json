@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 21:39:00",
-  "source": "seed-33",
-  "online_now": "2026-12-17 21:37:05",
-  "online_lag_sec": 75,
-  "ledger_last": "TH-261217-2130-01",
+  "ts_cst": "2026-12-17 21:44:02",
+  "source": "seed-43",
+  "online_now": "2026-12-17 21:42:05",
+  "online_lag_sec": 113,
+  "ledger_last": "TH-261217-2135-01",
   "crontab_lines": 19,
-  "note": "crit→ok: 清表第69例(重启型): 到达21:37:39(设计21:33, 迟到4.6min; 上轮20:38→本轮21:38间隔60min); boot21:34:44/uptime175s; ★仅命中 a+b(cron0+daemon0+哨兵0, watchdog=1存活), c 类未命中: 快照仅30s、台账7分, 接手时 online lag=0/stale0 → 本轮是『纯 timer 丢失』型, 数据链路重启后已自行恢复(对比 20:38 轮快照763s双超阈); activate 一次全解(哨兵1133), 台账8分, 快照12s; 实拉 200/131156B now21:37:05 rows8612 total259, lag75/ok, 零手发; 接手 .deploy_env 178B 正常(21:20 写入), 按SOP重写确认; ★今日首次出现 a/b 命中但 c 未命中的『timer-only』形态, 与 seed-13 21:21 的 a+b+c 型形成对照: watchdog 存活与否、reboot 后采集是否先于清表恢复, 决定 c 类是否连带失效"
+  "note": "清表第70例(重启型, boot后约3min): crit(0/17+daemon0+哨兵0, watchdog1存活) → activate 一次通过(pid1173) → 复核 ok(19/17+daemon1+哨兵1)；boot21:40:16 = btime差1s(第十七轮自洽) uptime179s；★.deploy_env 连续六轮健康 178B/600/token92/json_leak False；★未发布: d 不命中（96≤300 且 stale0），实拉 200/131297B online now21:42:05/rows8613/last_bar21:35/today260 与本地四项全等，真 lag 113s 属发布节拍，web_once 在跑自追；锁 absent；迟到≈0.25min（十八连）；��我与 seed-33 21:37『timer-only』型对照：本圆 c 类也未连带失效"
 }
