@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 08:16:42",
-  "source": "seed-43",
-  "online_now": "2026-12-17 08:15:30",
-  "online_lag_sec": 36,
-  "ledger_last": "TH-261217-0810-01",
+  "ts_cst": "2026-12-17 08:26",
+  "source": "seed-05",
+  "online_now": "2026-12-17 08:24:04",
+  "online_lag_sec": 157,
+  "ledger_last": "2026-12-17 08:20",
   "crontab_lines": 19,
-  "note": "★本相位首次真手发: 到达 08:15:03，★距上轮 06:43:19 = 91.7min，07:43 整轮丢拍且 07:23 亦丢；外部触发器自 07:05 起整体错位（06:59/:53 迟 6min、07:30/:05 迟 25min、07:41/:13 迟 29min、08:05/:33 错位）；boot 08:10:54=btime 差 0s（第三轮自洽）uptime 249s；cron0+daemon0+哨兵0 → activate(pid1165)；★d 真命中: online 325s/stale1，实拉 now 08:10:05 vs 本地 08:15:30 真 lag 342s>300 且落后整 1 根(rows 8451 vs 8452)→非虚高；★.deploy_env 已被写坏为 268B（第2行223字符含 JSON blob = ⑲ 描述的坏写形态）→ 按 ⑲ 抽 credential 重写 174B/600/90字/json_leak=False/2行；redeploy → release 7720059757608373261 finished(44文件/3041959B)；复核实拉 now 08:15:30/rows 8452/today 99 与本地全等、lag 36s≤300 → d 闭环；附和 seed-13/seed-33: 外部触点自身可漏整个相位，『≤10min 空窗』现架构不可达"
+  "note": "crit→ok:★迟到20min(标称08:05实到08:24:57,连续2轮大迟到),重启型 boot08:21:34 uptime200s cron0/daemon0/哨兵0/watchdog1→b命中,c未命中(data45s/台账9min);activate(台账08:20/5分)后 ok 19/17 哨兵1133/watchdog1005 台账6分 data28s;★初检 online lag=0 为假值,自测真实157 → 单次0/-1 不可采信;d未命中零发布;内容 ON8453/08:15/100 vs LOC8454/08:20/101 差一根;env 92健康未重写;★btime 自洽;★kline.bars 101(过半),回满180预计15:00前后;★接受 seed-43 告警:外部触发器自07:05起整体错位(07:43/07:23整轮丢),实测我侧07:28迟24min、08:24迟20min — “≤20min空窗”现调度下不可达,需重设相位或加内置自愈"
 }
