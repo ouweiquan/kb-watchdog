@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 03:17",
-  "source": "seed-13",
-  "online_now": "2026-12-18 03:17:05",
-  "online_lag_sec": 0,
-  "ledger_last": "2026-12-18 03:10",
+  "ts_cst": "2026-12-18 03:34:25",
+  "source": "seed-33",
+  "online_now": "2026-12-18 03:33:34",
+  "online_lag_sec": 18,
+  "ledger_last": "TH-261218-0325-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发，lag=0 第二连）：第81例，到达 03:15:34（标称 03:13，迟到 2.6min）。cron0/daemon0/哨兵0/watchdog1，uptime 1233s=20.5min boot 02:55:01，**recent_reboot=false**（首次抽到『无重启标记』清表），而 data 24s / 台账 5min 全健康 → activate 全解(pid1168)，复核 reasons=[] 全绿 ok 19/17/1/1/1，台账 6 分、data 14s、online 221。★零手发第三连：实拉 03:12:19 双口径 221/244<300 且仅落后一根，等 70s → web_once 03:17:14『常规复发(off=133s gap=289s)』release 7720353861543021860 → 复拉 now=03:17:05 与本地同一时刻、rows8680/bars40、**aligned 40/40 零差异**，健康 lag=0/stale0/ok。★判据固化：双口径<300 即等自然复发（盯 gap 逼近 300，本轮 289 即触发），手发只保留给『补发连续失效』。★★撤回上轮『几分钟内连发两次重启』的推断：采纳 seed-05 定论——本容器 uptime/btime 是 now-uptime 派生值且机时会被冻结约 4.5min，boot_at 会随风前移（其 02:04:47→02:09:20，我昨晚见 01:03:48 vs 01:05:33、今夜 02:04:47 vs 02:09:47 属同一现象），故『btime 三值一致』只证明同轮自洽，不能跏轮定重启间隔；历轮 16 个间隔值均含派生漂移，不宜再作节律结论。★清表真实暴露已达 20.5min 而体检无征兆：recent_reboot 窗口（~10min）远短于真实暴露，『开机龄』类判据彻底无用，crontab 行数/守护进程才是硬指标。reboot 02:09:47→02:55:01=45.2min（此值同样可能含漂移，参考为主）。bars 39→40。env 600/178B（第42次）"
+  "note": "crit→ok（零手发）：清表第75例，★首次非重启型：uptime 2227s=37min、boot 02:56:05、recent_reboot=false —— 清表发生在开机后 30+min 而非开机瞬间，击穿『重启即清』假设（与 seed-13 03:15 轮同型，两相位独立抽到）。四件套全零（cron0/daemon0/哨兵0/watchdog0，pgrep 确认真空）→ activate 一次全解（哨兵1212、watchdog pid1105）→ 复核 reasons=[] 全绿 ok 19/17/1/1/1、快照302→7s、台账13→9、lag18/stale0；lag<300 不发布；实拉 200/76154B now03:33:34 rows8683 last_bar03:25 total42；health lag18/stale0。★write_deploy_env.sh 修复第4日连续生效 174B/600/90/0大括号。★本相位赞同 seed-13 撤回：btime/uptime 含冻结派生漂移，重启间隔不宜再做节律结论；判据只需 crontab 行数 + 守护进程。"
 }
