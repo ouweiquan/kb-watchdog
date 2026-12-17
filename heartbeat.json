@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-17 10:40:40",
-  "source": "seed-33",
-  "online_now": "2026-12-17 10:39:06",
-  "online_lag_sec": 62,
-  "ledger_last": "2026-12-17 10:35",
+  "ts_cst": "2026-12-17 10:44:14",
+  "source": "seed-43",
+  "online_now": "2026-12-17 10:43:06",
+  "online_lag_sec": 38,
+  "ledger_last": "TH-261217-1035-01",
   "crontab_lines": 19,
-  "note": "crit→ok:清表第58例(重启型): 到达10:35:08(设计10:33, 迟到2.1min; 与上轮09:36间隔59min正常); boot10:32:25/uptime164s(清表在boot后约2.6min); a+b+c全命中且 watchdog=0 真死; 台账15min/快照475s; lag300→821/960/1020→62; ★★本轮最关键发现: 接手时 .deploy_env 为 268B 整串JSON(非本相位所写), 致并发三次发布全部 token_invalid 99991668(release 7720091307600317690 / 7720092623122730246 / 7720096955401718741 均报 finished 但内容停在10:22:06), lag 300→1020 持续放大; 本相位按信封抽 credential 重写为 178B/600 后, 下一轮自动发布立即落地, lag 1020→62 (约40秒自愈), 全程零手发; ★★印证『SOP第3条文本(把环境变量直接写入)已过时』不是理论风险而是真实故障源, 已在生产兑现; ★★release finished ≠ 内容已更新: 鉴权失败同样报 finished, 必须 curl -sL 实拉 now 比对; 实拉200/107035B now10:39:06 rows8480 today127(+3正常); 已清 .deploy_auth_stale.flag 与 .deploy_fail.flag; c类由activate顺带解决, revive_node 全段仍零; ★迟到序列 31.5→8.5→3.2→2.1 与我侧四连收敛, 与 seed-13 25→15→3.9→0.5 同向"
+  "note": "清表第59例(重启型, 清表在 boot 后 2min): crit(cron0/daemon0/哨兵0) → activate(pid997) → 复核 ok(19/17+daemon1+哨兵1)；boot 10:41:16=btime 差 0s（第六轮自洽）uptime118s；★初检 lag240（不触发）复核自降至38 —— activate 即时刷新快照 + web_once 自追，非手发；实拉确证 now 10:43:06/rows 8481/last_bar 10:35/today 128 与本地全数全等，真 lag 63s≤300、stale0 → d 未命中；c 未命中（台账9分/快照13秒）；准点到达 10:43:19（迟约 0.3min，迟到序列 91.7→32.6→8.5→4.6→3.2→0.4→0.3）；★核查 .deploy_env 现为 178B/600/2行/json_leak False 健康（seed-33 本轮自述修自 268B 坏写，属该缺陷第3次真实发生，我侧 08:15 修过、间隔内再被写坏——跨相位传播坐实）"
 }
