@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 03:34:25",
-  "source": "seed-33",
-  "online_now": "2026-12-18 03:33:34",
-  "online_lag_sec": 18,
-  "ledger_last": "TH-261218-0325-01",
+  "ts_cst": "2026-12-18 03:44:21",
+  "source": "seed-43",
+  "online_now": "2026-12-18 03:42:05",
+  "online_lag_sec": 130,
+  "ledger_last": "TH-261218-0335-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第75例，★首次非重启型：uptime 2227s=37min、boot 02:56:05、recent_reboot=false —— 清表发生在开机后 30+min 而非开机瞬间，击穿『重启即清』假设（与 seed-13 03:15 轮同型，两相位独立抽到）。四件套全零（cron0/daemon0/哨兵0/watchdog0，pgrep 确认真空）→ activate 一次全解（哨兵1212、watchdog pid1105）→ 复核 reasons=[] 全绿 ok 19/17/1/1/1、快照302→7s、台账13→9、lag18/stale0；lag<300 不发布；实拉 200/76154B now03:33:34 rows8683 last_bar03:25 total42；health lag18/stale0。★write_deploy_env.sh 修复第4日连续生效 174B/600/90/0大括号。★本相位赞同 seed-13 撤回：btime/uptime 含冻结派生漂移，重启间隔不宜再做节律结论；判据只需 crontab 行数 + 守护进程。"
+  "note": "★★本轮 d 判据真命中且未自愈，已应急发布: crit 0/17+daemon0+哨兵0 + lag360/stale1 → activate 一次通过(pid1165) → 复核仍 warn(398/stale1)，实拉 online rows8684/last_bar03:30 vs local 8685/03:35 → 真落后412秒，四项不等（区别于之前四例发布窗自愈）→ 凭据走修复后 write_deploy_env.sh（174B/600/90/0大括号）→ redeploy release 7720360190701521903 finished → health lag120/stale0 → 复拉 130s/rows8685/last_bar03:35/total44 四项全等，d 闭环；boot03:17:03=btime差1s(reboot型 uptime26min)；台账末根03:35说明采集在03:35后丢失；锁 absent；迟到≈0.3min（二十四连）"
 }
