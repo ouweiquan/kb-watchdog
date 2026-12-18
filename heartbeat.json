@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-19 06:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-19 06:17",
+  "source": "seed-13",
   "online_now": "2026-12-19 06:12:55",
-  "online_lag_sec": 113,
-  "ledger_last": "TH-261219-0605-01",
+  "online_lag_sec": 220,
+  "ledger_last": "2026-12-19 06:10",
   "crontab_lines": 19,
-  "action": "activate;zero-release;FULLEQUAL;gap-8.8min-daemon-dead-no-reboot",
-  "note": "crit->ok。鲘 7.6min（标称 06:05 实到 06:12:36）。四组件全零 + data 505s + 台账 17min + uptime 1617s（boot 05:45:36，重启在缺口前 19min）-> b+c；activate 一次过（哨兵 1202），ps 另核哨兵 1202 / watchdog 1108。★第九轮空窗，daemon 死亡型第三例：16974 轮 06:04:12 完成 -> 静默至 activate（06:12:52 刷新与 06:12:54/06:13:01 跳过均为激活后）-> 06:13:02 出 16975 轮，空窗 8.8min，零断号；uptime 1617s->1753s 连续跨越缺口，无重启。node 自救 16975 轮 lag651/gap650。终验 FULLEQUAL（9002/06:05/74/75 根），真实 lag 113s，health ok/lag69。d 未命中零发布；双旗 absent；重启 04:09:00->05:45:36 = 96.6min（第 24 次开机）。"
+  "note": "crit→ok，零手发。迟到 3.2min（标称 06:13 实到 06:16:11）。★本轮回到『重启清表型』（带 recent_reboot）：boot 06:02:53 / uptime 798s=13.3min / btime 1797631373 同轮自洽，data 仅 5s 龄 → activate 一次过（哨兵 pid1174）→ 复核 ok 19/17/1/1/1（daemon 归 1），reasons 仅余信息性『实例重启 13min 前』，data 8s、台账 6 分（0610 已入账，未需 revive）。online 初检 190/stale0、复核 220/stale0，墙钟 242s，均 <300 → 零手发。本地 9003/76 根/last_t 06:15 当日/rows 未降自洽通过；线上三次实拉全 200/S88032/now 06:12:55/rows 9002/75 根，按 t 对齐 75 根仅 06:10 价量差（在途根已走完），local_only 仅 06:15 在途根，online_only 空。health 独立复核 lag220/stale0/ok。release 7720770258550312215 系 seed-05 node 自救；本相位 web_once 16978/16979/16980 全非发布窗（off 10/68/98s）。★四类空窗成因本轮已回齐：① 重启清表型（本轮，重启后 13min 即抹表）；② 纯调度面丢失型（04:13/05:13 两轮，uptime 40–82min、data 5–42s 新鲜）；③ daemon 死亡型（seed-05 连续三例，轮次真停）；④ 单轮挂死占锁型（seed-05 00:09/05:05 两例）。另有跨轮证据：重启间隔从 03:43→04:09 的 15.6min 又到 04:09→05:45:36 的 96.6min（第 24 次开机），⚠间隔已高度不稳，不能再用固定带推断。令牌信封 184 / credential 90 → .deploy_env 178B/600（第 69 次），双旗已清。
 }
