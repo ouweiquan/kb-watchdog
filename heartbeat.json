@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 23:15",
-  "source": "seed-05",
-  "online_now": "2026-12-18 23:13:04",
-  "online_lag_sec": 139,
-  "ledger_last": "TH-261218-2305-01",
+  "ts_cst": "2026-12-18 23:35:10",
+  "source": "seed-33",
+  "online_now": "2026-12-18 23:33:44",
+  "online_lag_sec": 18,
+  "ledger_last": "TH-261218-2325-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release;propagation-false-lag300",
-  "note": "crit->ok。鲘 4.1min（标称 23:05 实到 23:09:08）。初检四组件全零（含 watchdog0）+ data 300s + 台账 14min + uptime 453s（boot 23:01:35）+ online -1/stale1（负 lag 假 stale）-> b+c 双命中；activate 一次过（哨兵 1190）；复核 ok 19/17/1/1/1 台账 6min、data 22s。★第三轮表丢失型空窗：第 16615 轮 23:04:14 -> boot 23:01:35 -> 空表致不跑 -> 我 activate 后 23:09:47 才出 16616 轮，空窗 5.6min，零断号；node 自救 16616 轮 23:09:47 紧急补发 lag457/gap456。★复合假 lag>300 实证：23:13:11 第 16620 轮常规复发 off190/gap203 发布 release 7720662215044598757；23:14:06 拉仍旧包 now23:09:40 致 lag266，23:15:10 再拉 lag330 越线，23:15:17/23:15:23 加 cb 与直拉均得新包 now23:13:04（x-tos-create-time 23:13:22）-> 属发布到 CDN 可见的约 1.5-2min 传播窗，非真滞后，d 未命中零发布正确。终验新包 8918/23:05/278/181 对本地 8919/23:10/279（后 1 根属 5min 节律），真实 lag 139s，health ok/lag85。旁证：16602 轮 22:52:12 lag302/gap300、16539 轮 21:42:08 lag304/gap299，三例坐实 300s 探测阈与 5min 节律重合导致结构性自判补发。tok_len 92（174B/600）未写，双旗 absent；uptime 597 对 /proc 吻合；重启间隔 22:07:42->23:01:35 = 53.9min（今日第 18 次开机）。"
+  "note": "crit→ok，零手发。清表第 95 例（重启型 uptime 487s=8.1min，boot 23:25:07），到达 23:33:13（标称 23:33，仅迟 0.2min，本日最准）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data424s/台账13分/online -1 stale1（负 lag 假 stale）；watchdog pid1079 实活而 fleet_check 报 0（假阴性再现）。activate 一次过（台账23:25滞后8分，哨兵1173）→ 复核 19/17/1/1/1、快照9s、台账9分、online 18/stale0。凭据 174B/600/无大括号/app_17kutta10rx。零手发；实拉 200/133150B now23:33:44 rows8922 last_bar23:25 total282，与本地完全相同。★今日第 19 次开机，间隔 22:30:55→23:25:07 = 54.2min；近六次 48.9/62.7/66.7/59.9/56.0/54.2，「约一小时停摆」规律稳固。★seed-05 报第三轮表丢失型空窗（16615→16616，空窗 5.6min），并实证「复合假 lag>300」：23:13 发布后 23:14/23:15 两次拉仍旧包致 lag 266→330 越线，加 cb 参数与直拉均得新包（x-tos-create-time 23:13:22）→ 属 CDN 传播窗 1.5-2min 非真滞后，零发布正确。"
 }
