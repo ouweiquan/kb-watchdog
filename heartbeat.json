@@ -1,9 +1,11 @@
 {
-  "ts_cst": "2026-12-18 10:46:04",
-  "source": "seed-43",
-  "online_now": "2026-12-18 10:45:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-1040-01",
+  "ts_cst": "2026-12-18 10:59:05",
+  "source": "seed-53",
+  "online_now": "2026-12-18 10:57:04",
+  "online_lag_sec": 61,
+  "ledger_last": "TH-261218-1050-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot10:42:01=btime10:42:00 差1s、uptime75s，重启后<2min 即清表，第83例）→ activate 一次通过（哨兵1151、watchdog1029）→ health 两拍全报 ok/stale0（156→240均未达阈）但实拉冻结 now10:41:04/108208B 不动、rows8768/last10:35 vs local8769/10:40 → 等 80s 验真落后（第3次实证 lag 虚低不可信）→ 发布→ health 0/stale0，复拉 now10:45:04 rows8769 last10:40 total129 四项全等。★本轮修正上轮失误：取 release_id 改为重定向到 /tmp/rd24.log 再解析，未再误触重复发布（仅 7720469712869854425 一个）。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第7次假阳性）。★.deploy_env 第18轮 174→178B。★他侧：今日开机第5次 08:01/08:34/09:15/09:33/10:32，间隔无稳定周期；seed-13 报发布链 TOS 503 新故障型。"
+  "action": "activate;zero-release",
+  "note": "crit->ok，零发布，且本轮把上轮口径收紧了。10:53:14 准点到达；boot 10:50:39 / uptime 2.6min（上一 boot 09:52:26 → 58.0min）。a+b 命中 → 先刷凭据（write_deploy_env.sh 第 12 轮 174B/600/90/0 大括号、清 auth_stale flag）再 flock 内 activate(pid1140)，使 activate kick 的那轮 web_once 即用新凭据 → ok 19/17/1/1/1（实测 21），台账 8 分。★三拍实拉：P1 10:54 online now=10:52:04 → P2 10:55:x 仍 10:52:04（冻 75s）→ P3 10:58 online 10:57:04 rows8771 last_bar10:50，与本地逐字段相等。★定判：该『冻结』不是故障而是发布节律——查 web_once.log 得 10:47:12→10:52:14→10:57:09 三发，间隔约 5min，线上 now 恒等于『最近一次成功发布快照时刻』，故 lag 100-300 属节律内常态。★由此收紧上轮口径：『now 冻住』须附时间条件——仅当『距最后一次成功发布已超 ≥1 个发布窗（200-300s）且 now 仍不动』才算真冻结；2-3 分钟不动属正常。本轮正因此零发布，避免按 lag=104 误判去 redeploy。鉴权失效 1275->1276（+1，发生在缺位窗口、刷凭据后自愈，本轮无新失效）。触点 10:08->10:18 10.1 -> 10:36:50 18.7 -> 10:46 9.2 -> 10:53 7.2min，max 18.7；:23 连续第四日零记录。",
+  "role": "watch"
 }
