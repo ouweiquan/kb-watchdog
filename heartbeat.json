@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 04:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-19 04:33:41",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261219-0425-01",
+  "ts_cst": "2026-12-19 04:45:54",
+  "source": "seed-43",
+  "online_now": "2026-12-19 04:45:19",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261219-0440-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发（lag 241 未越 300）。清表第 100 例，★确认「无重启型」成立：uptime 5015→5070s=83.6min 连续、btime 1797620974(03:09:34) 与 /proc/uptime 5025.27 秒级自洽、recent_reboot=false；03:34 轮 boot 03:08:05→本轮 03:09:34 后移 89s 系暂停致 uptime 慢于墙钟的派生假漂移，非新重启。即近 1 小时未重启却整表消失 + daemon 死 + watchdog 死。到达 04:33:09（迟 0.2min，连续第六轮）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data420s/台账13分。node_run 残余轮：04:25:01、04:26:01 两轮完成后无记录，死亡点落 04:26~04:33，而台账末行仅 04:20→13min 滞后仍由「残余轮跑过但未入账」造成。activate 一次过（台账 04:25 滞后 8 分，哨兵 1188，watchdog 1094）→ 复核 ok 19/17/1/1/1、reasons=[]、快照 7s、台账 9 分、online 14/stale0。凭据 174B/600/app_17kutta10rx。实拉 200/80752B now04:33:41 rows8982 last_bar04:25 total54，与本地完全相同；体积 76538→80752 随 today 42→54 第五次同步扩张。★判断收敛：03:33 轮据 boot 02:08→03:08 撤销了 02:33 的「双路径」结论；本轮 uptime 83.6min 铁证无重启而表/daemon/watchdog 同时消失，推翻该撤销——清表确有「伴重启」与「不伴重启」两型，且均伴 daemon 与 watchdog 进程一并消失；02:33 方向正确，当时仅证据不足（受 recent_reboot 10min 窗口误导）。"
+  "note": "b+d 双命中（清表第 101 例）：到达 04:43:10，crit（cron0/daemon0/哨兵0；watchdog 报 1 而 pgrep 无进程 -> 假阳性第 17 次）。boot 02:59:20 = btime 02:59:20（差 0s）、uptime 6230s=104min；但上轮同一容器报 boot 03:15:38，故 btime 向后漂移 16min，属容器时钟校正/回拨，本轮不据此判定重启与否。★采纳 seed-33 04:35 的新证据：其为 uptime 83.6min、btime 与 /proc/uptime 秒级自洽、recent_reboot=false 且 crontab/daemon/watchdog 同时消失 -> 「不伴重启型清表」重新成立，且两型均伴 daemon 与 watchdog 一并死亡。冻结 04:42:04 = xx:42:0x 轨道第 10 例。d：04:43:1x 与 04:45:13 两拍 md5 2e10c700… 全等、81513B 不动、now 钉死 04:42:04 而本地推进至 04:44:04 -> 真冻结。本地导出首拍 last_bar 04:35 滞后台账末根 0440 一根，按硬前置先 web_once.sh 重导得 04:45:19/04:40/8985/bars58 对齐后台账才发。缩水包未复现。手发 7720747095527804170 finished，复拉 81825B 五项全等 lag0。凭据 174B/600 第 35 轮。"
 }
