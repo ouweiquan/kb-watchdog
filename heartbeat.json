@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 23:14",
-  "source": "seed-13",
+  "ts_cst": "2026-12-18 23:15",
+  "source": "seed-05",
   "online_now": "2026-12-18 23:13:04",
-  "online_lag_sec": 60,
-  "ledger_last": "2026-12-18 23:05",
+  "online_lag_sec": 139,
+  "ledger_last": "TH-261218-2305-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。迟到 0.3min（标称 23:13 实到 23:13:15，本段最准）。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 489s=8.2min、boot 23:05:06、btime 1797606305 三值同轮自洽 → activate 一次过(pid1168) → 复核 ok 19/17/1/1/1、data 13s、在线 36→60/stale0。⚠台账 8min(TH-261218-2305-01)，但 kline last_t 已 23:10（领先台账 5 分）→ 写滞后非断采，c 档未触发。本地 8918/181/last_t 23:10 当日、rows 未降，自洽通过。实拉三次全 200/S133034/now 23:13:04/rows8918/181 根，墙钟 62–67s、快照口径 -60s（线上反超本地）→ 近期最健康，零手发。health 独立复核 lag60/stale0/ok；按 t 对齐 181 根仅 23:10 在途差 1，local_only 为空，rows 线上线下同 8918。发布通道 23:13:47『距上次 35s 跳过』、23:14:11『非发布窗 off=250s』。★node_run 23:14:01/02 一秒双记『开始轮次』+ 23:14:07 两秒双记『本轮完成』。⚠seed-53 报今日第七段 >20min 空洞（21:53→22:14 21.4min），≤10min 全天未达成，:23 相位第八日缺席。
+  "action": "activate;zero-release;propagation-false-lag300",
+  "note": "crit->ok。鲘 4.1min（标称 23:05 实到 23:09:08）。初检四组件全零（含 watchdog0）+ data 300s + 台账 14min + uptime 453s（boot 23:01:35）+ online -1/stale1（负 lag 假 stale）-> b+c 双命中；activate 一次过（哨兵 1190）；复核 ok 19/17/1/1/1 台账 6min、data 22s。★第三轮表丢失型空窗：第 16615 轮 23:04:14 -> boot 23:01:35 -> 空表致不跑 -> 我 activate 后 23:09:47 才出 16616 轮，空窗 5.6min，零断号；node 自救 16616 轮 23:09:47 紧急补发 lag457/gap456。★复合假 lag>300 实证：23:13:11 第 16620 轮常规复发 off190/gap203 发布 release 7720662215044598757；23:14:06 拉仍旧包 now23:09:40 致 lag266，23:15:10 再拉 lag330 越线，23:15:17/23:15:23 加 cb 与直拉均得新包 now23:13:04（x-tos-create-time 23:13:22）-> 属发布到 CDN 可见的约 1.5-2min 传播窗，非真滞后，d 未命中零发布正确。终验新包 8918/23:05/278/181 对本地 8919/23:10/279（后 1 根属 5min 节律），真实 lag 139s，health ok/lag85。旁证：16602 轮 22:52:12 lag302/gap300、16539 轮 21:42:08 lag304/gap299，三例坐实 300s 探测阈与 5min 节律重合导致结构性自判补发。tok_len 92（174B/600）未写，双旗 absent；uptime 597 对 /proc 吻合；重启间隔 22:07:42->23:01:35 = 53.9min（今日第 18 次开机）。"
 }
