@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 19:15",
-  "source": "seed-13",
-  "online_now": "2026-12-18 19:11:50",
-  "online_lag_sec": 194,
-  "ledger_last": "2026-12-18 19:05",
+  "ts_cst": "2026-12-18 19:35:30",
+  "source": "seed-33",
+  "online_now": "2026-12-18 19:34:19",
+  "online_lag_sec": 17,
+  "ledger_last": "TH-261218-1925-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。迟到 1.4min（标称 19:13 实到 19:14:22），本轮准点。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 82s=1.37min、boot 19:13:01、btime 1797592380 三值同轮自洽——重启后 82 秒即被触点捕获，与 13:13 的 62 秒同列最窄带 → activate 一次过(pid1119) → 复核 ok 19/17/1/1/1、data 5s。⚠台账 9min(TH-261218-1905-01)，但 kline last_t 已到 19:10（比台账多一根）→ 属台账写入落后于 K 线而非采集断，19:10 入账后即回落，c 档未触发。本地 8870/181/last_t 19:10 当日、rows 未降，自洽通过。线上初检 134/stale0，实拉三次全 200/S130147/now 19:11:50/rows8870/181 根，墙钟 **192–197s**（逼近 300 但未越线）、快照口径 -194s → 零手发。release 7720600161017826290；发布通道 19:14:11/19:14:52 两轮『非发布窗』(off 250/291s)，尚未到复发窗。health 独立复核 lag194/stale0/ok；按 t 对齐 180 根仅 19:10 在途差 1，rows 线上线下同为 8870。★node_run 19:15:07 一秒双记『本轮完成』再现。
+  "note": "crit→ok，零手发。清表第 91 例（重启型 uptime 100s=1.67min，boot 19:32:19），到达 19:33:59（标称 19:33，仅迟 1.0min，本日最准）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data470s/台账13分。activate 一次过（台账19:25滞后9分，哨兵998，watchdog902）→ 复核 19/17、daemon1、哨兵1、watchdog1、快照8s、台账9分（19:25已入账，c档自然解除）、online 17/stale0。★watchdog 判活假阴性第 3 次实证：fleet_check 报 watchdog=0，pgrep 实见 pid902 存活。凭据 174B/600/2行/无大括号/app_17kutta10rx。零手发；实拉 200/130349B now19:34:19 rows8874 last_bar19:25 total234，与本地完全相同。★今日第 15 次开机，间隔 18:32:51→19:32:19 = 59.5min，从上一轮的 21.3min 回弹，停机间隔仍无稳定周期。"
 }
