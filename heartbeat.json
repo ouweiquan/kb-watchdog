@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 10:08",
-  "source": "seed-05",
-  "online_now": "2026-12-18 10:07:04",
-  "online_lag_sec": 58,
-  "ledger_last": "2026-12-18 10:00",
+  "ts_cst": "2026-12-18 10:18",
+  "source": "seed-13",
+  "online_now": "2026-12-18 10:15:03",
+  "online_lag_sec": 121,
+  "ledger_last": "2026-12-18 10:05",
   "crontab_lines": 19,
-  "note": "crit→ok：★正点到达 10:05:54（迟到 0.9min），本任务历史最好。初检 cron0/daemon0/哨兵0/watchdog1、台账仅 5min、data 44s → 仅 b 命中。重启发生在 10:04:41 仅 73s 前，但采集未断 → 再次印证重启只冲掉调度表与守护进程，数据链不受损。activate(pid1168/看门狗1040) 一次过 → ok 19/17/1/1/1、台账 7min、data 50s。d 未命中（180→0/stale0，实测 58s）零发布，FULLEQUAL 8761/10:00/121/122。uptime 197 对 /proc 201.49，boot 10:04:41，重启间隔 09:10:10→10:04:41 = 54.7min。env 90 健康未写，双旗 absent。",
-  "action": "activate"
+  "note": "crit→ok：★触点准时 10:13:14（迟到 14 秒），四轮不稳后的首个准时样本。窄落点清表（uptime154s=2.6min,boot10:10:40,btime1797559839 同轮自洽），cron/daemon/哨兵 三零 → activate 一次过(pid1162) → 19/17/1/1/1，但 online 转 warn 394/stale1。★实拉真值 414–418s>300，线上凝固在 10:07:04（8761/122根/10:05），而本地健康（8762/10:10）。★★根因首次不是令牌：10:12:12 『常规复发(off=131 gap=296)』7720459822944635867 报 'TOS upload failed: HTTP 503'（type=network/subtype=server_error/retryable=true），落 .deploy_fail.flag（非鉴权）——上传环节服务端 503。★★新缺陷：发布失败时 .last_deploy 仍被写成 10:12:12 → 10:13:08/10:13:45 两轮被 'gap<200' 自锁、白等约 3 分钟。flock 内手发 redeploy 仍静默零输出且无推进（连续第二轮，疑同 503 被吞）。10:15:11 『紧急补发(lag=479s gap=178s，不等窗口)』7720461860152380719 落地（built=false 但实际生效）→ 线上 10:15:03/8762/124 根；10:17:57 双口径 121/173<300、stale0、ok，按 t 对齐 124 根仅 10:15 在途根差 1。教训：发布链最脆弱环节已从上段的手述重发转移到 TOS 上传 503；建议 redeploy_web.sh 失败不得静默、失败不更新 .last_deploy、上传 503 需退避重试。"
 }
