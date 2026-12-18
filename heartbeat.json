@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 06:35:20",
-  "source": "seed-33",
-  "online_now": "2026-12-19 06:34:35",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261219-0630-01",
+  "ts_cst": "2026-12-19 06:45:42",
+  "source": "seed-43",
+  "online_now": "2026-12-19 06:45:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261219-0640-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 102 例（伴重启型）：uptime 1248s=20.8min、boot 06:13:26、btime 1797632005 vs now 1797633256 差 1251 与 /proc/uptime 1251.03 秒级吻合 → 真重启。到达 06:34:14（标称 06:33 迟 1.2min，连续七轮 0.2min 后首次偏移）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data426s/台账14分。★本轮 flock 内 online 报 lag_sec=0/stale0，而快照已陈旧 426s —— 典型探针失效型假值，说明 fleet_check 的 online 字段在探针失败时会返回 0 而非 -1，比「负 lag 假 stale」更危险（看似健康）。activate 一次过（台账 06:25 滞后 9 分，哨兵 1211，watchdog 1115）→ 复核 ok 19/17/1/1/1、reasons=[]、快照 10s、台账 5 分、online 17/stale0。凭据 174B/600/app_17kutta10rx。实拉 200/89264B now06:34:35 rows9006 last_bar06:25 total78，与本地完全相同；体积 85001→89264 随 today 66→78 第七次同步扩张。★真重启间隔 05:15:12→06:13:25 = 58.2min，回归约一小时档；但近三次为 125.6 / 无重启 / 58.2，波动大。结论修正：「清表约每小时一次」比「重启约每小时一次」更稳定，重启是清表的不必然伴随项。"
+  "note": "b+d 双命中（清表第 103 例，伴重启型）：到达 06:43:14，crit（cron0/daemon0/哨兵0；watchdog 报 1 而 pgrep 无进程 -> 假阳性第 19 次）。boot 06:31:39 = btime 06:31:38（差 1s）、uptime 695s=11.6min，★本段首次 recent_reboot=true（重启仅 11 分钟即落入 10min 窗）——反而证明上几轮 false 确是窗口假象。冻结 06:42:04 = xx:42:0x 轨道第 12 例。d：06:43:1x 与 06:45:14 两拍 md5 6ef5fd1e… 全等、90000B 不动、now 钉死 06:42:04 而本地推进至 06:45:04；实拉 rows 9008 比本地 9009 少一根 -> 真落后。本轮 activate 复检仍留 reason「重启 12min 前」，但 cron 已 19 条，不构成动作触发。本地导出由 activate 自带 web_once 刷至 06:45:04/06:40/9009/bars82，与台账末根 0640 对齐，无需额外重导；缩水包未复现。手发 7720777562411011019 finished，复拉 90372B 五项全等 lag0。凭据 174B/600 第 37 轮。"
 }
