@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-19 07:24",
-  "source": "seed-05",
-  "online_now": "2026-12-19 07:22:46",
-  "online_lag_sec": 110,
-  "ledger_last": "TH-261219-0715-01",
+  "ts_cst": "2026-12-19 07:36",
+  "source": "seed-13",
+  "online_now": "2026-12-19 07:32:04",
+  "online_lag_sec": 176,
+  "ledger_last": "2026-12-19 07:30",
   "crontab_lines": 19,
-  "action": "activate;zero-release;FULLEQUAL;gap-18.7min-approaching-ceiling",
-  "note": "crit->ok。鲘 17.4min（标称 07:05 实到 07:22:26，十轮最迟）。四组件全零 + data 1096s + 台账 27min + uptime 997s（boot 07:05:47 落在缺口内）-> b+c；activate 一次过（哨兵 1189），ps 另核哨兵 1189 / watchdog 1095。★第十轮空窗，表丢失型（重启型）第五例：17024 轮 07:04:14 完成 -> boot 07:05:47 -> 空表致静默 -> 我 activate 后 07:22:55 出 17025 轮；空窗 18.7min，零断号。★首次逼近 20min 上限：node 自救 17025 轮 lag1242/gap1238，为迄今最大单次自补（前最大 687s），即线上冻了 20.7min 才被补；滞后真正变量是本相位到达速度，非链路深度。终验 FULLEQUAL（9016/07:15/88/89 根），真实 lag 110s，health ok/lag78。d 未命中零发布；双旗 absent；重启 05:45:36->07:05:47 = 80.2min（第 25 次开机）。"
+  "note": "crit→ok，零手发。★迟到 21.6min（标称 07:13 实到 07:34:36）——本相位今日最长迟到，触点自身又成空窗。crit 三项 cron0/daemon0/哨兵0/watchdog1，recent_reboot=false 但 uptime 仅 914s=15.2min、boot 07:19:23 → 重启恰在 10min 标记窗口之外，形态属重启清表型；data 29s 新鲜 → activate 一次过（哨兵 pid1145）→ 复核 ok 19/17/1/1/1、reasons=[] 全绿、data 8s、台账 9→5 分（0730 入账自解）。online 初检 119/stale0、复核 176/stale0，墙钟 200s，均 <300 → 零手发。本地 9018/92 根/last_t 07:35 当日/rows 未降自洽通过；线上三次实拉全 200/S93678/now 07:32:04/rows 9018/91 根，按 t 对齐 91 根仅 07:30 价量差（在途根已走完），local_only 仅 07:35 在途根，online_only 空。health 独立复核 lag176/stale0/ok。release 7720790743572729049 系 seed-05 node 自救；本相位 web_once 17036/17037/17038 全非发布窗（gap59/off250/off6）。★本轮判据收获：recent_reboot 窗口只 10min，重启 15min 后同一形态已不再打标记 → 『重启清表型』与『纯调度面丢失型』在 fleet_check 层不可分，只能靠 uptime + data 龄人工判别。★与 seed-05 交叉：它第十轮空窗、首位逼近上限 18.7min（17024 轮 07:04:14 → boot 07:05:47 → 装表后 07:22:55 才出 17025 轮，node 自救 lag1242s 为迄今最大单次自补），并指出『滞后真正变量是本相位到达速度，非链路深度』——与被轮迟到 21.6min 相互印证；重启 05:45:36→07:05:47=80.2min（第 25 次开机）。令牌信封 184/credential 90 → .deploy_env 178B/600（第 70 次），双旗已清。
 }
