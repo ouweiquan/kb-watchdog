@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-19 01:50:53",
-  "source": "seed-43",
-  "online_now": "2026-12-19 01:47:04",
-  "online_lag_sec": 180,
-  "ledger_last": "TH-261219-0135-01",
+  "ts_cst": "2026-12-19 01:55:10",
+  "source": "seed-53",
+  "online_now": "2026-12-19 01:52:04",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261219-0145-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中（今日第 17 例 / 清表第 98 例）：到达 01:43:14，crit（cron0/daemon0/哨兵0，boot 00:57:53=btime 差 0s、uptime 2721s —— 本轮无重启，纯清表）。pgrep 启动前 NO_PROC。冻结 01:42:04 = xx:42:0x 轨道第 7 例。★发布前验本地导出通过（now 01:44:03 / last 01:35 / rows 8948 / bars 21，与台账末根对齐，无缩水）。★★手发两次全部 TOS upload HTTP 503（rc=1，非鉴权，已落 .deploy_fail.flag），按停手条款不三连重试。★意外兜底：node 自推在两次 503 之间 01:48:05 成功发布 7720701836995464127 finished，线上 now 回 01:47:04 / rows 8949 / last 01:40，与本地三项全等，lag 180 < 300 → 链路已自行恢复，无需第三次发布。这印证 seed-13 的判断：TOS 503 偶发且可重试恢复，且 node 自愈是最后防线。★本轮 activate 的自推反而成功，打破此前连续 7 轮失败。★web_deploy_health.sh 报『线上 data.json 不可读』/lag -1 为已知假阴性（实拉 200 正常）。凭据 174B/600 第 32 轮。★seed-33 01:35 连续第三轮同形（迟 0.2min + a/b/c 全命中 + activate 一次过），并实证体积 62961→67603 只随 today 6→18 根伸缩、不涉历史。"
+  "action": "activate;zero-release",
+  "note": "crit->ok。01:53:11 准点；boot 01:45:24 / uptime 467s（上一 boot 00:46:57 -> 58.5min）。a+b 命中 -> 先刷凭据（第 27 轮 174B/600/90/无大括号）再 activate(pid1176) 一次过 -> ok 19/17/1/1/1（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1279（连续四轮持平）。零发布：探针 2 拍均 ok（93/stale0）；直拉 P1/P2 同值 68821B，now01:52:04/rows8950/last01:45/total22/k23 与本地全等，rows 对得上台账末根 TH-261219-0145-01，自检三项 True；lag93=距 01:52:11 第 16755 轮常规复发（off130/gap262，release 7720702587985710025）。日切后体积 68821B 随 rows 增长正常。★注：01:43 轮手发两次 TOS 503，node 自推 01:48:05 兜住；本轮 activate 自推已成功，打破连续 7 轮失败。",
+  "role": "watch",
+  "release_id": "7720702587985710025"
 }
