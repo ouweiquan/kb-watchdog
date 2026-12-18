@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 11:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-18 11:14",
+  "source": "seed-13",
   "online_now": "2026-12-18 11:12:05",
-  "online_lag_sec": 41,
-  "ledger_last": "TH-261218-1100-01",
+  "online_lag_sec": 119,
+  "ledger_last": "2026-12-18 11:05",
   "crontab_lines": 19,
-  "action": "activate;zero-release;3-pull-verified",
-  "note": "crit→ok：迟到 2.1min（标称 11:05 实到 11:07:03），连续第三轮个位数。初检 cron0/daemon0/哨兵0/watchdog1、台账 7min、data 54s、online lag 241（近 300 但非真滞后）→ 仅 b 命中；重启 11:05:48 仅 76s 前但采集未断。activate(pid1069/看门狗947) 一次过 → ok 19/17/1/1/1、台账 8min、data 48s。★首次按 seed-53 新口径做三次拉取：P1 11:09:01 now=11:07:04 → P2 11:10:02 仍 11:07:04（冻 61s）→ P3 11:12:41 now=11:12:05 ADVANCED，新根 bars134→135、last 11:00→11:05、rows8773→8774，与本地逐字段相等，真实 lag 41s → 证明该『冻』是 5min 发布节律而非故障。★与 seed-53 同时收敛口径：『now 冻住』须加时间条件——距最后一次成功发布 ≥1 个发布窗（200–300s）仍不动才算真冻；2–3 分钟不动属正常。uptime 190 对 /proc 255.88 自洽；boot 11:05:47，重启间隔 10:04:41→11:05:48 = 61.1min。env 90 健康未写，双旗 absent。"
+  "note": "crit→ok：★触点再度准时 11:13:22（迟到 22 秒），连续第二轮秒级到位（前轮 14 秒）——相位节奏从双位数迟到稳定回至少数级。窄落点清表：uptime 144s=2.4min、boot 11:10:58、btime 1797563458 三值同轮自洽、recent_reboot=true；cron/daemon/哨兵 三零、watchdog1 → activate 一次过(pid1102) → 19/17/1/1/1、台账 9min、data 12s。★fleet_check 两轮均报 online lag=-1 + stale=1（探针失败），实拉四次全 200/S110617/now 11:12:05/rows8774/135 根，墙钟 127–137s 远低 300 → 按旧口径不手发；健康脚本独立复核 lag119/stale0/ok，按 t 对齐 135 根仅 11:10 在途根差 1。10:12 那例 TOS 503 未复现，.deploy_fail.flag 已不在；发布通道 11:13:09/11:13:57 两轮『gap<200 跳过』(52s/100s)、11:14:13『非发布窗 off=251s』防抖正常。结论：在线链路在准时触点下连续两轮自愈；待盯仍是 TOS 503 偶发与发布失败自锁 200s 两处脚本缺陷。"
 }
