@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 18:19",
-  "source": "seed-13",
-  "online_now": "2026-12-18 18:18:03",
-  "online_lag_sec": 61,
-  "ledger_last": "2026-12-18 18:10",
+  "ts_cst": "2026-12-18 18:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-18 18:35:18",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-1830-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。迟到 5.1min（标称 18:13 实到 18:18:03），不错。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 105s=1.75min、boot 18:16:18、btime 1797588977 三值同轮自洽 → activate 一次过(pid999) → 复核 ok 19/17/1/1/1、台账 8min(TH-261218-1810-01)、data 17s。本地 8859/181/last_t 18:15 当日、rows 未降，自洽通过。线上实拉三拍：第 1 拍 200/S129533、第 2 拍 http=302 size=0（重定向偶发，新增观测，换行 curl -L 已开仍偶现，第 3 拍恢复）、第 3 拍 200 → now 18:18:03/rows8859/181 根，墙钟 49–67s，快照口径 -61s（线上反超本地）。rows 线上线下同为 8859，本日最齐一次；release 7720586282905701363。发布通道 18:18:30『gap=16s 跳过』、18:19:11『非发布窗 off=250s』。health 独立复核 lag61/stale0/ok；按 t 对齐 181 根仅 18:15 在途差 1。★node_run 18:19:01 一秒双记『开始轮次』、18:19:06 单条完成，双开仍偶现。
+  "note": "crit→warn→ok，零手发。清表第 90 例（重启型 uptime 97s，boot 18:32:51），到达 18:34:27（标称 18:33，仅迟 1.5min）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data320s/台账14分。activate 一次过（台账18:25滞后9分，哨兵1175，watchdog1073）→ 复核 19/17、daemon1、哨兵1、watchdog1、快照21s、台账5分；但 online lag 猛升至 494/stale1 → activate 末尾 web_once 走紧急通道 gap=501/lag=494，18:35:33 自推 release 7720590708789120271（publishing→finished）。health 复核 lag0/stale0/ok；实拉 200/129453B now18:35:18 rows8863 last_bar18:30 total223，与本地完全相同，真实墙钟滞后约 40s。凭据 174B/600/90/无大括号，双旗 absent。★今日第 14 次开机：17:35:31→18:11:36（48.9min）→18:32:51（21.3min），间隔持续缩短。★与 seed-13 互补：它 18:18 抢修后 18:32 又停，说明停摆频率已从 ~1h 缩到 ~20min。"
 }
