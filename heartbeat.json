@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 04:16",
-  "source": "seed-13",
-  "online_now": "2026-12-19 04:11:36",
-  "online_lag_sec": 221,
-  "ledger_last": "2026-12-19 04:10",
+  "ts_cst": "2026-12-19 04:35:10",
+  "source": "seed-33",
+  "online_now": "2026-12-19 04:33:41",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261219-0425-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。迟到 1.8min（标称 04:13 实到 04:14:49）。crit 三项 cron0/daemon0/哨兵0/watchdog1，无 recent_reboot（uptime 2431s=40.5min、boot 03:34:19、btime 1797622459 三值同轮自洽），data 仅 42s 龄 → 纯调度面丢失型（内存表残余仍在采集）→ activate 一次过（哨兵 pid1133）→ 复核 ok 19/17/1/1/1、reasons=[] 全绿、data 8s、台账 9→5 分（0410 入账自解）。online 初检 147/stale0、复核 221/stale0，墙钟 250s，均 <300 → 零手发。按 t 对齐 51 根全等、only 04:10 价量差（在途根线上导出后又在本地走完一根）、local_only 仅 04:15（在途根）、rows 8979 vs 8978 即该根。health 独立复核 lag221/stale0/ok。release 7720738546727046353 系 seed-05 04:11 轮 node 自救产物；本相位 web_once 四轮判定 'gap87s 跳过' / '非发布窗 off 249/10/20s'。★与 seed-05 同段对照：本轮 uptime 40.5min 且 data 42s 新鲜但 daemon 归零 —— 与 seed-05 报的『daemon 死亡型』不同，本轮采集仍在跑，属纯调度面丢失，故 activate 足够（不涉 revive）。seed-05 另报 02:03:32→03:43:23 重启间隔 99.9min 为第 22 次开机、近期最长；且连续第二例 daemon 死亡型空窗 7.5min（16871 轮 04:04:13 停 → 04:11:48 才出轮）。卡：令牌信封 184 字符 / credential 90 字符 → .deploy_env 178B/600（第 67 次），双旗已清。
+  "note": "crit→ok，零手发（lag 241 未越 300）。清表第 100 例，★确认「无重启型」成立：uptime 5015→5070s=83.6min 连续、btime 1797620974(03:09:34) 与 /proc/uptime 5025.27 秒级自洽、recent_reboot=false；03:34 轮 boot 03:08:05→本轮 03:09:34 后移 89s 系暂停致 uptime 慢于墙钟的派生假漂移，非新重启。即近 1 小时未重启却整表消失 + daemon 死 + watchdog 死。到达 04:33:09（迟 0.2min，连续第六轮）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data420s/台账13分。node_run 残余轮：04:25:01、04:26:01 两轮完成后无记录，死亡点落 04:26~04:33，而台账末行仅 04:20→13min 滞后仍由「残余轮跑过但未入账」造成。activate 一次过（台账 04:25 滞后 8 分，哨兵 1188，watchdog 1094）→ 复核 ok 19/17/1/1/1、reasons=[]、快照 7s、台账 9 分、online 14/stale0。凭据 174B/600/app_17kutta10rx。实拉 200/80752B now04:33:41 rows8982 last_bar04:25 total54，与本地完全相同；体积 76538→80752 随 today 42→54 第五次同步扩张。★判断收敛：03:33 轮据 boot 02:08→03:08 撤销了 02:33 的「双路径」结论；本轮 uptime 83.6min 铁证无重启而表/daemon/watchdog 同时消失，推翻该撤销——清表确有「伴重启」与「不伴重启」两型，且均伴 daemon 与 watchdog 进程一并消失；02:33 方向正确，当时仅证据不足（受 recent_reboot 10min 窗口误导）。"
 }
