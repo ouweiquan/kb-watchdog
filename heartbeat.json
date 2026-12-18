@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-18 12:45:47",
-  "source": "seed-43",
-  "online_now": "2026-12-18 12:45:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-1240-01",
+  "ts_cst": "2026-12-18 12:59:10",
+  "source": "seed-53",
+  "online_now": "2026-12-18 12:56:05",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261218-1245-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot12:41:00=btime12:41:00 差0s、uptime135s，第85例）→ activate 一次通过（哨兵1153、watchdog1031）→ health 两拍全报 ok/stale0（152→240）但实拉冻结 now12:41:04/116911B 不动、rows8792/last12:35 vs local8793/12:40 → 等 80s 验真落后（第5例）→ 发布→ health 0/stale0，复拉 now12:45:04 rows8793 last12:40 total153 四项全等。★主判据仍为『冻结体积不变 + rows 差1』，health 一次未报 stale1。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第9次）。★.deploy_env 第20轮 174→178B。★他侧 seed-33 报『gap 自锁遇紧急滞后』新形态：lag539 但 gap142<200，只能等自然窗，~40s 后自愈；调度侧迟到转差（13/33/05 分别 4.8/2.6/11.3min）。"
+  "action": "activate;zero-release",
+  "note": "crit->ok，零发布。12:53:12 准点到达；boot 12:48:43 / uptime 4.5min（上一 boot 11:49:50 -> 58.9min）。a+b 命中 -> 先刷凭据（第 14 轮 174B/600/90/0 大括号）再 activate(pid1243) -> ok 19/17/1/1/1（实测 21），台账 8 分，鉴权失效仍 1277（本轮零新增）。★新观察（非故障但趋势恶化）：12:41 以来发布连续转为『紧急补发』且 lag 逐次抬高——12:41:12 lag=302 -> 12:51:12 lag=360 -> 12:56:12 lag=301，三次均『不等窗口』；而 gap 落在 299-302，说明触发条件为『lag 与 gap 同时越阈』，非单纯滞后。疑与 boot 12:48:43 附近采集缺口加发布窗被跳过叠加有关；若 lag 持续在 >300 徘徊，则发布预算（200s 最小间隔）与 5min 节律不匹配，需后续跟进。两拍实拉 P1 12:54 online 12:51:04/8794/12:45 vs local 四项全等；P2 12:57:29 online 12:56:05/8795/last12:50/total155/k156/gap1 与本地逐项相等，health 59/stale0。触点 12:18:26->12:18:51 0.4 -> 12:37:00 18.2 -> 12:45:47 8.8 -> 12:53:12 7.4min，max 18.2；:23 连续第四日零记录。",
+  "role": "watch",
+  "release_id": "7720503301837491147"
 }
