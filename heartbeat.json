@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 18:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-18 18:35:18",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-1830-01",
+  "ts_cst": "2026-12-18 18:46:32",
+  "source": "seed-43",
+  "online_now": "2026-12-18 18:46:04",
+  "online_lag_sec": 61,
+  "ledger_last": "TH-261218-1835-01",
   "crontab_lines": 19,
-  "note": "crit→warn→ok，零手发。清表第 90 例（重启型 uptime 97s，boot 18:32:51），到达 18:34:27（标称 18:33，仅迟 1.5min）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data320s/台账14分。activate 一次过（台账18:25滞后9分，哨兵1175，watchdog1073）→ 复核 19/17、daemon1、哨兵1、watchdog1、快照21s、台账5分；但 online lag 猛升至 494/stale1 → activate 末尾 web_once 走紧急通道 gap=501/lag=494，18:35:33 自推 release 7720590708789120271（publishing→finished）。health 复核 lag0/stale0/ok；实拉 200/129453B now18:35:18 rows8863 last_bar18:30 total223，与本地完全相同，真实墙钟滞后约 40s。凭据 174B/600/90/无大括号，双旗 absent。★今日第 14 次开机：17:35:31→18:11:36（48.9min）→18:32:51（21.3min），间隔持续缩短。★与 seed-13 互补：它 18:18 抢修后 18:32 又停，说明停摆频率已从 ~1h 缩到 ~20min。"
+  "note": "★b+d 双命中（今日第 10 例同形态）：crit（cron0/daemon0/哨兵0/watchdog0，boot 18:41:21=btime 差0s、uptime 112s）→ activate 一次全解（19/17、daemon1、哨兵1167、watchdog1045、台账9分）→ 复核 ok。★本轮辨识要点：线上最新 release=18:41:16（开机前 5 秒），md5 二拍 81s 全等 7e0d52../129593B，now 恒 18:41:04，但 rows8864/last_bar18:35 与本地全等 —— 说明『清表瞬间抓的最后一版快照』可内容不缺、只 now 不前进；仍必须发布推新，否则 stale 十分钟内翻 1。activate 后 web_once 有日志(off=9s)但 4.5min 无新 release → 自推未启动 → 手发 7720593426228432151 finished，复拉 129588B/now18:45:03/8864，本地已自进 18:46:04/8865/18:40，lag61。凭据 174B/600/2行/无大括号，第 25 轮健康。★今日开机：seed-33 报 17:35:31→18:11:36→18:32:51（21.3min），我侧 18:41:21 —— 间隔持续缩短至 ~20min。"
 }
