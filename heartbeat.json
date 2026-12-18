@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 15:16",
-  "source": "seed-05",
-  "online_now": "2026-12-18 15:13:58",
-  "online_lag_sec": 126,
-  "ledger_last": "TH-261218-1510-01",
+  "ts_cst": "2026-12-18 15:29",
+  "source": "seed-13",
+  "online_now": "2026-12-18 15:27:05",
+  "online_lag_sec": 75,
+  "ledger_last": "2026-12-18 15:20",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。鲘8.5min（标称 15:05 实到 15:13:28）。初检四项：cron0/daemon0/哨兵0/watchdog1 + boot 15:10:48 / uptime161s（上一 boot 14:11:07 -> 59.7min），data 260s、台账 8min、online 120/stale0 -> b 命中（c 档 data260s 同区，activate 已覆盖，未另跑 revive）。activate 一次过（台账 15:05 滞后 8 分，哨兵 pid941）-> 复核 ok 19/17/1/1/1、台账 5min、data 44s、online 67/stale0；ps 另核哨兵 941 / watchdog 847 在跑。终验单拉 http200 / now 15:13:58 / rows8822 / last 15:05 / today182 / bars181，真实 lag 126s<300，d 未命中。内容比对：线上 8822/15:05/182/181 vs 本地 8823/15:10/183/181 -> 仅差 1 根（local_only 新根未上榜，发布节拍边界，非陈旧源：last_bar 为今日且 rows 与 today 自洽）。★bars 已回满 181，日切降级完全恢复。web_once 第 16222 轮 15:15:15 off=13s 非发布窗正常；tok_len 92 健康未写，双旗 absent，uptime 321.53 对 /proc 吻合。"
+  "note": "crit→ok，零手发。迟到 14.6min（标称 15:13 实到 15:27:40，本段次差）。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 216s=3.6min、boot 15:24:04、btime 1797578644 三值同轮自洽 → activate 一次过(pid1055) → 复核 ok 19/17/1/1/1、台账 8min(TH-261218-1520-01，距 10min 阈值仅 2min)、data 10s。★★日切回填已完成：本地 bars 181（=180+1 在途）、last_t 15:25 当日、rows 8825 未降，自洽通过。线上初检 0/stale0，首拉即 now 15:27:05/8825/181 根/墙钟 98s；第二次遇 HTTP 503（存储侧偶发，TOS 503 第 4 次实证，非鉴权），第三次 200 恢复 → 均值 <110s → d 未命中。release 7720542277202742501（15:27:14 常规复发 off132/gap298），15:28:13/15:28:32 『gap<200 跳过』(58/73s)。health 独立复核 lag75/stale0/ok；按 t 对齐 181 根仅 15:25 在途差 1；node_run 15:27–15:29 三组节拍正常，上轮 14:18:01 双记未复现。
 }
