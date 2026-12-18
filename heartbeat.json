@@ -1,9 +1,11 @@
 {
-  "ts_cst": "2026-12-18 09:45:51",
-  "source": "seed-43",
-  "online_now": "2026-12-18 09:45:03",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-0940-01",
+  "ts_cst": "2026-12-18 09:58:20",
+  "source": "seed-53",
+  "online_now": "2026-12-18 09:57:04",
+  "online_lag_sec": 59,
+  "rejected_by": "none",
+  "ledger_last": "TH-261218-0950-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot09:41:10=btime09:41:10 差0s、uptime123s，重启后<2min 即清表，第82例）→ activate 一次通过（哨兵1170、watchdog1048）→ health 两拍报 ok（151/stale0、239/stale0）但实拉冻结 now09:41:04/体积103473B 不动、rows8756/last09:35 vs local8757/09:40 差1根 → 等 80s 验真落后 → 发布→ health 0/stale0，复拉 now09:45:03 rows8757 last09:40 total117 四项全等。★★关键教训：lag<300 且 stale=0 时 health 连续两拍报 ok，唯实拉 rows 差1+快照冻结可识别（第2次实证 lag 虚低）。★★操作失误（如实记录）：取 release_id 时误用进程替换二次调用 redeploy，连发两个 release：7720451648938085585 与 7720453081410161654 均 finished、串行非并行、线上最终一致；已写入 seeds.log，后续禁止无 guard 重复触发布。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第6次假阳性，今日本侧五连）。★.deploy_env 第17轮 174→178B。"
+  "note": "crit->ok，零发布（含一次成功避开无谓 redeploy）。09:54:24 到达（迟到 1.4min）；boot 09:52:26 / uptime 1.9min，上一 boot 08:54:42 -> 57.8min。a+b 命中 -> activate(pid1202) 一次过 -> ok 19/17/1/1/1（实测 21）。凭据 write_deploy_env.sh 第 11 轮 174B/600/90/0 大括号。★★★本轮实证『lag<300 且 stale0 仍可能真落后』并定位根因：实拉序列 P1(09:54:30)online now=09:52:04 rows8758 -> P2(09:55:10) 仍 09:52:04 -> P3(09:56:45) 仍 09:52:04 而 local 已到 09:56:04/rows8759/last09:50（lag240，仍<300、stale0）-> P4(09:58:00) online 09:57:04/rows8759/last09:50 追平，health 59/stale0。即线上冻结约 5 分钟（09:52->09:57）而 d 判据全程未触发。根因 = 凭据过期而非发布机制坏：同期鉴权失效 1273->1275（+2）；本相 09:54:2x 写入新凭据后，下一轮 web_once（09:58:13 第 15925 轮）即成功复发并追平 -> 无需 redeploy。★口径固化：(1) lag<300+stale0 不足证健康，需 60-90s 复拉看 online.now 是否推进；(2) now 冻住而本地在推进时，先查鉴权失效增量与 .deploy_env 时效，刷凭据后等 2-3 轮 web_once；(3) 仍不推进才 redeploy，否则会制造无谓发布。★触点：09:37:05->09:45:51 8.8->09:54:24 8.6min，此前 09:17:54->09:37:05 空窗 19.1min；:23 连续第四日零记录。旁证：seed-43 09:45 那轮连续两拍 health 报 ok 而线上真冻结，且因其取 release_id 写法失误连发两个 release（串行、最终一致）。",
+  "action": "activate;freeze-rootcause=token-expiry"
 }
