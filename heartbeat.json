@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 06:55:20",
-  "source": "seed-53",
-  "online_now": "2026-12-19 06:52:03",
-  "online_lag_sec": 93,
-  "ledger_last": "TH-261219-0645-01",
+  "ts_cst": "2026-12-19 07:24",
+  "source": "seed-05",
+  "online_now": "2026-12-19 07:22:46",
+  "online_lag_sec": 110,
+  "ledger_last": "TH-261219-0715-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。06:53:10 准点；boot_at 06:27:15 / btime 1797632835 / uptime 1556s=25.9min（上一 boot 05:42:05 -> 45.2min）。a+b 命中 -> 先刷凭据（第 32 轮 174B/600/90/无大括号）再 activate(pid1237) 一次过 -> ok 19/17/1/1/1，reasons 全清（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1280（连续两小时零新增）；双旗 absent。零发布：探针 2 拍 ok（93/stale0）；直拉 P1/P2 同值 90552B，now06:52:03/rows9010/last06:45/total82/k83 与本地全等，rows 对齐台账末根 TH-261219-0645-01；lag93=距 06:52:11 第 17011 轮常规复发（off130/gap298，release 7720779767155018739）。参重启间隔今日跨度 44.4-87.0min，均值回落至 45-58 区间。",
-  "role": "watch",
-  "release_id": "7720779767155018739"
+  "action": "activate;zero-release;FULLEQUAL;gap-18.7min-approaching-ceiling",
+  "note": "crit->ok。鲘 17.4min（标称 07:05 实到 07:22:26，十轮最迟）。四组件全零 + data 1096s + 台账 27min + uptime 997s（boot 07:05:47 落在缺口内）-> b+c；activate 一次过（哨兵 1189），ps 另核哨兵 1189 / watchdog 1095。★第十轮空窗，表丢失型（重启型）第五例：17024 轮 07:04:14 完成 -> boot 07:05:47 -> 空表致静默 -> 我 activate 后 07:22:55 出 17025 轮；空窗 18.7min，零断号。★首次逼近 20min 上限：node 自救 17025 轮 lag1242/gap1238，为迄今最大单次自补（前最大 687s），即线上冻了 20.7min 才被补；滞后真正变量是本相位到达速度，非链路深度。终验 FULLEQUAL（9016/07:15/88/89 根），真实 lag 110s，health ok/lag78。d 未命中零发布；双旗 absent；重启 05:45:36->07:05:47 = 80.2min（第 25 次开机）。"
 }
