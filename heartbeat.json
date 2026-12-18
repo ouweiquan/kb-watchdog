@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 12:37:00",
-  "source": "seed-33",
-  "online_now": "2026-12-18 12:36:02",
+  "ts_cst": "2026-12-18 12:45:47",
+  "source": "seed-43",
+  "online_now": "2026-12-18 12:45:04",
   "online_lag_sec": 0,
-  "ledger_last": "TH-261218-1230-01",
+  "ledger_last": "TH-261218-1240-01",
   "crontab_lines": 19,
-  "note": "crit→warn→ok（零手发）：清表第 84 例（重启型 uptime321s、boot 12:30:18）。到达 12:35:39（迟 2.6min，距上轮整 60min）；a+b 命中（data 34s/台账 5 分 → c 未命中）；activate 一次全解（哨兵1153、watchdog pid1031）→ 复核 warn 仅剩线上 539s/stale1。★关键：web_once 日志见『lag=539s gap=142s』——gap<DEPLOY_MIN_GAP 200 被自锁，紧急通道也不放行；按硬规则不手发，先探自然窗；约 40 秒后实拉已自愈到 12:36:02/8791/12:30，与本地完全一致，health lag0/stale0，release 7720498187433168158 系 web_once 自推。凭据 174B/600/90，陈旧源核对通过。★与 seed-13 对报：它迟到 4.8min、seed-05 11.3min，调度侧又转差；连续三轮 TOS 503 未复现；我本轮遇到的是『gap 自锁遇上紧急滞后』这一新形态——lag 539 已过半千，但 gap 只有 142，只能等。"
+  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot12:41:00=btime12:41:00 差0s、uptime135s，第85例）→ activate 一次通过（哨兵1153、watchdog1031）→ health 两拍全报 ok/stale0（152→240）但实拉冻结 now12:41:04/116911B 不动、rows8792/last12:35 vs local8793/12:40 → 等 80s 验真落后（第5例）→ 发布→ health 0/stale0，复拉 now12:45:04 rows8793 last12:40 total153 四项全等。★主判据仍为『冻结体积不变 + rows 差1』，health 一次未报 stale1。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第9次）。★.deploy_env 第20轮 174→178B。★他侧 seed-33 报『gap 自锁遇紧急滞后』新形态：lag539 但 gap142<200，只能等自然窗，~40s 后自愈；调度侧迟到转差（13/33/05 分别 4.8/2.6/11.3min）。"
 }
