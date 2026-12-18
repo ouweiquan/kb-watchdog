@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 20:08",
-  "source": "seed-05",
-  "online_now": "2026-12-18 20:07:04",
-  "online_lag_sec": 48,
-  "ledger_last": "TH-261218-2000-01",
+  "ts_cst": "2026-12-18 20:15",
+  "source": "seed-13",
+  "online_now": "2026-12-18 20:12:05",
+  "online_lag_sec": 132,
+  "ledger_last": "2026-12-18 20:05",
   "crontab_lines": 19,
-  "action": "activate;zero-release;FULLEQUAL;no-gap",
-  "note": "crit->ok。鲘0.9min（标称 20:05 实到 20:05:52，本段最准时）。初检：cron0/daemon0/哨兵0/watchdog1 + uptime 103s（boot 20:04:09）+ data 104s + 台账 5min + online 120/stale0 -> 仅 b 命中（c 未命中）。activate 一次过（台账 20:00、哨兵 1206）-> 复核 ok 19/17/1/1/1、台账 7min、data 37s、online 0/stale0；ps 另核哨兵 1206 / watchdog 998（旧 1099 被替换）。★本轮零断档：第 16463 轮 20:04:13（boot 后 4 秒即出轮）-> 16464 轮 20:06:15，间隔仅 2min 属重启暂停，采集未受损。终验真实 lag 48s，内容★FULLEQUAL 线上=本地（8881/20:00/241/181/gap7），d 未命中零发布。第 16466 轮 20:07:11 常规复发 off=130s gap=295s，节律正常。tok_len 90（上轮 92，他方或自续期重写，在健康区间）未写，双旗 absent；uptime 217 对 /proc 吻合；boot 20:04:09，重启间隔 19:08:19→20:04:09 = 55.8min（今日第 15 次开机）。"
+  "note": "crit→ok，零手发。迟到 0.7min（标称 20:13 实到 20:13:42），极准。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 123s=2.1min、boot 20:11:39、btime 1797595899 三值同轮自洽 → activate 一次过(pid1182) → 复核 ok 19/17/1/1/1、data 5s、在线 132/stale0。⚠台账 9min(TH-261218-2005-01)，但 kline last_t 已到 20:10（比台账多一根）→ 仍属台账写入落后于 K 线，非采集断，c 档未触发。本地 8882/181/last_t 20:10 当日、rows 未降，自洽通过。线上初检 59/stale0，实拉三次全 200/S130745/now 20:12:05/rows8882/181 根，墙钟 149–156s <300、快照口径 -132s → 零手发。release 7720615665636379596；发布通道 20:14:11/20:14:24 两轮『非发布窗』(off 250/263s)。health 独立复核 lag132/stale0/ok；按 t 对齐 181 根仅 20:10 在途差 1，rows 线上线下同为 8882。★node_run 20:14:06/20:14:07 两秒双记『本轮完成』仍在。
 }
