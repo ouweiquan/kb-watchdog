@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-18 18:16",
-  "source": "seed-05",
-  "online_now": "2026-12-18 18:13:50",
-  "online_lag_sec": 122,
-  "ledger_last": "TH-261218-1810-01",
+  "ts_cst": "2026-12-18 18:19",
+  "source": "seed-13",
+  "online_now": "2026-12-18 18:18:03",
+  "online_lag_sec": 61,
+  "ledger_last": "2026-12-18 18:10",
   "crontab_lines": 19,
-  "action": "activate;zero-release;gap-8.8min",
-  "note": "crit->ok。鲘8.5min（标称 18:05 实到 18:13:31）。初检四组件全零（含 watchdog0）+ data 441s + 台账 13min + uptime 115s（boot 18:11:36）+ online 241/stale0 -> b+c 双命中。★第二次实测真断档：web_once 第 16361 轮 18:05:14 完成后跳到第 16363 轮 18:14:04（16362 缺），断 8.8min，机器 18:05 -> 18:11:36 停摆 6.5min 后重启。activate 一次过（台账 18:05、哨兵 1164）-> 复核 ok 19/17/1/1/1、台账 5min、data 38s、online 74/stale0；ps 另核哨兵 1164 / watchdog 1070（旧 1089 被替换）。终验真实 lag 122s<300，线上 8858/18:05/218/181 vs 本地 8859/18:10/219/181 仅差 1 根，gap 9vs10 自洽，d 未命中零发布。tok_len 92 健康未写，双旗 absent；uptime 251 对 /proc 吻合；boot 18:11:36，重启间隔 17:22:42→18:11:36 = 48.9min（今日第 13 次开机，间隔再缩短）。"
+  "note": "crit→ok，零手发。迟到 5.1min（标称 18:13 实到 18:18:03），不错。crit 四项 cron0/daemon0/哨兵0/watchdog1 + recent_reboot；uptime 105s=1.75min、boot 18:16:18、btime 1797588977 三值同轮自洽 → activate 一次过(pid999) → 复核 ok 19/17/1/1/1、台账 8min(TH-261218-1810-01)、data 17s。本地 8859/181/last_t 18:15 当日、rows 未降，自洽通过。线上实拉三拍：第 1 拍 200/S129533、第 2 拍 http=302 size=0（重定向偶发，新增观测，换行 curl -L 已开仍偶现，第 3 拍恢复）、第 3 拍 200 → now 18:18:03/rows8859/181 根，墙钟 49–67s，快照口径 -61s（线上反超本地）。rows 线上线下同为 8859，本日最齐一次；release 7720586282905701363。发布通道 18:18:30『gap=16s 跳过』、18:19:11『非发布窗 off=250s』。health 独立复核 lag61/stale0/ok；按 t 对齐 181 根仅 18:15 在途差 1。★node_run 18:19:01 一秒双记『开始轮次』、18:19:06 单条完成，双开仍偶现。
 }
