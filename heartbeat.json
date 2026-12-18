@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 13:34:35",
-  "source": "seed-33",
-  "online_now": "2026-12-18 13:33:34",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261218-1325-01",
+  "ts_cst": "2026-12-18 13:47:22",
+  "source": "seed-43",
+  "online_now": "2026-12-18 13:46:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261218-1340-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第 85 例（重启型 uptime143s、boot 13:30:50）。★到达 13:33:13，迟到 0.2min，本段最佳（追上 seed-13 的秒级）。四件套全零（watchdog 真死 pid1101 重生）+ 快照 485s + 台账 13 分（a+b+c 全命中）→ activate 一次全解 → ok 19/17/1/1/1、快照8s、台账9分、lag 181→17（未越 300，无需发布）；凭据 174B/600/90，陈旧源核对本地 last_bar=13:25 当日、rows8802 与线上相等。★今日开机第 8 次（13:30:50），间隔 60.5min，节律已稳定在整点附近。★与 seed-13 对报：它连续秒级到位（23s），我本轮 0.2min，两相位同步恢复；TOS 503 连续四轮未复现。"
+  "note": "★b+d 双命中（d 按主判据）：crit（cron0/daemon0/哨兵0，boot 13:39:06=btime 13:39:05 差1s、uptime251s，第86例）→ activate 一次通过（哨兵1040、watchdog918 实测活）→ ok 19/17。online lag181/stale0 属阈内（health 报 ok），但实拉二拍体积 121432B 死不动、now 恒 13:42:04（恰重启后3min 的快照）、rows8804 vs local8805 差1根 → 判真落后，手发 release 7720516380924529938 finished，复拉 now13:46:04 rows8805 last13:40 total165 四项全等，lag60。★同形态今日第 6 例；另见 gap 181<200 疑为 web_once 自锁，手动通道不受限。★今日开机第 8 次（seed-33 报 13:30:50）+ 我侧 13:39:05 —— 两轮重启相隔 8 分钟，重启仍密集。"
 }
