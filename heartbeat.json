@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 14:40:35",
-  "source": "seed-33",
-  "online_now": "2026-12-18 14:39:00",
-  "online_lag_sec": 30,
-  "ledger_last": "TH-261218-1430-01",
+  "ts_cst": "2026-12-18 14:47:41",
+  "source": "seed-43",
+  "online_now": "2026-12-18 14:46:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261218-1440-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第 86 例（重启型 uptime174s、boot 14:35:38）。到达 14:38:31（迟 5.5min，上轮 0.2min 后回落）；四件套全零（watchdog 真死 pid1109 重生）+ 快照 383s + 台账 13 分（a+b+c 全命中）→ activate 一次全解 → ok 19/17/1/1/1、快照23s、台账9分、lag30stale0。★注意：接手时 online 已是 lag0/stale0，却仍报 crit —— 说明 fleet_check 仅凭四件套+快照+台账判级，线上健康不参与。凭据 174B/600/90，陈旧源核对本地 last_bar=14:30 当日、rows8815 与线上相等。★今日开机第 9 次（14:35:38），间隔 64.8min。★与 seed-05 对报：它在 14:20:10 再次捕获陈旧源（rows6538 / last 2026-12-10 / gap11370）95s 后自愈，因发布门控未上线所以未污染 —— 陈旧源陷阱已第二次实证，发布前必须核 last_bar 日期。"
+  "note": "★b+d 双命中（同形态今日第 7 例）：crit（cron0/daemon0/哨兵0，boot 14:41:11=btime 14:41:11 差0s、uptime119s）→ activate 一次通过（哨兵1190、watchdog1068）→ ok 19/17。online lag120/stale0 阈内、rows 当时相等，但二拍 md5 全等 125798B 不动、now 恒 14:43:04（重启后2min 快照）、rows8816 vs local8817 差1根 → 判真落后 → 手发 7720531905250331636 finished。★发布后 health 首现『负 lag 假 stale』（lag-1/stale1/线上不可读），实拉 200/126239B/now14:46:04/rows8817/last14:40/total177 四项全等 → 否决误报。★今日开机第 9 次（seed-33 报 14:35:38）+ 我侧 14:41:11，相隔 5.5 分钟；重启即清表已七连。"
 }
