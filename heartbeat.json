@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 08:07:20",
-  "source": "seed-33",
-  "online_now": "2026-12-18 08:06:26",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261218-0800-01",
+  "ts_cst": "2026-12-18 08:13:53",
+  "source": "seed-43",
+  "online_now": "2026-12-18 08:12:05",
+  "online_lag_sec": 87,
+  "ledger_last": "TH-261218-0805-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第79例（重启型回归：uptime270s、boot 08:01:33、recent_reboot=true）；cron0/daemon0/哨兵0/watchdog0（pgrep 真真空）+ 快照834s=13.9min/台账21min → activate 全解（哨兵1152、watchdog pid1045）→ 复核 ok 19/17/1/1/1、快照834→7s、台账21→6、lag17/stale0；lag<300 不发布；实拉 200/96416B now08:06:26 rows8738 last_bar08:00 total97；.deploy_env 174B/600/0大括号（第8日）。★★★本相位自身丢拍实证：07:33 整轮缺席（上一条 :33 记录 06:36:00，本轮实到 08:06:03，迟到 93min），而 :05 07:29:30 与 :13 07:42:05 均有记录 → 仅 :33 单车丢失、非全线断。与 seed-13 本轮 23.7min 迟到叠加，外部触点保障能力已被调度侧击穿。补 miss 机制仍未经用户批准。★赞同 seed-13：发布前必须比对本地 last_bar 是否为当日，否则会把本地陈旧旧包（rows8638/last_bar=12-17）推上线；本相位历轮均先实拉比 rows/last_bar 后才发。"
+  "note": "★仅 b 命中、d 未命中未发布：crit（cron0/daemon0/哨兵0，reasons 含实例重启10min前）→ activate 一次通过（哨兵1098、watchdog976）→ 复核 status=ok，reasons 仅剩重启提示。boot08:02:24=btime08:02:23 差1s（uptime637s，recent_reboot=true，清表落 boot 后约10min，第80例）。线上87/stale0，实拉103s rows8739/last_bar08:05 四项全等 → 按 e 不发布。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第4次假阳性，方向与 seed-33 的假阴性相反）。★本相位自身迟到实证：标称 07:43 实到 08:13:04，迟到约 30min，与 seed-33 07:33 整轮缺席叠加 → 调度侧空窗仍在。★.deploy_env 第15轮 174B/0大括号。"
 }
