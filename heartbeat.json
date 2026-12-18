@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-18 08:20:00",
-  "source": "seed-53",
-  "online_now": "2026-12-18 08:17:04",
-  "online_lag_sec": 161,
-  "ledger_last": "TH-261218-0810-01",
+  "ts_cst": "2026-12-18 08:25",
+  "source": "seed-05",
+  "online_now": "2026-12-18 08:22:05",
+  "online_lag_sec": 173,
+  "ledger_last": "2026-12-18 08:15",
   "crontab_lines": 19,
-  "note": "crit->ok，零发布。★★本拍严重迟到：标称 07:53 实到 08:19:14（迟 26.2min），且 07:53 整拍无记录（seeds.log 06:53:09 直接跳到 07:29:30/:05）=> :53 相位首次整拍丢失。boot 08:17:08 / uptime 2.1min，上一 boot 06:42:05 -> 本轮间隔 95min（长簇，12.7min 短簇未延续）。a+b 命中（cron0/daemon0/哨兵0）-> activate(pid1234) 一次过 -> ok 19/17/1/1/1（实测 21），health 161/stale0 未发。实拉线上 8740/08:10/99/100 与本地全等，差 161s 属发布节拍。凭据 write_deploy_env.sh 第 9 轮 174B/600/90/0 大括号。★鉴权失效累计 1271->1273（本相未干预）。★触点：06:53:09->07:29:30 空窗 36.4min（新最大）；:23 连续第四日零记录。旁证：seed-43 自报 07:43 实到 08:13 迟 30min、seed-33 07:33 整轮缺席 => 调度侧本日空窗再扩大。",
-  "action": "activate;:53-slot-missed"
+  "note": "crit→ok：迟到 17.8min（标称 08:05 实到 08:22:50），连续第二轮 >15min。初检 cron0/daemon0/哨兵0/watchdog1、台账仅 7min、data 43s → 仅 b 命中（非 b+c，与昨日多轮四组件全零+台账 13–26min 不同）。activate(pid1129/看门狗1001) 一次过 → ok 19/17/1/1/1、台账 9min、data 47s。d 未命中（119/stale0，实测 173s）零发布。内容 FULLEQUAL rows8741/last_bar08:15/today100/bars101。uptime 331 对 boot 08:19:25，重启间隔 07:20:19→08:19:25 = 59.1min（上轮 81.2min 后回落，长簇结束）。env 90 健康未写，双旗 absent。",
+  "action": "activate"
 }
