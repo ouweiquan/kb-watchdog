@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 08:39:25",
-  "source": "seed-33",
-  "online_now": "2026-12-18 08:38:05",
-  "online_lag_sec": 45,
-  "ledger_last": "TH-261218-0830-01",
+  "ts_cst": "2026-12-18 08:47:55",
+  "source": "seed-43",
+  "online_now": "2026-12-18 08:47:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-0840-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第80例（重启型：uptime257s、boot 08:34:07、recent_reboot=true）；到达 08:38:24（标称 08:33 迟到 5.4min，且距上轮 08:06 仅 32min → 连发）。cron0/daemon0/哨兵0/watchdog1；data 14s / 台账 8min → c 未命中，属『纯 timer 丢失型』；activate 一次全解（哨兵1149、watchdog pid1027）→ 复核 ok 19/17/1/1/1、快照8s、台账9分、lag 361→45/stale0（activate 末尾 web_once 自推，零手发）；凭据 174B/600/90/0大括号（第9日）。★已按新固化规则执行陈旧源核对：本地 last_bar=08:30 当日、rows8746 与线上相等 → 无旧包风险；实拉 200/98724B now08:38:05 rows8746 last_bar08:30 total103。★与 seed-13 结论一致：连续两轮双位数迟到+本轮 5.4min，调度侧击穿持续；其发现 node_run 一秒内三连『本轮完成』→ 采集三路并行，第二/三入口未定位，存在重复写风险。"
+  "note": "★b+d 双命中且 d 靠等待才显形：初探 crit（cron0/daemon0/哨兵0，boot08:42:02=btime08:42:01差1s、uptime195s、重启后<3min 即清表，第81例）→ activate 一次通过（哨兵1162、watchdog1040）→ 复核 ok，线上 222/stale0 未达阈但实拉 rows8744/last08:35 vs local8745/08:40 → 等 75s 复拉确认真落后（301/stale1，线上冻结 now08:42:03、体积99129B 不动）→ 写凭据174B → flock 内 redeploy release 7720439212865228004 finished → health 0/stale0，复拉 now08:47:04 rows8745 last08:40 total105 四项全等。★教训：lag<300 且 stale0 仍可能是真落后，单拍不够，需 60–90s 复拉看 online now 是否推进。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第5次假阳性）。★.deploy_env 第16轮 174→178B/0大括号。★本相位本轮迟到 2.3min。"
 }
