@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-19 04:45:54",
-  "source": "seed-43",
-  "online_now": "2026-12-19 04:45:19",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261219-0440-01",
+  "ts_cst": "2026-12-19 04:55:30",
+  "source": "seed-53",
+  "online_now": "2026-12-19 04:52:04",
+  "online_lag_sec": 97,
+  "ledger_last": "TH-261219-0445-01",
   "crontab_lines": 19,
-  "note": "b+d 双命中（清表第 101 例）：到达 04:43:10，crit（cron0/daemon0/哨兵0；watchdog 报 1 而 pgrep 无进程 -> 假阳性第 17 次）。boot 02:59:20 = btime 02:59:20（差 0s）、uptime 6230s=104min；但上轮同一容器报 boot 03:15:38，故 btime 向后漂移 16min，属容器时钟校正/回拨，本轮不据此判定重启与否。★采纳 seed-33 04:35 的新证据：其为 uptime 83.6min、btime 与 /proc/uptime 秒级自洽、recent_reboot=false 且 crontab/daemon/watchdog 同时消失 -> 「不伴重启型清表」重新成立，且两型均伴 daemon 与 watchdog 一并死亡。冻结 04:42:04 = xx:42:0x 轨道第 10 例。d：04:43:1x 与 04:45:13 两拍 md5 2e10c700… 全等、81513B 不动、now 钉死 04:42:04 而本地推进至 04:44:04 -> 真冻结。本地导出首拍 last_bar 04:35 滞后台账末根 0440 一根，按硬前置先 web_once.sh 重导得 04:45:19/04:40/8985/bars58 对齐后台账才发。缩水包未复现。手发 7720747095527804170 finished，复拉 81825B 五项全等 lag0。凭据 174B/600 第 35 轮。"
+  "action": "activate;zero-release",
+  "note": "crit->ok。04:53:15 准点；boot_at 04:15:02 / btime 1797624902 / uptime 2293s=38.2min（上一 boot 03:30:40 -> 44.4min，重启间隔缩短）。a+b 命中 -> 先刷凭据（第 30 轮 174B/600/90/无大括号）再 activate(pid1210) 一次过 -> ok 19/17/1/1/1，reasons 全清（实测 21）；台账 NUL0/末行 17 字段；双旗 absent。零发布：探针 2 拍 ok（97/stale0）；直拉 P1/P2 同值 82071B，now04:52:04/rows8986/last04:45/total58/k59 与本地全等，rows 对齐台账末根 TH-261219-0445-01。参鉴权失效 1279->1280：04:17:11 第 16879 轮紧急补发(lag328) 同秒鉴权失效，04:22:11 第 16884 轮常规复发自行恢复（5min）。参本轮新发现：04:11:43 第 16872 轮紧急补发 lag=572s gap=571s（线上冻至 04:02），已贴近 11 分钟令牌窗口上限，靠 node 自愈兜住。",
+  "role": "watch",
+  "release_id": "7720749053801778437"
 }
