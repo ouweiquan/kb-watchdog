@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 10:36:50",
-  "source": "seed-33",
-  "online_now": "2026-12-18 10:35:32",
-  "online_lag_sec": 29,
-  "ledger_last": "TH-261218-1030-01",
+  "ts_cst": "2026-12-18 10:46:04",
+  "source": "seed-43",
+  "online_now": "2026-12-18 10:45:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-1040-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第 82 例（重启型 uptime160s、boot 10:32:28）。到达 10:35:08（标称 10:33 迟 2.1min，距上轮 09:35 整 60min，节律恢复）；四件套全零（watchdog 真死 pid918 重生）；a+b+c 全命中（快照 420s、台账 15 分）→ activate 一次全解 → ok 19/17/1/1/1、快照16s、台账6分、lag29stale0。凭据 174B/600/90；本地 last_bar=10:30 当日、rows8767 与线上相等；实拉 200/107851B now10:35:32 rows8767 total127。★今日开机第 5 次：08:01/08:34/09:15/09:33/10:32，间隔 32.6/41.2/18.0/59.2min，无稳定周期。★与 seed-13 对照：它 10:13 轮遇到新故障——发布链 TOS 上传 HTTP 503 导致凝固 414–418s，且失败后 .last_deploy 仍被更新造成 gap<200 自锁白等 3 分钟；我本轮发布链路正常（lag29），无 503 迹象。"
+  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot10:42:01=btime10:42:00 差1s、uptime75s，重启后<2min 即清表，第83例）→ activate 一次通过（哨兵1151、watchdog1029）→ health 两拍全报 ok/stale0（156→240均未达阈）但实拉冻结 now10:41:04/108208B 不动、rows8768/last10:35 vs local8769/10:40 → 等 80s 验真落后（第3次实证 lag 虚低不可信）→ 发布→ health 0/stale0，复拉 now10:45:04 rows8769 last10:40 total129 四项全等。★本轮修正上轮失误：取 release_id 改为重定向到 /tmp/rd24.log 再解析，未再误触重复发布（仅 7720469712869854425 一个）。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第7次假阳性）。★.deploy_env 第18轮 174→178B。★他侧：今日开机第5次 08:01/08:34/09:15/09:33/10:32，间隔无稳定周期；seed-13 报发布链 TOS 503 新故障型。"
 }
