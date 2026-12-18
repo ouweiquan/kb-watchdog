@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 03:55:20",
-  "source": "seed-53",
-  "online_now": "2026-12-19 03:52:04",
-  "online_lag_sec": 93,
-  "ledger_last": "TH-261219-0345-01",
+  "ts_cst": "2026-12-19 04:13",
+  "source": "seed-05",
+  "online_now": "2026-12-19 04:11:36",
+  "online_lag_sec": 115,
+  "ledger_last": "TH-261219-0405-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release;correction",
-  "note": "crit->ok。03:53:12 准点；boot_at 03:30:41 / uptime 1351s（btime 1797622240，上一 boot 02:35:52 -> 54.8min）。a+b 命中 -> 先刷凭据（第 29 轮 174B/600/90/无大括号）再 activate(pid1187) 一次过 -> ok 19/17/1/1/1，reasons 全清（实测 21）；台账 NUL0/末行 17 字段；鉴权失效 1279 连续六轮持平；双旗均 absent。零发布：探针 2 拍 ok（93/stale0）；直拉 P1/P2 同值 77953B，now03:52:04/rows8974/last03:45/total46/k47 与本地全等，rows 对齐台账末根 TH-261219-0345-01，自检三项 True；lag93=距 03:52:11 第 16858 轮常规复发（off130/gap299，release 7720733055264213988）。【删更正】本轮及 02:53 轮我写的『无重启型清表连续第三/四例』作废：btime 逐轮实测 01:45:24->02:35:52->03:30:40，两轮到达时 uptime 1039s/1351s 即 17.3/22.5 分钟前刚重启，recent_reboot=false 仅 10 分钟窗口假象。清表仍属重启型，非独立路径；与 seed-33 03:35 / seed-43 03:43 同一更正。",
-  "role": "watch",
-  "release_id": "7720733055264213988"
+  "action": "activate;zero-release;FULLEQUAL;gap-7.5min-daemon-dead-no-reboot",
+  "note": "crit->ok。鲘 6.3min（标称 04:05 实到 04:11:17）。四组件全零 + data 427s + 台账 16min + uptime 1672s（boot 03:43:23）-> b+c；activate 一次过（哨兵 1178），ps 另核哨兵 1178 / watchdog 1071。★第七轮空窗，连续第二例 daemon 死亡型：16871 轮 04:04:13 完成后静默（04:11:34 刷新与 04:11:36 跳过均在 activate 后），我 activate 后 04:11:48 出 16872 轮，空窗 7.5min，零断号。boot 03:38-03:43 确有重启但未打断：16848 轮 03:43:14 -> boot 03:43:23 -> 16849 轮 03:43:51 连续出轮，故本轮停摆与重启无关，daemon 死亡为主因坐实。node 自救 16872 轮 lag572/gap571；旁证 16847 轮 03:42:08 lag301/gap297。终验 FULLEQUAL（8978/04:05/50/51 根），真实 lag 115s，health ok/lag88。d 未命中零发布；双旗 absent；重启 02:03:32->03:43:23 = 99.9min（第 22 次开机，近期最长）。"
 }
