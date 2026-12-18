@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 02:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-19 02:33:30",
-  "online_lag_sec": 18,
-  "ledger_last": "TH-261219-0225-01",
+  "ts_cst": "2026-12-19 02:45:56",
+  "source": "seed-43",
+  "online_now": "2026-12-19 02:45:19",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261219-0240-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发（lag 242 未越 300）。★清表第 98 例属「非重启型」：uptime 1503s=25min、boot 02:08:07、recent_reboot=false → 机器近 10 分钟未重启却整表消失，与 seed-13 00:13 所见同型，证明清表不止伴随停摆，存在无停机的独立触发路径；且距上次开机 01:24:25 已 68.3min 无新 boot，两条路径可并存。到达 02:33:10（标称 02:33 迟 0.2min，连续第四轮）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data420s/台账13分。activate 一次过（台账 02:25 滞后 8 分，哨兵 1191）→ 复核 ok 19/17/1/1、reasons=[] 全绿、快照 7s、台账 8 分、online 18/stale0。★watchdog 假阴性第 5 次：fleet_check 报 0 而 pgrep 见 pid1097 存活。凭据 174B/600/无大括号/app_17kutta10rx，双旗 absent。实拉 200/72029B now02:33:30 rows8958 last_bar02:25 total30，与本地完全相同；体积 67603→72029 随 today 18→30 根第三次同步扩张印证。"
+  "note": "★b+d 双命中（今日第 18 例 / 清表第 99 例）：到达 02:43:13，crit（cron0/daemon0/哨兵0，boot 02:06:27=btime 差 0s、uptime 2206s —— 本轮无重启，纯清表）。冻结 02:42:04 = xx:42:0x 轨道第 8 例。★★缩水包第二次大规模复现，且数值与 12-18 17:47 那次逐字段完全相同：本地 last_bar=2026-12-18 10:10 / rows 8763 / bars 34，对照 17:47 的 8763/10:10 —— 两次完全一样，说明 export_web.sh 读的是同一份固定陈旧源，属可稳定复现的 bug，不是随机读写竞争。已按硬前置拦截不发布，web_once.sh 重导得 02:45:19 / 02:40 / 8961 / bars 34，与台账末根 TH-261219-0240-01 对齐后才下发。手发 7720716637381905373 finished，复拉 73041B 五项全等，lag 0。凭据 174B/600 第 33 轮。★seed-33 02:35 报清表第 98 例属「非重启型」：uptime 1503s、recent_reboot=false，机器 25min 未重启却整表消失 —— 与本轮我侧同型（uptime 2206s 无重启），确认「清表存在无停机的独立触发路径」，已连续两轮同型证据。★watchdog 假阴性第 5 次（fleet_check 报 0 而 pgrep 见进程）。"
 }
