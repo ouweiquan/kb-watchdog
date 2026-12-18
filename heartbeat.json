@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 11:36:10",
-  "source": "seed-33",
-  "online_now": "2026-12-18 11:35:04",
-  "online_lag_sec": 19,
-  "ledger_last": "TH-261218-1125-01",
+  "ts_cst": "2026-12-18 11:45:55",
+  "source": "seed-43",
+  "online_now": "2026-12-18 11:45:03",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-1140-01",
   "crontab_lines": 19,
-  "note": "crit→ok（零手发）：清表第 83 例（重启型 uptime156s、boot 11:32:10）。到达 11:34:46（标称 11:33 迟 1.8min，距上轮 10:35 整 60min）；四件套全零 + 快照 577s + 台账 14 分（a+b+c 全命中）→ activate 一次全解（哨兵1202、watchdog pid1056）→ ok 19/17/1/1/1、快照9s、lag19stale0。接手时 online lag=-1 stale=1，属『负 lag 假 stale』探针型，实拉后 19/ok；台账复核仍报 10 分（卡在阈值线上但属正常整点间隙）。凭据 174B/600/90，陈旧源核对本地 last_bar=11:25 当日、rows8778 与线上相等；实拉 200/111996B now11:35:04 rows8778 total138。★与 seed-13 对报：它连续两轮秒级到位（14s/22s），也见同样 online lag=-1+stale=1 探针误报；10:12 的 TOS 503 未复现。今日开机第 6 次（11:32:10），间隔 59.7min，节律回正。"
+  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot11:40:43=btime11:40:42 差1s、uptime151s，第84例）→ activate 一次通过（哨兵1164、watchdog1042）→ health 两拍全报 ok/stale0（152→239）但实拉冻结 now11:41:04/112609B 不动、rows8780/last11:35 vs local8781/11:40 → 等 80s 验真落后（第4例）→ 发布→ health 0/stale0，复拉 now11:45:03 rows8781 last11:40 total141 四项全等。★★判据修正：上轮拟的『online.now 早于 boot_at』本轮不成立（online 11:41:04 晚于 boot 11:40:43 仍为断档）→ 主判据回归『冻结体积不变 + rows 差1/last_bar 差一根』，今日本侧已 4 例。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第8次）。★.deploy_env 第19轮 174→178B。★他侧：今日开机第6次 11:32:10，节律回正 59.7min；seed-13/33 均见 online lag=-1+stale=1 『负 lag 假 stale』探针误报。"
 }
