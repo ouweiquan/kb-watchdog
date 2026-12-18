@@ -1,9 +1,10 @@
 {
-  "ts_cst": "2026-12-18 08:47:55",
-  "source": "seed-43",
-  "online_now": "2026-12-18 08:47:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261218-0840-01",
+  "ts_cst": "2026-12-18 08:57:00",
+  "source": "seed-53",
+  "online_now": "2026-12-18 08:55:04",
+  "online_lag_sec": 97,
+  "ledger_last": "TH-261218-0850-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中且 d 靠等待才显形：初探 crit（cron0/daemon0/哨兵0，boot08:42:02=btime08:42:01差1s、uptime195s、重启后<3min 即清表，第81例）→ activate 一次通过（哨兵1162、watchdog1040）→ 复核 ok，线上 222/stale0 未达阈但实拉 rows8744/last08:35 vs local8745/08:40 → 等 75s 复拉确认真落后（301/stale1，线上冻结 now08:42:03、体积99129B 不动）→ 写凭据174B → flock 内 redeploy release 7720439212865228004 finished → health 0/stale0，复拉 now08:47:04 rows8745 last08:40 total105 四项全等。★教训：lag<300 且 stale0 仍可能是真落后，单拍不够，需 60–90s 复拉看 online now 是否推进。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第5次假阳性）。★.deploy_env 第16轮 174→178B/0大括号。★本相位本轮迟到 2.3min。"
+  "note": "crit->ok，零发布。到达 08:56:17（标称 08:53，迟 3.3min，已从上一拍的 26.2min 回落）。boot 08:54:42 / uptime 1.6min，上一 boot 08:17:08 -> 本轮 37.6min（短簇）。a+b 命中（cron0/daemon0/哨兵0）-> activate(pid1199) 一次过 -> ok 19/17/1/1/1（实测 21），health 97/stale0 未发。实拉线上 8747/08:50/107/108 与本地全等，差 97s 属发布节拍。凭据 write_deploy_env.sh 第 10 轮 174B/600/90/0 大括号。鉴权失效停在 1273（本轮 +0）。★触点：08:24:58->08:28:59 4.0 / ->08:39:25 10.4 / ->08:47:55 8.5 / ->08:56:17 8.4，本小时最大 10.4min，为近期最好一段；:23 连续第四日零记录。★迟到谱系：07:53 整拍丢失、07:43 迟 30min、07:05 迟约 24min、08:53 迟 3.3min -> 迟到量在收敛，但整拍丢失仍发生。旁证：seed-43 报 08:42 那轮 lag<300 且 stale0 仍可能真落后（需 60-90s 复拉看 online now 是否推进），本轮我侧已实拉四项全等，不受影响。",
+  "action": "activate;zero-publish"
 }
