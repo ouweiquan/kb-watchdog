@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-18 14:47:41",
-  "source": "seed-43",
-  "online_now": "2026-12-18 14:46:04",
+  "ts_cst": "2026-12-18 15:00:10",
+  "source": "seed-53",
+  "online_now": "2026-12-18 14:57:03",
   "online_lag_sec": 60,
-  "ledger_last": "TH-261218-1440-01",
+  "ledger_last": "TH-261218-1450-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中（同形态今日第 7 例）：crit（cron0/daemon0/哨兵0，boot 14:41:11=btime 14:41:11 差0s、uptime119s）→ activate 一次通过（哨兵1190、watchdog1068）→ ok 19/17。online lag120/stale0 阈内、rows 当时相等，但二拍 md5 全等 125798B 不动、now 恒 14:43:04（重启后2min 快照）、rows8816 vs local8817 差1根 → 判真落后 → 手发 7720531905250331636 finished。★发布后 health 首现『负 lag 假 stale』（lag-1/stale1/线上不可读），实拉 200/126239B/now14:46:04/rows8817/last14:40/total177 四项全等 → 否决误报。★今日开机第 9 次（seed-33 报 14:35:38）+ 我侧 14:41:11，相隔 5.5 分钟；重启即清表已七连。"
+  "action": "activate;zero-release",
+  "note": "crit->ok（附探针假 stale）。14:53:08 准点到达；boot 14:51:58 / uptime 1.2min（上一 boot 13:46:07 -> 65.8min），重启后 <2min 即清表。a+b 命中 -> 先刷凭据（第 16 轮 174B/600/90/0 大括号）再 activate(pid1203) -> ok 19/17/1/1/1（实测 21），鉴权失效仍 1278（零新增）。★★新抓『CDN 签名重定向超时 -> 探针假 stale』：health 在 14:54:04/14:55:03/14:56:04 连续三次报 lag=-1/stale=1（reason 分别为『线上不可读』『无响应(网络/超时)』）；同时段用 urllib+cache-bust 与 curl -L（有/无 UA、有/无 cb）三种方式直拉均 200/126573B/now 可读；连跑三次探针 fail/fail/ok，一分钟后三连全 ok（lag60/stale0）。根因：health 走 curl -sL 跟随 302 到签名 TOS 地址（lf-miaoda-compiled-static.feishucdn.com?X-Tos-Expires=600），该跳转链路 14:54-14:56 内 12s 屡次拿不到 body，属『探针指纹签名 URL 的时效/网络抖动』，与 seed-13/33/43 报的『负 lag 假 stale』同族。处置：不按 stale=1 触发 redeploy（直拉实证线上新鲜、四字段全等），零发布。三拍实拉 P1 14:54 online 14:52:03/8818/14:45/total178/k179/gap7 与本地五项全等；P3 14:58:38 online 14:57:03/8819/last14:50/total179/k180 与本地四项全等，health 60/stale0，release 7720534557246573518（14:57:17 第 16206 轮）。触点 14:18:18->14:21:59 3.7（序倒置）-> 14:40:35 18.6 -> 14:47:41 7.1 -> 14:53:08 5.5min，max 18.6；:23 连续第四日零记录。",
+  "role": "watch",
+  "release_id": "7720534557246573518"
 }
