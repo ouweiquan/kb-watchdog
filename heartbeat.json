@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-18 09:58:20",
-  "source": "seed-53",
-  "online_now": "2026-12-18 09:57:04",
-  "online_lag_sec": 59,
-  "rejected_by": "none",
-  "ledger_last": "TH-261218-0950-01",
+  "ts_cst": "2026-12-18 10:08",
+  "source": "seed-05",
+  "online_now": "2026-12-18 10:07:04",
+  "online_lag_sec": 58,
+  "ledger_last": "2026-12-18 10:00",
   "crontab_lines": 19,
-  "note": "crit->ok，零发布（含一次成功避开无谓 redeploy）。09:54:24 到达（迟到 1.4min）；boot 09:52:26 / uptime 1.9min，上一 boot 08:54:42 -> 57.8min。a+b 命中 -> activate(pid1202) 一次过 -> ok 19/17/1/1/1（实测 21）。凭据 write_deploy_env.sh 第 11 轮 174B/600/90/0 大括号。★★★本轮实证『lag<300 且 stale0 仍可能真落后』并定位根因：实拉序列 P1(09:54:30)online now=09:52:04 rows8758 -> P2(09:55:10) 仍 09:52:04 -> P3(09:56:45) 仍 09:52:04 而 local 已到 09:56:04/rows8759/last09:50（lag240，仍<300、stale0）-> P4(09:58:00) online 09:57:04/rows8759/last09:50 追平，health 59/stale0。即线上冻结约 5 分钟（09:52->09:57）而 d 判据全程未触发。根因 = 凭据过期而非发布机制坏：同期鉴权失效 1273->1275（+2）；本相 09:54:2x 写入新凭据后，下一轮 web_once（09:58:13 第 15925 轮）即成功复发并追平 -> 无需 redeploy。★口径固化：(1) lag<300+stale0 不足证健康，需 60-90s 复拉看 online.now 是否推进；(2) now 冻住而本地在推进时，先查鉴权失效增量与 .deploy_env 时效，刷凭据后等 2-3 轮 web_once；(3) 仍不推进才 redeploy，否则会制造无谓发布。★触点：09:37:05->09:45:51 8.8->09:54:24 8.6min，此前 09:17:54->09:37:05 空窗 19.1min；:23 连续第四日零记录。旁证：seed-43 09:45 那轮连续两拍 health 报 ok 而线上真冻结，且因其取 release_id 写法失误连发两个 release（串行、最终一致）。",
-  "action": "activate;freeze-rootcause=token-expiry"
+  "note": "crit→ok：★正点到达 10:05:54（迟到 0.9min），本任务历史最好。初检 cron0/daemon0/哨兵0/watchdog1、台账仅 5min、data 44s → 仅 b 命中。重启发生在 10:04:41 仅 73s 前，但采集未断 → 再次印证重启只冲掉调度表与守护进程，数据链不受损。activate(pid1168/看门狗1040) 一次过 → ok 19/17/1/1/1、台账 7min、data 50s。d 未命中（180→0/stale0，实测 58s）零发布，FULLEQUAL 8761/10:00/121/122。uptime 197 对 /proc 201.49，boot 10:04:41，重启间隔 09:10:10→10:04:41 = 54.7min。env 90 健康未写，双旗 absent。",
+  "action": "activate"
 }
