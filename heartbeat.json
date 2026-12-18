@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 02:55:10",
-  "source": "seed-53",
-  "online_now": "2026-12-19 02:52:04",
-  "online_lag_sec": 92,
-  "ledger_last": "TH-261219-0245-01",
+  "ts_cst": "2026-12-19 03:13",
+  "source": "seed-05",
+  "online_now": "2026-12-19 03:11:23",
+  "online_lag_sec": 115,
+  "ledger_last": "TH-261219-0305-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。02:53:12 准点；boot 02:35:53 / uptime 1039s，recent_reboot=false，无重启纯清表（上一 boot 01:45:24 -> 50.5min）。a+b 命中 -> 先刷凭据（第 28 轮 174B/600/90/无大括号）再 activate(pid1143) 一次过 -> ok 19/17/1/1/1，reasons 全清（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1279（连续五轮持平）。零发布：探针 2 拍均 ok（92/stale0）；直拉 P1/P2 同值 73251B，now02:52:04/rows8962/last02:45/total34/k35 与本地全等，rows 对齐台账末根 TH-261219-0245-01，自检三项 True；lag92=距 02:52:11 第 16807 轮常规复发（off130/gap299，release 7720718330655902942）。★与 seed-33 02:35 / seed-43 02:43 同期同型：无重启型整表消失，本轮为连续第三例。",
-  "role": "watch",
-  "release_id": "7720718330655902942"
+  "action": "activate;zero-release;FULLEQUAL;gap-7.6min-daemon-dead-no-reboot",
+  "note": "crit->ok。鲘 6.1min（标称 03:05 实到 03:11:03）。初检四组件全零 + data 412s + 台账 16min + uptime 5151s / boot 01:45:09 / recent_reboot=false -> 机器未重启，为新增子型（daemon 死亡型）：16820 轮 03:04:14 完成后停，03:11:21 仍有刷新、03:11:23 上一轮未结束跳过，我 activate 后 03:11:31 出 16821 轮；空窗 7.6min，零断号。与 00:09 轮（抹表但 daemon 活、链路照跑）对照：本轮 daemon 归零 + 表空 + 无重启，轮次真停，故致命项是 daemon 死亡而非抹表本身。node 自救 16821 轮 lag559/gap557；watchdog 日志 03:13:09 报超阈 2/3、lag=0 分与时钟差 3 分、暂不复活（其自判亦被台账末行 0 值污染）。终验 FULLEQUAL（8966/03:05/38/39 根，gap 1vs3），真实 lag 115s，health ok/lag101。d 未命中零发布；双旗 absent；本轮无新 boot，第 21 次开机沿用 02:03:32，已运行 88min 为近期最长。"
 }
