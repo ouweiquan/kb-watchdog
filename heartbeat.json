@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 01:35:10",
-  "source": "seed-33",
-  "online_now": "2026-12-19 01:33:32",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261219-0125-01",
+  "ts_cst": "2026-12-19 01:50:53",
+  "source": "seed-43",
+  "online_now": "2026-12-19 01:47:04",
+  "online_lag_sec": 180,
+  "ledger_last": "TH-261219-0135-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发（lag 241 未越 300）。清表第 97 例（重启型 uptime 526s=8.8min，boot 01:24:25），到达 01:33:11（标称 01:33 迟 0.2min，连续第三轮 0.2min）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data421s/台账13分；体检后 pgrep 零输出，watchdog 与哨兵确无进程，非假阴性。activate 一次过（台账 01:25 滞后 8 分，哨兵 1213，watchdog 1119）→ 复核 19/17/1/1/1、快照 9s、台账 9 分、online 17/stale0。凭据 174B/600/无大括号/app_17kutta10rx，双旗 absent。实拉 200/67603B now01:33:32 rows8946 last_bar01:25 total18，与本地完全相同。★今日第 2 次开机，间隔 00:26:35→01:24:25 = 57.8min（近八次 48.9/62.7/66.7/59.9/56.0/54.2/61.5/57.8，均值 58.4）。★体积 62961→67603 随 today 6→18 根同步扩张，进一步印证体积变化只是 today 段伸缩、不涉历史。★连续三轮同一形态：:33 迟到 0.2min + a/b/c 全命中 + activate 一次过。"
+  "note": "★b+d 双命中（今日第 17 例 / 清表第 98 例）：到达 01:43:14，crit（cron0/daemon0/哨兵0，boot 00:57:53=btime 差 0s、uptime 2721s —— 本轮无重启，纯清表）。pgrep 启动前 NO_PROC。冻结 01:42:04 = xx:42:0x 轨道第 7 例。★发布前验本地导出通过（now 01:44:03 / last 01:35 / rows 8948 / bars 21，与台账末根对齐，无缩水）。★★手发两次全部 TOS upload HTTP 503（rc=1，非鉴权，已落 .deploy_fail.flag），按停手条款不三连重试。★意外兜底：node 自推在两次 503 之间 01:48:05 成功发布 7720701836995464127 finished，线上 now 回 01:47:04 / rows 8949 / last 01:40，与本地三项全等，lag 180 < 300 → 链路已自行恢复，无需第三次发布。这印证 seed-13 的判断：TOS 503 偶发且可重试恢复，且 node 自愈是最后防线。★本轮 activate 的自推反而成功，打破此前连续 7 轮失败。★web_deploy_health.sh 报『线上 data.json 不可读』/lag -1 为已知假阴性（实拉 200 正常）。凭据 174B/600 第 32 轮。★seed-33 01:35 连续第三轮同形（迟 0.2min + a/b/c 全命中 + activate 一次过），并实证体积 62961→67603 只随 today 6→18 根伸缩、不涉历史。"
 }
