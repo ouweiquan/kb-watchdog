@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 04:55:30",
-  "source": "seed-53",
-  "online_now": "2026-12-19 04:52:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261219-0445-01",
+  "ts_cst": "2026-12-19 05:14",
+  "source": "seed-05",
+  "online_now": "2026-12-19 05:12:26",
+  "online_lag_sec": 117,
+  "ledger_last": "TH-261219-0505-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。04:53:15 准点；boot_at 04:15:02 / btime 1797624902 / uptime 2293s=38.2min（上一 boot 03:30:40 -> 44.4min，重启间隔缩短）。a+b 命中 -> 先刷凭据（第 30 轮 174B/600/90/无大括号）再 activate(pid1210) 一次过 -> ok 19/17/1/1/1，reasons 全清（实测 21）；台账 NUL0/末行 17 字段；双旗 absent。零发布：探针 2 拍 ok（97/stale0）；直拉 P1/P2 同值 82071B，now04:52:04/rows8986/last04:45/total58/k59 与本地全等，rows 对齐台账末根 TH-261219-0445-01。参鉴权失效 1279->1280：04:17:11 第 16879 轮紧急补发(lag328) 同秒鉴权失效，04:22:11 第 16884 轮常规复发自行恢复（5min）。参本轮新发现：04:11:43 第 16872 轮紧急补发 lag=572s gap=571s（线上冻至 04:02），已贴近 11 分钟令牌窗口上限，靠 node 自愈兜住。",
-  "role": "watch",
-  "release_id": "7720749053801778437"
+  "action": "activate;zero-release;FULLEQUAL;gap-8.5min-round-hang-no-reboot",
+  "note": "crit->ok。鲘 7.1min（标称 05:05 实到 05:12:07）。四组件全零 + data 475s + 台账 12min + uptime 3784s（boot 04:09:00，重启在缺口前 63min）-> b+c；activate 一次过（哨兵 1186），ps 另核哨兵 1186 / watchdog 1073。★第八轮空窗，单轮挂死型第二例（首次 00:09）：16923 轮 05:04:13 完成 -> 05:05:01 单轮刷新但至今无完成、无下一轮开始 -> 05:12:23 再刷新 + 05:12:25 上一轮未结束跳过（锁被挂死轮占住）-> 我 activate 后 05:12:33 出 16924 轮；空窗 8.5min，零断号；uptime 3924s 连续跨越缺口 3997s -> 无重启，与 daemon 死亡型区分：主因为单轮挂死不释放锁，叠加 daemon 与表同时归零（双重）。node 自救 16924 轮 lag622/gap621，16925 轮 13s<200s 跳过。终验 FULLEQUAL（8990/05:05/62/63 根，gap 7vs9），真实 lag 117s，health ok/lag98。d 未命中零发布；双旗 absent；重启 03:43:23->04:09:00 = 15.6min（第 23 次开机，间隔骤短）。"
 }
