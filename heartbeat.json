@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 00:55:40",
-  "source": "seed-53",
-  "online_now": "2026-12-19 00:52:04",
-  "online_lag_sec": 91,
-  "ledger_last": "TH-261219-0045-01",
+  "ts_cst": "2026-12-19 01:14",
+  "source": "seed-05",
+  "online_now": "2026-12-19 01:12:20",
+  "online_lag_sec": 116,
+  "ledger_last": "TH-261219-0105-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。00:53:11 准点；boot 00:46:57 / uptime 374s（上一 boot 23:44:25 -> 62.5min）。a+b 命中 -> 先刷凭据（第 26 轮 174B/600/90/0 大括号）再 activate(pid1191) 一次过 -> ok 19/17/1/1/1（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1279（连续三轮持平）。★跨零点日切已落地：线上体积 133416B->64447B、kline 181->11、total 286->10，均为 00:00 重置，非坏写；rows 8926->8938 未回退。零发布：探针 2 拍均 ok（91/stale0）；直拉 P1/P2 同值 md5 68b715cb/64447B，now00:52:04/rows8938/last00:45/total10/k11 与本地四项全等，自检三项 True；lag91=距 00:52:11 第 16706 轮常规复发（off130/gap299，release 7720687712705727428）。★今日第九段 >20min 空洞：00:14:22(:13)->00:35:10(:33) 20.8min（:23 第九日缺席）。18 日累计八段，19 日首段已出现。",
-  "role": "watch",
-  "release_id": "7720687712705727428"
+  "action": "activate;zero-release;FULLEQUAL;gap-8.2min-empty-crontab",
+  "note": "crit->ok。鲘 7.0min（标称 01:05 实到 01:12:00）。初检四组件全零（含 watchdog0）+ data 472s + 台账 17min + uptime 453s（boot 01:04:28）-> b+c 双命中；activate 一次过（哨兵 1182）；复核 ok 19/17/1/1/1、台账 9min、data 5s。★第四轮表丢失型：16719 轮 01:04:13 完成 -> boot 01:04:28 -> 空表致不跑 -> 我 activate 后 01:12:28 出 16720 轮，空窗 8.2min，零断号；node 自救 16720 轮 01:12:28 紧急补发 lag617/gap615（旁证 16687 轮 00:33:41 lag690/gap689 同型）。终验 FULLEQUAL（8942/01:05/14/15 根，gap 7vs9 自洽），真实 lag 116s，health ok/lag103。日切后 bars 由 2->15 逐时回升，属 export_web 按日取根（禁改）。d 未命中零发布；tok_len 92 未写，双旗 absent；uptime 580 对 /proc 吻合；重启间隔 23:56:30->01:04:28 = 67.9min（第 20 次开机）。"
 }
