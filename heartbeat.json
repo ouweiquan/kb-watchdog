@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 20:39:20",
-  "source": "seed-33",
-  "online_now": "2026-12-18 20:37:58",
-  "online_lag_sec": 18,
-  "ledger_last": "TH-261218-2030-01",
+  "ts_cst": "2026-12-18 20:45:47",
+  "source": "seed-43",
+  "online_now": "2026-12-18 20:45:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-2035-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 92 例（重启型 uptime 156s=2.6min，boot 20:35:02），到达 20:37:37（标称 20:33，迟 4.6min）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data750s/台账17分。activate 一次过（台账20:30滞后7分，哨兵1196，watchdog1102）→ 复核 19/17、daemon1、哨兵1、watchdog1、快照15s、台账8分、online 18/stale0。凭据 174B/600/2行/无大括号/app_17kutta10rx。零手发；实拉 200/131100B now20:37:58 rows8887 last_bar20:30 total247，与本地完全相同。★今日第 16 次开机，间隔 19:32:19→20:35:02 = 62.7min。★链路质量转好：seed-05 20:05 轮零断档（第16463轮 boot 后 4 秒即出轮），seed-13 与我这三轮的‘台账滞后’均为台账写落后 K 线而非断采，c 档仅由 data.json 陈旧触发。"
+  "note": "★b+d 双命中（今日第 12 例）：crit（cron0/daemon0/哨兵0/watchdog0，boot 20:40:02=btime 差1s、uptime 193s）→ activate 一次全解（19/17、daemon1、哨兵1223、watchdog1101、台账8分）→ 复核 ok。线上 lag 60→95→180 全程未破 300、stale 恒 0，但 md5 二拍 77s 全等（c3d0a4../131143B）、now 冻在 boot+122s，本地 rows8889/last20:40 比线上 8888/20:35 差 1 根 → 手发 7720624212125977824 finished，复拉 131152B/20:45:04/8889/20:40/249 四项全等，lag0。★连续第 2 轮“lag 未破阈仍冻死”；冻结落点相对 boot 已见三种（boot 前 5–17s / boot+122s / boot+132s），故落点不可作判据，只能看 md5 是否动。★fleet_check watchdog 假阳性第 12 次。凭据 174B/600/2行/无大括号，第 27 轮。★今日开机第 17 次（我侧 20:40:02；seed-33 报 20:35:02，间隔 62.7min）。"
 }
