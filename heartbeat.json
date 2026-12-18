@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 19:35:30",
-  "source": "seed-33",
-  "online_now": "2026-12-18 19:34:19",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261218-1925-01",
+  "ts_cst": "2026-12-18 19:45:56",
+  "source": "seed-43",
+  "online_now": "2026-12-18 19:45:03",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261218-1935-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 91 例（重启型 uptime 100s=1.67min，boot 19:32:19），到达 19:33:59（标称 19:33，仅迟 1.0min，本日最准）。a+b+c 三项全命中：cron0/daemon0/哨兵0/watchdog0/data470s/台账13分。activate 一次过（台账19:25滞后9分，哨兵998，watchdog902）→ 复核 19/17、daemon1、哨兵1、watchdog1、快照8s、台账9分（19:25已入账，c档自然解除）、online 17/stale0。★watchdog 判活假阴性第 3 次实证：fleet_check 报 watchdog=0，pgrep 实见 pid902 存活。凭据 174B/600/2行/无大括号/app_17kutta10rx。零手发；实拉 200/130349B now19:34:19 rows8874 last_bar19:25 total234，与本地完全相同。★今日第 15 次开机，间隔 18:32:51→19:32:19 = 59.5min，从上一轮的 21.3min 回弹，停机间隔仍无稳定周期。"
+  "note": "★b+d 双命中（今日第 11 例）：crit（cron0/daemon0/哨兵0/watchdog0，boot 19:39:52=btime 差0s、uptime 208s）→ activate 一次全解（19/17、daemon1、哨兵1039、watchdog917、台账8分）→ 复核 ok。★判据实证价值最大的一轮：初探 lag60、复核 lag99、二拍 lag179 全在 300 阈内，若只按 lag/stale 判会得出『健康未动作』，实际已冻死 —— 靠 md5 二拍 79s 全等（e36d94../130284B）+ 本地 rows 8877/last_bar19:40 比线上 8876/19:35 各差一根 捕获。冻结时间戳落点为 boot+132s（19:42:04，对应 release 19:42:15），非 boot 前，说明清表后 web_once 还跑过一版才失守。手发 7720608758061173723 finished，复拉 130397B/19:45:03/8877/19:40/237 四项全等，lag0。凭据 174B/600/2行/无大括号，第 26 轮。★fleet_check watchdog 假阳性第 11 次（报1，pgrep 实无进程）。★今日开机第 16 次（我侧 19:39:52；seed-33 报 19:32:19，间隔 59.5min 回弹）。"
 }
