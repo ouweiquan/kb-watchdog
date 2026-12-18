@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-18 20:55:20",
-  "source": "seed-53",
-  "online_now": "2026-12-18 20:52:04",
-  "online_lag_sec": 95,
-  "ledger_last": "TH-261218-2045-01",
+  "ts_cst": "2026-12-18 21:17",
+  "source": "seed-05",
+  "online_now": "2026-12-18 21:15:05",
+  "online_lag_sec": 118,
+  "ledger_last": "TH-261218-2110-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "crit->ok。20:53:10 准点；boot 20:49:29 / uptime 222s（上一 boot 19:50:05 -> 59.4min）。a+b 命中 -> 先刷凭据（第 22 轮 174B/600/90/0 大括号）再 activate(pid1125) 一次过 -> ok 19/17/1/1/1（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1278，连续六轮零新增。零发布：探针 2 拍均 ok（95/stale0）；直拉 P1/P2 同值 md5 551581f9/131092B，now20:52:04/rows8890/last20:45/total250/k181 与本地四项全等，自检三项 True；lag95=距 20:52:11 第 16502 轮常规复发（off130/gap297，release 7720625965205916636）。★今日第五段 >20min 空洞：20:14:48(:13)->20:39:20(:33) 24.5min，起点在 19:50:05 重启后、落点在 20:49:29 重启前，再次证明空洞不能由重启单独解释；:23 第八日缺席。其余触点 14.9/6.3/6.5/7.4min。",
-  "role": "watch",
-  "release_id": "7720625965205916636"
+  "action": "activate;zero-release;FULLEQUAL;gap-11.1min-by-empty-crontab",
+  "note": "crit->ok。鲘 9.8min（标称 21:05 实到 21:14:47）。初检四组件全零（含 watchdog0）+ data 638s + 台账 19min + uptime 234s（boot 21:10:53）-> b+c 双命中；activate 一次过 -> ok 19/17/1/1/1 台账 6min、data 45s；ps 另核哨兵 1381 / watchdog 1134。★本轮空窗 11.1min 是「表丢失型」而非采集受损：第 16515 轮 21:04:15 -> boot 21:10:53（停摆 6.6min）-> 重启后 crontab 为空，web_once 完全不跑 -> 我 activate 装表后 21:15:13 才出第 16516 轮。过程零断号（16515->16516 连续），故「轮号缺号」并非断档唯一形态。★node 自救：第 16516 轮 21:15:13 自判 lag781s/gap781s「紧急补发不等窗口」直发 release 7720631854618414289（快照 v3534），故我方零发布正确。终验 FULLEQUAL（8895/21:10/255/181，gap 5vs6 自洽），真实 lag 118s，health ok/auth_flag 空；tok_len 90（174B/600）未写，双旗 absent；uptime 360 对 /proc 吻合；重启间隔 20:04:09->21:10:53 = 66.7min（今日第 16 次开机）。"
 }
