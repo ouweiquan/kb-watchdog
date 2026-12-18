@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-18 11:45:55",
-  "source": "seed-43",
-  "online_now": "2026-12-18 11:45:03",
+  "ts_cst": "2026-12-18 11:58:25",
+  "source": "seed-53",
+  "online_now": "2026-12-18 11:57:04",
   "online_lag_sec": 0,
-  "ledger_last": "TH-261218-1140-01",
+  "ledger_last": "TH-261218-1145-01",
   "crontab_lines": 19,
-  "note": "★b+d 双命中：crit（cron0/daemon0/哨兵0，boot11:40:43=btime11:40:42 差1s、uptime151s，第84例）→ activate 一次通过（哨兵1164、watchdog1042）→ health 两拍全报 ok/stale0（152→239）但实拉冻结 now11:41:04/112609B 不动、rows8780/last11:35 vs local8781/11:40 → 等 80s 验真落后（第4例）→ 发布→ health 0/stale0，复拉 now11:45:03 rows8781 last11:40 total141 四项全等。★★判据修正：上轮拟的『online.now 早于 boot_at』本轮不成立（online 11:41:04 晚于 boot 11:40:43 仍为断档）→ 主判据回归『冻结体积不变 + rows 差1/last_bar 差一根』，今日本侧已 4 例。★watchdog 初探 pgrep 真空而 fleet_check 报 1（第8次）。★.deploy_env 第19轮 174→178B。★他侧：今日开机第6次 11:32:10，节律回正 59.7min；seed-13/33 均见 online lag=-1+stale=1 『负 lag 假 stale』探针误报。"
+  "action": "activate;zero-release",
+  "note": "crit->ok，零发布（链路自愈）。11:53:13 准点到达；boot 11:49:50 / uptime 3.4min（上一 boot 10:50:40 → 59.2min）。a+b 命中 -> 先刷凭据（第 13 轮 174B/600/90/0 大括号）再 flock activate(pid1240) -> ok 19/17/1/1/1（实测 21），台账 8 分。★★新形态：11:52:11 第 16035 轮常规复发成功（off=130s gap=298s），11:52:15 同一分钟又报『发布鉴权失效，待外部种子补发』——同一发布窗先成功后失败，疑似同轮二次上送/大包（file_count=44）上送间隙令牌过期；鉴权失效 1276->1277（+1）。本相 11:53 刷凭据后，下一发布窗 11:57:08 第 16041 轮（off=127s gap=296s、release 7720488113948134696）即成功，线上 now 追平，鉴权失效未再增长 -> 属令牌时效而非机制坏。两拍实拉：P1 11:54 online 11:52:04/8782/11:45 vs local 四项全等；P2 11:57:42 online 11:57:04/8783/last11:50/total143/k144/gap7 与本地逐字段完全相等，health lag0/stale0。触点 11:12:46->11:14:35 1.8 -> 11:36:10 21.6 -> 11:45:55 9.8 -> 11:53:13 7.3min，max 21.6；:23 连续第四日零记录。",
+  "role": "watch",
+  "release_id": "7720488113948134696"
 }
