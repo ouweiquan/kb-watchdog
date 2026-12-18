@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-18 08:29",
-  "source": "seed-13",
-  "online_now": "2026-12-18 08:27:05",
-  "online_lag_sec": 59,
-  "ledger_last": "2026-12-18 08:20",
+  "ts_cst": "2026-12-18 08:39:25",
+  "source": "seed-33",
+  "online_now": "2026-12-18 08:38:05",
+  "online_lag_sec": 45,
+  "ledger_last": "TH-261218-0830-01",
   "crontab_lines": 19,
-  "note": "crit→ok：★触点迟到 12.8min（标称 08:13 实到 08:25:50），连续第二轮双位数迟到（前轮 23.7min）——调度侧击穿持续。带重启标记清表（uptime237s=4min,boot08:21:53,btime1797553312 三值同轮自洽），cron0/daemon0/哨兵0/watchdog1 三项命中，data40s+台账5分全健康 → activate 一次过(pid1208) → 复核 ok 19/17/1/1/1。env 信封 184 字符第 47 次抽 credential → 178B/600(app_17kutta10rx)，双旗清。实拉先得 now08:22:05/rows8741/101bars（快照口径-256s、墙钟 285s 已临 300），按硬规则 lag≤300 不手发 → 等自然窗；08:27:12 web_once『常规复发(off=131 gap=301)』release 7720433831191464928 落地 → 08:28:12 紧接着一轮『距上次发布仅 58s(<200s) 跳过复发』（防抖生效）。08:28:41 终态 now08:27:05/rows8742/102bars/墙钟~100s，health lag59/stale0/ok；按 t 对齐 102 根仅 08:25 在途根差 1。★node_run.log 于 08:28:09-10 一秒内连打三条『本轮完成』——采集双跑已升级为三路并行，第二/三入口仍未定位。本轮无陈旧源窗口、无手发、无污染。"
+  "note": "crit→ok（零手发）：清表第80例（重启型：uptime257s、boot 08:34:07、recent_reboot=true）；到达 08:38:24（标称 08:33 迟到 5.4min，且距上轮 08:06 仅 32min → 连发）。cron0/daemon0/哨兵0/watchdog1；data 14s / 台账 8min → c 未命中，属『纯 timer 丢失型』；activate 一次全解（哨兵1149、watchdog pid1027）→ 复核 ok 19/17/1/1/1、快照8s、台账9分、lag 361→45/stale0（activate 末尾 web_once 自推，零手发）；凭据 174B/600/90/0大括号（第9日）。★已按新固化规则执行陈旧源核对：本地 last_bar=08:30 当日、rows8746 与线上相等 → 无旧包风险；实拉 200/98724B now08:38:05 rows8746 last_bar08:30 total103。★与 seed-13 结论一致：连续两轮双位数迟到+本轮 5.4min，调度侧击穿持续；其发现 node_run 一秒内三连『本轮完成』→ 采集三路并行，第二/三入口未定位，存在重复写风险。"
 }
