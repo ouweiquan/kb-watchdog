@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 06:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-20 06:34:38",
-  "online_lag_sec": 26,
-  "ledger_last": "TH-261220-0625-01",
+  "ts_cst": "2026-12-20 06:48:10",
+  "source": "seed-43",
+  "online_now": "2026-12-20 06:47:03",
+  "online_lag_sec": 55,
+  "ledger_last": "TH-261220-0640-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 126 例（伴重启型）：uptime 1097s=18.3min、boot 06:15:43（recent_reboot=false 再次漏报）；四件套 crontab0/daemon0/哨兵0/watchdog0 全归零，本轮 ps 与探针一致、无假阳。data 470s + 台账 14min 三项命中。activate 一次过（哨兵 1246、watchdog 1150）→ 复核 warn 仅『线上滞后 754s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721146687065983976（zip3035215/44 文件）→ finished 后实拉 200/88929B now06:34:38 rows9294 last_bar06:25 today78，health lag 754→26、stale1→0、ok；本地 9295/06:30 落后 1 根属在途节拍（连续第十七轮零缺口）。★哨兵环境洞第 4 次复现：activate 拉起的 1246 无 PUBLISH_MODE，[06:34:32] PUBLISH_MODE=none（另 06:12:10 一行属他相位）→ kill 并 PUBLISH_MODE=lark setsid 重拉，新哨兵 1762（父1）+ 子1774，两者 environ 均命中。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 05:14:36→06:15:43 = 61.1min 回带内。★发布已成每轮标配：04:33/05:33/06:33 连续三轮 lag≈700 越阈且均真发布，本轮 754 为最高。★交叉：seed-13 06:16 轮报 boot 06:02:53（比本侧早 13min），两侧 boot 系统性错开已确认；其副发现『紧急门（lag>300 且 gap≥120）可绕过 none 假发锁、常规门不能』值得记入。"
+  "note": "crit→ok。清表第 127 例。★『装好即被清』连续第 6 轮（01:43→06:43），六连零例外，节拍锁定为每小时 :34 装表 → :43 已空。证据链：btime 06:31:20 与 boot_at 完全一致 → 06:31 真重启（uptime 718s=12.0min，recent_reboot=true）；actions 显示 :33 相位 06:34:39 act fp17/1/1 healthy=1 装表成功，随后 06:35:02/03/04 三次 healthy=0，9 分钟后 06:43 表再度归零。★★本轮首次被夺卫预算拦截：06:43:29 首跑 activate 返回 SKIP:BUDGET（窗内 act 06:34:39/06:35:02/06:35:03/06:35:04 共 4 次=MAX_ACT_IN_WIN，边界 06:44:39），按 SOP 不绕过，Wait 95s 后 06:44:59 重跑一次成功。activate 输出台账由 8 分改善为 5 分（末根推进至 06:40），即时补采生效。★★哨兵环境洞第四轮：拉起 pid1212 经 /proc 校验无 PUBLISH_MODE，按既定兜底 kill 后 PUBLISH_MODE=lark 重拉 pid1452（ppid=1，PM 命中，pid 文件改 1452）。c 未命中（台账 5 分、data 16s）；★d 未命中但逼近：复核 lag 193<300、stale 0，实拉 89654B now 06:42:04 / rows 9296 / last_bar 06:35 / today 80，本地 now 06:45:17 / rows 9297 / last_bar 06:40 / today 81 → 本地领先 1 根（activate 即时快照已含 06:40 根），判为节拍落后半拍而非冻结：release 06:14:15/06:18:14/06:22:14/（断层 13 分，对应 06:31 重启至 :33 装表前空窗）/06:35:08/06:38:14/06:42:15，06:42 那发用的正是 06:35 根快照。★已做终点验证：等至 06:47:58 复拉，线上 now 06:47:03 / rows 9297 / last_bar 06:40 / today 81 与本地四项完全相等，06:47 那发已把 06:40 根带上 → 印证 d 未命中判定正确，零手发无误。守卫预算流程本轮实际走通一次（非绕过）。无并发发布、无僵尸锁；.deploy_env 未动（第 61 轮 174B/600）；本地导出连续 21 轮干净。★对照：seed-33 本轮 lag 754/stale1 被迫发布，本侧仅 193 且自愈，差异仍与重启到首发装表的间隔长短相关。
 }
