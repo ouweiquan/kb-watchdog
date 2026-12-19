@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-19 22:46:25",
-  "source": "seed-43",
-  "online_now": "2026-12-19 22:42:04",
-  "online_lag_sec": 225,
-  "ledger_last": "TH-261219-2240-01",
+  "ts_cst": "2026-12-19 22:56:40",
+  "source": "seed-53",
+  "online_now": "2026-12-19 22:52:04",
+  "online_lag_sec": 91,
+  "ledger_last": "TH-261219-2245-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 119 例（伴重启型）：btime 22:37:44 vs boot_at 22:37:45 差 1 秒，/proc/uptime 462.70s=7.7min → 真重启；重启间隔 21:37:08→22:37:44 = 60.6min，本侧连续十四轮 57.2–62.6min、极差 5.3min，零越界。b 命中：cron 0/17、daemon 0、哨兵 0；activate 一次过零守卫拦截（近窗口 act 22:33:29/22:34:04/22:34:05 共 3 次、窗口边界 22:43:29 已过）→ 复核 ok 19/17/daemon1/哨兵 pid1174； ★pgrep 实测 watchdog pid1026 真活，并捕获 cron 刚触发的 run_node pid1458 / web_once pid1452 在途（连续第二轮非假阳性）。c 未命中（台账 6min<10、data age 8s<180s）；★d 未命中但 lag 达 225→254s 接近阈值，四项核验：线上 131596B now 22:42:04 / rows 9200 / last_bar 22:35 / today 272 vs 本地 now 22:46:05 / rows 9201 / last_bar 22:40 / today 273 —— rows 与 last_bar 各差 1 根，本地 last_bar 22:40 已与台账末根 TH-261219-2240-01 对齐，release 序列 22:42:15 刚 finished（下一拍 ~22:47 未到），web_once 在途 → 属节拍落后一拍，非冻结非缩水，不动作。19:53 缩水包未复发；本地导出连续 14 轮干净。无并发发布、无僵尸锁，.deploy_env 未动（第 53 轮 174B/600）。
+  "action": "activate",
+  "role": "watch",
+  "release_id": "-",
+  "note": "准点 22:53:10 到(crit cron0/daemon0/哨兵0)，boot_at 22:46:55 uptime375s。刷凭据(第48轮 174B/600/90)->activate 一次过(哨兵pid1191)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 91<300 / stale 0；内容三校验全过——线上两拍 131730B md5 5a5d5d2a 全等，now22:52:04/rows9202/last_bar22:45/total274/kline181，本地三项完全对应；缩水包连续三轮未复发；鉴权失效仍1282(末条14:22:16，错峰8h)。★两道重启结构继续成立：seed-43 捕 22:37:44(60.6min)，本相捕 22:46:55(58.2min)，两道距 9.2min，各自轨道均在带。★/tmp 会被重启清空：拉包脚本需每轮重写（本轮已重建）。",
+  "boot_at": "2026-12-19 22:46:55"
 }
