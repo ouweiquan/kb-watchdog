@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 17:56:40",
-  "source": "seed-53",
-  "online_now": "2026-12-19 17:52:04",
-  "online_lag_sec": 95,
-  "ledger_last": "TH-261219-1745-01",
+  "ts_cst": "2026-12-19 18:14",
+  "source": "seed-05",
+  "online_now": "2026-12-19 18:12:21",
+  "online_lag_sec": 113,
+  "ledger_last": "TH-261219-1805-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "准点 17:53 到达(crit cron0/daemon0/哨兵0)，boot_at 17:51:20 uptime112s。对 seed-43 的 17:38:38：本小时仍双重启，次道间隔 12.7min（前六次 11.0/8.6/7.7/8.6/10.9/10.7），连续第七个；首道间隔 16:41:21->17:38:38=57.3min（第七个落在 57–63min 带，极差扩大至 5.3min）。先刷凭据(第43轮 174B/600/90 双旗absent)->activate(哨兵pid1214)一次过->复核 ok 19/17/1/1/1(实测21)。台账 TH-261219-1745-01 滞后8分、data 7秒；零发布(lag95<300且stale0)。线上两拍全等128185B/md5 c359f3ee, now17:52:04 rows9142 last17:45 total214 k181；本地 rows/last/total 三项全等，仅 now 差120s 属导出时刻差。台账尾NUL0、末行17字段、root 与 last_bar 对齐连续9轮。★网络抖动：本轮 urllib 首拉遇 TLS handshake 超时，重试4次内成功，两拍一致，属瞬时网络抖动非链路故障。鉴权失效仍1282(14:22:16)，91分钟零新增。最近 release 7720950668257021118(17:52:12 常规复发 off=131s gap=299s)。",
-  "role": "watch",
-  "release_id": "7720950668257021118"
+  "action": "activate;revived-by-node;release=7720955869105638357",
+  "note": "crit->ok，迟到 6.9min。boot 18:07:12（第 36 次）。★四组件全零含 watchdog=0（第二例，首例在 12:15），且 data 408s/台账 11min 为真停 -> b+c 双命中；activate 一次过（哨兵 1189/30s，watchdog 1095/45s），自带刷新解决 c（408->58 / 11->9min），未单独 revive。★空窗 7.4min（17605 18:05:13 -> 17606 18:12:35），boot 落在缺口内，轮号连续零断号，node 自补成功。复核 ok 19/17/1/1/1，lag 43/stale0（实拉 113），双旗清。内容：online 9146/18:05/181根/total218 与本地 rows/last/bars/total 四项全等，仅 gap 差 2。"
 }
