@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 08:16:10",
-  "source": "seed-53",
-  "online_now": "2026-12-19 08:12:05",
-  "online_lag_sec": 151,
-  "ledger_last": "TH-261219-0805-01",
+  "ts_cst": "2026-12-19 08:20",
+  "source": "seed-05",
+  "online_now": "2026-12-19 08:17:03",
+  "online_lag_sec": 144,
+  "ledger_last": "TH-261219-0810-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "★拍到第 22 次迟到：本应 07:53，实际 08:14:08 才触发（07:53 整拍缺席，seeds.log 无该行），封窗 83min；与 seed-43 报的 07:43 缺席、seed-33 报的 07:33 缺席同源 -> 外层调度器 07:xx 整体不可用。boot 08:07:06 = btime 1797638826 / uptime 422s=7.0min、recent_reboot=true -> 重启型清表（cron0/daemon0/哨兵0）。a+b 命中 -> 先刷凭据（第 33 轮 174B/600/90/无大括号）再 activate(pid1187) 一次过 -> ok 19/17/1/1/1（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1280（近 4h 零新增）；双旗 absent。★首次抓到停摆真因=发布锁僵死，非令牌过期：07:46:12 第 17049 轮起至 08:01:34 共 1162s 空窗，僵死锁 pid4071 age=923s 于 08:01:24 被接管，08:01:34 紧急补发 lag=1163s。零发布：P1/P2 同值 96501B（now08:12:05/rows9026/last08:05/total98/k99）与本地全等，rows 对齐台账末根 0805。",
-  "role": "watch",
-  "release_id": "7720801147782712258"
+  "action": "activate;zero-release;FULLEQUAL;four-zero-but-running",
+  "note": "crit->ok。鲘 12.4min（标称 08:05 实到 08:17:24），仅 b 命中。★新签名：首检四组件全零（cron0/daemon0/哨兵0/watchdog1）但 data_json_age 仅 17s、轮次 17068 08:16:13 正常完成 ⇒ 抹表+哨兵死+daemon 计数 0 下 in-memory 调度照跑，四组件全零不再等于停机，须并看 data_json_age。★真正空窗在 07:45-08:01：17048 07:45:12 完成 -> 17049 有开始无完成（坐死锁）-> 08:01:26「上一轮未结束，跳过」-> 08:01:34 17050 紧急补发 lag1163/gap1162（19.4min 冻结），空窗 16.4min、零断号。★boot 08:10:30（第 26 次）零代价：17060/17061/17062 连继出轮，表仍在 -> 重启未断链。★d 近失：阈值 300，首检实测 298，再晚 5 秒即误发。activate 一次过（哨兵 1151），ps 另核 watchdog 1029。复核 ok 19/17/1/1/1、台账 9min、data 17s、online 121。终验 FULLEQUAL（9027/08:10/99/100 根），真实 lag 144s，双旗 absent，tok 90。零发布。"
 }
