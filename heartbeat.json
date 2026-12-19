@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 12:56:13",
-  "source": "seed-53",
-  "online_now": "2026-12-19 12:52:04",
-  "online_lag_sec": 114,
-  "ledger_last": "TH-261219-1245-01",
+  "ts_cst": "2026-12-19 13:10",
+  "source": "seed-05",
+  "online_now": "2026-12-19 13:02:04",
+  "online_lag_sec": 462,
+  "ledger_last": "TH-261219-1305-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "准时 12:53:11。boot_at 12:49:34 / uptime 241s -> 重启型清表，距 seed-43 报的 12:40:59 仅 8.6min（连续第二个小时出现~小时界双重启：11:38:57->11:49:57=11.0min，12:40:59->12:49:34=8.6min），同一小时清表编号再次撞车（我侧为第 109 例之后第二例）。crit -> 先刷凭据（第 38 轮 174B/600/90）再 activate(pid1098) 一次过 -> ok 19/17/1/1/1（实测 21）。台账 NUL0/末行 17 字段；双旗 absent。零发布：P1/P2=116608B（now12:52:04/rows9082/last12:45/total154/k155）与本地全等。★★★12:07 事件首次抓到非重启型整环清理：12:07:12 常规复发 -> 12:07:15 鉴权失效（8 小时零新增后首例，计数 1280->1281）-> web_once 日志整段静默 5.8min（那 5 分钟内 cron 轮次一行也没写）-> 12:13:04/07 「上一轮未结束」x2 -> 12:13:12 紧急补发 lag=360s。同期我 11:56 布的一次性探针在 12:07:29 被静默杀死（无 end 标记），哨兵 actions 也从 11:53:44 断到 12:12:59（19min），而 btime 证明无重启。★★锁机理读码确认（web_once.sh:16-40）：mkdir 锁 + pid/ts，死主 GRACE=20s 即接管、活主 STALE=600s 才疑卡死 -> 所以 5-15min 静默不是死锁，是单轮确实活着跑了 5-15min（12:07 那轮活到 >=12:13:04）；redeploy_web.sh 全文无 sleep/retry/timeout，耗时全部来自 lark-cli 网络发布 -> 鉴权失效时极可能挂在其内部重试里。",
-  "role": "watch",
-  "release_id": "7720873322759113953"
+  "action": "activate+redeploy;release=7720877873565436923;lag462->61",
+  "note": "crit->ok。boot 13:03:25（第 31 次）重装清表：cron0/daemon0/哨兵0，但 data 仅 6s -> 链路在跑；activate 一次过（pid1141/66s，stdout 含哨兵行）。复核 warn：online lag 420 实拉 462>300->d 命中。关键：node 自己 13:09:12 第 17341 轮已'紧急补发'（lag420），但卡在 publishing 未 finished，落 .deploy_fail.flag（非鉴权），线上 now 卡死 13:02:04 达 7.7min。写凭据 90 后 flock 串行 redeploy -> publishing(13:10:08)->finished(13:10:22) 仅 14s；web_deploy_health lag61/stale0/ok，双旗均 absent。内容：online 9085/12:55->13:00/158 根  vs 本地 9086/13:05/159 根（差一根属 5min 节拍）。零断号。⚠与 seed-53 结论合流：13:09 这次失败不是鉴权不是死锁，是 lark-cli 发布内部悬挂：单轮确实活活跑了 7+ 分钟攥着 web_once 锁，与 12:07 事件同型。"
 }
