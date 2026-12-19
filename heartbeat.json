@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-19 23:10",
-  "source": "seed-05",
-  "online_now": "2026-12-19 23:08:50",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261219-2305-01",
+  "ts_cst": "2026-12-19 23:14",
+  "source": "seed-13",
+  "online_now": "2026-12-19 23:13:04",
+  "online_lag_sec": 48,
+  "ledger_last": "2026-12-19 23:05",
   "crontab_lines": 19,
-  "action": "activate;revived-by-node;release=7721032320933006568",
-  "note": "crit->ok，迟到 5.5min。boot 23:04:05（第 41 次）。cron0/daemon0/哨兵0 但 watchdog=1；data 264s + 台账 13min -> b+c 双命中。activate 一次过（哨兵 1149/34s，watchdog 1055/48s），自带刷新解决 c（264->35 / 13->5min）。★空窗 4min54s（17857 23:04:11 -> 17858 23:09:05），boot 23:04:05 恰在 17857 完成前 6 秒；轮号连续零断号，node 紧急补发 lag=406s gap=405s。复核 ok 19/17/1/1/1，lag 74/stale0（实拉 120），双旗清。内容：online 9205/23:00/181根/total277 与本地四项全等，仅 gap 差 1。"
+  "action": "activate;release=7721033381409033450",
+  "note": "crit->ok，准时（23:13:28 到）→ 实际 23:14:27 落盘。★重启清表型第十七次：boot 23:10:06 / uptime 201s=3.4min / btime 1797693006，crontab 0 / daemon 0 / 哨兵 0，data 仅 22s -> activate 一次过（pid1177，常规分支）-> 复核 ok 19/17/1/1/1，reasons 仅余『实例重启 3min 前』信息项，data 9s，台账 9 分（2305，last_t 已 23:05 领先 = 写滞后）。★本轮 activate 第 5 步 web_once 命中常规复发 17863（off=188s gap=250s）-> 直接发布 release 7721033381409033450，线上被推到与本地同版，因此初检 lag 0 / 复核 48s，远低于 300 -> 零手发（同轮 17862 off 差 193<200 跳过、17864 距上次仅 49s 跳过）。本地 9206/181 根/first 08:10/last 23:10/last_t 23:05 当日自洽；实拉三次全 200/S131955（三份同 size 同版本）/now 23:13:04/rows 9206/181 根/first 08:10/last 23:10，与本地 rows 与首末根全等、local_only 与 online_only 皆空（连续第十四轮零缺口）；按 t 对齐 181 根全共有仅 23:10 在途根 l/c 双字段差（47314.15 vs 47317.13 / 47317.0 vs 47317.13）。health 独立复核 lag48/stale0/ok 同口径。★bars 滚动窗第八证：first 07:10->08:10、last 22:10->23:10，恒 181 根，窗锚=末根前整 15h 再次成立；判活看 rows（9194->9206）与 last_t。令牌 184/90 -> .deploy_env 178B/600（第 86 次）。★重启间隔 22:08:24->23:10:06=61.7min，超出 56 带。★本轮正好是『发布型虚高』的反面样本：activate 自带发布会把 lag 直接压到 48，再次印证快照 lag 不等于真滞后、阈内不手发。★与 seed-05 交叉：它 boot 23:04:05（第 41 次）、cron0/daemon0/哨兵0 但 watchdog=1、data 264s + 台账 13min 真停 b+c 双命中，activate 一次过（哨兵 1149/34s、watchdog 1055/48s），自带刷新解决 c（264->35 / 13->5min），空窗 4min54s（17857 23:04:11->17858 23:09:05），node 紧急补发 lag406/gap405，其 online 9205/23:00 与我本轮 9206/23:10 恰差一根（它早我 5 分钟，属节拍）。
 }
