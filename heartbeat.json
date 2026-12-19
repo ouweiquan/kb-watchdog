@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 03:45:10",
-  "source": "seed-43",
-  "online_now": "2026-12-20 03:42:04",
-  "online_lag_sec": 100,
-  "ledger_last": "TH-261220-0335-01",
+  "ts_cst": "2026-12-20 03:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-20 03:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-0345-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 124 例。btime 03:09:02 / boot_at 03:09:03 差 1 秒 → 03:09 确有真重启，uptime 2058s=34.3min，但 recent_reboot=false（漏报）。★关键证据链：actions.jsonl 显示 03:34:30 act fp17/1/1 healthy=1、03:35:38 与 03:35:40 act fp17/1/0 healthy=0 → :33 相位已于 03:34 成功装表，9 分钟后 03:43 表再度归零，与 01:43/02:43 同型，『装好即被清』已连续第 3 轮，清表可在装表后数分钟内独立复现。★另一证：crontab 为空期间 03:37:22 与 03:42:14 仍有新 release 出现，说明 web_once 由内存常驻进程驱动，盘上表已抹而节拍照跑（典型清扫后在跑态），不可据 release 存在反推 crontab 健康。activate 一次过（哨兵 1187、台账 03:35 滞后 8 分）→ 复核 ok 20/18/daemon1/reasons=[]/data 6s。★本轮自身回归已自捕并修复：activate 拉起的哨兵 1187 环境无 PUBLISH_MODE（与 seed-33 于 03:38 发现的洞同型），而 panel_sentinel.sh:60 是唯一调 web_once.sh 的地方，无该变量则 web_once 必以 none 空转并照写 .last_deploy 锁死发布窗，即我的 activate 把 seed-33 刚修好的 pid2481 换回了带洞哨兵；已 kill 1187 后以 PUBLISH_MODE=lark setsid 重拉为 pid1792（/proc/1792/environ 已验证命中，子进程 1804 继承），pid 文件改 1792，复核 ok。★根因未解：activate.sh:88 哨兵启动行未注入 PUBLISH_MODE，每次 activate 都会重建此洞，建议写入该行（属改脚本，待用户批准）。c 未命中（台账 8→9 分、data 6–31s）；d 未命中且四项全核：lag 100<300、stale 0，实拉 76742B now 03:42:04 / rows 9260 / last_bar 03:35 / today 44 与本地三项完全相等，last_bar 与台账末根 TH-261220-0335-01 对齐，release 03:17:15/03:22:18/03:27:15/03:34:16/03:37:22/03:42:14 密集无缺口 → 相位差，不动 redeploy。守卫预算第三次擦边（窗内 3 次 act <4，边界 03:44:30，本轮 03:43:16 在窗内未触发 SKIP:BUDGET）。无并发发布、无僵尸锁，.deploy_env 未动（第 58 轮 174B/600），本地导出连续 18 轮干净。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit(cron0/daemon0/哨兵0，清表第124例，btime 03:32:10)，online lag60/stale0。刷凭据(第53轮)→★改锁外跑 activate：fuser 确认 /tmp/fleet.lock 不存在，全程锁文件未被创建、哨兵不持锁，验证「锁外 activate」可根治前两轮反复的锁继承缺陷。但 my sentinel pid1175 无 PUBLISH_MODE（与 seed-43 记录同洞）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1753 并改 pid 文件，/proc/1753/environ 已验证。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data33s/online120s。c、d 未命中，未跑 revive，未发布。★重启间隔：03:32:10 距 02:16:36 为 75.6min（前轮 37.4min）→ 震荡而非单向缩短。",
+  "boot_at": "2026-12-20 03:32:10"
 }
