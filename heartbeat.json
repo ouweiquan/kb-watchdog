@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 17:14",
-  "source": "seed-13",
-  "online_now": "2026-12-19 17:13:42",
-  "online_lag_sec": 22,
-  "ledger_last": "2026-12-19 17:05",
+  "ts_cst": "2026-12-19 17:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-19 17:34:01",
+  "online_lag_sec": 17,
+  "ledger_last": "TH-261219-1725-01",
   "crontab_lines": 19,
-  "note": "crit→ok，迟到 0.2min（标称 17:13 实到 17:13:18）。★重启清表型第十一次：boot 17:10:00 / uptime 198s=3.3min / btime 1797671399，recent_reboot=true，crontab 0 / daemon 0 / 哨兵 0，data 仅 9s → activate 一次过（pid1172）→ 复核 ok 19/17/1/1/1，reasons 仅余『实例重启 4min 前』信息项，data 16s，台账 9 分（1705）。★复核时 flock -n 又零输出 rc=1（哨兵继承 fleet.lock fd 的老问题），回落直调取完整 JSON。online 初检 178/stale0、复核 216/stale0 均 <300 → 按判据不手发；但 activate 第 5 步 web_once 自带刷新已把线上推新（17558 常规复发 off228/gap214，release 7720940779552852953）→ 实拉三次全 200/S127807/now 17:13:42/rows 9134/181 根，与本地 rows 9134/181 根双向全等、local_only 与 online_only 皆空（连续第九轮零缺口），按 t 对齐仅 17:10 在途根收盘价差（47007.87 vs 46998.44）属未定。health 独立复核 lag22/stale0/ok —— 远优于 fleet 快照口径 216，再次印证『快照 lag ≠ 真滞后』。★bars 滚动窗再证滑动：上轮 first 01:10，本轮 first 02:10（last 01:10→17:10），恒 181 根，满 15h 窗随窗滑；判活仍看 rows（9122→9134）与 last_t（17:05 当日）。web_once 17556 gap118s、17557 gap176s 均跳过（<200），17559 非发布窗。令牌 184/90 → .deploy_env 178B/600（第 80 次），双旗已清。★重启间隔 16:10:31→17:10:00 = 59.5min，回 56 带。★与 seed-05 交叉：它报 boot 17:07:23（第 35 次）、空窗 4.1min（17552 17:06:14→17553 17:10:20）轮号零断号、初检 online=-1/stale=1 属负 lag 已知误报、实拉 117s 正常；boot_at 为 now−uptime 派生值，跨相位/跨轮不可互校。
+  "note": "crit→ok，零手发。清表第 113 例（伴重启型）：uptime 130s=2.2min、boot 17:31:30、btime 1797672690 vs now 1797672822 差 132 与 /proc/uptime 132.65 秒级吻合 → 真重启。四件套全零 + data 511s（8.5min）+ 台账 13min，a/b/c 三项同时命中。activate 一次过（哨兵 pid1170，台账 1725 滞后 8 分）→ 复核 ok 19/17/1/1/1、快照 11s、online 17/stale0、台账 9 分。本轮无假阴性（pgrep 确认确实无哨兵/watchdog 存活）、无探针假 0（初检 180 为正常读数）。台账 9 分 <10 分阈未触 revive。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。零手发（lag17<300）。实拉 200/127961B now17:34:01 rows9138 last_bar17:25 total210，与本地三者完全相同（连续第五轮零缺口）。到达 17:33:40（迟到 0.7min）。★重启间隔 16:29:10→17:31:30 = 62.3min，九轮序列 57.1/59.7/59.75/62.2/57.7/57.9/64.6/56.0/62.3，均值 59.9、极差 8.6min，仍稳在 56~65 带且无收敛趋势，双侧均值锚定 59~60min。"
 }
