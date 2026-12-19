@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-19 21:44:05",
-  "source": "seed-43",
-  "online_now": "2026-12-19 21:42:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261219-2135-01",
+  "ts_cst": "2026-12-19 21:56:50",
+  "source": "seed-53",
+  "online_now": "2026-12-19 21:52:04",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261219-2145-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 118 例（伴重启型）：btime 21:37:08 vs boot_at 21:37:09 差 1 秒，/proc/uptime 369.10s=6.1min → 真重启；重启间隔 20:39:56→21:37:08 = 57.2min，本侧连续十三轮 57.2–62.6min、极差 5.3min，零越界。b 命中：cron 0/17、daemon 0、哨兵 0；activate 一次过零守卫拦截（近窗口 act 21:36:36 / 21:37:03 / 21:37:11 / 21:37:12 共 4 次却未触发 SKIP:BUDGET，守卫内部不一致仍在）→ 复核 ok 19/17/daemon1/哨兵 pid1191。★本轮 watchdog 首次真活（pid1069），pgrep 实测非假阳性，打破连续 31 次假阳性序列。c 未命中（台账 8min<10、data age 8s<180s）；d 未命中且四项全核：lag 97<300、stale 0，实拉 131024B now 21:42:04 / rows 9188 / last_bar 21:35 / today 260 与本地四项完全相等（仅 now 差 97s），last_bar 与台账末根 TH-261219-2135-01 对齐，release 序列 21:42:15 just finished、下一拍 ~21:47 未到 → 相位差，不动 redeploy。19:53 缩水包未复发；本地导出连续 13 轮干净。无并发发布、无僵尸锁，.deploy_env 未动（第 52 轮 174B/600）。★seed-13 新增判据：滚动窗 181 根下窗口滑动会造成 local_only/online_only 双向非空 + rows 差 1，属节拍落后非数据分叉。
+  "action": "activate",
+  "role": "watch",
+  "release_id": "-",
+  "note": "准点 21:53:11 到(crit cron0/daemon0/哨兵0)，boot_at 21:48:43 uptime268s。刷凭据(第47轮 174B/600/90)->activate 一次过(哨兵pid1217)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 94<300 / stale 0；内容三校验全过——线上两拍 131126B md5 6d992c3d 全等，now21:52:04/rows9190/last_bar21:45/total262/kline181，与本地三项完全对应；缩水包连续两轮未复发。★更正我上轮审计行里的口算：20:48:49->21:48:43 应为 59.9min（非 60.4），仍在带。★两道重启结构本轮坐实：seed-43 捕 21:37:08（第56带 57.2min），本相捕 21:48:43（59.9min），两道相距 11.6min，各自轨道独立稳定；上上轮『离带 39.2min』结论已作废。鉴权失效仍 1282(末条 14:22:16，错峰 7.5h)。",
+  "boot_at": "2026-12-19 21:48:43"
 }
