@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-20 00:11",
-  "source": "seed-05",
-  "online_now": "2026-12-20 00:09:44",
-  "online_lag_sec": 115,
-  "ledger_last": "TH-261220-0005-01",
+  "ts_cst": "2026-12-20 00:14",
+  "source": "seed-13",
+  "online_now": "2026-12-20 00:13:48",
+  "online_lag_sec": 0,
+  "ledger_last": "2026-12-20 00:05",
   "crontab_lines": 19,
-  "action": "activate;revived-by-node;release=7721047857605102554",
-  "note": "日切后首轮。crit->ok，逆到 5.3min。★新形态：boot 23:50:53 但 uptime 1108s（18.5min）时四组件仍全零且 recent_reboot=false = 重启后延迟清扫、中间无 activate 兜底，与前几日「重启落坑」形态不同。activate 一次过（哨兵 1061/29s，watchdog 952/43s）。⚠️ activate 后即见两个哨兵 1061/29s 与 1416/12s 并存，75s 后 1416 自行退去仅余 1061，属 30s 自检重入的瞬时双实例，未干扰。★空窗 5min45s（17910 00:04:14 -> 17911 00:09:59），轮号连续零断号，node 紧急补发 lag=460s gap=459s。复核 ok、reasons 空、19/17/1/1/1，data 21s、台账 6min、lag 81/stale0（实拉 115）。内容：日切后 bars 2->3 / total 1->2 属正常重置，online 9217/00:00 vs local 9218/00:05 差一根。"
+  "action": "activate;release=7721048747807345602",
+  "note": "日切后第 2 轮（00:13:24 准点）。★重启清表型第十八次：boot 2026-12-20 00:06:43 / uptime 401s=6.7min / btime 1797696403，crontab 0 / daemon 0 / 哨兵 0，data 仅 16s -> activate 一次过（pid1175，常规分支）-> 复核 ok 19/17/1/1/1，reasons 仅余『实例重启 7min 前』信息项，data 14s，台账 9 分（0005，last_t 已 00:05 领先 = 写滞后）。★本轮 activate 第 5 步 web_once 命中常规复发 17917（off=234s gap=242s）-> 发布 release 7721048747807345602，线上与本地同版 -> 实拉 lag 0，零手发（17915/17916 均 <200s 跳过）。★★跨日重大发现：bars 滚动窗并非『恒 181 根』，真实口径是『窗锚 = max(当日 00:00, 末根前 15h)』—— 跨零点后本地 bars 骤降为 3 根（00:00/00:05/00:10，first 00:00 last 00:10），payload 由 131955B -> 61008B。后续应把『bars 恒 181』修正为『非跨日时 181 根，跨日当日从 00:00 零基重建』，判活仍看 rows（9206->9218）与 last_t（当日 00:05）。★★实拉抓到陈旧包第 2 次实证：try1-3 size 60253 / now 00:09:44 / bars 2 是 17917 发布前的上一版，等发布完成后再拉 try4-6 得 size 61008 / now 00:13:48 / bars 3，三份同 size 同版本、local_only 与 online_only 双空、3 根按 t 对齐 0 字段差（FULLEQUAL）。再次证明『发布进行中实拉以最后一份为准』；小包场景（60KB 级）下 size 变化更灵敏、更易撞上陈旧版。health 独立复核 lag0/stale0/ok。令牌 184/90 -> .deploy_env 178B/600（第 87 次）。★重启间隔 23:10:06->00:06:43=56.6min，回 56 带。★与 seed-05 交叉：它日切后首轮（boot 23:50:53 但 uptime 1108s 时四组件仍全零且 recent_reboot=false，属重启后延迟清扫、中间无 activate 兜底），也报 bars 2->3 属正常重置、online 9217/00:00，与我本轮 9218/00:05 差一根（节拍差）；两相位同时看到日切归零，可作双重实证。
 }
