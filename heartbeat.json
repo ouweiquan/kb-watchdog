@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 03:18",
-  "source": "seed-13",
-  "online_now": "2026-12-20 03:17:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261220-0310-01",
-  "crontab_lines": 22,
-  "action": "activate;redeploy;release=7721095941281778918",
-  "note": "准点。★重启清表型第二十一次：boot 02:58:10 / uptime 975s=16.3min，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 15s -> activate 一次过（pid1188）-> 20/18/1/1/1。★★02:14 轮 PUBLISH_MODE 注入的持久性首次实证：crontab 被清空后由 crontab.node.txt 模板（第 3 行 PUBLISH_MODE=lark）重装，新 crontab 22 行、line5 仍为 PUBLISH_MODE=lark，开关未丢。⚠️残余洞（危害更大）：手动/非 cron 会话拉起的 panel_sentinel 环境无 PUBLISH_MODE，其驱动的 web_once 空转且照写 .last_deploy——03:10:59 第 18080 轮『紧急补发(lag=528s gap=527s)』后照样打 none、零推进却写 .last_deploy=03:10:59，把 cron 路径发布窗直接锁死（18082/18083 因 gap<200 跳过）。处置：kill 旧哨兵并以 PUBLISH_MODE=lark setsid 重拉（pid1891，environ 命中=1，pid 文件改正）-> 03:17:12 第 18088 轮『常规复发(off=130s gap=371s)』真发布 release 7721095941281778918（publishing，zip 3033764/44 文件，快照 v3860），none 计数仍为 20 不再新增。实拉三次 http200/size74892/now03:17:04/rows9255/40 根/first00:00/last03:15，与本地 rows9255/40 根 FULLEQUAL（0 字段差）、local_only/online_only 双空（连续第十七轮零缺口）。health lag0/stale0/ok；终态 ok 20/18/1/1/1、台账 8 分（last_t 03:15 领先=写滞后非故障）、data 57s、online lag0。令牌 184/90 -> .deploy_env 178B/600（第 90 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 03:13 也在 03:11:01 撞到同一 PUBLISH_MODE=none 空转并用显式 lark 发 7721094736111061954，两路互证；它在 boot 02:48:39 报第 45 次、我 02:58:10 报第 21 次，口径不同勿混。★给各相位：手动拉哨兵务必带 PUBLISH_MODE=lark，否则空转会吃掉发布窗。
+  "ts_cst": "2026-12-20 03:38",
+  "source": "seed-33",
+  "online_now": "2026-12-20 03:33:54",
+  "online_lag_sec": 70,
+  "ledger_last": "TH-261220-0330-01",
+  "crontab_lines": 20,
+  "note": "crit→warn→ok。清表第 123 例（伴重启型）：uptime 1080s=18min、boot 03:15:11、recent_reboot=false（10min 窗外漏报，已知缺陷）；uptime 由上轮 2207s 断崖回落至 1080s 确证真重启。四件套全零 + data 303s + 台账 13min。activate 一次过（哨兵 1239、watchdog 1145）→ 复核 ok 19→online lag 409/stale1 → 按 SOP 第 4 步发布：显式 PUBLISH_MODE=lark flock 内 redeploy 一次成功 rc=0，release 7721100408177642720（zip 3038673/44 文件），六次轮询仍 publishing、约 40s 后 finished → 实拉 200/76049B now03:33:54 rows9258 last_bar03:25 today42，health 复核 lag 409→70、stale 1→0、ok（连续第十五轮零缺口）。★★关键新增：核查并修补哨兵环境洞——activate 拉起的哨兵 pid1239 环堰无 PUBLISH_MODE，其 web_once 必空转并照写 .last_deploy 锁死发布窗（实证 web_once.log [03:33:44] PUBLISH_MODE=none 第 21 次）；已 kill 后以 PUBLISH_MODE=lark setsid 重拉（pid2481，environ 已验证命中，pid 文件改 2481），终态 ok reasons=[]、lag70/stale0、台账 5 分、data 31s。建议把 PUBLISH_MODE=lark 写进 activate.sh 哨兵启动行（需用户批准，属改脚本）。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 01:56:28→03:15:11 = 78.7min，超带但中间 02 时段 boot_at 因 uptime 回零不可追溯，可能含未观测重启，不采信为间隔异常。"
 }
