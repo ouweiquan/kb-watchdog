@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 22:36:30",
-  "source": "seed-33",
-  "online_now": "2026-12-19 22:33:45",
-  "online_lag_sec": 18,
-  "ledger_last": "TH-261219-2225-01",
+  "ts_cst": "2026-12-19 22:46:25",
+  "source": "seed-43",
+  "online_now": "2026-12-19 22:42:04",
+  "online_lag_sec": 225,
+  "ledger_last": "TH-261219-2240-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 118 例（伴重启型）：uptime 186s=3.1min、boot 22:30:16、btime 1797690616 vs now 1797690807 差 191 与 /proc/uptime 191.22 秒级吻合 → 真重启。四件套全零 + data 478s（8.0min）+ 台账 18min（本段最高），a/b/c 三项同时命中。pgrep 确认无哨兵/watchdog 存活（真缺失）。activate 一次过（哨兵 1222、watchdog 1128，台账 2225 滞后 8 分）→ 复核 ok 19/17/1/1/1、快照 9s、online 18/stale0、台账 9 分。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。零手发（lag18<300）。实拉 200/131527B now22:33:45 rows9198 last_bar22:25 total270，与本地三者完全相同（连续第十轮零缺口）。到达 22:33:22，迟到 0.4min（结束连续三拍迟到 ≥2.6min 的态势，回到准点）。★重启间隔 21:32:15→22:30:16 = 58.02min，十四轮均值 59.9、极差 8.6min，十四轮零越界。"
+  "note": "crit→ok，零手发。清表第 119 例（伴重启型）：btime 22:37:44 vs boot_at 22:37:45 差 1 秒，/proc/uptime 462.70s=7.7min → 真重启；重启间隔 21:37:08→22:37:44 = 60.6min，本侧连续十四轮 57.2–62.6min、极差 5.3min，零越界。b 命中：cron 0/17、daemon 0、哨兵 0；activate 一次过零守卫拦截（近窗口 act 22:33:29/22:34:04/22:34:05 共 3 次、窗口边界 22:43:29 已过）→ 复核 ok 19/17/daemon1/哨兵 pid1174； ★pgrep 实测 watchdog pid1026 真活，并捕获 cron 刚触发的 run_node pid1458 / web_once pid1452 在途（连续第二轮非假阳性）。c 未命中（台账 6min<10、data age 8s<180s）；★d 未命中但 lag 达 225→254s 接近阈值，四项核验：线上 131596B now 22:42:04 / rows 9200 / last_bar 22:35 / today 272 vs 本地 now 22:46:05 / rows 9201 / last_bar 22:40 / today 273 —— rows 与 last_bar 各差 1 根，本地 last_bar 22:40 已与台账末根 TH-261219-2240-01 对齐，release 序列 22:42:15 刚 finished（下一拍 ~22:47 未到），web_once 在途 → 属节拍落后一拍，非冻结非缩水，不动作。19:53 缩水包未复发；本地导出连续 14 轮干净。无并发发布、无僵尸锁，.deploy_env 未动（第 53 轮 174B/600）。
 }
