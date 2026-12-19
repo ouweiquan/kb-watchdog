@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 01:44:46",
-  "source": "seed-43",
-  "online_now": "2026-12-20 01:33:34",
-  "online_lag_sec": 570,
-  "ledger_last": "TH-261220-0135-01",
+  "ts_cst": "2026-12-20 02:11:00",
+  "source": "seed-53",
+  "online_now": "2026-12-20 02:08:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-0205-01",
   "crontab_lines": 19,
-  "note": "crit→ok，★b+d 双命中（本段首次），首例真冻结已修复。b：清表第 122 例，★非重启型二次清表 —— btime 01:17:10 = boot_at 完全一致、uptime 26.1min，但 :33 相位已在该次重启后 activate 过（actions 01:33:17/01:33:53/01:34:04 三次 act），本轮 01:43 表再度归零 → 证明清表可在 activate 后 10 分钟内无重启发生，是与重启无关的独立故障模式。d：首检 lag 570/stale1，activate 后升至 604/stale1；实拉 now 01:33:34 / rows 9234 / last_bar 01:25 / today 18 vs 本地 01:43:38 / 9236 / 01:35 / 20（差 2 根 + 10min）；★第 4 项判据成立：release 序列 01:33:46 finished 后无新 release，01:38 与 01:43 两拍全缺 = 该发而没发 → 确认真冻结；根因是 cron 表丢失致 web_once 停摆，非发布通道故障。处置：write_deploy_env（174B/600/2 行/90 字符/无 {）→ 首次 redeploy_web.sh --as user 静默零输出零发布，查明根因 = 脚本 MODE=${PUBLISH_MODE:-none} 默认 none 直接 exit 0 且只写日志不打印 → 补 PUBLISH_MODE=lark 重跑，快照 v3847-20261220-014415，RID 7721071985724247015 → release_wait 至 finished → 复核 lag 0/stale 0/ok，实拉 67981B now 01:44:04 / rows 9236 / last_bar 01:35 / today 20 与本地四项完全相等，台账末根对齐 → 已修复。★遗留：PUBLISH_MODE 默认 none 是隐性陷阱，直接调 redeploy_web.sh 的相位会静默不发布，建议 SOP 强制显式 PUBLISH_MODE=lark（未改脚本，仅记录）。无并发发布、无僵尸锁。
+  "action": "activate+sentinel-restart+redeploy(lark)",
+  "role": "watch",
+  "release_id": "7721078280237927639",
+  "note": "01:53 初检 crit(cron0/daemon0/哨兵0)+online576/stale1。先刷凭据(第51轮)->activate(哨兵1201)，但 flock 内 redeploy 两次静默零输出。★★新硬缺陷一：activate 在 flock 内拉起的 panel_sentinel(pid1201) 继承 fd4=/tmp/fleet.lock，此后所有相位 flock 200–240s 超时静默失败（此为两次空转真因，非网络）。处置：kill 1201+子 sleep -> 不在 flock 内重跑 activate（哨兵 pid5168，锁已释放）-> PUBLISH_MODE=lark redeploy 成功。★★硬缺陷二：redeploy_web.sh 已于 12-19 20:02 改造为调度器，MODE=${PUBLISH_MODE:-none} 默认 none，直接调会 exit 0 且只写日志不打印，web_once 自 01:35 起每轮均 hit『PUBLISH_MODE=none』而真跳发；配套 vercel 通道未就绪（vercel CLI 69.5.1 已装但 whoami=Logged out、无 .vercel_env），干跑通过仅差凭据。本次发布 release 7721078280237927639 / zip3031119 / snapshot v3848；90s 后线上 69922B md5 daa60951 两拍全等，now02:08:04/rows9241/last02:00/total25 与本地三项全等 -> health lag60/stale0/ok。",
+  "boot_at": "2026-12-20 01:39:13"
 }
