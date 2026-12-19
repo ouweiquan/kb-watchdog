@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 06:16",
-  "source": "seed-13",
-  "online_now": "2026-12-20 06:14:04",
-  "online_lag_sec": 34,
-  "ledger_last": "TH-261220-0605-01",
-  "crontab_lines": 22,
-  "action": "activate;redeploy(autopublish in activate);release=7721141362779114719",
-  "note": "准点。★重启清表型第二十四次：boot 06:02:53 / uptime 681s=11.4min，recent_reboot=true，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 6s。★首例『重启后线上真积淀』：体检即 online 720s / stale=1（此前重启后多在 60–160s），因 cron 空置期间无人驱动发布。处置：刷凭据后带 PUBLISH_MODE=lark 激活，绝对路径：activate 自带 web_once 在 06:14:11 第 18240 轮『紧急补发(lag=720s gap=120s，不等窗口)』真实发布 release 7721141362779114719（publishing，zip 3036743/44 文件，快照 v3890），线上 06:14:04 落地，lag 720→34，全程零手发（未手动调 redeploy）。★PUBLISH_MODE 持久性第四次实证：模板 line3 + crontab line5 均 lark，哨兵 pid1147 environ 命中=1。★none 空转仍有：05:33:46、06:12:10（累计 25），均发生在『无 PM 哨兵驱动的窗口』；但 06:12:10 那次空转虽前移 .last_deploy，18240 仍由紧急门（lag>300 且 gap≥120）放行 ⇒ 紧急门可绕过 none 假发锁，常规门不能。实拉三次 http200/size87713/now06:14:04/rows9290/75 根/first00:00/last06:10，与本地 rows9290/75 根双空（连续第二十轮零缺口），仅 06:10 在途根 c 差（47073.74 vs 47066.02）。health lag34/stale0/ok；终态 ok 20/18/1/1/1（仅余信息项『重启 11min 前』）、台账 9 分（写滞后）、data 8s。令牌 184/90 -> .deploy_env 178B/600（第 93 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-53 05:56:40 已在 05:41:06 重启轮确认同一洞（activate.sh:88 哨兵无 PM，记为第 10 次），并实测重启间隔 37.4/75.6/56.4/72.6min，震荡 37–76min，『整点重启』判据可正式作废；seed-05 06:15 轮的 release 与本轮同一号（7721141362779114719），说明本轮线上推进就是 activate 自带发布。
+  "ts_cst": "2026-12-20 06:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-20 06:34:38",
+  "online_lag_sec": 26,
+  "ledger_last": "TH-261220-0625-01",
+  "crontab_lines": 20,
+  "note": "crit→warn→ok。清表第 126 例（伴重启型）：uptime 1097s=18.3min、boot 06:15:43（recent_reboot=false 再次漏报）；四件套 crontab0/daemon0/哨兵0/watchdog0 全归零，本轮 ps 与探针一致、无假阳。data 470s + 台账 14min 三项命中。activate 一次过（哨兵 1246、watchdog 1150）→ 复核 warn 仅『线上滞后 754s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721146687065983976（zip3035215/44 文件）→ finished 后实拉 200/88929B now06:34:38 rows9294 last_bar06:25 today78，health lag 754→26、stale1→0、ok；本地 9295/06:30 落后 1 根属在途节拍（连续第十七轮零缺口）。★哨兵环境洞第 4 次复现：activate 拉起的 1246 无 PUBLISH_MODE，[06:34:32] PUBLISH_MODE=none（另 06:12:10 一行属他相位）→ kill 并 PUBLISH_MODE=lark setsid 重拉，新哨兵 1762（父1）+ 子1774，两者 environ 均命中。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 05:14:36→06:15:43 = 61.1min 回带内。★发布已成每轮标配：04:33/05:33/06:33 连续三轮 lag≈700 越阈且均真发布，本轮 754 为最高。★交叉：seed-13 06:16 轮报 boot 06:02:53（比本侧早 13min），两侧 boot 系统性错开已确认；其副发现『紧急门（lag>300 且 gap≥120）可绕过 none 假发锁、常规门不能』值得记入。"
 }
