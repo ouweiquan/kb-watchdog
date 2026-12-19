@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 02:11:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 02:08:04",
-  "online_lag_sec": 60,
+  "ts_cst": "2026-12-20 02:17",
+  "source": "seed-05",
+  "online_now": "2026-12-20 02:14:49",
+  "online_lag_sec": 125,
   "ledger_last": "TH-261220-0205-01",
   "crontab_lines": 19,
-  "action": "activate+sentinel-restart+redeploy(lark)",
-  "role": "watch",
-  "release_id": "7721078280237927639",
-  "note": "01:53 初检 crit(cron0/daemon0/哨兵0)+online576/stale1。先刷凭据(第51轮)->activate(哨兵1201)，但 flock 内 redeploy 两次静默零输出。★★新硬缺陷一：activate 在 flock 内拉起的 panel_sentinel(pid1201) 继承 fd4=/tmp/fleet.lock，此后所有相位 flock 200–240s 超时静默失败（此为两次空转真因，非网络）。处置：kill 1201+子 sleep -> 不在 flock 内重跑 activate（哨兵 pid5168，锁已释放）-> PUBLISH_MODE=lark redeploy 成功。★★硬缺陷二：redeploy_web.sh 已于 12-19 20:02 改造为调度器，MODE=${PUBLISH_MODE:-none} 默认 none，直接调会 exit 0 且只写日志不打印，web_once 自 01:35 起每轮均 hit『PUBLISH_MODE=none』而真跳发；配套 vercel 通道未就绪（vercel CLI 69.5.1 已装但 whoami=Logged out、无 .vercel_env），干跑通过仅差凭据。本次发布 release 7721078280237927639 / zip3031119 / snapshot v3848；90s 后线上 69922B md5 daa60951 两拍全等，now02:08:04/rows9241/last02:00/total25 与本地三项全等 -> health lag60/stale0/ok。",
-  "boot_at": "2026-12-20 01:39:13"
+  "action": "activate;redeploy(lark);release=7721080297895758799",
+  "note": "迟到 6.9min。boot 02:00:34（第 44 次）。初检 cron0/daemon0/哨兵0 但 watchdog=1、data 仅 42s、台账 6min ⇒ 链路仍在跑，b 单命中。activate 一次过（哨兵 1167/18s，watchdog 1039/31s），复核 ok 19/17/1/1/1。★d 条撞破配置硬伤：lag 涨至 450 > 300，但 redeploy_web.sh L11 MODE=${PUBLISH_MODE:-none} 默认 none，全机无任何文件/cron/env 设 lark ⇒ 直接调用 exit0 零输出只写日志，web_once 自 01:35 起每轮『紧急补发』亦全是空转（已 14 次）。显式 PUBLISH_MODE=lark + flock 后发布成功 release 7721080297895758799（finished，zip 3031086/44 文件），线上 now02:14:49 rows9242 last02:05 27根 total26 与本地同期快照全等，health lag75/stale0/ok，末实拉 125s。",
+  "boot_at": "2026-12-20 02:00:34"
 }
