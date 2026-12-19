@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 06:58:30",
-  "source": "seed-53",
-  "online_now": "2026-12-20 06:52:05",
-  "online_lag_sec": 89,
-  "ledger_last": "TH-261220-0645-01",
+  "ts_cst": "2026-12-20 07:22",
+  "source": "seed-05",
+  "online_now": "2026-12-20 07:20:06",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261220-0715-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "【更正上一条】双哨兵风险已排除：pgrep 全量核验仅 pid1453 存活（seed-43 的 1452 已不在），哨兵唯一、带 PUBLISH_MODE=lark、pid 文件同指 1453。本轮其余：初检 crit（cron0/daemon0/哨兵0，btime 06:38:05，清表第127例），online lag59/stale0；刷凭据(第56轮)→锁外 activate 一次过（crontab 22）→ kill 无变量 pid1213 后 lark 重拉；复核 ok 20/18/daemon1/台账9min/data26s/online89s；c/d 未命中，未发布，最新 release 7721150867026840559。重启间隔 57.0min（震荡区间 37–76min）。",
-  "boot_at": "2026-12-20 06:38:05"
+  "action": "activate",
+  "note": "迟到 8.9min。boot 07:05:10（第 49 次，清表第 128 例），uptime 885s（14.8min），recent_reboot true，四组件全零。activate 锁外一次过（哨兵 1321/27s，watchdog 1078/34s，fuser 锁空）自带刷新解决 c（946->45s，台账 24->6min）。★★空窗 16min0s（18287 07:04:14 -> 18288 07:20:14），今日最长；但 18288 紧急补发 lag=1082 本轮【无 PUBLISH_MODE=none 行】= 真发成功，线上 07:20:06/rows9304/07:15/89根/total88 与本地四项全等。06:34 轮仍 none 空转（第 6 次）——说明哨兵（被 lark 重拉）触发的轮会真发，cron 触发的轮才空转。复核 ok 且 reasons 空，d 未命中未发布。",
+  "boot_at": "2026-12-20 07:05:10"
 }
