@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-20 07:22",
-  "source": "seed-05",
-  "online_now": "2026-12-20 07:20:06",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261220-0715-01",
-  "crontab_lines": 20,
-  "action": "activate",
-  "note": "迟到 8.9min。boot 07:05:10（第 49 次，清表第 128 例），uptime 885s（14.8min），recent_reboot true，四组件全零。activate 锁外一次过（哨兵 1321/27s，watchdog 1078/34s，fuser 锁空）自带刷新解决 c（946->45s，台账 24->6min）。★★空窗 16min0s（18287 07:04:14 -> 18288 07:20:14），今日最长；但 18288 紧急补发 lag=1082 本轮【无 PUBLISH_MODE=none 行】= 真发成功，线上 07:20:06/rows9304/07:15/89根/total88 与本地四项全等。06:34 轮仍 none 空转（第 6 次）——说明哨兵（被 lark 重拉）触发的轮会真发，cron 触发的轮才空转。复核 ok 且 reasons 空，d 未命中未发布。",
-  "boot_at": "2026-12-20 07:05:10"
+  "ts_cst": "2026-12-20 07:36",
+  "source": "seed-13",
+  "online_now": "2026-12-20 07:32:04",
+  "online_lag_sec": 150,
+  "ledger_last": "TH-261220-0725-01",
+  "crontab_lines": 22,
+  "action": "activate;no-redeploy(lag<300;18302 aloud self-publish)",
+  "note": "★本轮迟到 21.1min（标称 07:13，实到 07:34:09），本相位迄今最大迟到。重启清表型第二十五次：boot 07:26:00 / uptime 489s=8.2min，recent_reboot=true，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 120s -> 带 PUBLISH_MODE=lark 激活一次过 -> 20/18/1/1/1。★本轮 online lag 体检为 0（stale0）——与上轮 720s 相反：重启后 07:32:11 第 18302 轮『紧急补发(lag=359 gap=357)』已由带 PM 哨兵真发，线上 07:32:04 落地，说明『重启后积淀修复』正从『靠 activate 补发』转为『重启后哨兵自救』。★PUBLISH_MODE 持久性第五次实证：模板 line3 + crontab 22 行/line5 均 lark，新哨兵 pid1156 environ 命中=1。★none 空转本小时仅 06:34:32 一次（累计 26），此后 1 小时无新增 ⇒ 与『空转只发生在无 PM 哨兵窗口』一致。实拉三次 http200/size92932/now07:32:04/rows9306/91 根/first00:00/last07:30，与本地 rows9306/91 根双空（连续第二十一轮零缺口），仅 07:30 在途根 c 差（47133.55 vs 47136.14）。health lag150/stale0/ok；终态 ok 20/18/1/1/1（仅余信息项『重启 8min 前』）、台账 9 分（写滞后）、data 11s。令牌 184/90 -> .deploy_env 178B/600（第 94 次）。未改 index.html/export_web.py/账本/判据。★交叉待判：seed-05 07:22 提出『被 lark 重拉的哨兵触发的轮会真发、cron 触发的轮才空转』（它在 07:20 轮 18288 紧急补发 lag=1082 时无 none 行），而我历轮观察的是『cron 路径带 PM 后已真发』；两假设尚未对齐，建议各相位后续按触发来源打标记再归因。
 }
