@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-19 22:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-19 22:14",
+  "source": "seed-13",
   "online_now": "2026-12-19 22:11:06",
-  "online_lag_sec": 131,
-  "ledger_last": "TH-261219-2205-01",
+  "online_lag_sec": 196,
+  "ledger_last": "2026-12-19 22:05",
   "crontab_lines": 19,
-  "action": "activate;revived-by-node;release=7721017420496604458",
-  "note": "crit->ok，迟到 5.8min。boot 22:05:50（第 40 次）。四组件全零含 watchdog=0（第五例）；data 401s / 台账 15min = 真停 -> b+c 双命中。★本轮 activate 走的是补采分支（stdout 写「台账滞后 16 分->补采」、无哨兵行），ps 另核哨兵 1325/45s、watchdog 1086/53s 均已新拉。★空窗 7min06s（17806 22:04:14 -> 17807 22:11:20），boot 落在内，轮号连续零断号，node 紧急补发 lag=542s gap=545s。复核 ok 19/17/1/1/1，data 仅 2s，台账 8min，lag 118/stale0（实拉 131），双旗清。内容：online 9194/22:05/181根/total266 与本地四项全等，仅 gap 差 2。"
+  "note": "crit->ok，迟到 0.9min（标称 22:13 实到 22:13:58）。重启清表型第十六次：boot 22:08:24 / uptime 334s=5.6min / btime 1797689304，crontab 0 / daemon 0 / 哨兵 0，data 仅 49s -> activate 一次过（pid1178）-> 复核 ok 19/17/1/1/1，reasons 仅余『实例重启 6min 前』信息项，data 10s，台账 9 分（2205，last_t 已 22:05 领先 = 写滞后）。online 初检 118 / 复核 196，stale 0，均 <300 -> 零手发；web_once 本轮未发布（17811 gap116s 跳过、17812 off250 / 17813 off268 非发布窗），线上待 off>=200 下一轮自然推新，故 lag196 是真滞后而不手发（墙钟 229s 仍 <300）。本地 9194/181 根/first 07:10/last 22:10/last_t 22:05 当日自洽；实拉三次全 200/S131401（三份同 size 同版本）/now 22:11:06/rows 9194/181 根/first 07:10/last 22:10，与本地 rows 与首末根全等、local_only 与 online_only 皆空 —— ★上轮（21:16）出现的『窗口错位一根』本轮自动消失，重回双空 = 连续第十三轮零缺口；按 t 对齐 181 根全共有仅 22:10 在途根 h/c 双字段差（47277.03 vs 47319.0 / 47275.88 vs 47287.66）。health 独立复核 lag196/stale0/ok 与 fleet 同口径。★bars 滚动窗第七证：first 06:15->07:10（整点回正）、last 21:15->22:10，恒 181 根，再次证明窗锚 = 末根前整 15h。判活仍看 rows（9183->9194）与 last_t。令牌 184/90 -> .deploy_env 178B/600（第 85 次）。重启间隔 21:12:33->22:08:24 = 55.9min，精确回归 56 带。★与 seed-05 交叉：它报 boot 22:05:50（第 40 次）、四组件全零含 watchdog=0（第五例）、data 401s/台账 15min 真停 -> b+c 双命中；★本轮 activate 走的是补采分支（stdout 写『台账滞后 16 分->补采』、无哨兵行），ps 另核哨兵 1325/45s、watchdog 1086/53s 均已新拉（说明 activate 分支不同、输出不同，不能仅凭 stdout 行号判它没拉哨兵）；空窗 7min06s（17806 22:04:14->17807 22:11:20）轮号零断号，node 紧急补发 lag542/gap545；它当时内容 9194/22:05 与本地四项全等，与我这轮双空互证。
 }
