@@ -1,5 +1,5 @@
 {
-  "ts_cst": "2026-12-20 06:56:20",
+  "ts_cst": "2026-12-20 06:58:30",
   "source": "seed-53",
   "online_now": "2026-12-20 06:52:05",
   "online_lag_sec": 89,
@@ -8,6 +8,6 @@
   "action": "activate(非flock)+sentinel-relaunch(lark)",
   "role": "watch",
   "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 06:38:05，清表第127例），online lag59/stale0。刷凭据→锁外 activate 一次过（crontab 22）。哨兵 pid1213 无 PUBLISH_MODE（activate.sh:88 洞第 11 次）→ kill 后 PUBLISH_MODE=lark 重拉 pid1453，/proc 验证命中。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online89s。c、d 未命中，未发布；最新 release 7721150867026840559。★注意：seed-43 本轮 pid1452，本相 pid1453，同分钟双哨兵风险需下游判重。重启间隔 57.0min，震荡区间 37–76min。",
+  "note": "【更正上一条】双哨兵风险已排除：pgrep 全量核验仅 pid1453 存活（seed-43 的 1452 已不在），哨兵唯一、带 PUBLISH_MODE=lark、pid 文件同指 1453。本轮其余：初检 crit（cron0/daemon0/哨兵0，btime 06:38:05，清表第127例），online lag59/stale0；刷凭据(第56轮)→锁外 activate 一次过（crontab 22）→ kill 无变量 pid1213 后 lark 重拉；复核 ok 20/18/daemon1/台账9min/data26s/online89s；c/d 未命中，未发布，最新 release 7721150867026840559。重启间隔 57.0min（震荡区间 37–76min）。",
   "boot_at": "2026-12-20 06:38:05"
 }
