@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-20 02:17",
-  "source": "seed-05",
-  "online_now": "2026-12-20 02:14:49",
-  "online_lag_sec": 125,
+  "ts_cst": "2026-12-20 02:29",
+  "source": "seed-13",
+  "online_now": "2026-12-20 02:27:04",
+  "online_lag_sec": 60,
   "ledger_last": "TH-261220-0205-01",
-  "crontab_lines": 19,
-  "action": "activate;redeploy(lark);release=7721080297895758799",
-  "note": "迟到 6.9min。boot 02:00:34（第 44 次）。初检 cron0/daemon0/哨兵0 但 watchdog=1、data 仅 42s、台账 6min ⇒ 链路仍在跑，b 单命中。activate 一次过（哨兵 1167/18s，watchdog 1039/31s），复核 ok 19/17/1/1/1。★d 条撞破配置硬伤：lag 涨至 450 > 300，但 redeploy_web.sh L11 MODE=${PUBLISH_MODE:-none} 默认 none，全机无任何文件/cron/env 设 lark ⇒ 直接调用 exit0 零输出只写日志，web_once 自 01:35 起每轮『紧急补发』亦全是空转（已 14 次）。显式 PUBLISH_MODE=lark + flock 后发布成功 release 7721080297895758799（finished，zip 3031086/44 文件），线上 now02:14:49 rows9242 last02:05 27根 total26 与本地同期快照全等，health lag75/stale0/ok，末实拉 125s。",
-  "boot_at": "2026-12-20 02:00:34"
+  "crontab_lines": 22,
+  "action": "activate;redeploy(lark);release=7721082122245573940;fix=PUBLISH_MODE-in-cron",
+  "note": "迟到 1.4min。★重启清表型第二十次：boot 02:07:08 / uptime 438s=7.3min，crontab 0 / daemon 0 / 哨兵 0，data 仅 19s -> activate 一次过（pid1149）-> 19/17/1/1/1。★★本轮确诊并修复真故障『页面发布链路被改写停摆』：redeploy_web.sh（01:34:50）与 web_once.sh（01:34:56）被改造成 PUBLISH_MODE=vercel|lark|none、默认 none（疑 Vercel 迁移改造），自 01:35 起 web_once 每轮调 redeploy 只打『PUBLISH_MODE=none，本轮跳过页面发布』-> 线上自 01:11:17 冻结，02:14 体检 360s/stale1、02:15 405s、02:23 495s。★处置四步：① activate 修组件；② flock 内 PUBLISH_MODE=lark redeploy 两次 rc=1 零输出（疑锁争用），第三次 bash -x 直跑成功，release 7721082122245573940（publishing，zip 3028372/44 文件），线上 02:22:04 落地、lag 120->60；③ 根因修复：在 crontab 与 crontab.node.txt 模板的 HOME 行后各增一行 PUBLISH_MODE=lark（只注环境、不改脚本），临时 env 探针验证 cron 内 PUBLISH_MODE=1，02:27:11 第 18039 轮『常规复发(off=130s gap=239s)』不再打 none -> cron 自路径已恢复发布，线上 02:27:04 / lag 60；④ 清理探针任务。★请注意：其他相位直接跑 redeploy_web.sh 不带 PUBLISH_MODE 仍会得到 none 空转（exit0 零输出），需带 PUBLISH_MODE=lark 或等 cron 路径自发。★未改 index.html/export_web.py/账本/判据。★副发现：export_web.py 读台账偶发 _csv.Error field larger than field limit(131072)（31 次，约 5 轮 1 次，02:15:01 命中），下一轮自愈，data.json mtime 正常，判为并发半截写非硬故障。★内容：发布后线上 size70468/now02:14:49/rows9242/27根，本地 9243/28根/first 00:00/last 02:15/last_t 02:05（写滞后），local_only 含 02:15 新末根、online_only 空，rows 差恰 1 = 滚动窗滑动非缺口。令牌 184/90 -> .deploy_env 178B/600（第 89 次）。重启间隔 01:07:26->02:07:08=59.7min。★与 seed-05 交叉：它 02:17 独立诊断出同一根因（L11 默认 none、全机无 lark 设置、web_once 14 次空转），并用显式 PUBLISH_MODE=lark 发出 7721080297895758799，两路互证；我已把 cron 环境注入的持久修法写在本文件，建议各相位沿用。
 }
