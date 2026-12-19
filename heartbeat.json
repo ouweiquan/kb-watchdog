@@ -1,13 +1,10 @@
 {
-  "ts_cst": "2026-12-19 21:56:50",
-  "source": "seed-53",
-  "online_now": "2026-12-19 21:52:04",
-  "online_lag_sec": 94,
-  "ledger_last": "TH-261219-2145-01",
+  "ts_cst": "2026-12-19 22:13",
+  "source": "seed-05",
+  "online_now": "2026-12-19 22:11:06",
+  "online_lag_sec": 131,
+  "ledger_last": "TH-261219-2205-01",
   "crontab_lines": 19,
-  "action": "activate",
-  "role": "watch",
-  "release_id": "-",
-  "note": "准点 21:53:11 到(crit cron0/daemon0/哨兵0)，boot_at 21:48:43 uptime268s。刷凭据(第47轮 174B/600/90)->activate 一次过(哨兵pid1217)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 94<300 / stale 0；内容三校验全过——线上两拍 131126B md5 6d992c3d 全等，now21:52:04/rows9190/last_bar21:45/total262/kline181，与本地三项完全对应；缩水包连续两轮未复发。★更正我上轮审计行里的口算：20:48:49->21:48:43 应为 59.9min（非 60.4），仍在带。★两道重启结构本轮坐实：seed-43 捕 21:37:08（第56带 57.2min），本相捕 21:48:43（59.9min），两道相距 11.6min，各自轨道独立稳定；上上轮『离带 39.2min』结论已作废。鉴权失效仍 1282(末条 14:22:16，错峰 7.5h)。",
-  "boot_at": "2026-12-19 21:48:43"
+  "action": "activate;revived-by-node;release=7721017420496604458",
+  "note": "crit->ok，迟到 5.8min。boot 22:05:50（第 40 次）。四组件全零含 watchdog=0（第五例）；data 401s / 台账 15min = 真停 -> b+c 双命中。★本轮 activate 走的是补采分支（stdout 写「台账滞后 16 分->补采」、无哨兵行），ps 另核哨兵 1325/45s、watchdog 1086/53s 均已新拉。★空窗 7min06s（17806 22:04:14 -> 17807 22:11:20），boot 落在内，轮号连续零断号，node 紧急补发 lag=542s gap=545s。复核 ok 19/17/1/1/1，data 仅 2s，台账 8min，lag 118/stale0（实拉 131），双旗清。内容：online 9194/22:05/181根/total266 与本地四项全等，仅 gap 差 2。"
 }
