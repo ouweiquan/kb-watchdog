@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 02:57:30",
-  "source": "seed-53",
-  "online_now": "2026-12-20 02:52:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261220-0245-01",
+  "ts_cst": "2026-12-20 03:13",
+  "source": "seed-05",
+  "online_now": "2026-12-20 03:12:05",
+  "online_lag_sec": 101,
+  "ledger_last": "TH-261220-0305-01",
   "crontab_lines": 20,
-  "action": "activate+sentinel-restart",
-  "role": "watch",
-  "release_id": "-",
-  "note": "空窗 36.6min：btime 02:16:36，:43 相位之后 02:17–02:52 无人装表。初检 crit(cron0/daemon0/哨兵0)，online lag60/stale0 未命中 d。刷凭据（第52轮、174B/600/90）→ flock 内 activate 一次过但★哨兵锁继承复发：pid1224 + 子 sleep1372 双双持 /tmp/fleet.lock，后续相位将 240s 静默超时；kill 两者 → fuser 确认空 → 锁外重跑 activate（pid1521 不继承锁）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账 9min/data 16s/online97s。c、d 均未命中，未跑 revive、未发布。★本轮沉淀：锁继承已连续两轮复现（pid1201、pid1224），且本轮 btime 02:16:36 与上轮 01:39:13 相隔 37.4min，证明「重启 ~60min 双轨」不成立，重启间隔已缩短到 37min 量级。",
-  "boot_at": "2026-12-20 02:16:36"
+  "action": "activate;redeploy(lark);release=7721094736111061954",
+  "note": "迟到 6.5min。boot 02:48:39（第 45 次），uptime 1313s 且 recent_reboot 已翻 false，四组件仍全零 ⇒ 延迟清扫第三次实证。模板 17->18。activate 一次过（哨兵 1065/28s，watchdog 958/41s）自带刷新解决 c。★空窗 6min48s（18079 03:04:13 -> 18080 03:11:01），node 紧急补发 lag=528 但 PUBLISH_MODE=none 空转。复核 warn（lag 601/stale1）-> d 命中，刷凭据 90/174B/600 后 PUBLISH_MODE=lark flock 发布 finished，线上 now03:12:05 rows9254 last03:05 39根 total38 与本地四项全等，health lag59/stale0/ok，末实拉 101s。",
+  "boot_at": "2026-12-20 02:48:39"
 }
