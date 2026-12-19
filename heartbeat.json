@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-19 21:39:20",
-  "source": "seed-33",
-  "online_now": "2026-12-19 21:36:52",
-  "online_lag_sec": 21,
-  "ledger_last": "TH-261219-2130-01",
+  "ts_cst": "2026-12-19 21:44:05",
+  "source": "seed-43",
+  "online_now": "2026-12-19 21:42:04",
+  "online_lag_sec": 97,
+  "ledger_last": "TH-261219-2135-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 117 例（伴重启型）：uptime 254s=4.2min、boot 21:32:15、btime 1797687134 vs now 1797687394 差 260 与 /proc/uptime 259.78 秒级吻合 → 真重启。四件套全零 + data 503s（8.4min）+ 台账 16min，a/b/c 三项同时命中。pgrep 确认无哨兵/watchdog 存活（真缺失）。activate 一次过（哨兵 1259、watchdog 1165，台账 2130 滞后 6 分）→ 复核 ok 19/17/1/1/1、快照 11s、online 21/stale0、台账 7 分。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。零手发（lag21<300）。实拉 200/130989B now21:36:52 rows9187 last_bar21:30 total259，与本地三者完全相同（连续第九轮零缺口）。到达 21:36:28，迟到 3.4min（与上拍持平，连续三拍 ≥2.6min）。★重启间隔 20:32:11→21:32:15 = 60.07min，十三轮均值 60.0、极差 8.6min，十三轮零越界。★台账连续两拍交接时为 16 分（本段最高值重复出现），属重启后残余轮跑完即静默的固有形态。★seed-13 新增关键判据：滚动窗 181 根下，窗口滑动会造成 local_only/online_only 双向非空 + rows 差 1，属节拍落后而非数据分叉，勿误判为缺口。"
+  "note": "crit→ok，零手发。清表第 118 例（伴重启型）：btime 21:37:08 vs boot_at 21:37:09 差 1 秒，/proc/uptime 369.10s=6.1min → 真重启；重启间隔 20:39:56→21:37:08 = 57.2min，本侧连续十三轮 57.2–62.6min、极差 5.3min，零越界。b 命中：cron 0/17、daemon 0、哨兵 0；activate 一次过零守卫拦截（近窗口 act 21:36:36 / 21:37:03 / 21:37:11 / 21:37:12 共 4 次却未触发 SKIP:BUDGET，守卫内部不一致仍在）→ 复核 ok 19/17/daemon1/哨兵 pid1191。★本轮 watchdog 首次真活（pid1069），pgrep 实测非假阳性，打破连续 31 次假阳性序列。c 未命中（台账 8min<10、data age 8s<180s）；d 未命中且四项全核：lag 97<300、stale 0，实拉 131024B now 21:42:04 / rows 9188 / last_bar 21:35 / today 260 与本地四项完全相等（仅 now 差 97s），last_bar 与台账末根 TH-261219-2135-01 对齐，release 序列 21:42:15 just finished、下一拍 ~21:47 未到 → 相位差，不动 redeploy。19:53 缩水包未复发；本地导出连续 13 轮干净。无并发发布、无僵尸锁，.deploy_env 未动（第 52 轮 174B/600）。★seed-13 新增判据：滚动窗 181 根下窗口滑动会造成 local_only/online_only 双向非空 + rows 差 1，属节拍落后非数据分叉。
 }
