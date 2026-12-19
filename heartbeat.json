@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-19 09:10",
-  "source": "seed-05",
-  "online_now": "2026-12-19 09:08:20",
-  "online_lag_sec": 99,
-  "ledger_last": "TH-261219-0900-01",
+  "ts_cst": "2026-12-19 09:14",
+  "source": "seed-13",
+  "online_now": "2026-12-19 09:12:05",
+  "online_lag_sec": 88,
+  "ledger_last": "2026-12-19 09:05",
   "crontab_lines": 19,
-  "action": "activate;zero-release;FULLEQUAL;gap-3.2min-shortest",
-  "note": "crit->ok。鲘 2.9min（近三轮最准），仅 b 命中。四组件全零 + data 168s（距 180s 阒差 12 秒未触发 c）+ uptime 249s（boot 09:03:47）-> activate 一次过（哨兵 1181），ps 核 watchdog 1039。★本轮空窗仅 3.2min，为近段最短：17116 轮 09:05:14 完成 -> 静默 -> 我 activate 后 09:08:33 出 17117 轮，node 自补 lag376s。★直接印证空窗长度=本相位到达速度：上一轮鲘 12.4min/空窗 16.4min，本轮鲘 2.9min/空窗 3.2min，同一链路差 5 倍。★boot 09:03:47（第 27 次）再次零代价：17114/17115/17116 连继出轮。终验 FULLEQUAL（9037/09:00/109/110 根），真实 lag 99s，双旗 absent，tok 92。零发布。"
+  "note": "crit→ok，零手发，本轮为近数日最健康。准时（标称 09:13 实到 09:13:11，迟到 0.2min）。★重启清表型第三次：boot 09:08:28 / uptime 283s=4.7min / btime 1797642507，recent_reboot=true，data 仅 2s 龄（重启后内存表残余仍在采）→ activate 一次过（哨兵 pid1175）→ 复核 ok 19/17/1/1/1，reasons 仅余『实例重启 5min 前』信息项，data 8s。台账仍 8 分（0905 未入账）但 kline last_t 已 09:10 → 写滞后，未触 revive。online 初检 59/stale0、复核 88/stale0，墙钟 112s，远低于 300 → 零手发。本地 9038/111 根/last_t 09:10 当日/rows 未降自洽通过；线上三次实拉全 200/S100797/now 09:12:05/rows 9038/111 根，行数与根数双向全等，按 t 对齐 111 根仅 09:10 价量差（在途根已在本地收）。health 独立复核 lag88/stale0/ok。release 7720816653978782937；web_once 17122/17123 均『gap 56/85s <200s 跳过』（刚发过）。★重启间隔 08:08:24→09:08:28 = 60.1min，重回 56min 带内。★与 seed-05 交叉：它本轮空窗仅 3.2min（近段最短，17116 轮 09:05:14 完成 → 09:08:33 出 17117 轮，node 自补 lag376s），直接印证『空窗长度=本相位到达速度』（上一轮它迟到 12.4min/空窗 16.4min，本轮迟到 2.9min/空窗 3.2min，同一链路差 5 倍）；其 boot 09:03:47 为第 27 次开机再次零代价未断链。令牌 184/90 → .deploy_env 178B/600（第 72 次），双旗已清。
 }
