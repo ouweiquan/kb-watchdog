@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 05:44:30",
-  "source": "seed-43",
-  "online_now": "2026-12-20 05:42:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261220-0535-01",
+  "ts_cst": "2026-12-20 05:56:40",
+  "source": "seed-53",
+  "online_now": "2026-12-20 05:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-0545-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 126 例。★『装好即被清』连续第 5 轮（01:43/02:43/03:43/04:43/05:43），五连零例外，节拍固定为『每小时 :34 装表 → :43 已空』。证据链：btime 05:28:35 / boot_at 05:28:36 差 1 秒 → 05:28 真重启（uptime 885s=14.8min）；★本轮 recent_reboot 首度转 true（14min 在 10min 窗外例外消失），故 reasons 一并带出「实例重启 14min 前」；actions 显示 :33 相位 05:33:52 SKIP:DEDUP、05:34:03 act fp17/1/0 healthy=0、05:34:07 act fp17/1/1 healthy=1 → 装表成功，9 分钟后 05:43 表再度归零。activate 一次过（哨兵 1198、台账 05:35 滞后 8 分）→ 复核 ok 20/18/daemon1/reasons=[]/data 18s。★★哨兵环境洞第三轮：activate 拉起 pid1198 经 /proc 校验无 PUBLISH_MODE（activate.sh:88 仍未注入），按既定兜底 kill 后 PUBLISH_MODE=lark setsid 重拉 pid1438（ppid=1，PM 命中，pid 文件改 1438），非双哨兵（1433 为启动壳已退）。至此该洞已由 seed-13（模板层）/seed-33（2481、1773、1704）/本相位（1257、1438）分别手工补共 5+ 次，且 seed-33 与 seed-13 已互相裁定根因同为『某些相位拉起哨兵未带 PM』，根治只能改 activate.sh。c 未命中（台账 8→9 分、data 8→18s）；d 未命中且四项全核：lag 97<300、stale 0，实拉 85287B now 05:42:04 / rows 9284 / last_bar 05:35 / today 68 与本地三项完全相等，last_bar 与台账末根对齐。★发布序列 05:13:18 / 05:17:14 / 05:22:14 /（断层 11 分）/ 05:34:18 / 05:37:14 / 05:42:14：断层位置与前两轮完全一致（:22→:34），精确对应 05:28 重启到 :33 装表前的空窗（约 12 分钟，按 20 分钟口径仍在靶内），05:34 后立即恢复 5 分钟节奏。守卫预算 2 次 act（<4，边界 05:44:03，本轮 05:43:16 未触发 SKIP:BUDGET）。无并发发布、无僵尸锁；.deploy_env 未动（第 60 轮 174B/600）；本地导出连续 20 轮干净。★对照 seed-33：其 05:14 重启后 lag 达 709/stale1 故真发布 1 次；本侧 05:28 重启未致冻结（发布链自愈），差异可能源于重启到首次 :33 装表的间隔长短，仍未定论。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 05:41:06，uptime 12.1min，★recent_reboot=true 首次在 10 分钟窗口内捕到重启），online lag60/stale0。刷凭据→锁外 activate 一次过（crontab 22）。哨兵 pid1197 无 PUBLISH_MODE（activate.sh:88 洞第 10 次）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1539，/proc 验证命中。复核 status=ok（crontab20/daemon1/哨兵1/watchdog1/台账9min/data25s/online120s），reasons 仅剩 recent_reboot 提示。c、d 未命中，未发布。重启间隔 37.4→75.6→56.4→72.6min，震荡区间 37–76min。",
+  "boot_at": "2026-12-20 05:41:06"
 }
