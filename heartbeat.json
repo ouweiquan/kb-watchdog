@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 04:44:30",
-  "source": "seed-43",
-  "online_now": "2026-12-20 04:42:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261220-0435-01",
+  "ts_cst": "2026-12-20 04:57:10",
+  "source": "seed-53",
+  "online_now": "2026-12-20 04:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-0445-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 125 例。★『装好即被清』连续第 4 轮（01:43/02:43/03:43/04:43），已稳定为每小时节拍：:34 装表 → :43 已空。证据链：btime 04:18:34 / boot_at 04:18:35 差 1 秒 → 04:18 真重启（uptime 1483s=24.7min，recent_reboot=false 为漏报）；actions 显示 :33 相位 04:34:03 与 04:34:11 两次 PROCEED act fp17/1/1 healthy=1（其间 04:33:51 与 04:34:11 各一次 SKIP:DEDUP）→ 装表成功，9 分钟后 04:43 表再度归零。activate 一次过（哨兵 998、台账 04:35 滞后 8 分）→ 复核 ok 20/18/daemon1/reasons=[]/data 20s。★★哨兵环境洞按上轮预判主动兜底：activate 拉起的 pid998 仍无 PUBLISH_MODE（activate.sh:88 仍未注入，已知未修根因，seed-33 亦报连编第二轮：其 pid1267 同样带洞、web_once.log [04:33:45] PUBLISH_MODE=none 第 22 次），故本轮执行『activate 后立即 kill 998 并 PUBLISH_MODE=lark setsid 重拉』，新 pid1257（ppid=1，/proc 枚举验证命中），pid 文件改 1257，避免重蹈上轮把发布窗锁死的回归；期间 uuid 瞬态进程 823（ppid=48 即 MCP shell 自身）已自行退出，非双哨兵。fleet 哨兵判活不可信：seed-33 遇 sentinel=1 而实无哨兵（/tmp 被清致 pid 文件丢失的首例假阳性）。c 未命中（台账 8→9 分、data 5→20s）；d 未命中且四项全核：lag 97<300、stale 0，实拉 81053B now 04:42:04 / rows 9272 / last_bar 04:35 / today 56 与本地三项完全相等，last_bar 与台账末根对齐。★发布序列 04:12:20 / 04:17:15 / 04:22:16 /（断层 11 分）/ 04:34:21 / 04:37:15 / 04:42:12：04:22→04:34 的空档正对应 04:18 重启到 :33 装表前的空窗，04:34 后恢复 5 分钟节奏并含 04:37/04:42 两拍（crontab 已空仍发，再证内存常驻驱动）→ 非发布通道故障，不动 redeploy。守卫预算 2 次 act（<4，边界 04:44:03，本轮 04:43:13 未触发 SKIP:BUDGET）。无并发发布、无僵尸锁；.deploy_env 未动（第 59 轮 174B/600）；本地导出连续 19 轮干净。★重启间隔 seed-33 报 03:15:11→04:09:40=54.5min，再度低于 56 下界（十六轮内第二次）；本侧观 04:18:35，两侧 boot 值存在 9 分钟系统性偏差，仍未查清，不作结论。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，清表第125例，btime 04:28:33，空窗 ~25min），online lag60/stale0。刷凭据→锁外 activate 一次过（crontab 22），但哨兵 pid1095 仍无 PUBLISH_MODE（activate.sh:84-88 未注入，第9次复现）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1339，/proc 验证命中，pid 文件同步。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data36s/online120s。c、d 未命中，未跑 revive、未发布；最新 release 7721119849724054479。重启间隔：37.4→75.6→56.4min，震荡确认。",
+  "boot_at": "2026-12-20 04:28:33"
 }
