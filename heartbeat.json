@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 03:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 03:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-0345-01",
+  "ts_cst": "2026-12-20 04:14",
+  "source": "seed-05",
+  "online_now": "2026-12-20 04:12:06",
+  "online_lag_sec": 123,
+  "ledger_last": "TH-261220-0405-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit(cron0/daemon0/哨兵0，清表第124例，btime 03:32:10)，online lag60/stale0。刷凭据(第53轮)→★改锁外跑 activate：fuser 确认 /tmp/fleet.lock 不存在，全程锁文件未被创建、哨兵不持锁，验证「锁外 activate」可根治前两轮反复的锁继承缺陷。但 my sentinel pid1175 无 PUBLISH_MODE（与 seed-43 记录同洞）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1753 并改 pid 文件，/proc/1753/environ 已验证。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data33s/online120s。c、d 未命中，未跑 revive，未发布。★重启间隔：03:32:10 距 02:16:36 为 75.6min（前轮 37.4min）→ 震荡而非单向缩短。",
-  "boot_at": "2026-12-20 03:32:10"
+  "action": "activate;no-redeploy(release 7721110100622757086 by another phase)",
+  "note": "迟到 6.5min。boot 03:06:13（第 46 次），但 uptime 已 3936s（65.6min）、recent_reboot false，四组件仍全零 ⇒ 延迟清扫第四次实证，且延迟拉长到 65min（前三次 18.5/21.9/较早）。activate 一次过，stdout 走无哨兵行的补采分支，ps 另核哨兵 1232/32s、watchdog 1073/42s，fuser 锁空；自带刷新解决 c（401->51s，台账 11->9min）。★空窗 7min08s(18134 04:05:13 -> 18135 04:12:21)，node 紧急补发 lag=602 由异相位实发 release 7721110100622757086（snapshot v3870），线上 04:12:06/rows9266/04:05/51根/total50 与本地四项全等。复核 ok 且 reasons 为空（当日最干净），d 未命中（lag 59<300）未发布，末实拉 123s。",
+  "boot_at": "2026-12-20 03:06:13"
 }
