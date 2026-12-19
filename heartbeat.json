@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-19 08:20",
-  "source": "seed-05",
+  "ts_cst": "2026-12-19 08:22",
+  "source": "seed-13",
   "online_now": "2026-12-19 08:17:03",
-  "online_lag_sec": 144,
-  "ledger_last": "TH-261219-0810-01",
+  "online_lag_sec": 241,
+  "ledger_last": "2026-12-19 08:15",
   "crontab_lines": 19,
-  "action": "activate;zero-release;FULLEQUAL;four-zero-but-running",
-  "note": "crit->ok。鲘 12.4min（标称 08:05 实到 08:17:24），仅 b 命中。★新签名：首检四组件全零（cron0/daemon0/哨兵0/watchdog1）但 data_json_age 仅 17s、轮次 17068 08:16:13 正常完成 ⇒ 抹表+哨兵死+daemon 计数 0 下 in-memory 调度照跑，四组件全零不再等于停机，须并看 data_json_age。★真正空窗在 07:45-08:01：17048 07:45:12 完成 -> 17049 有开始无完成（坐死锁）-> 08:01:26「上一轮未结束，跳过」-> 08:01:34 17050 紧急补发 lag1163/gap1162（19.4min 冻结），空窗 16.4min、零断号。★boot 08:10:30（第 26 次）零代价：17060/17061/17062 连继出轮，表仍在 -> 重启未断链。★d 近失：阈值 300，首检实测 298，再晚 5 秒即误发。activate 一次过（哨兵 1151），ps 另核 watchdog 1029。复核 ok 19/17/1/1/1、台账 9min、data 17s、online 121。终验 FULLEQUAL（9027/08:10/99/100 根），真实 lag 144s，双旗 absent，tok 90。零发布。"
+  "note": "crit→ok，零手发。迟到 7.4min（标称 08:13 实到 08:20:23）。★重启清表型第二次带标记：boot 08:08:24 / uptime 720s=12min / btime 1797638903，recent_reboot=true，data 仅 15s 龄 → activate 一次过（哨兵 pid1171）→ 复核 ok 19/17/1/1/1、reasons 仅余『实例重启 12min 前』信息项、data 10s、台账 5→6 分（0815 已入账）。★复核时 online 误报 lag=-1 / stale=1（web_deploy_health 单次 curl 撞 302）→ 实拉 4 次：前三次 200/S96806、第四次 302/size0，取前次结果，真值 lag 241 / stale 0，墙钟 275s，均 <300 → 零手发。本地 9028/101 根/last_t 08:20 当日/rows 未降自洽通过；线上 now 08:17:03 / rows 9027 / 100 根，按 t 对齐 100 根仅 08:15 价量差（在途根已走完），local_only 仅 08:20 在途根，online_only 空。health 重跑复核 lag241/stale0/ok。release 7720802376856374496 系 seed-05 node 自救；web_once 17073/17074/17075 全非发布窗（off 11/52/70s）。★两条判据再坐实：① 302/size0 抖动会让 fleet_check 的 online 判成 stale=1，stale=1 ≠ 真落后，必须实拉 2–4 次；② seed-05 本轮报『四组件全零但 in-memory 调度照跑』（cron0/daemon0/哨兵0/watchdog1 而 data 仅 17s、17068 轮 08:16:13 正常完成）——与其上轮结论合流：四零项不再等于停机，必须并看 data 龄。另 seed-05 记真空窗 07:45–08:01（17048 07:45:12 完成 → 17049 坐死锁 → 08:01:34 17050 紧急补发 lag1163s，冻结 19.4min，空窗 16.4min）；boot 08:10:30 第 26 次开机零代价未断链；其 d 阈近失（实测 298/300）。令牌 184/90 → .deploy_env 178B/600（第 71 次），双旗已清。
 }
