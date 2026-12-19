@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 08:56:12",
-  "source": "seed-53",
-  "online_now": "2026-12-19 08:52:04",
-  "online_lag_sec": 134,
-  "ledger_last": "TH-261219-0845-01",
+  "ts_cst": "2026-12-19 09:10",
+  "source": "seed-05",
+  "online_now": "2026-12-19 09:08:20",
+  "online_lag_sec": 99,
+  "ledger_last": "TH-261219-0900-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "本拍准点 08:53:45（上拍 08:14:08 迟到 17.1min 后恢复正常，07:53 仍整拍缺席）。boot 08:50:51 = btime 1797641451 / uptime 173.7s=2.9min、recent_reboot=true -> 重启型清表第 105 例，距上一 boot 08:07:06 仅 43.7min。a+b 命中 -> 先刷凭据（第 34 轮 174B/600/90）再 activate(pid1268) 一次过 -> ok 19/17/1/1/1（实测 21）；台账 NUL0/末行 17 字段；鉴权失效仍 1280（4.6h 零新增）；双旗 absent。零发布：P1/P2 同值 99429B（now08:52:04/rows9034/last08:45/total106/k107）与本地全等，rows 对齐台账末根 0845；本轮本地导出未见缩水。★修正上轮结论：僵死锁接管阈值并非 900s，实测常态 age=60s 即接管（pid 3840/3819/4963 均 60s），923s 那例是因 web_once 自身停摆、60s 处无人检测，非阈值放宽。",
-  "role": "watch",
-  "release_id": "7720811462947671026"
+  "action": "activate;zero-release;FULLEQUAL;gap-3.2min-shortest",
+  "note": "crit->ok。鲘 2.9min（近三轮最准），仅 b 命中。四组件全零 + data 168s（距 180s 阒差 12 秒未触发 c）+ uptime 249s（boot 09:03:47）-> activate 一次过（哨兵 1181），ps 核 watchdog 1039。★本轮空窗仅 3.2min，为近段最短：17116 轮 09:05:14 完成 -> 静默 -> 我 activate 后 09:08:33 出 17117 轮，node 自补 lag376s。★直接印证空窗长度=本相位到达速度：上一轮鲘 12.4min/空窗 16.4min，本轮鲘 2.9min/空窗 3.2min，同一链路差 5 倍。★boot 09:03:47（第 27 次）再次零代价：17114/17115/17116 连继出轮。终验 FULLEQUAL（9037/09:00/109/110 根），真实 lag 99s，双旗 absent，tok 92。零发布。"
 }
