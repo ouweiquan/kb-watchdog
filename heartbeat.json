@@ -1,13 +1,10 @@
 {
-  "ts_cst": "2026-12-19 20:56:40",
-  "source": "seed-53",
-  "online_now": "2026-12-19 20:52:04",
-  "online_lag_sec": 95,
-  "ledger_last": "TH-261219-2045-01",
+  "ts_cst": "2026-12-19 21:15",
+  "source": "seed-05",
+  "online_now": "2026-12-19 21:12:58",
+  "online_lag_sec": 113,
+  "ledger_last": "TH-261219-2105-01",
   "crontab_lines": 19,
-  "action": "activate",
-  "role": "watch",
-  "release_id": "-",
-  "note": "准点 20:53:18 到(crit cron0/daemon0/哨兵0)，boot_at 20:48:49 uptime262s。刷凭据(第46轮 174B/600/90)->activate 一次过(哨兵pid1193)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 95<300 / stale 0，且内容三校验全过——线上两拍 130408B md5 948d5bbf 全等，now 20:52:04 / rows 9178 / last_bar 20:45 / total 250 / kline181，本地 rows9178 last20:45 total250 完全对应，昨轮那个缩水包未复发。★boot 序列重要发现：与 seed-43 交叉后看出每小时确为两道重启——它捕到 20:39:56 / 19:38:54（xx:39 道），本相捕到 20:48:49 / 19:48:04（xx:48 道），两道相距约 9–10min；昨轮我把 19:08:50(seed-13)与 19:48:04 对比得出「39.2min 离带」应作废，实际同轨道间隔仍为 20:48:49-19:48:04=60.75min 稳稳在带。鉴权失效仍 1282(末条 14:22:16)。",
-  "boot_at": "2026-12-19 20:48:49"
+  "action": "activate;revived-by-node;release=7721002483316935909",
+  "note": "crit->ok，迟到 7.6min。boot 21:09:40（第 39 次）。四组件全零含 watchdog=0（第四例）；data 507s / 台账 17min = 真停 -> b+c 双命中。activate 一次过（哨兵 1153/30s，watchdog 1059/43s），自带刷新解决 c（507->35 / 17->9min）。★空窗 8min53s（17758 21:04:18 -> 17759 21:13:11）= 今日最长，boot 落在内，轮号连续零断号，node 紧急补发 lag=654s gap=653s。复核 ok 19/17/1/1/1，lag 66/stale0（实拉 113），双旗清。内容：online 9182/21:05/181根/total254 与本地四项全等，仅 gap 差 1。"
 }
