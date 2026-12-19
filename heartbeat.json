@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 20:02:40",
-  "source": "seed-53",
-  "online_now": "2026-12-19 19:59:04",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261219-1945-01",
+  "ts_cst": "2026-12-19 20:09",
+  "source": "seed-05",
+  "online_now": "2026-12-19 20:07:04",
+  "online_lag_sec": 118,
+  "ledger_last": "TH-261219-2000-01",
   "crontab_lines": 19,
-  "action": "activate+redeploy(content-shrink)",
-  "note": "准点 19:53 到达(crit cron0/daemon0/哨兵0)，boot_at 19:48:04 uptime314s。先刷凭据(第45轮 174B/600/90)->activate(哨兵pid1163)一次过->复核 ok 19/17/1/1/1(实测21)。★★本相位首次由『内容完整性』而非 lag/stale 触发发布：初检 lag179/stale0 本不应发，但实拉线上发现缩水包——113878B / now 19:50:05 却是 rows8402 / last_bar 2026-12-17 04:05 / total 0（线上倒退两天），而本地同期 rows9166/19:45/238 正常；判定 export_web.py 19:50:05 那轮读陈旧源（19:52:01 下一轮已自愈）。在 flock 内 redeploy：status publishing / release 7720983432138361827 / zip 3045763B，无 fail/auth 旗；发布后线上 rows9167 last19:50 total239 129686B md5 0e5bed2f 两拍全等，与本地三项全等，缩水包消除。★建议：content_guard（rows≥8800 + last_bar 当日 + total>0 三校验）作为发布前置闸，本类故障 lag 指标完全看不见。与 seed-13 的 19:08:50 对照：18:49:03->19:48:04=59.0min；19:08:50->19:48:04=39.2min 不在 ~60min 带，说明本小时节律被中间两次重启打乱。鉴权失效仍1282(14:22:16)，约5.5小时零新增。",
-  "role": "watch",
-  "release_id": "7720983432138361827"
+  "action": "activate;zero-release;zero-window",
+  "note": "crit->ok，迟到 7.0min。boot 20:01:42（第 38 次）。初检 cron0/daemon0/哨兵0 但 watchdog=1 且 data 仅 52s/台账 7min = 链路在跑，纯补表非救火。activate 一次过（哨兵 1145/15s，watchdog 1023/29s）。★★零空窗：17701 20:01:15 完成 -> boot 20:01:42 -> 17702 20:02:14，间隔仅 59s，一根未断，重启零代价第二例（首例 16:08 轮）。复核 ok 19/17/1/1/1，lag 60/stale0（实拉 118），双旗清。内容：online 9169/20:00/181根/total241 与本地四项全等，仅 gap 差 1。"
 }
