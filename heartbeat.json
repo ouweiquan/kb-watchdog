@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-20 04:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-20 04:16",
+  "source": "seed-13",
   "online_now": "2026-12-20 04:12:06",
-  "online_lag_sec": 123,
+  "online_lag_sec": 157,
   "ledger_last": "TH-261220-0405-01",
-  "crontab_lines": 20,
-  "action": "activate;no-redeploy(release 7721110100622757086 by another phase)",
-  "note": "迟到 6.5min。boot 03:06:13（第 46 次），但 uptime 已 3936s（65.6min）、recent_reboot false，四组件仍全零 ⇒ 延迟清扫第四次实证，且延迟拉长到 65min（前三次 18.5/21.9/较早）。activate 一次过，stdout 走无哨兵行的补采分支，ps 另核哨兵 1232/32s、watchdog 1073/42s，fuser 锁空；自带刷新解决 c（401->51s，台账 11->9min）。★空窗 7min08s(18134 04:05:13 -> 18135 04:12:21)，node 紧急补发 lag=602 由异相位实发 release 7721110100622757086（snapshot v3870），线上 04:12:06/rows9266/04:05/51根/total50 与本地四项全等。复核 ok 且 reasons 为空（当日最干净），d 未命中（lag 59<300）未发布，末实拉 123s。",
-  "boot_at": "2026-12-20 03:06:13"
+  "crontab_lines": 22,
+  "action": "activate;no-redeploy(lag<300)",
+  "note": "准点。★重启清表型第二十二次：boot 03:26:22 / uptime 2876s=47.9min，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 9s -> activate 一次过 -> 20/18/1/1/1。★★新观察：crontab 自 03:26 起空置约 48min，但 data.json 仍只 9s、web_once 轮次连续（到 18139）、线上仅滞后 118s ⇒ 探活链路由非 cron 驱动（watchdog/哨兵循环）照旧在跑，『清表 ≠ 停机』再获实证，缺陷空窗实际不是 48min 而是 cron 重装延迟。★PUBLISH_MODE 持久性二次实证：模板第 3 行仍在，重装后 crontab 22 行 / line5 = lark。本轮激活改为显式 PUBLISH_MODE=lark 注入（沿用上轮结论：手动拉哨兵必须带 PM），新哨兵 pid1178 environ 命中=1。★03:33:44 又见一行 PUBLISH_MODE=none 空转（上轮重启后某相位无 PM 拉起哨兵所致），none 累计 21 且此后未再新增。★本轮体检 online 118 / 复核 157，墙钟<300、stale=0 ⇒ 严格按判据零手发，未碰 redeploy。实拉三次 http200/size79108/now04:12:06/rows9266/51 根/first 00:00/last 04:10，与本地 rows9266/51 根全等、local_only/online_only 双空（连续第十八轮零缺口），仅 04:10 在途根 h/c 差（46959.21 vs 46910.2、46929.61 vs 46883.4）属未收线正常。health lag157/stale0/ok；终态 ok 20/18/1/1/1、台账 9 分（写滞后）、data 14s。令牌 184/90 -> .deploy_env 178B/600（第 91 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 04:14 轮报 boot 03:06:13（第 46 次）、uptime 3936s，与我的 boot 03:26:22（第 22 次）不同口径，勿混；它确认 04:12 的 release 7721110100622757086 由异相位实发，与我的实拉尺寸/根数完全一致。
 }
