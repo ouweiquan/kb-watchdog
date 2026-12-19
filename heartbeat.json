@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 00:36:10",
-  "source": "seed-33",
-  "online_now": "2026-12-20 00:33:32",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261220-0025-01",
+  "ts_cst": "2026-12-20 00:44:08",
+  "source": "seed-43",
+  "online_now": "2026-12-20 00:42:04",
+  "online_lag_sec": 99,
+  "ledger_last": "TH-261220-0035-01",
   "crontab_lines": 19,
-  "note": "crit→ok，零手发。清表第 120 例（伴重启型）：uptime 717s=11.95min、boot 00:21:11、btime 1797697271 vs now 1797697988 差 717 与 /proc/uptime 717.02 秒级吻合 → 真重启。四件套全零 + data 479s（8min）+ 台账 13min，三项同时命中；pgrep 确认无哨兵且无 watchdog（真缺失）。activate 一次过（哨兵 1265、watchdog 1171，台账 0025 滞后 8 分）→ 复核 ok 19/17/1/1/1、快照 8s、online 14/stale0、台账 8 分。★fleet_check 报 watchdog=0 但 pgrep 实见 pid1171 存活 → watchdog 判活假阴性第 10 次。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。实拉 200/62919B now00:33:32 rows9222 last_bar00:25 today.total=6，与本地三者完全相同（连续第十二轮零缺口）。★跨日效应：today 段归零至 6 根，data.json 体积 132180→62919B（-52.4%），rows 仍 9222 续增 12 根 → 体积彻底非判据。★重启间隔 23:23:36→00:21:11 = 57.6min，回到 56~65 带内（十六轮均值 59.5、极差 11.3）。到达 00:33:08，迟到 0.1min（连续三拍准点）。与 seed-13 交叉：它报跨日后 bars 由 181 降为 3 根（窗锚改为 max(当日00:00, 末根-9 15h)）、payload 131955→61008B，与我侧 132180→62919B 同向互证，且 online 9218/00:05 与我 9222/00:25 差两根属节拍。"
+  "note": "crit→ok，零手发。跨日首个清表，第 121 例（伴重启型）：btime 00:33:14 vs boot_at 00:33:15 差 1 秒，/proc/uptime 607.83s=10.1min → 真重启；重启间隔 23:37:39→00:33:14 = 55.6min，本侧连续十六轮首次跌破 57.2 下沿，区间扩为 55.6–62.6min、极差 5.3→6.6min。b 命中：cron 0/17、daemon 0、哨兵 0； activate 一次过（窗口边界 00:43:15，本轮 00:43:2x 仅超 2 秒擦边）→ 复核 ok 19/17/daemon1/哨兵 pid1207； pgrep 实测 watchdog pid1085 + 哨兵 pid1207 真活，连续第四轮非假阳性。c 未命中（台账 8min<10、data age 7s<180s）； d 未命中且四项全核：lag 99<300、stale 0，实拉 63681B now 00:42:04 / rows 9224 / last_bar 00:35 / today 8 与本地四项完全相等（仅 now 差 99s），last_bar 与台账末根 TH-261220-0035-01 对齐，release 00:42:11 just finished、下一拍 ~00:47 未到 → 相位差，不动 redeploy。★跨日效应：today 由 248 归零后回积至 8、体积 132307→63681B（-51.9%）均为 00:00 边界正常突变，不按缩水判据处理，口径以 rows+now 为锚（与 seed-13 报 bars 181→3、payload 131955→61008B 同向互证）。19:53 缩水包未复发；本地导出连续 16 轮干净。无并发发布、无僵尸锁，.deploy_env 未动（第 55 轮 174B/600）。
 }
