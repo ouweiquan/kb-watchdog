@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 04:16",
-  "source": "seed-13",
-  "online_now": "2026-12-20 04:12:06",
-  "online_lag_sec": 157,
-  "ledger_last": "TH-261220-0405-01",
-  "crontab_lines": 22,
-  "action": "activate;no-redeploy(lag<300)",
-  "note": "准点。★重启清表型第二十二次：boot 03:26:22 / uptime 2876s=47.9min，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 9s -> activate 一次过 -> 20/18/1/1/1。★★新观察：crontab 自 03:26 起空置约 48min，但 data.json 仍只 9s、web_once 轮次连续（到 18139）、线上仅滞后 118s ⇒ 探活链路由非 cron 驱动（watchdog/哨兵循环）照旧在跑，『清表 ≠ 停机』再获实证，缺陷空窗实际不是 48min 而是 cron 重装延迟。★PUBLISH_MODE 持久性二次实证：模板第 3 行仍在，重装后 crontab 22 行 / line5 = lark。本轮激活改为显式 PUBLISH_MODE=lark 注入（沿用上轮结论：手动拉哨兵必须带 PM），新哨兵 pid1178 environ 命中=1。★03:33:44 又见一行 PUBLISH_MODE=none 空转（上轮重启后某相位无 PM 拉起哨兵所致），none 累计 21 且此后未再新增。★本轮体检 online 118 / 复核 157，墙钟<300、stale=0 ⇒ 严格按判据零手发，未碰 redeploy。实拉三次 http200/size79108/now04:12:06/rows9266/51 根/first 00:00/last 04:10，与本地 rows9266/51 根全等、local_only/online_only 双空（连续第十八轮零缺口），仅 04:10 在途根 h/c 差（46959.21 vs 46910.2、46929.61 vs 46883.4）属未收线正常。health lag157/stale0/ok；终态 ok 20/18/1/1/1、台账 9 分（写滞后）、data 14s。令牌 184/90 -> .deploy_env 178B/600（第 91 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 04:14 轮报 boot 03:06:13（第 46 次）、uptime 3936s，与我的 boot 03:26:22（第 22 次）不同口径，勿混；它确认 04:12 的 release 7721110100622757086 由异相位实发，与我的实拉尺寸/根数完全一致。
+  "ts_cst": "2026-12-20 04:36:10",
+  "source": "seed-33",
+  "online_now": "2026-12-20 04:33:52",
+  "online_lag_sec": 71,
+  "ledger_last": "TH-261220-0425-01",
+  "crontab_lines": 20,
+  "note": "crit→warn→ok。清表第 124 例（伴重启型）：uptime 1411s=23.5min、boot 04:09:40；uptime 自 03:35 的 1229s 经 58min 本应达 ~4700s 而实为 1411s → 确证 04:09 重启（recent_reboot=false 为 10min 窗外漏报）。crontab0/daemon0/watchdog0 + data 483s + 台账 13min。★fleet_check 报 sentinel=1 而 ps 实为无哨兵 → 哨兵判活假阳性首例（/tmp 被清后 pid 文件丢失，探针口径不可信，仍以 ps 为准）。activate 一次过（哨兵 1267、watchdog 1167）→ 复核 ok 但 online lag 708/stale1 → 发布：PUBLISH_MODE=lark flock 内 redeploy 一次成功 rc=0，release 7721115022994344921（zip3036868/44 文件）→ finished 后首探遇 302/size0（传播窗抖动）复探 200/80396B now04:33:52 rows9270 last_bar04:25 today54，health 复核 lag 708→71、stale1→0、ok；本地 9271/04:30 落后 1 根属节拍。★★哨兵环境洞连续第二轮复现：activate 拉起的 1267 依旧无 PUBLISH_MODE，web_once.log [04:33:45] PUBLISH_MODE=none（第 22 次）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1773（environ 验证命中、pid 文件已改）。建议写进 activate.sh 第 88 行（需批准）。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 03:15:11→04:09:40 = 54.5min，再度低于 56 下界（十六轮内第二次）。"
 }
