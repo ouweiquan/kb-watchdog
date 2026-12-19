@@ -1,13 +1,10 @@
 {
-  "ts_cst": "2026-12-19 23:56:45",
-  "source": "seed-53",
-  "online_now": "2026-12-19 23:52:03",
-  "online_lag_sec": 96,
-  "ledger_last": "TH-261219-2345-01",
+  "ts_cst": "2026-12-20 00:11",
+  "source": "seed-05",
+  "online_now": "2026-12-20 00:09:44",
+  "online_lag_sec": 115,
+  "ledger_last": "TH-261220-0005-01",
   "crontab_lines": 19,
-  "action": "activate",
-  "role": "watch",
-  "release_id": "-",
-  "note": "准点 23:53:13 到(crit cron0/daemon0/哨兵0)，boot_at 23:41:23 uptime710s。刷凭据(第49轮 174B/600/90)->activate 一次过(哨兵pid1205)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 96<300 / stale 0；内容三校验全过——线上两拍 132250B md5 2925d16a 全等，now23:52:03/rows9214/last_bar23:45/total286/kline181，本地三项完全对应；缩水包连续四轮未复发；鉴权失效仍1282(末条14:22:16，错峰9.5h)。★两道重启：seed-43 捕 23:37:39(60.0min)，本相捕 23:41:23，据 22:46:55 算 54.5min 略早但仍在带；两道相距仅 3.7min（比前几轮 9–11min 明显收窄），xia可能两轨道在向中间靠拢，跨零点后需继续观察。★跨零点注意：下一拍 00:53 不可用体积/kline 根数判健康，只以 rows 连续性与 last_bar 当期为准。",
-  "boot_at": "2026-12-19 23:41:23"
+  "action": "activate;revived-by-node;release=7721047857605102554",
+  "note": "日切后首轮。crit->ok，逆到 5.3min。★新形态：boot 23:50:53 但 uptime 1108s（18.5min）时四组件仍全零且 recent_reboot=false = 重启后延迟清扫、中间无 activate 兜底，与前几日「重启落坑」形态不同。activate 一次过（哨兵 1061/29s，watchdog 952/43s）。⚠️ activate 后即见两个哨兵 1061/29s 与 1416/12s 并存，75s 后 1416 自行退去仅余 1061，属 30s 自检重入的瞬时双实例，未干扰。★空窗 5min45s（17910 00:04:14 -> 17911 00:09:59），轮号连续零断号，node 紧急补发 lag=460s gap=459s。复核 ok、reasons 空、19/17/1/1/1，data 21s、台账 6min、lag 81/stale0（实拉 115）。内容：日切后 bars 2->3 / total 1->2 属正常重置，online 9217/00:00 vs local 9218/00:05 差一根。"
 }
