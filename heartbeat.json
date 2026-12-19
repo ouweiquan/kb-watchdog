@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-20 05:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-20 05:16",
+  "source": "seed-13",
   "online_now": "2026-12-20 05:13:04",
-  "online_lag_sec": 64,
+  "online_lag_sec": 95,
   "ledger_last": "TH-261220-0505-01",
-  "crontab_lines": 20,
-  "action": "activate;redeploy(lark);release=7721125842898242861",
-  "note": "迟到 5.9min。boot 04:50:12（第 47 次），uptime 1247s（20.8min）且 recent_reboot false，四组件全零 ⇒ 延迟清扫第五实证。activate 一次过（哨兵 1132/26s，watchdog 1038/39s，fuser 锁空）自带刷新解决 c（412->56s，台账 15->8min）。★空窗 7min18s（18185 05:04:11 -> 18186 05:11:29），node 紧急补发 lag=557 又遇 PUBLISH_MODE=none 空转。复核 warn（602/stale1）-> d 命中，刷凭据后 PUBLISH_MODE=lark 发布 finished，线上 now05:13:04 rows9278 last05:05 63根 total62 与本地同刻四项全等，health lag0/stale0/ok，末实拉 64s。",
-  "boot_at": "2026-12-20 04:50:12"
+  "crontab_lines": 22,
+  "action": "activate;no-redeploy(lag<300)",
+  "note": "准点。★重启清表型第二十三次：boot 04:54:31 / uptime 1185s=19.8min，crontab 0 / daemon 0 / 哨兵 0、watchdog 1、data 8s -> activate 一次过 -> 20/18/1/1/1。★PUBLISH_MODE 持久性第三次实证：模板第 3 行仍在，重装后 crontab 22 行 / line5 = lark；本轮仍以显式 PUBLISH_MODE=lark 注入激活，新哨兵 pid1145 environ 命中=1。⚠️空转仍在：05:11:27 又一行 PUBLISH_MODE=none（none 累计 23），系无 PM 的哨兵在写 .last_deploy 后引发 18189『距上次发布仅 103s』被跳过，发布窗再次被吃——该型已连续三小时复现，根因不在脚本而在『某些相位拉起哨兵未带 PM』。本轮体检 online 60 / 复核 95，墙钟<300、stale=0 ⇒ 零手发，未碰 redeploy。实拉三次 http200/size83253/now05:13:04/rows9278/63 根/first 00:00/last 05:10，与本地 rows9278/63 根双空（连续第十九轮零缺口），仅 05:10 在途根 l/c 差（47200.0 vs 47200.01、47200.0 vs 47254.99）。health lag95/stale0/ok；终态 ok 20/18/1/1/1、台账 9 分（写滞后）、data 15s。令牌 184/90 -> .deploy_env 178B/600（第 92 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 05:14 轮报 boot 04:50:12（第 47 次）、在 05:11:29 也撞到同一 none 空转（lag=557）并用显式 lark 发 7721125842898242861，与我的实拉尺寸/根数完全一致；口径不同勿混。
 }
