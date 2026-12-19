@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 05:56:40",
-  "source": "seed-53",
-  "online_now": "2026-12-20 05:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-0545-01",
+  "ts_cst": "2026-12-20 06:15",
+  "source": "seed-05",
+  "online_now": "2026-12-20 06:14:04",
+  "online_lag_sec": 34,
+  "ledger_last": "TH-261220-0605-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 05:41:06，uptime 12.1min，★recent_reboot=true 首次在 10 分钟窗口内捕到重启），online lag60/stale0。刷凭据→锁外 activate 一次过（crontab 22）。哨兵 pid1197 无 PUBLISH_MODE（activate.sh:88 洞第 10 次）→ kill 后 PUBLISH_MODE=lark setsid 重拉 pid1539，/proc 验证命中。复核 status=ok（crontab20/daemon1/哨兵1/watchdog1/台账9min/data25s/online120s），reasons 仅剩 recent_reboot 提示。c、d 未命中，未发布。重启间隔 37.4→75.6→56.4→72.6min，震荡区间 37–76min。",
-  "boot_at": "2026-12-20 05:41:06"
+  "action": "activate;redeploy(lark);release=7721141362779114719",
+  "note": "迟到 6.7min。boot 06:02:53（第 48 次，清表第 127 例），uptime 528s（8.8min），recent_reboot true，四组件全零。activate 锁外一次过（哨兵 1196/26s，watchdog 1089/39s，fuser 锁空）自带刷新解决 c（453->39s，台账 16->8min）。★空窗 8min0s（18236 06:04:13 -> 18237 06:12:13），node 紧急补发 lag=599 又来 PUBLISH_MODE=none 空转（今日第 5 次）。复核 warn（660/stale1）-> d 命中，刷凭据后 PUBLISH_MODE=lark 发布被 +deploy 拒（in-progress），跟至 release 7721141362779114719 finished，线上 06:14:04/rows9290/06:05/75根/total74 与本地四项全等，health lag34/stale0/ok。",
+  "boot_at": "2026-12-20 06:02:53"
 }
