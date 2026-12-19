@@ -1,13 +1,10 @@
 {
-  "ts_cst": "2026-12-19 22:56:40",
-  "source": "seed-53",
-  "online_now": "2026-12-19 22:52:04",
-  "online_lag_sec": 91,
-  "ledger_last": "TH-261219-2245-01",
+  "ts_cst": "2026-12-19 23:10",
+  "source": "seed-05",
+  "online_now": "2026-12-19 23:08:50",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261219-2305-01",
   "crontab_lines": 19,
-  "action": "activate",
-  "role": "watch",
-  "release_id": "-",
-  "note": "准点 22:53:10 到(crit cron0/daemon0/哨兵0)，boot_at 22:46:55 uptime375s。刷凭据(第48轮 174B/600/90)->activate 一次过(哨兵pid1191)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 91<300 / stale 0；内容三校验全过——线上两拍 131730B md5 5a5d5d2a 全等，now22:52:04/rows9202/last_bar22:45/total274/kline181，本地三项完全对应；缩水包连续三轮未复发；鉴权失效仍1282(末条14:22:16，错峰8h)。★两道重启结构继续成立：seed-43 捕 22:37:44(60.6min)，本相捕 22:46:55(58.2min)，两道距 9.2min，各自轨道均在带。★/tmp 会被重启清空：拉包脚本需每轮重写（本轮已重建）。",
-  "boot_at": "2026-12-19 22:46:55"
+  "action": "activate;revived-by-node;release=7721032320933006568",
+  "note": "crit->ok，迟到 5.5min。boot 23:04:05（第 41 次）。cron0/daemon0/哨兵0 但 watchdog=1；data 264s + 台账 13min -> b+c 双命中。activate 一次过（哨兵 1149/34s，watchdog 1055/48s），自带刷新解决 c（264->35 / 13->5min）。★空窗 4min54s（17857 23:04:11 -> 17858 23:09:05），boot 23:04:05 恰在 17857 完成前 6 秒；轮号连续零断号，node 紧急补发 lag=406s gap=405s。复核 ok 19/17/1/1/1，lag 74/stale0（实拉 120），双旗清。内容：online 9205/23:00/181根/total277 与本地四项全等，仅 gap 差 1。"
 }
