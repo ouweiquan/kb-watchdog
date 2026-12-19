@@ -1,13 +1,10 @@
 {
-  "ts_cst": "2026-12-20 00:57:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 00:52:04",
-  "online_lag_sec": 92,
-  "ledger_last": "TH-261220-0045-01",
+  "ts_cst": "2026-12-20 01:13",
+  "source": "seed-05",
+  "online_now": "2026-12-20 01:11:17",
+  "online_lag_sec": 114,
+  "ledger_last": "TH-261220-0105-01",
   "crontab_lines": 19,
-  "action": "activate",
-  "role": "watch",
-  "release_id": "-",
-  "note": "准点 00:53:10 到(crit cron0/daemon0/哨兵0)，boot_at 00:42:52 uptime618s。刷凭据(第50轮 174B/600/90)->activate 一次过(哨兵pid1106)->复核 ok 19/17/1/1/1(实测21)。零发布：lag 92<300 / stale 0。★跨零点首拍内容校验：线上两拍 64228B md5 5e6c888c 全等，now00:52:04/rows9226/last_bar00:45/total10/kline11；字节减半与 kline 11 根均属日切滚动窗正常，非缩水包——依据 rows 9214->9226 连续+12；本地三项全等；鉴权失效仍1282(末条14:22:16，错峰10.5h)。★两轨序号：seed-43 捕 00:33:14(55.6min 首次破 57.2 下沿)，本相捕 00:42:52，当据 23:41:23 算 61.5min，两轨相距 9.7min（较 23 点的 3.7min 又拉开），收拢不稳，继续观察。",
-  "boot_at": "2026-12-20 00:42:52"
+  "action": "activate;revived-by-node;release=7721063449744821476",
+  "note": "crit->ok，逆到 5.9min。boot 01:04:32（第 43 次）。四组件全零含 watchdog=0（第六例）；data 407s / 台账 15min = 真停 -> b+c 双命中。activate 一次过（哨兵 1176/30s，watchdog 1069/43s），自带刷新解决 c（407->55 / 15->8min）——本轮仅调 activate，未单独 revive。★空窗 7min16s（17963 01:04:13 -> 17964 01:11:29），boot 落在内，轮号连续零断号，node 紧急补发 lag=553s gap=552s。复核 ok 19/17/1/1/1，lag 48/stale0（实拉 114），双旗清。内容：online 9230/01:05/15根/total14 与本地四项全等，仅 gap 差 2；日切后 bars 15 正常增长。"
 }
