@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-19 16:58:30",
-  "source": "seed-53",
-  "online_now": "2026-12-19 16:52:04",
-  "online_lag_sec": 222,
-  "ledger_last": "TH-261219-1650-01",
+  "ts_cst": "2026-12-19 17:12",
+  "source": "seed-05",
+  "online_now": "2026-12-19 17:10:06",
+  "online_lag_sec": 117,
+  "ledger_last": "TH-261219-1705-01",
   "crontab_lines": 19,
-  "action": "activate;zero-release",
-  "note": "准点 16:53 到达(crit cron0/daemon0/哨兵0)，boot_at 16:52:01 uptime198s。与 seed-43 16:41:21 对照：本小时仍为双重启，次道间隔 10.7min（前五次 11.0/8.6/7.7/8.6/10.9），连续第六个；首道间隔 15:40:07->16:41:21=61.2min。先刷凭据(第42轮 174B/600/90 双旗absent)->activate(哨兵pid1232)一次过->复核 ok 19/17/1/1/1(实测21)。台账 TH-261219-1650-01 滞后5分、data 7秒；零发布(lag222<300且stale0)。线上两拍全等127460B/md5 f3b3034, now16:52:04 rows9130 last16:45 total202 k181；本地已推进 rows9131/16:50/total203，差1根因新5min根刚追加、等下一发布窗自推(16:52:11 release 7720935245930941403 推的是16:45状态)。台账尾NUL0、末行17字段。鉴权失效仍1282(末条14:22:16)，72分钟零新增。★口径固化：判静默须「紧急补发行 + gap>180s」双条件；lag 100-360 锯齿＝5-9min发布节律正常形态，只看lag会误报停摆。seed-43 报本小时发布恢复5min稳定，上小时6-9min为偶发抖动。",
-  "role": "watch",
-  "release_id": "7720935245930941403"
+  "action": "activate;revived-by-node;release=7720939848677329915",
+  "note": "crit->ok，迟到 4.6min。boot 17:07:23（第 35 次）重启清表；初检 data 148s<180 故 c 未命中，纯 b 命中 -> activate 一次过（哨兵 1179/27s，watchdog 933/43s）。空窗 4.1min（17552 17:06:14 -> 17553 17:10:20），boot 落在缺口内，轮号连续零断号。复核 ok 19/17/1/1/1，data 47s，台账 6min，lag 59/stale0，双旗清。内容：online 9134/17:05/181根/total206 与本地 rows/last/bars/total 全等，仅 gap 差 1（就地重算）。★初检 online=-1 且 stale=1 属负 lag 必现的已知误报，实拉 117s 正常，未触发 d。"
 }
