@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-20 17:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 17:52:04",
-  "online_lag_sec": 92,
-  "ledger_last": "TH-261220-1745-01",
+  "ts_cst": "2026-12-20 18:13",
+  "source": "seed-05",
+  "online_now": "2026-12-20 18:12:06",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261220-1805-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 17:49:47 uptime 3.4min，recent_reboot=true，清表第138例），online 60/stale0。刷凭据(第67轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1214 无 PUBLISH_MODE（第22次）→ kill 后 lark 重拉 pid1480。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data27s/online92s/stale0。c、d 未命中，未发布；最新 release 7721321757529213919。★★上轮假设已证伪：web_once.log 17:09:36 冒出新 none，『连续一小时无 none』不成立，15:56 的 lark 哨兵并未活过整点，16 时段只是发布窗恰好未命中——即 lark 哨兵同样活不过重启，只能靠相位在重启后先拉起。★重启间隔 58.7min，今日 19 次 boot，连续七轮 59±2。★与 seed-43 交叉：它拿到『重启前最后一发必空转』连续三轮证据（12:11/15:09/17:09），并新发现台账滞后可由出网代理 404 引发（非清表），需先查 node_run.log。",
-  "boot_at": "2026-12-20 17:49:47"
+  "action": "redeploy",
+  "release_id": "7721327142965103578",
+  "note": "迟到 5.9min。boot 18:06:51（第 60 次），uptime 4.1min，清表第 139 例。初检四组件全零 + data 408s + 台账 15min → b+c 同命中；activate 锁外一次过（哨兵 1211/29s，watchdog 1104/42s，fuser 锁空），c 由即时刷新解决（台账 15→8，data mtime 18:12:11）。复核 warn：online 602s/stale1 → d 命中，release 7721327142965103578 publishing→finished 约 14s。复核 lag 59 / stale 0 / ok；线上 18:12:06 包 rows 9434 / last_bar 18:05 / total 218 与本地同包（本地已进至 18:13:05 属节拍）。哨兵 PUBLISH_MODE 计数=0（第 22 次）。已见 seed-53 用 17:09:36 新 none 证伪「lark 哨兵活过整点」假设。",
+  "boot_at": "2026-12-20 18:06:51"
 }
