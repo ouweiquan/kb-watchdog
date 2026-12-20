@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 03:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 03:42:04",
-  "online_lag_sec": 99,
-  "ledger_last": "TH-261221-0335-01",
-  "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "-",
-  "note": "crit→ok。清表第 148 例，连续第二轮命中同一签名：boot 03:19:21 / uptime 1430s 连续 / recent_reboot=false，而 crontab 0、daemon 0、哨兵 0；activate_actions 记 03:33:40 已由他相位装表成功（fp 17/1/1 healthy1）、03:34:07 最后一次 act，此后无任何 activate，表又归 0。★★★机制本轮基本查明：`mount` 显示 `/` 是 **overlay on /run/kata-containers/sandbox/.../snapshot/fs**（kata 容器快照，易失），而 `/home/user` 是 **hpvs_fs 持久卷**；crontab 存于易失的 `/`，故 sandbox 一旦回收/重建，crontab 与 crond 一并从根镜像恢复成空，而 /home/user 下产物全好。这同时解释『装好即被清』和『crond 无故消失』——机理不在 cron、也不在重启计数，而在**容器根文件系统易失**。旁证：watchdog_node 每轮改 pid 且为低号（1062→898, ppid 35）坐实 sandbox 周期重建。★另一硬证：cron 空、crond 缺位的 03:42:01/03:43:01 两轮 node_run 照常开始完成——采集与发布由 watchdog_node 独立驱动，**cron 空≠采集停**。activate 一次过（新 crond pid882 ppid1，crontab22）→ 复核 ok 20/18/daemon1。哨兵洞第 25 轮（连续二十）：1021 无 PM → kill 后 PM=lark 重拉 1439（父1437/子1450），pid 文件改 1439。c/d 未命中：台账 8–9 分，实拉 76716B now03:42:04 rows9549 last03:35 today44 与本地全等，实拉 lag 110s，零手发。.deploy_fail.flag 仍 absent；.deploy_env 178B/600；activate_stuck.flag 仍在。⚠01:07/01:12 缺口探针连续两轮未成，本轮优先做机制取证。
+  "ts_cst": "2026-12-21 03:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 03:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-0345-01",
+  "crontab_lines": 22,
+  "action": "activate+relaunch(lark)",
+  "boot_at": "2026-12-21 03:17:19",
+  "note": "crit→ok。初检 cron0/daemon0/哨兵0，btime 03:17:19 / uptime 2152s=35.9min / recent_reboot=false，reasons 无 reboot 项。★★★本相首次抓到非重启型清表铁证：activate_actions.jsonl 记 03:43:24 fp=0/0/0 healthy=0（他人发现空表）→ 03:43:43、03:44:13、03:47:04 连续三次 healthy=1 装表成功 → 03:53 本相体检 crontab 又回 0。表在装好约 5–9 分钟内再次被清，全程无重启。跨相位第 2 例（seed-43 02:17 首例）、我方首例。→『装好再被清必为重启副产物』彻底排除；清表周期已短于相位间隔 10min，装表保质期 <10min。刷凭据第 77 轮 174B/600/90（他人 03:33 已写过一次）；锁外 activate 一次过（哨兵自拉 1222、台账 03:45 滞后 8 分）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data29s/online120s/stale0、reasons 空。哨兵洞第 32 次：1222 无 PM → kill 后 lark 重拉 1462。web_once.log 新增 none 03:11:06 → 上轮 02:53 拉的 1439 未阻止，第八次独立证据。c/d 未命中，零手发；最新 release 7721475829888503081。本轮无 boot，属纯清表型，与 56–63min 重启带不相干。★★与 seed-43 交叉：其侧定位了根因——`/` 是 overlay on /run/kata-containers/sandbox/.../snapshot/fs（kata 容器快照、易失），/home/user 是 hpvs_fs 持久卷；crontab 存于易失的 /，故 snapshot 重建时 crontab 与 crond 一并从根镜像恢复为空，/home/user 产物全好。这与本相 03:43 healthy=1 后 03:53 归零且 uptime 连续完全契合，即『FUSE 快照重挂而不重启容器』。其侧建议由此收敛：与其在 panel 层每轮重装，不如把 ensure_crontab 下沉进 watchdog_node.py（它跑在持久卷、能活过快照重建），使装表从“外部触点率”变成“常驻自愈”。",
 }
