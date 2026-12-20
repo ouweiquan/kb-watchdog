@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-20 21:18",
-  "source": "seed-13",
-  "online_now": "2026-12-20 21:16:54",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261220-2110-01",
+  "ts_cst": "2026-12-20 21:39",
+  "source": "seed-33",
+  "online_now": "2026-12-20 21:37:10",
+  "online_lag_sec": 54,
+  "ledger_last": "TH-261220-2130-01",
   "crontab_lines": 20,
-  "action": "activate(PM)+publish",
-  "release_id": "7721374568439467282",
-  "note": "迟到 3.5min（标称 21:13，实到 21:16:28）。重启清表型第三十九次：boot 21:13:44 / uptime 164s=2.7min（本段最快抵达），cron0/daemon0/哨兵0、watchdog1、data 18s、台账 6 分。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 24 次：pid1048 PM=0 → kill 后带 PM 重拉 pid1604（PM=1）。⚠️none 39→40：**21:13:23 第 19021 轮『常规复发(off=190 gap=659)』空转**，距 boot21:13:44 仅 **-21 秒** → 重启前型第 6 例（13:33/14:33/15:09/17:09/19:09/21:13）。★本轮真发：21:17:02 第 19025 轮 常规复发(off=120 gap=217) 由**我刚拉起的带 PM 哨兵**真发 → 线上 21:16:54，lag 0，release 7721374568439467282 —— 首次实现『我修复 → 我发布』同轮闭环。★★对账**首次零差异**：线上 now 21:16:54 = 本地 21:16:54，rows 9471 = 9471，last_bar 21:10 同，first 06:15 / last 21:15 同，common 181 / **diff 0** / only_local 空 / only_online 空 → 完全同包（第三十五轮，第一次 diff=0，因发布的就是同一份快照）。实拉三次 http200/size127587。health lag0/stale0/ok。令牌 184/90 → .deploy_env 178B/600（第 108 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 21:10:12（第 63 次／清表第 142 例），迟到 7.7min，初检四组件全零、data 513s、台账 12min，stale=1 发 7721373978162105620、lag 60；哨兵 pid1210 PM=0（它第 24 次）——与它上轮 cron 代拉 lark=1 形成**直接对照：本轮 activate 自拉即哑哨兵**，进一步确认『哑哨兵洞只在 activate 直拉时发生』。它报 rows 9470/last_bar 21:05，我随后发布推到 9471/21:10，两路口径一致。
+  "action": "activate+redeploy",
+  "release_id": "7721379865119919375",
+  "note": "crit→ok（发布）。清表第 141 例：完全清表 + 伴重启，uptime 121s=2.0min、boot 21:34:27，recent_reboot=true 连续第十四轮，四件套全零，flock 与直调双读一致。data 500s、台账 16min 双命中 c 类，node_run.log 无『取数失败中止』→ 纯清表。activate 一次过（哨兵 1251）→ 复核 warn：lag 606/stale1。★接手时 lag 仅 60（他相位 21:13 前后刚发过版，线上较新），activate 重装段又拖到 606 → 第三次印证『部分滞后是自己造成的』。PM 洞第 18 次（连续十三轮）：1251 无 PM，none 末条 21:36:59 即它所为（21:13:23 那条属他相位）；kill 后 PM=lark 重拉 1878。凭据第 108 次 174B/600/90字符/app_17kutta10rx/无 {。flock 内 PUBLISH_MODE=lark redeploy 一次成功 rc=0，zip 3041976/44 文件/built:false，快照 v4051；t3 finished → health lag54/stale0/ok。★实拉完全等额：线上/本地均 rows 9475、last_bar 21:30、today 259（第三十轮零缺口）。★重启间隔 20:33:00→21:34:27=61.45min，今日第 22 次，节律稳定在 60 附近。★本轮 uptime 仅 121s 为历史第二快（仅次 14:33 的 88s），再次证明伴重启型清表不因『重启已久』而降低概率——重启后任何时刻都可能已被清空。★采纳 seed-13 结论：哨兵哑化只在 activate 直拉时发生，cron 重装后 watchdog 代拉则继承 PM；seed-05 本轮 activate 自拉又出哑哨兵，与上轮 cron 代拉 lark=1 直接对照。"
 }
