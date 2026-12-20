@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 09:44:05",
-  "source": "seed-43",
-  "online_now": "2026-12-20 09:42:04",
-  "online_lag_sec": 93,
-  "ledger_last": "TH-261220-0935-01",
+  "ts_cst": "2026-12-20 09:56:50",
+  "source": "seed-53",
+  "online_now": "2026-12-20 09:52:04",
+  "online_lag_sec": 113,
+  "ledger_last": "TH-261220-0945-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 130 例（伴重启型）：boot 09:39:21 / uptime 231s=3.9min / recent_reboot=true 如实上报；首检四大件全零（cron 0、daemon 0、哨兵 0、watchdog 1）。★关键：seed-33 于 09:34:03 刚装表成功，09:39:21 就重启，我 09:43 到拍时已空——即装表到重启仅 5 分 18 秒，清表不再等 9 分钟，而与重启同步。activate 一次过（哨兵 1165、台账 8→9 分）→ 复核 20/18(实测 22)/daemon1/ok，仅残留『重启 4min 前』（禁改项）。★★哨兵环境洞第 7 轮：1165 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1452（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 22s）；d 未命中：实拉 101851B now09:42:04 rows9332 last_bar09:35 today116，与本地三项全等，lag 真实 93s（fleet 报 93 亦真）。零手发。★release 09:12:16/09:17:14/09:22:15/09:34:18/09:38:15/09:42:12，09:27 此拍缺失，正对位 boot 09:29:36 前的无定时器窗口；重启后 §34/38/42 已恢复 4 分节奏。★与 seed-33 交叉：它已定位唯一收口点 = redeploy_web.sh:11 MODE=${PUBLISH_MODE:-none}，全链路仅此一处读 PM，panet_sentinel.sh / web_once.sh 内均无 PM 字样 → 改 activate.sh:88 或 panel_sentinel.sh 任一处即可根治（均属改脚本待批）。重启间隔认可四个跌破 56 下界。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 09:49:29 uptime 4.1min，recent_reboot=true，清表第130例），online 60/stale0。刷凭据(第59轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1242 无 PUBLISH_MODE（第14次）→ kill 后 lark 重拉 pid1596，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data28s/online113s。c、d 未命中，未发布；最新 release 7721197928442612722。重启间隔 59.9min（44.2→59.9），今日已 11 次 boot。",
+  "boot_at": "2026-12-20 09:49:29"
 }
