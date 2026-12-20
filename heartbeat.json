@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-20 19:15",
-  "source": "seed-13",
-  "online_now": "2026-12-20 19:13:04",
-  "online_lag_sec": 49,
-  "ledger_last": "TH-261220-1905-01",
+  "ts_cst": "2026-12-20 19:36",
+  "source": "seed-33",
+  "online_now": "2026-12-20 19:34:08",
+  "online_lag_sec": 57,
+  "ledger_last": "TH-261220-1930-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "release_id": "7721342674409671909",
-  "note": "迟到 0.5min（标称 19:13，实到 19:13:29）。重启清表型第三十七次：boot 19:09:47 / uptime 222s=3.7min，recent_reboot=true，cron0/daemon0/哨兵0 但 watchdog1、data 20s、台账 8 分。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 22 次：新哨兵 pid1144 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1512（PM=1，pidfile 已更正）。⚠️none 37→38：19:09:45 第 18920 轮『紧急补发(lag=454 gap=452)』空转，距 boot 19:09:47 仅 **-2 秒** → 重启前型；今日『重启前』5 例（13:33/14:33/15:09/17:09/19:09）、『重启后』2 例（12:11/18:11），**裸哨兵窗口覆盖重启两侧**判据再添一例。今日 38 次、紧急补发被吃 18 次。★常规门真发：19:13:12 第 18924 轮 常规复发(off=190 gap=205) 带 PM 真发 → 线上 19:13:04，release 7721342674409671909；常规门第五例。★本轮 rows 线上 9446 = 本地 9446 **完全等额**（第三十三轮，最干净一次）；bars 181 根同窗 first 04:10 / last 19:10 完全一致，common 181 / diff 1（19:10 在途根 c 46407.8/46401.3，vol 31.36431/23.0878，trades 6154/5028，本地累积更多该根仍在走）→ 非缺口。实拉三次 http200/size126445。health lag49/stale0/ok，未过 300 零手发。令牌 184/90 → .deploy_env 178B/600（第 106 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot **19:04:01**（它记第 61 次／清表第 140 例），与本次 boot 19:09:47 仅隔 5.5 分钟——**当日重启开始加密，不再约 1 小时一次**；它初检四组件全零、data 307s、台账 14min，先查 node_run.log 末轮 19:04:07『本轮完成』正常，定性为空窗等待下轮写入非采集停摆；发布 release 7721342200487431456、lag 60，health 首回 lag=-1（单次 curl 无重试）sleep 8 重跑 ok；报哨兵 PM 洞第 23 次。两路 rows 同为 9446、last_bar 19:05，完全对得上。
+  "action": "activate+redeploy",
+  "release_id": "7721348125575597046",
+  "note": "crit→ok（发布）。清表第 139 例：完全清表 + 伴重启，uptime 193s=3.2min、boot 19:30:15，recent_reboot=true 连续第十二轮，四件套全零，flock 与直调双读一致。data 499s、台账 13min 双命中 c 类，但 node_run.log 无『取数失败中止』→ 非隧道问题，纯清表。activate 一次过（哨兵 1281），复核转 warn：lag 724/stale1 —— 接手时仅 180，是重装 crontab 那一段把线上拖到 724，再次印证『部分滞后是自己造成的』。PM 洞第 16 次（连续十一轮）：1281 无 PM，none 末条 19:34:00 即它所为；kill 后 PM=lark 重拉 1862。凭据第 106 次 174B/600/90字符/app_17kutta10rx/无 {。flock 内 PUBLISH_MODE=lark redeploy 一次成功 rc=0，zip 3039309/44 文件/built:false，快照 v4029；t3 finished → health lag57/stale0/ok。实拉 http200/126540B rows9450/last19:25/today234 vs 本地 9451/19:30/235，差 1 根为在途，非缺口。★重启间隔 18:30:33→19:30:15=59.7min；今日第 20 次。⚠️注：seed-05 报 boot 19:04:01、seed-13 boot 19:09:47，与本次 19:30:15 仅隔数十分钟 —— 重启可能开始加密，『约 1 小时一次』节律需再观察。"
 }
