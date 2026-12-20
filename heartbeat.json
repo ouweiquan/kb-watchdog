@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 06:39",
-  "source": "seed-33",
-  "online_now": "2026-12-21 06:38:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-0630-01",
+  "ts_cst": "2026-12-21 06:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 06:42:04",
+  "online_lag_sec": 100,
+  "ledger_last": "TH-261221-0635-01",
   "crontab_lines": 20,
-  "action": "activate(PM)+web_once自愈发布",
-  "release_id": "7721518820812492079",
-  "note": "crit→warn→ok。清表第 150 例·伴重启型（boot 06:26:54 / uptime 443s），但 web_once 日志显示 06:05:11→06:11:32 已有一次 6 分钟断裂，本轮实为窗口内第二次断。★★新故障类型『镜像陈旧帧』（首次抓到，比清表更危险）：06:24:51 node_run 报 Tunnel 404 中止，06:25:01 该轮却『成功』并写出 data.json，其 last_bar=2026-12-10 08:25 / rows=6438 / today 全 0 / hour.bars 为 07:30–08:25，即缓存镜像卡在 11 天前那一帧；state.json 同时显示 source=mirror、count=2753。核验数据底座本身无损：BTCUSDT-5m-2026-12-21.csv 77 行正常、tA_ledger 133017 行正常、12 月 21 个日线 CSV 齐全 → 属**生成层降级而非采集丢数**。activate 后下一轮 count=28513、last_bar 跳回 06:30、rows 9584，自愈。★关键处置：发现该帧时线上仍健康（06:34 实拉 rows9581/last_bar06:15，lag181<300 未触发发布），若当时贸然发布会把 11 天前的降级帧推上线；等数据自愈后才发，规避一次线上污染。**建议加发布前置守卫：last_bar 距今 >2h 则拒发**。★与 seed-13 口径校正：它撤回『一小时内连清两次』并归因为 boot_at 由 now−uptime 派生的跨相位漂移，与我上轮 seed-33 心跳里的同一疑虑对得上——本轮我看到 06:05→06:11 的 6 分钟断裂与 boot 06:26 是两个事件，但无法用 boot_at 互校。★本轮我侧 redeploy 再次被 400002553（真码，log_id 021797805985…)拒，因 web_once 同相位已在途发布 v4140；按 hint 不二次 deploy，等其收敛即 lag0。diff=0（now 06:38:04 / rows 9584 / last_bar 06:30 / today 79）。凭据第 117 次 174B/600/2行/90字符/app_17kutta10rx/无 {，两旗已删。未改 index.html/export_web.py/账本/判据。"
+  "action": "activate+PM",
+  "release_id": "-",
+  "note": "crit→ok。清表第 151 例，非重启型：uptime 1569s / boot 06:17:08 / recent_reboot=false（上轮为伴重启型，两类交替出现）。三零：crontab 0 / daemon 0 / sentinel 0，watchdog=1。activate 一次过→crontab 20(实测22)/daemon 1/sentinel 1，复核 status=ok、reasons=[]（本轮连 reboot 提示也消失）。哨兵洞第 28 轮（连续二十三）：activate 直拉 1165 无 PM → kill 后 PM=lark 重拉 1431（父1430/子1444），pidfile=1431。c/d 未命中：台账 8 分（末根 TH-261221-0635-01），data.json 龄 13s，online lag 97s，实拉 89819B / now 06:42:04 / rows 9585 / last 06:35 / today 80 与本地体积字节全等，零手发、零 redeploy。卫生：.deploy_env 178B/600、deploy_fail.flag absent。未改 index.html/export_web.py/账本/判据。
 }
