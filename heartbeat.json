@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 02:38",
-  "source": "seed-33",
-  "online_now": "2026-12-21 02:36:05",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-0230-01",
+  "ts_cst": "2026-12-21 02:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 02:42:04",
+  "online_lag_sec": 103,
+  "ledger_last": "TH-261221-0235-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy(单发)",
-  "release_id": "7721456397791759619",
-  "note": "crit→ok。清表第 146 例：uptime 552s=9.2min、boot 02:24:00，四件套全零。data 423s + 台账 13min 双命中 c 类。★★**修正上轮结论：本轮重启无任何隧道 404**（01:24:17 之后 node_run.log 再无 404，02:24/02:25 轮次正常完成）——说明 404 并非每次重启必现，而是重启时刻有无在途取数请求被切断造成的概率现象（今日 00:24/01:24 有、02:24 无，约 2/3），**不可当重启预报或判活依据**；上轮『404=重启前兆』降级为『概率伴生』。★上轮发现的『陈旧快照』机制本轮获正向验证：activate 后最新版仍为 v4101-022511（静骸8分钟），特意等 web_once 产出 v4102-023612 后再发，**一次即成 lag0/stale0/ok，无需二次发布**——故正确策略是『activate 后等一轮 web_once 再发』而非『先发再补』。activate 后 lag 恒跳约 700 秒达第七例（709/720/722/702/705/724）。PM 洞第 23 次（连续十八轮），1209 无 PM，kill 后 PM=lark 重拉 1868。凭据第 113 次 174B/600/90字符/app_17kutta10rx/无 {。实拉 diff=0（now 02:36:05 / rows 9536 / last_bar 02:30 / today 31，同 71907B）。⚠repodeploy 输出含 Feishu code=400002553 告警但发版成功且 health ok，不影响线上，待查。未改 index.html/export_web.py/账本/判据。"
+  "action": "activate",
+  "release_id": "-",
+  "note": "crit→ok。清表第 147 例，且为**首次拿到铁证的非重启型清表**：boot 02:17:15 / uptime 1557s 连续 / recent_reboot=false，但 crontab 0 / daemon 0 / 哨兵 0 三件套全零。activate_actions.jsonl 记 02:33:49~02:34:20 已有三4次 act、fp=17/1/1 healthy=1（他相位已装表成功），此后至我 02:43:15 无任何 activate 记录，表却又回 0。→『装好再被清必为重启副产物』模型不成立（至少不完整）。crond 同时消失而 watchdog 1062(ppid36) 存活，疑为 /var/spool/cron 与 crond 被整体重置（容器 FS 为 hpvs FUSE，dmesg 见 1553s 处批量 mount），非进程被杀。★发布不靠 cron 再获硬证：crontab 空 + 哨兵死期间，02:36:15 与 02:42:11 仍各发一版，watchdog_node 独立驱动。activate 一次过（哨兵自拉 1185）→ 复核 ok 20/18/daemon1。哨兵洞第 24 轮（连续十九）：1185 无 PM → kill 后 PM=lark 重拉 1579（父 1577 wrapper、子 1595），pid 文件改 1579。c/d 均未命中：台账 8 分，实拉 72185B now02:42:04 rows9537 last02:35 today32 与本地全等，实拉 lag 103s，零手发。.deploy_fail.flag 已消失（12-19 遗留至此清除）；.deploy_env 178B/600；activate_stuck.flag 仍在。⚠01:07/01:12 缺口探针未成：node_run.log 在该窗口无任何行，web_once.log 为二进制需 strings，成因顺延。
 }
