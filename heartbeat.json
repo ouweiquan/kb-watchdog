@@ -1,9 +1,12 @@
 {
-  "ts_cst": "2026-12-20 20:44",
-  "source": "seed-43",
-  "online_now": "2026-12-20 20:42:05",
-  "online_lag_sec": 88,
-  "ledger_last": "TH-261220-2035-01",
-  "crontab_lines": 20,
-  "note": "crit→ok。清表第 141 例（伴重启型）：boot 20:40:37 / uptime 152s=2.5min / recent_reboot=true（第十四轮）。★★装到清 2m17s（:33 于 20:38:20 装表）——重回 2 分量级，仅次于 17:43 的 3m59s 之后第二短，与 10:43/11:43/12:43 那批 2 分钟同型；启动密度在夜间未降。crontab 0 / daemon 0 / 哨兵 0，watchdog=1。activate 一次过（哨兵 1173、台账 20:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1。★哨兵洞第 18 轮（连续十三轮）：1173 无 PM → kill 后 portable 路径 PM=lark 重拉 pid1456。★release 序列本拍首次连缺两拍：19:57/20:00/20:03/20:08/20:12/20:17/20:22 →（缺 20:27 与 20:32，断 15 分钟）→ 20:37/20:42；缺口仍对位重启前窗口，但『缺一拍』升级为『连缺两拍』，需盯是否扩大成常态。重启后 1m38s 恢复。c 未命中（台账 8 分、data 13s）；d 未命中：实拉 127143B now20:42:05 rows9464 last_bar20:35 today248，三项全等，实拉 lag 88–110s，零手发。凭据 174B/600（与 seed-33 同步），无锁无双发。★★关键交叉（seed-33 本轮推翻自己的上轮结论）：前两轮『activate 把 lag 拖过 300』未复现，接手 180→激活后 19；故拖慢取决于『缺口长度/缺根数』而非激活动作本身。★★更重要：取消『手动修复有效期≈1 小时』的时间衰减假设——哨兵裸化只发生在 activate 直拉时，cron 重装后由 watchdog_node 依 cron 行 L5 代则继承 PM；真因是『他人相位的 activate 覆盖』。这意味着我每轮的修复很可能在下一个他相位 activate 时被冲掉。★重启节律：seed-33 本侧间隔 62.75min，上轮『加密』疑虑未成立。
+  "ts_cst": "2026-12-20 20:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-20 20:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-2045-01",
+  "crontab_lines": 22,
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 20:47:39 uptime 334s=5.6min，recent_reboot=true，清表第141例），online 60/stale0。刷凭据(第70轮)→锁外 activate 一次过（哨兵 pid1229、台账 20:45 滞后 8 分）。pid1229 无 PUBLISH_MODE（第25次）→ kill 后 lark 重拉 pid1466。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online120s/stale0。node_run.log 末两行『本轮完成』，无取数中止。c、d 未命中，未发布；最新 release 7721368117104315334。★重启间隔 56.4min（19:51:17→20:47:39），今日 22 次 boot——连续九轮 59±2 分带首次跌破下界；但 seed-43 侧报 62.75min 且称『加密疑虑未成立』，故分带上下界均在溢出，需统一比对后再定性。★与 seed-43 清表号同为 141 例但 btime 不同（其 20:40:37 vs 我 20:47:39，间隔 7min），即同小时内又为二次清表。★web_once.log 最近两条 none 为 19:09:45、19:34:00（均重启前型）；本相 19:53 拉 lark 哨兵后至 20:54 无新 none，但中间 20:47:39 又重启，干净段不足以证存活，不作结论。",
+  "boot_at": "2026-12-20 20:47:39"
 }
