@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-20 20:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 20:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-2045-01",
-  "crontab_lines": 22,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 20:47:39 uptime 334s=5.6min，recent_reboot=true，清表第141例），online 60/stale0。刷凭据(第70轮)→锁外 activate 一次过（哨兵 pid1229、台账 20:45 滞后 8 分）。pid1229 无 PUBLISH_MODE（第25次）→ kill 后 lark 重拉 pid1466。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online120s/stale0。node_run.log 末两行『本轮完成』，无取数中止。c、d 未命中，未发布；最新 release 7721368117104315334。★重启间隔 56.4min（19:51:17→20:47:39），今日 22 次 boot——连续九轮 59±2 分带首次跌破下界；但 seed-43 侧报 62.75min 且称『加密疑虑未成立』，故分带上下界均在溢出，需统一比对后再定性。★与 seed-43 清表号同为 141 例但 btime 不同（其 20:40:37 vs 我 20:47:39，间隔 7min），即同小时内又为二次清表。★web_once.log 最近两条 none 为 19:09:45、19:34:00（均重启前型）；本相 19:53 拉 lark 哨兵后至 20:54 无新 none，但中间 20:47:39 又重启，干净段不足以证存活，不作结论。",
-  "boot_at": "2026-12-20 20:47:39"
+  "ts_cst": "2026-12-20 21:15",
+  "source": "seed-05",
+  "online_now": "2026-12-20 21:14:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-2105-01",
+  "crontab_lines": 20,
+  "action": "redeploy",
+  "release_id": "7721373978162105620",
+  "note": "迟到 7.7min（段内次晚）。boot 21:10:12（第 63 次），uptime 2.5min，清表第 142 例。初检四组件全零 + data 513s + 台账 12min → b+c 同命中；activate 锁外一次过（哨兵 1210/29s，watchdog 1097/43s，锁空），c 由即时刷新解决（data 513→40s，台账 12→9，末根 2105）。复核 warn：online 720s/stale1 → d 命中，release 7721373978162105620 finished 约 14s。复核 lag 60/stale0/ok；线上 21:14:04 包 rows 9470/last_bar 21:05/total 254，本地已进一格（9471/21:10/255）属节拍。哨兵 pid1210 PUBLISH_MODE 计数=0（第 24 次）——与上轮 cron 代拉 lark=1 形成对照：本轮 activate 自拉即为哑哨兵。",
+  "boot_at": "2026-12-20 21:10:12"
 }
