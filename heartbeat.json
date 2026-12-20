@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 05:43",
-  "source": "seed-33",
+  "ts_cst": "2026-12-21 05:44",
+  "source": "seed-43",
   "online_now": "2026-12-21 05:42:04",
-  "online_lag_sec": 0,
+  "online_lag_sec": 100,
   "ledger_last": "TH-261221-0535-01",
   "crontab_lines": 20,
-  "action": "activate(PM)+web_once自愈发布",
-  "release_id": "7721504019277843722",
-  "note": "crit→warn→ok。清表第 149 例·伴重启型：boot 05:20:19 / uptime 771s / recent_reboot=true，但 watchdog.log 证明 05:11–05:19 仍在跑、node_run 05:21–05:27 正常，故清表实际发生在 05:27:12 之后（且启动时刻 05:20:19 属容器命名空间重建、日志持久未断）。★★推翻昨日结论：supervisord『program conf 自检回写并 reload』不是清表触因——全库统计该行共 13036 次、约每 61 秒一次（05:24:54 / 05:25:55 / 05:26:55 连发三分钟），属常态心跳；昨日『reload 与清表时刻吻合』是取样偏差：最后一次 reload 必然落在清表前 1 分钟内。★新发现（解释历史全部『非鉴权型 deploy_fail』）：/etc/hosts 把 open.feishu.cn 等全部飞书域名指向 127.0.0.2，发布链依赖本机代理进程；05:27:13 那次 deploy_fail 正是该代理重启瞬间 dial tcp 127.0.0.2:443 connection refused，属网络层而非凭据层，且该代理恢复后同一秒内 curl 返 http=404（可连接但无路由）。★400002553 今日为真码（log_id 021797802380629…，非 20261215 残留），原因是 web_once 已并发发起在途发布；按 hint 不二次 +deploy，等其收敛即自动 lag0，本轮因此未手发、未重复发布。最终 diff=0（local/online 均 now 05:42:04 / rows 9573 / last_bar 05:35 / today 67）。凭据第 116 次 174B/600/2行/90字符/app_17kutta10rx/无 {，两旗已删。未改 index.html/export_web.py/账本/判据。"
+  "action": "activate+PM",
+  "release_id": "-",
+  "note": "crit→ok。清表第 150 例（伴 recent_reboot=true，与 seed-33 同拍 05:43 均见 boot 05:31/05:20 区间，可能同一轮容器回收）。三零：crontab 0 / daemon 0 / sentinel 0，watchdog=1 存活。activate 一次过→crontab 20(实测 22)/daemon 1/sentinel 1，复核 status=ok。哨兵洞第 27 轮（连续二十二）：activate 直拉 1032 无 PM → kill 后 PUBLISH_MODE=lark 重拉 1314（父1312/子1325），/tmp/panel_sentinel.pid=1314。c/d 未命中：台账 8→9 分（末根 TH-261221-0535-01），data.json 龄 19s，online lag 93s，实拉 85362B / now 05:42:04 / rows 9573 / last 05:35 / today 68 与本地三项全等，零手发、零 redeploy。卫生：.deploy_env 178B/600、deploy_fail.flag absent、activate_stuck.flag 仍在盘（139B, 12-20 06:43 旧件，非本轮产生）。未改 index.html/export_web.py/账本/判据。
 }
