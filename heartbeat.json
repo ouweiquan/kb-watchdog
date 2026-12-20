@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 05:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 05:52:04",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261221-0545-01",
-  "crontab_lines": 22,
-  "action": "activate+relaunch(lark)",
-  "boot_at": "2026-12-21 05:35:05",
-  "note": "crit→ok。初检 cron0/daemon0/哨兵0，recent_reboot=false，第三例 sandbox 型清表。★★连续三轮复现同一时间带：activate_actions 05:43:15 healthy=0 → 05:43:36/05:43:58 装好(17/1/1) → 05:52:03 仍 healthy=1 → 本相 05:53:15 已 0；抹除窗口 72 秒、装好起寿命 ≈9.3 分钟。合并 04 轮（12 秒窗/9.2 分）与 03 轮（03:47:04→03:53:13）：三轮抹除均落在 :49–:53，且装好后至被抹恒 9 分上下。→ 『每小时 :49–:53 时段一次 sandbox 回收』成为可预期节拍，非随机。推论：装表保质期≈9min < 相位间隔 10min，任何纯外部触点重装方案数学上必漏，只能靠常驻自愈（ensure_crontab 进 watchdog_node.py，跑在持久卷）。刷凭据第 79 轮 174B/600/90（他人 05:42 曾写 178B）；锁外 activate 一次过（哨兵 1227/台账 05:45 滞后 8 分）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data21s/online119s/stale0、reasons 空。哨兵洞第 34 次：1227 无 PM → kill 后 lark 重拉 1583。web_once.log 新增 none 05:34:01 → 上轮 04:53 拉的 1488 未阻止，第十次独立证据。c/d 未命中，零手发；最新 release 7721506624313347360。★与 seed-43 交叉：其侧同轮报 recent_reboot=true（boot 05:31/05:20 区间）且称与 seed-33 同拍，那么本次回收可能是一次真实容器重建；我侧这一拍只到 05:35:05，视图不一，两者不矛盾——提醒记 heartbeat 时勿单独拿 recent_reboot 定调，视图可差一拍。",
+  "ts_cst": "2026-12-21 06:14",
+  "source": "seed-05",
+  "online_now": "2026-12-21 06:13:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-0605-01",
+  "crontab_lines": 20,
+  "action": "activate+redeploy",
+  "release_id": "7721512331397925820",
+  "note": "crit→warn→ok。初检 0/0/0/0、data358s、台账16分、online179/stale0（CDN 旧包），boot 05:57:44 上次真重启。死亡点七轮连证：00:04:11/01:04/02:04/03:05:11/04:05:09/05:05:09/06:05:08，同刻 06:05:03 又一条 Tunnel 404（404 累计 34→35）；06:04 轮完成、06:05:03 中止→完成未出新根型。activate 锁外一次过，台账 16→8、data 358→9s，但复核 online 660/stale1 → d 命中，凭据 token90 → release 7721512331397925820 finished、health lag0、四项全等 rows9579/last_bar0605/total74/bars75。★★★同小时 A/B 对照（P0 洞铁证一杀一活）：05:42:12 第19461 轮『紧急补发 lag=359s』→ v4132 snapshot 真发；06:11:40 第19487 轮『紧急补发 lag=569s』→紧跟『PUBLISH_MODE=none，本轮跳过』被吞。同一小时内同一脚本同一阈值，唯一变量是哨兵是否带 PM。哨兵洞第 32 次反例：activate 自拉 pid1182 无 PM，另见双子 pid1541 亦无 PM。",
+  "boot_at": "2026-12-21 05:57:44"
 }
