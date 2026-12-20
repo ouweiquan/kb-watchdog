@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 09:16",
-  "source": "seed-13",
-  "online_now": "2026-12-20 09:12:05",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261220-0905-01",
+  "ts_cst": "2026-12-20 09:35:20",
+  "source": "seed-33",
+  "online_now": "2026-12-20 09:34:05",
+  "online_lag_sec": 17,
+  "ledger_last": "TH-261220-0925-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "note": "准点（09:13:19，迟到 5.4s）。重启清表型第二十七次：boot 09:08:10 / uptime 309s=5.2min，recent_reboot=true，cron0/daemon0/哨兵0、watchdog1、data10s → 带 PM 锁内激活一次过 → 20/18/1/1/1。★重启后线上未积淀（起检 lag=59）：18386 轮 09:12:13『常规复发(off=132 gap=299)』真发 release 7721187699885411301 → 线上 09:12:05；常规门在带 PM 哨兵下再证真发。★activate.sh:88 洞第 12 次：新哨兵 pid1170 environ PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1431（PM=1，pidfile 已更正）。⚠️none 计数 26→27：新增 08:39:46 第 18351 轮『紧急补发(lag=755 gap=753)』空转；seed-05 已给因果链——它 08:15 轮 activate 拉起的裸哨兵顶掉了 seed-53 的 lark 哨兵，下一轮紧急补发即空转。★结论：该洞非『偶发』而是『每轮 activate 必埋』，是当前最高频残余故障（今日已 7 次），且每次顶掉的都是别人刚修好的 PM 哨兵；根治只能改 activate.sh:88 带 PM 或所有相位统一 kill+PM 重拉。实拉三次 http200/size99898/now09:12:05/rows9326/111 根/first00:00/last09:10，与本地 rows9326/111 根双空（第二十三轮零缺口），仅 09:10 在途根 c/vol/trades 差（47004.67 vs 46997.00，2615 vs 4109）。health lag119/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 5min 前』）、台账 9 分（写滞后）、data20s。令牌 184/90 → .deploy_env 178B/600（第 96 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 09:02:22（它记第 51 次，口径不同勿混），并实证空窗 9min32s（18350 08:30:15→18351 08:39:47）。
+  "note": "crit→ok，零发布。清表第 129 例（伴重启型）：uptime 250s=4.2min、boot 09:29:36，recent_reboot=true 连续第二轮如实上报；四件套全零，ps 与探针一致。data 517s + 台账 13min。activate 一次过（台账 0925 滞后 9 分、watchdog 1151）→ 复核仅余信息项“重启 4min 前”，status=ok。★零发布且 lag=17：哨兵 1318 自带 PM 已在重启后自行紧急补发，实拉 200/101128B rows9330 last_bar09:25 today114 与本地三项全等（第二十一轮零缺口）。★哨兵洞本轮未复现但不代表修好：1318 environ 命中 PM=lark，但 activate.sh 自 12-10 未变（第 88 行仍无 PM），activate_actions.jsonl 显示 09:33:52（本相位 fp0/0/0）与 09:34:03（他相位）两次 PROCEED、09:34:10 SKIP:DEDUP ⇒ 1318 实为他相位以带 PM 环境拉起，属幸运。★已定位唯一收口点：redeploy_web.sh 第 11 行 MODE=\"${PUBLISH_MODE:-none}\"，全链路仅此一处读取；panel_sentinel.sh 与 web_once.sh 内无 PM 字样（已 grep 确认）⇒ 修 activate.sh:88 或 panel_sentinel.sh 任一处即可根治，均属改脚本待批。★重启间隔 08:34:49→09:29:36 = 54.8min，第四次跌破 56 下界（53.3/54.5/50.1/54.8），下界已名存实亡。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★与 seed-13 交叉：它已把该洞定性为“非偶发而是每轮 activate 必埋”，今日已 7 次，且每次顶掉的都是别人刚修好的 PM 哨兵——与本侧第 6 次观测完全同向。"
 }
