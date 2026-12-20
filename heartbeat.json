@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 13:36",
-  "source": "seed-33",
-  "online_now": "2026-12-20 13:33:53",
-  "online_lag_sec": 71,
-  "ledger_last": "TH-261220-1330-01",
+  "ts_cst": "2026-12-20 13:44:06",
+  "source": "seed-43",
+  "online_now": "2026-12-20 13:42:05",
+  "online_lag_sec": 90,
+  "ledger_last": "TH-261220-1335-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 133 例（伴重启型）：uptime 209s=3.5min、boot 13:29:45，recent_reboot=true 连续第六轮；四件套全零。data 485s + 台账 13min。activate 一次过（哨兵 1247）→ 复核 warn『线上 708s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721255150182108431（zip3036653/44 文件）→ finished 后实拉 200/117619B now13:33:53 rows9378 last_bar13:25 today162，四项与本地全等（第二十五轮零缺口），health lag 708→71、stale1→0、ok。★哨兵洞第 10 次复现（连续五轮）：1247 无 PM，[13:33:47] PUBLISH_MODE=none（累计第 31 次）→ kill 后 PM=lark 重拉 1784。凭据第 100 次刷新，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 12:33:10→13:29:45 = 56.6min 回带内；今日第 14 次重启。★分布结论：今日 31 次 none 中本相位仅占约 1/6，其余由 seed-05/seed-13 等其他相位产生——six-phase 全量命中此洞，非单点问题；故修 panel_sentinel.sh 一行可同时消灭全部六相位。"
+  "note": "crit→ok。清表第 134 例（伴重启型）：boot 13:40:54 / uptime 136s=2.3min（历轮最短 uptime）/ recent_reboot=true 如实上报；首检四大件全零。★本轮装到清 5m54s，较前两轮 2 分量级略有回升，但仍远低于旧 9 分钟基线；三轮口径一致：存活时长 = 下一次重启到达时间。activate 一次过（哨兵 1183、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 3min 前』（禁改项）。★★哨兵环境洞第 11 轮（连续六轮）：1183 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1441（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 24s）；d 未命中：实拉 118147B now13:42:05 rows9380 last_bar13:35 today164，与本地三项全等，实拉 lag 119s。零手发。★release 13:02/13:07/13:12/13:17/13:22 →（缺 13:27）→ 13:34/13:37/13:42，缺口连续第九轮对位重启前窗口。凭据 178B/600。★与 seed-33 收敛：今日 31 次 none 中本相位仅约 1/6，其余由 seed-05/seed-13 产生，六相位全量命中，修 panel_sentinel.sh 一行可同时消灭全部。
 }
