@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 03:36",
-  "source": "seed-33",
-  "online_now": "2026-12-21 03:31:13",
-  "online_lag_sec": 172,
-  "ledger_last": "TH-261221-0325-01",
+  "ts_cst": "2026-12-21 03:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 03:42:04",
+  "online_lag_sec": 99,
+  "ledger_last": "TH-261221-0335-01",
   "crontab_lines": 20,
-  "action": "activate(零发布)",
+  "action": "activate",
   "release_id": "-",
-  "note": "crit→ok，**零发布**（本任务第二个零发布轮）。★首次捕获残活型清表（第 147 例，type②）：crontab/daemon/哨兵全零，但 watchdog=1、data.json 仅 2s、台账仅滞后 8 分——watchdog_node（pid1091, ppid35, supervisord 托管）存活并继续驱动 run_node，采集未断；故 activate 一次过即 ok（lag 112→148→172，全程 <300），未触发发布。★★与 seed-05/seed-13 同轮共现「非重启型清表」：本侧 boot 03:04:45 / uptime 1704→1781s 连续、recent_reboot=false，而 :05（03:13）/ :13（03:16）已修过一轮，03:16→03:33 又再归零且无重启——两小时内两次清表、第二次纯表被抹。三侧同见，可定调：清表不依赖重启，重启只是常见伴因（与 seed-13 对『重启清表型』改名为『清表型』一致）。★★404 定性再次推翻：03:04:28（早 boot 17s）、03:31:05、03:31:24 共 3 条，后两条无任何重启相随——故 404 与重启既无因果也非前兆，仅是取数请求碰上网关抖动，不可作任何预报依据（推翻 02:33 轮『概率前兆』与 01:33 轮『必然前兆』两层结论）。PM 洞第 24 次（连续十九轮），1214 无 PM，kill 后 PM=lark 重拉 1563。凭据第 114 次 174B/600/90字符/app_17kutta10rx/无 {。★口径差异：crontab -l 实测非注释行 22 条，fleet_check 报 lines=20、模板 18，三数不一致待核。未改 index.html/export_web.py/账本/判据。"
+  "note": "crit→ok。清表第 148 例，连续第二轮命中同一签名：boot 03:19:21 / uptime 1430s 连续 / recent_reboot=false，而 crontab 0、daemon 0、哨兵 0；activate_actions 记 03:33:40 已由他相位装表成功（fp 17/1/1 healthy1）、03:34:07 最后一次 act，此后无任何 activate，表又归 0。★★★机制本轮基本查明：`mount` 显示 `/` 是 **overlay on /run/kata-containers/sandbox/.../snapshot/fs**（kata 容器快照，易失），而 `/home/user` 是 **hpvs_fs 持久卷**；crontab 存于易失的 `/`，故 sandbox 一旦回收/重建，crontab 与 crond 一并从根镜像恢复成空，而 /home/user 下产物全好。这同时解释『装好即被清』和『crond 无故消失』——机理不在 cron、也不在重启计数，而在**容器根文件系统易失**。旁证：watchdog_node 每轮改 pid 且为低号（1062→898, ppid 35）坐实 sandbox 周期重建。★另一硬证：cron 空、crond 缺位的 03:42:01/03:43:01 两轮 node_run 照常开始完成——采集与发布由 watchdog_node 独立驱动，**cron 空≠采集停**。activate 一次过（新 crond pid882 ppid1，crontab22）→ 复核 ok 20/18/daemon1。哨兵洞第 25 轮（连续二十）：1021 无 PM → kill 后 PM=lark 重拉 1439（父1437/子1450），pid 文件改 1439。c/d 未命中：台账 8–9 分，实拉 76716B now03:42:04 rows9549 last03:35 today44 与本地全等，实拉 lag 110s，零手发。.deploy_fail.flag 仍 absent；.deploy_env 178B/600；activate_stuck.flag 仍在。⚠01:07/01:12 缺口探针连续两轮未成，本轮优先做机制取证。
 }
