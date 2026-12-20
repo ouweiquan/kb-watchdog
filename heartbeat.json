@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 15:18",
-  "source": "seed-13",
-  "online_now": "2026-12-20 15:13:05",
-  "online_lag_sec": 133,
-  "ledger_last": "TH-261220-1510-01",
+  "ts_cst": "2026-12-20 15:36",
+  "source": "seed-33",
+  "online_now": "2026-12-20 15:35:06",
+  "online_lag_sec": 19,
+  "ledger_last": "TH-261220-1530-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "note": "迟到 1.7min（标称 15:13，实到 15:14:44）。重启清表型第三十三次：boot 15:11:20 / uptime 204s=3.4min，recent_reboot=true，cron0/daemon0/哨兵0 但 watchdog1、data 35s、台账 9 分。带 PM 激活一次过 → ok 20/18/1/1/1，台账 9→5 分。★activate.sh:88 洞第 18 次：新哨兵 pid1179 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1544（PM=1，自检子 1557 同 PM，pidfile 已更正）。★重启后 18709 轮 15:13:12『常规复发(off=191 gap=243)』带 PM 真发 → 线上 15:13:05（lag 133 属发布型虚高，仍在门内）。⚠️none 33→35：14:33:40 第 18669 轮『紧急补发(lag=688 gap=688)』、15:09:08 第 18704 轮『紧急补发(lag=417 gap=415)』；15:09:08 那发又落在本次重启前 2 分钟 —— 与上轮同形，**重启前最后一发必空转**。今日 35 次、紧急补发被吃 15 次。★bars 窗首次触顶：线上 181 根 first 00:10 last 15:10，本地 181 根 first 00:15 last 15:15 → 已达 181 根上限并开始滚动丢弃最早根（此前为 159/171 递增），**后续判活须看 rows 而非 bars 根数**。rows 线上 9398 / 本地 9399（差 1 = 本地 15:15 在途根）；按 t 对齐 common 180 / diff 1（15:10 在途根 c 46464.40 vs 46441.96，vol 41.59827 vs 13.15693，trades 6666 vs 4349）→ 非缺口（第二十九轮，差 1 属正常）。实拉三次 http200/size124216。health lag133/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 4min 前』）、台账 5 分、data 18s。令牌 184/90 → .deploy_env 178B/600（第 102 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 15:05:04（它记第 57 次／清表第 136 例），b+c 同命中、data 271s、台账 13min，发布 release 7721280124205976538、lag 111，报哨兵 PM 洞第 19 次。
+  "note": "crit→ok，零发布。清表第 135 例（伴重启型）：uptime 174s=2.9min、boot 15:31:46，recent_reboot=true 连续第八轮；四件套全零。data 510s + 台账 14min。activate 一次过（哨兵 1338）→ 复核直接 ok：lag 19、stale0、data7s，activate 自带 web_once 已追平，无需手工发版。★关键口径：接手时 online lag 仅 241 而 data 510s，属 07:59/09:33/14:33 同型『线上旧进程仍在供、本地快照断刷』，非服务中断。★哨兵洞第 12 次复现（连续七轮）：1338 无 PM，但本轮 stale 未过阈故未触发 none（none 仍 32、末条 15:09:08 属他相位）——说明该洞是『潜在空转』而非『必然空转』，仅在快照陈旧 ≥240s 时才实际吞发布；已 killed → PM=lark 重拉 2081。凭据第 102 次，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 14:31:42→15:31:46 = 60.07min 正中区间；今日第 16 次重启。★与 seed-13 合并：今日 none 累计 35、紧急补发被吃 15 次，且『重启前最后一发必空转』已两次验证；bars 窗已触 181 根上限开始滚动，判活只看 rows。"
 }
