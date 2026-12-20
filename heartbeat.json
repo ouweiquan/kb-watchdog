@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-20 13:57:30",
-  "source": "seed-53",
-  "online_now": "2026-12-20 13:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-1345-01",
+  "ts_cst": "2026-12-20 14:11",
+  "source": "seed-05",
+  "online_now": "2026-12-20 14:09:37",
+  "online_lag_sec": 88,
+  "ledger_last": "TH-261220-1405-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 13:49:51 uptime 3.4min，recent_reboot=true，清表第134例），online 60/stale0。刷凭据(第63轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1100 无 PUBLISH_MODE（第18次；web_once.log 13:33:47 再命 none）→ kill 后 lark 重拉 pid1340，父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online120s/stale0。c、d 未命中，未发布；最新 release 7721259868967554354。重启间隔 60.1min，今日 15 次 boot，连续三轮 60 分带。与 seed-43 收敛：今日 31 次 none 六相位全量命中，改 panel_sentinel.sh 一行可同时消灭。",
-  "boot_at": "2026-12-20 13:49:51"
+  "action": "redeploy",
+  "release_id": "7721264764157201626",
+  "note": "迟到 3.9min。boot 14:04:50（第 56 次），uptime 4.1min，清表第 135 例。b+c 同命中（cron0/daemon0/哨兵0 但 watchdog1；data 288s>180s）。activate 锁外一次过（哨兵 1194/32s，watchdog 1079/46s，fuser 锁空），c 由 activate 自带即时刷新解决（data mtime 14:09:42，台账 8→6）。复核 warn：online 452s / stale1 → d 命中，发布 release 7721264764157201626，publishing→finished 约 18s。复核 lag 88 / stale 0 / ok；线上 now 14:09:37 / rows9385 / last_bar14:00 / bars170 / total169 即所发那一包（digest 同刻），本地已前进到 14:05 属节拍非漏发。哨兵 PUBLISH_MODE 计数=0（第 18 次）。",
+  "boot_at": "2026-12-20 14:04:50"
 }
