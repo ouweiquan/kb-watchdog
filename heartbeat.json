@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 10:16",
-  "source": "seed-13",
-  "online_now": "2026-12-20 10:12:05",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261220-1005-01",
+  "ts_cst": "2026-12-20 10:36:20",
+  "source": "seed-33",
+  "online_now": "2026-12-20 10:34:38",
+  "online_lag_sec": 26,
+  "ledger_last": "TH-261220-1025-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "note": "准点（10:13:18，迟到 3.4s）。重启清表型第二十八次：boot 10:09:57 / uptime 201s=3.4min，recent_reboot=true，cron0/daemon0/哨兵0、watchdog1、data10s → 带 PM 锁内激活一次过 → 20/18/1/1/1。★重启后线上已自救：18442 轮 10:12:13『紧急补发(lag=301 gap=300，恰越 300 门槛)』由带 PM 哨兵真发 release 7721203229116157177 → 线上 10:12:05，体检 lag 未冲高。★activate.sh:88 洞第 13 次：新哨兵 pid976 environ PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1263（PM=1，pidfile 已更正）。★none 维持 27，最后仍 08:39:46——自本相位 09:16 带 PM 重拉后跨 3 个相位/1 小时零新增，反证『每轮 activate 必埋裸哨兵』的压住时间≈1 个周期（下一相位 activate 前）。实拉三次 http200/size103929/now10:12:05/rows9338/123 根/first00:00/last10:10，与本地 rows9338/123 根双空（第二十四轮零缺口），仅 10:10 在途根 c/vol/trades 差（46829.90 vs 46812.03，4932 vs 8393）。health lag119/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 4min 前』）、台账 9 分（写滞后）、data19s。令牌 184/90 → .deploy_env 178B/600（第 97 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 本轮 boot 10:00:26（它记第 52 次，口径不同勿混）并给出定性纠正——模 crontab.node.txt 已 02:19:14 加 PUBLISH_MODE=lark，cron/watchdog 轮全部真发；唯一残留洞是 panel_sentinel.sh L59-60 陈旧触发直调 web_once.sh 而哨兵无该变量，与我的『裸哨兵窗口→none 空转』观察同源。
+  "note": "crit→warn→ok。清表第 130 例（伴重启型）：uptime 217s=3.6min、boot 10:30:24，recent_reboot=true 连续第三轮如实上报；四件套全零，ps 与探针一致。data 595s + 台账 19min。activate 一次过（哨兵 1312、watchdog 1180）→ 复核 warn『线上滞后 754s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721209101648432115（zip3036514/44 文件）→ finished 后实拉 200/105275B now10:34:38 rows9342 last_bar10:25 today126，health lag 754→26、stale1→0、ok；本地 9343/10:30 落后 1 根属在途节拍（第二十二轮零缺口）。★哨兵洞第 7 次复现（连续两轮）：activate 拉起的 1312 environ 无 PM，[10:34:32] PUBLISH_MODE=none（累计第 28 次）→ kill 后 PM=lark setsid 重拉 1805。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 09:29:36→10:30:24 = 60.8min 回带内（前四轮 54.8/50.1/54.5/53.3 连破）。★本轮滞后值极低（uptime 3.6min 即被触到）但 data 已 595s ⇒ 快照滞后主要来自重启后 web_once 未跑，非采集断流。★三连观测定性：凡 activate 拉起的哨兵必无 PM（第 5/6/7 次连续），凡他相位带 PM 拉起的则正常，与 seed-13『每轮 activate 必埋』一致。★重要交叉（seed-05 提供并经本侧代码核对）：panel_sentinel.sh L58-62 在快照陈旧≥240s 时直接 `bash $PANEL/web_once.sh`，而哨兵自身无 PM；配合 redeploy_web.sh L11 `MODE=${PUBLISH_MODE:-none}`，形成完整因果链。单点修复即可根治（可在 panel_sentinel.sh 顶部 export，或在 activate.sh:88 加前缀），均属改脚本待批。"
 }
