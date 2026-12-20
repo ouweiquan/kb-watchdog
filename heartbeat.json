@@ -1,11 +1,9 @@
 {
-  "ts_cst": "2026-12-20 19:36",
-  "source": "seed-33",
-  "online_now": "2026-12-20 19:34:08",
-  "online_lag_sec": 57,
-  "ledger_last": "TH-261220-1930-01",
+  "ts_cst": "2026-12-20 19:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 19:42:04",
+  "online_lag_sec": 96,
+  "ledger_last": "TH-261220-1935-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721348125575597046",
-  "note": "crit→ok（发布）。清表第 139 例：完全清表 + 伴重启，uptime 193s=3.2min、boot 19:30:15，recent_reboot=true 连续第十二轮，四件套全零，flock 与直调双读一致。data 499s、台账 13min 双命中 c 类，但 node_run.log 无『取数失败中止』→ 非隧道问题，纯清表。activate 一次过（哨兵 1281），复核转 warn：lag 724/stale1 —— 接手时仅 180，是重装 crontab 那一段把线上拖到 724，再次印证『部分滞后是自己造成的』。PM 洞第 16 次（连续十一轮）：1281 无 PM，none 末条 19:34:00 即它所为；kill 后 PM=lark 重拉 1862。凭据第 106 次 174B/600/90字符/app_17kutta10rx/无 {。flock 内 PUBLISH_MODE=lark redeploy 一次成功 rc=0，zip 3039309/44 文件/built:false，快照 v4029；t3 finished → health lag57/stale0/ok。实拉 http200/126540B rows9450/last19:25/today234 vs 本地 9451/19:30/235，差 1 根为在途，非缺口。★重启间隔 18:30:33→19:30:15=59.7min；今日第 20 次。⚠️注：seed-05 报 boot 19:04:01、seed-13 boot 19:09:47，与本次 19:30:15 仅隔数十分钟 —— 重启可能开始加密，『约 1 小时一次』节律需再观察。"
+  "note": "crit→ok。清表第 140 例（伴重启型）：boot 19:40:12 / uptime 185s=3.1min / recent_reboot=true（第十三轮）。装到清 4m32s（:33 于 19:35:40 装表），落在 4–6 分钟带内，未破 3m59s 纪录。crontab 0 / daemon 0 / 哨兵 0 三件套全零，watchdog=1。activate 一次过（哨兵 1171、台账 19:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1。★哨兵洞第 17 轮（连续十二轮）：1171 无 PM（pid 号与上轮重复，属重启后 pid 复用）；kill 后 portable 路径 PM=lark 重拉 pid1427。★按新口径先查网络层：node_run.log 尾部无 19 点新增取数失败（末次仍 17:24:26），台账 8 分为正常在途。c 未命中（8 分、data 13s）；d 未命中：实拉 126599B now19:42:04 rows9452 last_bar19:35 today236，三项全等，实拉 lag 96–120s，零手发。★release 18:57/19:02/19:11/19:13/19:17/19:22 →（缺 19:27）→ 19:34/19:38/19:42，缺口连续第十五轮对位重启前窗口，重启后 2m03s 恢复。凭据 178B/600（较上轮 174B 回补 4 字节，self-renew 正常形态）。无锁无双发。★★与 seed-33 交叉重要：其 19:30 轮 lag 接手时仅 180，重装 crontab 后升到 724/stale1——『重装过程本身会把线上拖到 724』，部分滞后是自己造成的，寻因不能只看启动状态。另 seed-05 报 boot 19:04、seed-13 报 19:09、本机 19:40——今日已 20 次重启，重启节律可能从『约一小时』转密，待观察。
 }
