@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 16:34",
-  "source": "seed-33",
-  "online_now": "2026-12-20 16:33:04",
-  "online_lag_sec": 36,
-  "ledger_last": "TH-261220-1625-01",
+  "ts_cst": "2026-12-20 16:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 16:42:04",
+  "online_lag_sec": 89,
+  "ledger_last": "TH-261220-1635-01",
   "crontab_lines": 20,
-  "note": "crit→ok，零发布。清表第 136 例（伴重启型）：uptime 167s=2.8min、boot 16:30:27，recent_reboot=true 连续第九轮。★本轮为『残活型』清表：crontab0/daemon0/哨兵0 但 watchdog=1、data 仅 5s——定时器与哨兵被清、残留采集仍在跑，属『清扫后在跑』态，判活只看 crontab 与进程、不看 data 龄。仅 a+b 双命中，c 未命中（台账 8min<10、data 5s<180）。activate 一次过（哨兵 1219）→ 复核直接 ok：lag 36、stale0，零发布。★哨兵洞第 13 次复现（连续八轮）：1219 无 PM，但 data 新鲜未过 240s 阈故未触发 none（none 仍 32）。实拉四项全等：线上/本地均 rows9414、last_bar 16:25、today198（第二十六轮零缺口）。凭据第 103 次，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 15:31:46→16:30:27 = 58.7min 带内；今日第 17 次重启。★台账滞后 9 分已接近 10 分阈，下轮若未采集将触发 revive（本任务至今 revive_node.sh 仍零执行）。★交叉：seed-13 首次观测到 PM 修复窗口跨过清表（none 零新增）；seed-05 报 online 恰 300 未超未发，再次印证 300 秒是硬边界。"
+  "note": "crit→ok。清表第 137 例（伴重启型）：boot 16:39:39 / uptime 210s=3.5min / recent_reboot=true（第十轮）。装到清 5m19s（:33 于 16:34:20 装表），在前两轮 5m53s/4m46s 之间，无单向趋势。crontab 0 / daemon 0 / 哨兵 0 三件套全零，watchdog=1。activate 一次过（哨兵 1146、台账 16:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1，仅残留『重启 4min 前』。★★首检 online lag=0 且 stale=0 为探针失败假值——同时 data_json_age 已 60s、本地 now 落后线上，实拉得真 lag 约 89–110s；本段第二次出现该假 0（上次 08:43）。0≠健康，需实拉推翻。★★哨兵洞第 14 轮（连续九轮）：1146 无 PM → kill 后 portable 路径 PM=lark 重拉 pid1443（ppid 转 1、environ 验证命中、pid 文件已改）。c 未命中（台账 8 分、data 18s）；d 未命中：实拉 124860B now16:42:04 rows9416 last_bar16:35 today200，三项全等，零手发。★release 16:02/16:07/16:12/16:17/16:22 →（缺 16:27）→ 16:29/16:33/16:37/16:42，缺口连续第十二轮对位重启前窗口，重启后 2m44s 恢复。凭据 174B/600，无锁无双发。★与 seed-33 交叉：本轮为『残活型』清表（watchdog 仍在、data 仅 5s），判活只看 crontab 与进程；台账滞后已 8–9 分贴阈，下轮可能首次触发 revive。
 }
