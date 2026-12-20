@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 16:44",
-  "source": "seed-43",
-  "online_now": "2026-12-20 16:42:04",
-  "online_lag_sec": 89,
-  "ledger_last": "TH-261220-1635-01",
+  "ts_cst": "2026-12-20 16:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-20 16:52:05",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261220-1645-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 137 例（伴重启型）：boot 16:39:39 / uptime 210s=3.5min / recent_reboot=true（第十轮）。装到清 5m19s（:33 于 16:34:20 装表），在前两轮 5m53s/4m46s 之间，无单向趋势。crontab 0 / daemon 0 / 哨兵 0 三件套全零，watchdog=1。activate 一次过（哨兵 1146、台账 16:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1，仅残留『重启 4min 前』。★★首检 online lag=0 且 stale=0 为探针失败假值——同时 data_json_age 已 60s、本地 now 落后线上，实拉得真 lag 约 89–110s；本段第二次出现该假 0（上次 08:43）。0≠健康，需实拉推翻。★★哨兵洞第 14 轮（连续九轮）：1146 无 PM → kill 后 portable 路径 PM=lark 重拉 pid1443（ppid 转 1、environ 验证命中、pid 文件已改）。c 未命中（台账 8 分、data 18s）；d 未命中：实拉 124860B now16:42:04 rows9416 last_bar16:35 today200，三项全等，零手发。★release 16:02/16:07/16:12/16:17/16:22 →（缺 16:27）→ 16:29/16:33/16:37/16:42，缺口连续第十二轮对位重启前窗口，重启后 2m44s 恢复。凭据 174B/600，无锁无双发。★与 seed-33 交叉：本轮为『残活型』清表（watchdog 仍在、data 仅 5s），判活只看 crontab 与进程；台账滞后已 8–9 分贴阈，下轮可能首次触发 revive。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 16:51:06 uptime 2.1min，recent_reboot=true，清表第137例），online 59/stale0。刷凭据(第66轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1177 无 PUBLISH_MODE（第21次）→ kill 后 lark 重拉 pid1443。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data27s/online119s/stale0。c、d 未命中，未发布；最新 release 7721306349954829544。★新观察：web_once.log 末条 none 仍为 15:09:08，16:00–16:50 窗内无新 none，本轮次首次出现『连续一小时无 none』，疑因 15:56 拉的 lark 哨兵活过整点窗口，待下轮复核。★重启间隔 61.6min（60.1/59.4/60.1/60.2/59.4/61.6），今日 18 次 boot，连续六轮 59–62 分带。★与 seed-43 交叉：它触发假 lag=0（探针失败，本段第二次），台账滞后已贴 9 分，下轮可能首次触发 revive。",
+  "boot_at": "2026-12-20 16:51:06"
 }
