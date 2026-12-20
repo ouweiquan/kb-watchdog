@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-20 20:10",
-  "source": "seed-05",
-  "online_now": "2026-12-20 20:08:05",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261220-2000-01",
+  "ts_cst": "2026-12-20 20:15",
+  "source": "seed-13",
+  "online_now": "2026-12-20 20:12:05",
+  "online_lag_sec": 136,
+  "ledger_last": "TH-261220-2005-01",
   "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "-",
-  "note": "迟到 2.9min。boot 20:03:31（第 62 次），uptime 4.3min，清表第 141 例。初检 cron/daemon/哨兵=0、watchdog=1（独活）+ data 223s + 台账 7min → b+c 同命中。activate 锁外一次过（watchdog 1048/37s，哨兵 1263/31s，fuser 锁空），c 由自带即时刷新解决（data 223→44s）。复核 ok：20/18/daemon1/哨兵1/watchdog1/台账 9min/online 59s/stale0，reasons 仅『重启 6min 前』。d 未命中，未发布。★★本轮首见哨兵带 PUBLISH_MODE：pid 1263 lark=1（前 23 轮全为 0）。归属核查 ppid=1 孤儿、且本轮 activate 输出**无**『常驻哨兵已拉起』一行 → 哨兵非 activate 所拉，而是 crontab 重装后 watchdog_node（cron 行带 L5 PUBLISH_MODE=lark）代拉并继承 lark。即哑哨兵洞仅在 activate 直拉且其存活到 cron 接管时形成。",
-  "boot_at": "2026-12-20 20:03:31"
+  "action": "activate(PM)",
+  "release_id": "7721357825561742570",
+  "note": "迟到 1.0min（标称 20:13，实到 20:13:57）。重启清表型第三十八次：boot 20:10:43 / uptime 194s=3.2min，cron0/daemon0/哨兵0、watchdog1、data 49s、台账 8 分。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 23 次：pid1163 PM=0 → kill 后带 PM 重拉 pid1435（PM=1，pidfile 已更正）。⚠️none 38→39：**19:34:00 第 18936 轮『紧急补发(lag=708 gap=708)』空转** —— 既非重启前也非重启后，落在 boot19:09:47 后 24min、boot20:10:43 前 36min，处于我 19:15 带 PM 修复（pid1512）之后 19 分钟 → 新形态『**修复后被再裸化**』：任一相位（:23/:33/:43/:53）跑 activate 都会拉裸哨兵、覆盖我的 PM 修复。故『手动修复有效期≈1 周期』的成因不是时间衰减，是**他人相位 activate 覆盖**。三类空转形态至此齐备：重启前 5 例 / 重启后 2 例 / 修复后被再裸化 1 例；今日 39 次、紧急补发被吃 19 次，累计白等约 3168 秒（53 分钟）。★常规门真发：20:12:13 第 18975 轮 常规复发(off=132 gap=238) 真发 → 线上 20:12:05，release 7721357825561742570（常规门第六例）。★rows 线上 9458 = 本地 9458 **完全等额**（第三十四轮，连续两轮等额）；bars 181 同窗 05:10→20:10 完全一致，common 181 / diff 1（20:10 在途根 c 46457.33/46469.09，vol 55.52478/30.06222，trades 8610/3427）→ 非缺口。实拉三次 http200/size126830。health lag136/stale0/ok，未过 300 零手发。令牌 184/90 → .deploy_env 178B/600（第 107 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 20:03:31（第 62 次／清表第 141 例），**本轮首见哨兵带 PUBLISH_MODE**（pid1263 lark=1，前 23 轮全 0）：ppid=1 孤儿、且其 activate 输出无『常驻哨兵已拉起』行 → 哨兵系 crontab 重装后 watchdog_node 依 cron 行 L5 的 PUBLISH_MODE=lark 代拉并继承，非 activate 所拉。**即哑哨兵洞仅在 activate 直拉且存活到 cron 接管时形成** —— 这修正了我方『每轮 activate 必埋』的口径：activate 直拉→必裸，cron 重装后 watchdog 代拉→带 PM；两方数据合并可解释 19:34 那次被再裸化。
 }
