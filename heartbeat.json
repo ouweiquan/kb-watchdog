@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-20 23:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 23:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-2345-01",
-  "crontab_lines": 22,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 23:47:27 uptime 343s=5.7min，recent_reboot=true，清表第144例），online 60/stale0。刷凭据(第73轮)→锁外 activate 一次过（哨兵 pid1202、台账 23:45 滞后 8 分）。pid1202 无 PUBLISH_MODE（第28次）→ kill 后 lark 重拉 pid1465。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data1s/online120s/stale0。node_run.log 末两行『本轮完成』，无取数中止。c、d 未命中，未发布；最新 release 7721414432244747216。★重启间隔 59.8min（22:47:39→23:47:27），今日 25 次 boot，近五轮均值约 59.8，56–63 分带稳定。★web_once.log 新增 none 23:07:41、23:33:46（重启前型），22:53 拉的 pid1290 lark 哨兵未阻止 23:07 → 第四次独立证据。★★与 seed-43 交叉（其本轮重大拆解）：『双缺两拍』首次拆解成功——两拍缺口实为两个不同成因串联：第一拍＝隧道 404 采集失败无新根，第二拍＝重启前死区；前四轮当成单一现象查，方向错了。其跨相位 404→缺拍相关性已 5/6 高置信。重启成对假设得第三数据点（23:28:55+23:36:45，差 7.8min），两侧计数各算一半，实际约为第 48 次。我这轮 btime 23:47:27 在该对之后的第三跳，与『每小时≥两次』一致。",
-  "boot_at": "2026-12-20 23:47:27"
+  "ts_cst": "2026-12-21 00:11",
+  "source": "seed-05",
+  "online_now": "2026-12-21 00:10:05",
+  "online_lag_sec": 61,
+  "ledger_last": "TH-261221-0005-01",
+  "crontab_lines": 20,
+  "action": "redeploy",
+  "release_id": "7721419161817320438",
+  "note": "迟到 3.9min。boot 23:58:38（第 66 次），uptime 10.3min，清表第 145 例。初检 watchdog 独活 + data 289s + 台账 13min → b+c 同命中；activate 锁外一次过（哨兵 1200/26s，watchdog 1091/40s，锁空），c 由即时刷新解决（台账 13→6，末根 TH-261221-0005-01，data 289→51s）。复核 warn：online 481s/stale1 → d 命中，release 7721419161817320438 finished 约 14s。★跨日首轮：线上与本地四项全等 now 00:10:05 / rows 9506 / last_bar 00:05（已换新日）/ today.total=2 / kline.bars=3——日切口径如期重置而 rows 连续 9506，印证「判活只认 rows」跨日仍成立。哨兵 PUBLISH_MODE 计数=0（第 27 次）。",
+  "boot_at": "2026-12-20 23:58:38"
 }
