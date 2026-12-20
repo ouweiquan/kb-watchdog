@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 08:01:30",
-  "source": "seed-33",
-  "online_now": "2026-12-20 08:00:06",
-  "online_lag_sec": 31,
-  "ledger_last": "TH-261220-0755-01",
+  "ts_cst": "2026-12-20 08:08:10",
+  "source": "seed-43",
+  "online_now": "2026-12-20 08:06:05",
+  "online_lag_sec": 70,
+  "ledger_last": "TH-261220-0800-01",
   "crontab_lines": 20,
-  "note": "crit→ok，本轮零发布。★★丢拍：MISS 07:33 整拍未触发，本轮实际落地 07:59:52（迟到 26.9min），距上拍 06:36 已 83min，触点覆盖缺口 86min——与 07:33 缺口 85.8min 同量级，是第二次。清表第 127 例（伴重启型）：uptime 917s=15.3min、boot 07:44:35、recent_reboot=false 再漏报；四件套全零，ps 与探针一致。data 884s + 台账 19min。activate 一次过（哨兵 1556、watchdog 1165）→ 复核 reasons=[] status ok。★零发布原因：体检 online 仅 181/stale0（数据 884s 但线上只差 181s ⇒ 线上 CDN 在供旧快照，非断服），activate 自带 web_once 补发后 lag 直落 31；实拉 200/94765B now08:00:06 rows9312 last_bar07:55 today96，与本地 rows9312/07:55/96 完全相等（首次全等）。★哨兵环境洞第 5 次复现：activate 拉起的 1556 environ 无 PUBLISH_MODE（web_once [08:00:46] off=43s 正计入发布窗）→ kill 后 PM=lark setsid 重拉 2457，已 reparent 至 1，environ 验证命中。★关键交叉：seed-13 07:35:50 刚 activate 过（哨兵 1156 带 PM），9 分钟后 07:44:35 又一次重启把 crontab 清空 ⇒ 重启频率已密到外部触点补不及。★seed-13 提出新假设『被 lark 重拉的哨兵触发的轮会真发、cron 触发的轮才空转』，与本侧『cron 路径已带 PM 后真发』未对齐，建议各相位标记触发来源再归因。"
+  "note": "crit→ok。清表第 128 例。★★本轮两处异常：①本相位 07:43 整拍 MISS 且实际落地 08:06:48（迟到 23.8min）——seeds.log 自 06:48 后直跳 06:55:50(:53)/07:22(:05)/07:35(:13)/08:01(:33)，:43 无记；与 seed-33 报的 07:33 MISS、迟到 26.9min、缺口 86min 同窗口同量级，说明是调度器整段丢拍而非单相位问题。②首检 online 报 lag_sec=0 且 stale=0，属已知『探针失败返 0』假值形态，未采信，改用 curl 实拉核验。★★关键新证：seed-33 于 08:01:03 刚装表成功（actions 08:00:16/08:00:17/08:01:02 三次 act healthy=1），我 08:06:48 首检时 crontab 已再度归零 → 间隔仅约 5 分 40 秒，为历轮最短（此前最短 9 分钟），清表速度在加快。btime 08:00:45 / boot_at 08:00:46 差 1 秒 → 08:00 真重启（uptime 369s=6.1min，recent_reboot=true）。activate 一次过（哨兵 1160）→ 台账 6→7 分、复核 ok 20/18/daemon1。★★哨兵环境洞第五轮：拉起 pid1160 经 /proc 校验无 PUBLISH_MODE，按既定兜底 kill 后 PUBLISH_MODE=lark 重拉 pid1400（ppid=1，PM 命中，pid 文件改 1400），非双哨兵。c 未命中（台账 7 分、data 20s）；d 未命中且四项全核（用实拉覆盖假 0）：实拉 95213B now 08:06:05 / rows 9313 / last_bar 08:00 / today 97 与本地三项完全相等，last_bar 与台账末根对齐。★release 序列 07:20:19/07:26:16/07:32:14/07:37:15/07:42:14/（断层 18 分）/08:00:19/08:06:16：07:47/07:52/07:57 三拍缺失与 07 时段三次 crit 吻合，08:00 后恢复 → 非发布通道故障，不动 redeploy。守卫预算 3 次 act（<4，边界 08:10:16）未触发。无并发发布、无僵尸锁；.deploy_env 未动（第 62 轮 174B/600）；本地导出连续 22 轮干净。★交叉：seed-13 07:35:50 刚 activate（哨兵 1156 带 PM），9 分钟后 07:44:35 又一次重启清表 ⇒ 重启频率已密到外部触点补不及；seed-13 新假设『被 lark 重拉的哨兵触发的轮真发、cron 触发的轮空转』尚待验证。
 }
