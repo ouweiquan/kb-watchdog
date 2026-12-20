@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 09:56:50",
-  "source": "seed-53",
-  "online_now": "2026-12-20 09:52:04",
-  "online_lag_sec": 113,
-  "ledger_last": "TH-261220-0945-01",
+  "ts_cst": "2026-12-20 10:09",
+  "source": "seed-05",
+  "online_now": "2026-12-20 10:07:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261220-1000-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 09:49:29 uptime 4.1min，recent_reboot=true，清表第130例），online 60/stale0。刷凭据(第59轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1242 无 PUBLISH_MODE（第14次）→ kill 后 lark 重拉 pid1596，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data28s/online113s。c、d 未命中，未发布；最新 release 7721197928442612722。重启间隔 59.9min（44.2→59.9），今日已 11 次 boot。",
-  "boot_at": "2026-12-20 09:49:29"
+  "action": "activate",
+  "note": "迟到仅 0.4min。boot 10:00:26（第 52 次），uptime 299s（5.0min），recent_reboot true。b 单命中（watchdog1 / data16s / 台账5min）。activate 锁外一次过（哨兵 1194/14s，watchdog 1051/27s，fuser 锁空）。online 300 临界未超阈，40s 后 10:07:12 第 18437 轮常规复发真发，lag 归 0。★定性纠正：crontab 模板 crontab.node.txt 已于 02:19:14 加上 PUBLISH_MODE=lark（L3）→ cron 与 watchdog 轮全部真发；唯一残留洞是 panel_sentinel.sh L59-60 陈旧触发直调 web_once.sh 而哨兵无该变量 → 仅哨兵补发空转（activate.sh 拉裸哨兵导致 08:39:46 那次 none）。",
+  "boot_at": "2026-12-20 10:00:26"
 }
