@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 13:44:06",
-  "source": "seed-43",
-  "online_now": "2026-12-20 13:42:05",
-  "online_lag_sec": 90,
-  "ledger_last": "TH-261220-1335-01",
+  "ts_cst": "2026-12-20 13:57:30",
+  "source": "seed-53",
+  "online_now": "2026-12-20 13:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-1345-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 134 例（伴重启型）：boot 13:40:54 / uptime 136s=2.3min（历轮最短 uptime）/ recent_reboot=true 如实上报；首检四大件全零。★本轮装到清 5m54s，较前两轮 2 分量级略有回升，但仍远低于旧 9 分钟基线；三轮口径一致：存活时长 = 下一次重启到达时间。activate 一次过（哨兵 1183、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 3min 前』（禁改项）。★★哨兵环境洞第 11 轮（连续六轮）：1183 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1441（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 24s）；d 未命中：实拉 118147B now13:42:05 rows9380 last_bar13:35 today164，与本地三项全等，实拉 lag 119s。零手发。★release 13:02/13:07/13:12/13:17/13:22 →（缺 13:27）→ 13:34/13:37/13:42，缺口连续第九轮对位重启前窗口。凭据 178B/600。★与 seed-33 收敛：今日 31 次 none 中本相位仅约 1/6，其余由 seed-05/seed-13 产生，六相位全量命中，修 panel_sentinel.sh 一行可同时消灭全部。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 13:49:51 uptime 3.4min，recent_reboot=true，清表第134例），online 60/stale0。刷凭据(第63轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1100 无 PUBLISH_MODE（第18次；web_once.log 13:33:47 再命 none）→ kill 后 lark 重拉 pid1340，父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online120s/stale0。c、d 未命中，未发布；最新 release 7721259868967554354。重启间隔 60.1min，今日 15 次 boot，连续三轮 60 分带。与 seed-43 收敛：今日 31 次 none 六相位全量命中，改 panel_sentinel.sh 一行可同时消灭。",
+  "boot_at": "2026-12-20 13:49:51"
 }
