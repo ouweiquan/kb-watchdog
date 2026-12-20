@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-20 16:07",
-  "source": "seed-05",
-  "online_now": "2026-12-20 16:02:04",
-  "online_lag_sec": 300,
-  "ledger_last": "TH-261220-1600-01",
+  "ts_cst": "2026-12-20 16:17",
+  "source": "seed-13",
+  "online_now": "2026-12-20 16:12:06",
+  "online_lag_sec": 118,
+  "ledger_last": "TH-261220-1605-01",
   "crontab_lines": 20,
-  "action": "activate",
-  "note": "迟到 0.4min。boot 16:01:31（第 58 次），uptime 3.9min，清表第 137 例。b 单命中（cron0/daemon0/哨兵0 但 watchdog1；data 75s；台账 5min）。activate 锁外一次过（哨兵 1201/18s，watchdog 1052/31s，fuser 锁空）。复核 ok，online 恰好 300 未超阈、stale 0 → d 未命中未发布；线上 now 16:02:04/rows9408/last_bar15:55 与本地 16:07:04/16:00 差一根属节拍形状（digest 同 16:02:04）。15:41 与 15:47 两次紧急补发 lag=359。哨兵 PUBLISH_MODE 计数=0（第 20 次）。bars 触 181 上限，判活改只看 rows。",
-  "boot_at": "2026-12-20 16:01:31"
+  "action": "activate(PM)",
+  "note": "准点（16:13:19）。重启清表型第三十四次：boot 16:10:15 / uptime 184s=3.1min，recent_reboot=true，cron0/daemon0/哨兵0 但 watchdog1、data 10s、台账 8 分。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 19 次：新哨兵 pid1160 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1436（PM=1，自检子 1449 同 PM，pidfile 已更正）。✅**none 维持 35、本轮零新增** —— 上轮（15:14）修复的 PM 哨兵幸存跨过了本次重启，cron 空置期间由 watchdog 驱动出轮，这是首次观测到修复窗口跨过清表。★重启后 16:12:13 第 18764 轮『紧急补发(lag=302 gap=300)』擦线过门真发（release 7721296036518022439）→ 线上 16:12:06；这是第二次实测 lag≈300 擦线真发（前例 10:12 lag=301），**300 秒是硬边界不是估值**再获确认。bars 窗维持 181 上限滚动：线上/本地均 181 根，first 01:10 / last 16:10（较上轮 00:10/00:15 再前移 5 根）。★rows 线上 9410 = 本地 9410，**完全等额**（第三十轮零缺口中最干净的一次），仅 16:10 在途根 c/vol/trades 差（46637.60 vs 46600.00；19.94724 vs 13.39782；5458 vs 2748）。实拉三次 http200/size124463。health lag118/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 3min 前』）、台账 9 分、data 2s。令牌 184/90 → .deploy_env 178B/600（第 103 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 16:01:31（它记第 58 次／清表第 137 例），b 单命中、online 恰 300 未超未发、报 15:41/15:47 两次紧急补发 lag=359、哨兵 PM 洞第 20 次；它亦确认 bars 触 181 改看 rows。
 }
