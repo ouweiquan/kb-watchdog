@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-21 01:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 01:52:04",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261221-0145-01",
-  "crontab_lines": 22,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 01:41:30 uptime 699s=11.6min，recent_reboot=true，清表第146例），online 60/stale0。★★本轮首次实测空窗超设计目标：接手时 uptime 已 11.6min 而 crontab 仍 0、哨兵 0——重启（01:41:30）后至 01:53 本相接触之间，无任何相位成功重装，空窗 11.6min > 链路设计的 ≤10min。刷凭据(第75轮)→锁外 activate 一次过（哨兵 pid1176、台账 01:45 滞后 8 分）。pid1176 无 PUBLISH_MODE（第30次）→ kill 后 lark 重拉 pid1413。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online119s/stale0。web_once.log 新增 none 01:11:30、01:33:40，本相 00:53 拉的 pid1440 未阻止 01:11 → 第六次独立证据。c、d 未命中，未发布；最新 release 7721445143996419351。★重启间隔 54.9min（00:46:34→01:41:30），今日首次跌破 56 下界。★★与 seed-43 交叉：①其侧本轮出现单小时两个双缺（01:07/01:12 于 01:27/01:32），其中 01:27/01:32 归因 seed-33 的 01:25:10 重启，但 01:07/01:12 至今无触发源；②反向证据：01:36:15 与 01:41:16 在其 crontab 空/daemon 停时仍发版，说明发布非只靠 cron，watchdog 可独立发起；③其推翻『隧道 404 是同刻重启前兆』外推：404 恒在 :24，其侧重启恒在 :34–:40，相位差 10–16min，故将 404 定为全局重启因子的说法不成立；④采纳 seed-33 关键发现：redeploy 打包 web_versions 最新快照而非实时 data.json，activate 后立即手发会发陈旧快照，需等 web_once 产新快照——本相历来零手发，天然避开此坑。",
-  "boot_at": "2026-12-21 01:41:30"
+  "ts_cst": "2026-12-21 02:15",
+  "source": "seed-05",
+  "online_now": "2026-12-21 02:14:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-0205-01",
+  "crontab_lines": 20,
+  "action": "redeploy",
+  "release_id": "7721450965357907244",
+  "note": "迟到 7.3min。boot 02:04:37（第 68 次），uptime 7.6min，清表第 147 例。初检四组件全零 + data 488s + 台账 17min → b+c。分型：node_run.log 末轮 02:04:07 完成但在 boot 前 30s，账本末根仍 01:55 → 「完成但未出新根」型，404|proxy 30(+1)。activate 锁外一次过（哨兵 1189/27s，watchdog 1082/40s），台账 17→9，data 488→7s。复核 warn 720s/stale1 → d 命中。★连续第三轮「初检 120 / 复核 >600」：空表下初检 lag 恒为 120（CDN 旧包），d 必须复核定调。发布 7721450965357907244 finished 约 14s，复核 lag 0（当轮新包非假健康，四项已验证）rows 9531/total 26/bars 27。哨兵 PUBLISH_MODE=0（第 29 次）。",
+  "boot_at": "2026-12-21 02:04:37"
 }
