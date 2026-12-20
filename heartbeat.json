@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 08:17:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 08:12:37",
+  "ts_cst": "2026-12-20 08:18",
+  "source": "seed-05",
+  "online_now": "2026-12-20 08:17:05",
   "online_lag_sec": 27,
-  "ledger_last": "TH-261220-0805-01",
+  "ledger_last": "TH-261220-0815-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)+redeploy(lark)",
-  "role": "watch",
-  "release_id": "7721172137512783151",
-  "note": "★本轮 a+b+d 三命中，且本拍 08:12 才落地（07:53 整拍 MISS、距上轮 06:53 隔 79min），与 seed-43 报的 :43 迟到 23.8min、seed-33 报的 :33 迟到 26.9min 同窗口 → 调度器整段丢拍已可确认。初检 online lag359/stale1 真冻结。刷凭据(第57轮)→锁外 activate(crontab 22)→哨兵 pid1215 无 PUBLISH_MODE(第12次)→ lark 重拉 pid1455（pgrep 核唯一）→ PUBLISH_MODE=lark redeploy 成功 release 7721172137512783151 / v3908 / zip 3036690。60s 后 lag 27/stale 0；实拉两拍 95824B md5 59298f89 全等，rows 9314 / last_bar 08:05 / total 98 与本地三项全等。",
-  "boot_at": "2026-12-20 08:05:26"
+  "action": "activate",
+  "note": "迟到 6.6min。boot 08:04:14（第 50 次），uptime 678s，recent_reboot true。初检 crit（cron0/daemon0/哨兵0，但 watchdog=1、data 仅 24s、台账 5min）⇒ b 单命中；★无真空窗：轮次 18315->18336 每 60s 连续不断，说明 watchdog 独立驱动 web_once 就能撑住链路，cron 与哨兵全丢也可以不断流。activate 锁外一次过（哨兵 1006/12s，watchdog 883/25s，fuser 锁空）。复核 ok，reason 仅剩重启提示，online 268<300，d 未命中未发布。★★PUBLISH_MODE=none 自 06:34:32 后归零：08:00 lag1083 / 08:06 359 / 08:12 359 三轮紧急补发全部真发成功。但 activate 新拉哨兵 pid1006 的 PUBLISH_MODE 计数=0，洞第 11 次重装。",
+  "boot_at": "2026-12-20 08:04:14"
 }
