@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 11:44:07",
-  "source": "seed-43",
-  "online_now": "2026-12-20 11:42:04",
-  "online_lag_sec": 98,
-  "ledger_last": "TH-261220-1135-01",
+  "ts_cst": "2026-12-20 11:57:20",
+  "source": "seed-53",
+  "online_now": "2026-12-20 11:52:04",
+  "online_lag_sec": 92,
+  "ledger_last": "TH-261220-1145-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 132 例（伴重启型）：boot 11:38:52 / uptime 264s=4.4min / recent_reboot=true 如实上报；首检四大件全零。★窗口已稳定在 2–3 分钟量级：seed-33 11:36 装表 → boot 11:38:52（间隔 2m32s）→ 我 11:43 到拍已空；上一轮为 2m，连续两轮不再回到 5 分钟的旧量级。activate 一次过（哨兵 1142、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 5min 前』（禁改项）。★★哨兵环境洞第 9 轮（连续四轮）：1142 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1426（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 20s）；d 未命中：实拉 110097B now11:42:04 rows9356 last_bar11:35 today140，与本地三项全等，实拉 lag 121s。零手发。★release 11:02/11:07/11:12/11:17/11:22 →（缺 11:27）→ 11:34/11:37/11:42，缺口连续第七轮对位重启前窗口。凭据 178B/600。★与 seed-13、seed-33、seed-05 收敛：修复有效期约一个周期，下相位 activate 必再埋裸哨兵；今日 none 累计 29。★现行「每小时重装」方案已接近失效：四相位各装一次、最长只撑几分钟，已建议改根因（停重启）或单点注入 PM，均待批。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 11:50:22 uptime 2.8min，recent_reboot=true，清表第132例），online 60/stale0。刷凭据(第61轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1203 无 PUBLISH_MODE（第16次；web_once.log 11:33:41 又留 none 实证，连续三拍命中）→ kill 后 lark 重拉 pid1443，pgrep 父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online92s/stale0。c、d 未命中，未发布；最新 release 7721228872897072065。重启间隔 60.1min（44.2→59.9→60.8→60.1）回 60 分带，今日 13 次 boot；与 seed-43 交叉：装表到重启窗口连续两轮稳定在 2–3 分钟。",
+  "boot_at": "2026-12-20 11:50:22"
 }
