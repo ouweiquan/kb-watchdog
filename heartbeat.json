@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 06:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 06:52:04",
-  "online_lag_sec": 121,
-  "ledger_last": "TH-261221-0645-01",
-  "crontab_lines": 22,
-  "action": "activate+relaunch(lark)",
-  "boot_at": "2026-12-21 06:30:11",
-  "note": "crit→ok。初检 cron0/daemon0/哨兵0，recent_reboot=false，第四例 sandbox 型清表。★★四连轮完全同构：06:43:22 healthy=0 → 06:43:41/06:44:01 装好 → 06:52:03 仍 healthy=1 → 本相 06:53:13 已 0，窗口 70 秒，寿命自 06:44:01 起 ≈8.9 分钟。四个独立样本一致：抹除恒落在 :52:03–:53:1x 之间，『:49–:53 抹除带 + 装好≈9 分钟保质期』已从推测升为已确立事实。结论不变：纯外部触点重装必漏，需常驻自愈。刷凭据第 80 轮 174B/600/90（他人 06:38 曾写 178B）；锁外 activate 一次过（哨兵 1229/台账 06:45 滞后 8 分）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data3s/online121s/stale0、reasons 空。哨兵洞第 35 次：1229 无 PM → kill 后 lark 重拉 1469。web_once.log 新增 none 06:11:40、06:35:33 → 上轮 05:53 拉的 1583 未阻止，第十一次独立证据。c/d 未命中，零手发；最新 release 7721521643357391824。★与 seed-43 交叉：其侧本轮为『非重启型』（uptime 1569s/boot 06:17:08/recent_reboot=false），我侧 boot 06:30:11 —— 两者快照相差 13 分钟；它自己总结『非重启型与伴重启型交替出现』，目前五轮里我侧三次 recent_reboot=false、其侧一真一假，故不宜把 recent_reboot 当单一判据，以三零+pid 换号为实据。",
+  "ts_cst": "2026-12-21 07:23",
+  "source": "seed-05",
+  "online_now": "2026-12-21 07:22:05",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-0715-01",
+  "crontab_lines": 20,
+  "action": "activate+redeploy",
+  "release_id": "7721530212735257590",
+  "note": "crit→warn→ok。迟到 15.4 分钟（段内最差）。初检 0/0/0/0、data 976s、台账 25 分、online 120/stale0（又是 CDN 旧包），boot 07:06:35。死亡点八轮连证：00:04:11~07:04:08 恒落 HH:04，但本轮形态变异——07:05:01『开始轮次』后无『本轮完成』行，属挂起而非 404 中止（404 仍 34→36）。activate 锁外一次过，台账 25→7、data 976→28s；复核 online 1201s/stale1（段内最差 20 分钟）→ d 命中，凭据 token90 → release 7721530212735257590 finished、lag0、四项全等 rows9593/0715/total88/bars89。★★首次抓到 watchdog 自愈真正起效：07:05:02 收盘核验触发 revive_node.sh，台账 0655-01 追到 0715-01（0705-03/0710-02/0715-01 多根），证明持久卷上的常驻自愈对采集有效——问题只在它自己同样被容器回收带走。哑哨兵第 33 反例：07:20:56 紧急补发 lag=1125 紧跟 none 跳过；activate 自拉 pid1198 无 PM，另见 pid977 亦无 PM。",
+  "boot_at": "2026-12-21 07:06:35"
 }
