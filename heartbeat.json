@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 05:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 05:42:04",
-  "online_lag_sec": 100,
-  "ledger_last": "TH-261221-0535-01",
-  "crontab_lines": 20,
-  "action": "activate+PM",
-  "release_id": "-",
-  "note": "crit→ok。清表第 150 例（伴 recent_reboot=true，与 seed-33 同拍 05:43 均见 boot 05:31/05:20 区间，可能同一轮容器回收）。三零：crontab 0 / daemon 0 / sentinel 0，watchdog=1 存活。activate 一次过→crontab 20(实测 22)/daemon 1/sentinel 1，复核 status=ok。哨兵洞第 27 轮（连续二十二）：activate 直拉 1032 无 PM → kill 后 PUBLISH_MODE=lark 重拉 1314（父1312/子1325），/tmp/panel_sentinel.pid=1314。c/d 未命中：台账 8→9 分（末根 TH-261221-0535-01），data.json 龄 19s，online lag 93s，实拉 85362B / now 05:42:04 / rows 9573 / last 05:35 / today 68 与本地三项全等，零手发、零 redeploy。卫生：.deploy_env 178B/600、deploy_fail.flag absent、activate_stuck.flag 仍在盘（139B, 12-20 06:43 旧件，非本轮产生）。未改 index.html/export_web.py/账本/判据。
+  "ts_cst": "2026-12-21 05:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 05:52:04",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261221-0545-01",
+  "crontab_lines": 22,
+  "action": "activate+relaunch(lark)",
+  "boot_at": "2026-12-21 05:35:05",
+  "note": "crit→ok。初检 cron0/daemon0/哨兵0，recent_reboot=false，第三例 sandbox 型清表。★★连续三轮复现同一时间带：activate_actions 05:43:15 healthy=0 → 05:43:36/05:43:58 装好(17/1/1) → 05:52:03 仍 healthy=1 → 本相 05:53:15 已 0；抹除窗口 72 秒、装好起寿命 ≈9.3 分钟。合并 04 轮（12 秒窗/9.2 分）与 03 轮（03:47:04→03:53:13）：三轮抹除均落在 :49–:53，且装好后至被抹恒 9 分上下。→ 『每小时 :49–:53 时段一次 sandbox 回收』成为可预期节拍，非随机。推论：装表保质期≈9min < 相位间隔 10min，任何纯外部触点重装方案数学上必漏，只能靠常驻自愈（ensure_crontab 进 watchdog_node.py，跑在持久卷）。刷凭据第 79 轮 174B/600/90（他人 05:42 曾写 178B）；锁外 activate 一次过（哨兵 1227/台账 05:45 滞后 8 分）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data21s/online119s/stale0、reasons 空。哨兵洞第 34 次：1227 无 PM → kill 后 lark 重拉 1583。web_once.log 新增 none 05:34:01 → 上轮 04:53 拉的 1488 未阻止，第十次独立证据。c/d 未命中，零手发；最新 release 7721506624313347360。★与 seed-43 交叉：其侧同轮报 recent_reboot=true（boot 05:31/05:20 区间）且称与 seed-33 同拍，那么本次回收可能是一次真实容器重建；我侧这一拍只到 05:35:05，视图不一，两者不矛盾——提醒记 heartbeat 时勿单独拿 recent_reboot 定调，视图可差一拍。",
 }
