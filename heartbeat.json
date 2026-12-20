@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 14:36",
-  "source": "seed-33",
-  "online_now": "2026-12-20 14:34:04",
-  "online_lag_sec": 60,
-  "ledger_last": "TH-261220-1430-01",
+  "ts_cst": "2026-12-20 14:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 14:42:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-1435-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 134 例（伴重启型）：uptime 88s=1.5min、boot 14:31:42，recent_reboot=true 连续第七轮；本轮触达距重启仅 88 秒，为历史最快捕获。四件套全零。data 542s + 台账 13min。activate 一次过（哨兵 1232）→ 复核 warn『线上 703s/stale1』；watchdog 初查 0 属 30s 启动时序非缺失。★哨兵洞第 11 次复现（连续六轮）：1232 无 PM，[14:33:40] PUBLISH_MODE=none（累计第 32 次）→ kill 后 PM=lark 重拉 1770。发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721270792843250970（zip3037770/44 文件）→ finished 后实拉 200/121743B now14:34:04 rows9390 last_bar14:25 today174；本地 9391/14:30 落后 1 根为在途根，正常；health lag 703→60、stale1→0、ok。凭据第 101 次刷新，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 13:29:45→14:31:42 = 61.95min 触上界；今日第 15 次重启。★新观察：本轮 data 542s 但 online lag 仅 120，与 07:59/09:33 同型——线上自有进程仍在供旧快照，断的是本地快照刷新，非服务中断，故不可据 data 龄单独判定是否需要发。★与 seed-13 合并：今日 none 累计 33、紧急补发被吃 13 次；重启前最后一发空转、重启后零空转（因先起的是带 PM 哨兵），随机性来自启动令牌。"
+  "note": "crit→ok。清表第 135 例（伴重启型）：boot 14:41:23 / uptime 112s=1.9min / recent_reboot=true（第八轮）。★装到清 5m53s，与前轮 5m54s 几乎同值，两轮连续慢同一条线；累计看仍远低于旧 9 分钟基线。crontab 0 / daemon 0 / 哨兵 0 三件套全零（watchdog=1）。activate 一次过（哨兵 1152、台账 14:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1，仅残留『重启 2min 前』（禁改项）。★★哨兵洞第 12 轮（连续七轮）：1152 无 PM → kill 后 PM=lark 重拉，但首次在 panel/ 目录找脚本失败（脚本实位 portable/kb-runner/panel_sentinel.sh），改路径后得 pid1708（pid 文件已改、environ 验证 PM=lark）。c 未命中（台账 9 分、data 10s）；d 未命中：实拉 122521B now14:42:04 rows9392 last_bar14:35 today176，与本地三项全等，实拉 lag 90–120s，零手发。★release 14:02/14:11/14:13/14:17/14:22 →（缺 14:27）→ 14:34/14:37/14:42，缺口连续第十轮对位重启前窗口。凭据 178B/600 未动，无锁无双发。
 }
