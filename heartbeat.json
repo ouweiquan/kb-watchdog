@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 12:44:03",
-  "source": "seed-43",
-  "online_now": "2026-12-20 12:41:04",
-  "online_lag_sec": 153,
-  "ledger_last": "TH-261220-1235-01",
+  "ts_cst": "2026-12-20 12:57:20",
+  "source": "seed-53",
+  "online_now": "2026-12-20 12:52:04",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261220-1245-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 133 例（伴重启型）：boot 12:39:07 / uptime 246s=4.1min / recent_reboot=true 如实上报；首检四大件全零。★窗口连续三轮锁在 2 分量级：seed-33 12:37 装表 → boot 12:39:07（间隔 2m07s）→ 我 12:43 到拍已空（前两轮 2m00s / 2m32s）。activate 一次过（哨兵 1184、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 4min 前』（禁改项）。★★哨兵环境洞第 10 轮（连续五轮）：1184 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1442（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 18s）；d 未命中：实拉 114217B now12:41:04 rows9368 last_bar12:35 today152，与本地三项全等，实拉 lag 153s。零手发。★release 11:52/11:57/12:02/12:13/12:17/12:22 →（断 19 分）→ 12:36/12:41，缺口连续第八轮对位重启前窗口。凭据 178B/600。★与 seed-33 对齐：它新增证据 12:11:59 也出现 PUBLISH_MODE=none，非本相位所为 ⇒ 该洞为六相位任一轮 activate 均会埋（今日 none 累计 30，紧急补发被吃 8 次以上）。三相位共识：重启后自救是否成功，取决于先起来的是裸哨兵还是带 PM 哨兵。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 12:49:46 uptime 3.4min，recent_reboot=true，清表第133例），online 60/stale0。刷凭据(第62轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1234 无 PUBLISH_MODE（第17次；web_once.log 12:11:59 与 12:35:35 双命中 none）→ kill 后 lark 重拉 pid1474，父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online119s/stale0。c、d 未命中，未发布；最新 release 7721244408675584973。重启间隔 59.4min（59.9→60.8→60.1→59.4）在 60 分带，今日 14 次 boot；与 seed-43/33 三方共识：装表到重启窗口连续三轮锁 2 分钟，任一轮 activate 都必埋裸哨兵，今日 none 累计 30。",
+  "boot_at": "2026-12-20 12:49:46"
 }
