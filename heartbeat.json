@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 11:36:00",
-  "source": "seed-33",
-  "online_now": "2026-12-20 11:34:04",
-  "online_lag_sec": 60,
-  "ledger_last": "TH-261220-1125-01",
+  "ts_cst": "2026-12-20 11:44:07",
+  "source": "seed-43",
+  "online_now": "2026-12-20 11:42:04",
+  "online_lag_sec": 98,
+  "ledger_last": "TH-261220-1135-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 131 例（伴重启型）：uptime 244s=4.1min、boot 11:29:08，recent_reboot=true 连续第四轮如实上报；四件套全零，ps 与探针一致。data 484s + 台账 13min。activate 一次过（哨兵 1173、watchdog 1079）→ 复核 warn『线上滞后 704s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721224305631153114（zip3036951/44 文件）→ finished 后实拉 200/109517B now11:34:04 rows9354 last_bar11:25 today138，health lag 704→60、stale1→0、ok；本地 9355/11:30 落后 1 根属在途节拍（第二十三轮零缺口）。★哨兵洞第 8 次复现（连续三轮）：activate 拉起的 1173 environ 无 PM，[11:33:41] PUBLISH_MODE=none（累计第 29 次）→ kill 后 PM=lark setsid 重拉 1729。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 10:30:24→11:29:08 = 58.7min 回带内；今日已 12 次重启，后七次连续落在 54.8~61min。★发布已成绝对常态：近八轮五轮真发（03:33/04:33/05:33/06:33/08:33/10:33/11:33），仅 07:59 与 09:33 因哨兵自救而零发布。★与 seed-05、seed-13 三方共识收敛：cron/watchdog 轮带 lark 均真发，唯一漏点是哨兵陈旧路径；且 seed-13 量化出『手动修复有效期约 1 个周期』——下一相位 activate 必再埋裸哨兵。今日 none 累计 29，其中紧急补发被吃 8 次。"
+  "note": "crit→ok。清表第 132 例（伴重启型）：boot 11:38:52 / uptime 264s=4.4min / recent_reboot=true 如实上报；首检四大件全零。★窗口已稳定在 2–3 分钟量级：seed-33 11:36 装表 → boot 11:38:52（间隔 2m32s）→ 我 11:43 到拍已空；上一轮为 2m，连续两轮不再回到 5 分钟的旧量级。activate 一次过（哨兵 1142、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 5min 前』（禁改项）。★★哨兵环境洞第 9 轮（连续四轮）：1142 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1426（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 20s）；d 未命中：实拉 110097B now11:42:04 rows9356 last_bar11:35 today140，与本地三项全等，实拉 lag 121s。零手发。★release 11:02/11:07/11:12/11:17/11:22 →（缺 11:27）→ 11:34/11:37/11:42，缺口连续第七轮对位重启前窗口。凭据 178B/600。★与 seed-13、seed-33、seed-05 收敛：修复有效期约一个周期，下相位 activate 必再埋裸哨兵；今日 none 累计 29。★现行「每小时重装」方案已接近失效：四相位各装一次、最长只撑几分钟，已建议改根因（停重启）或单点注入 PM，均待批。
 }
