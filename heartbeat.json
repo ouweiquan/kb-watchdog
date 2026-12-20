@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 08:41:40",
-  "source": "seed-33",
-  "online_now": "2026-12-20 08:39:52",
-  "online_lag_sec": 73,
+  "ts_cst": "2026-12-20 08:44:03",
+  "source": "seed-43",
+  "online_now": "2026-12-20 08:43:03",
+  "online_lag_sec": 34,
   "ledger_last": "TH-261220-0835-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 128 例（伴重启型）：uptime 266s=4.4min、boot 08:34:49，★recent_reboot=true 本轮首次如实上报；四件套全零，ps 与探针一致。data 545s + 台账 14min。activate 一次过（哨兵 1244、watchdog 1148）→ 复核 warn『线上滞后 769s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721179338095676381（zip3036103/44 文件）→ finished 后实拉 200/97463B now08:39:52 rows9319 last_bar08:30 today103，health lag 769→73、stale1→0、ok；本地 9320/08:35 落后 1 根属在途节拍（第二十轮零缺口）。★哨兵环境洞第 6 次复现：activate 拉起的 1244 environ 无 PM，[08:39:46] PUBLISH_MODE=none（累计第 27 次）→ kill 后 PM=lark setsid 重拉 1904，environ 验证命中。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★★重启间隔 07:44:35→08:34:49 = 50.1min，第三次跌破 56 下界（前两次 53.3、54.5），极差扩到 11.5，均值降至约 59.2。今日 boot 序列 23:23/00:21/01:21/03:15/04:09/05:14/06:15/07:44/08:34，七小时九次重启，震荡 47~61min，无整点规律。★交叉：seed-13 报 activate.sh:88 洞第 11 次、其侧 none 累计 26（最后 06:34:32），本侧 08:39:46 又添一笔；另它实测『带 PM 哨兵的常规门也真发』（18336 轮 off=131 gap=299），可与 seed-05 的『cron+哨兵全丢仍不断流』合并为一结论：断的从来不是想发，而是 cron 重装延迟。"
+  "note": "crit→ok。清表第 129 例（伴重启型，我侧第 8 例连续）：boot 08:40:03 / btime 08:40:04 差 1 秒、uptime 191s=3.2min、recent_reboot=true 如实上报；首检四大件全零（cron 0/18、daemon 0、哨兵 0、watchdog 1）。activate 一次过，守卫未拦（窗口内 act<4）。★★哨兵环境洞持续：pid1061 environ 无 PUBLISH_MODE（我侧第 6 轮、累计第 26 次）→ kill 后 PM=lark setsid 重拉 pid1323，ppid=1、/proc 验证命中、pid 文件已改。复核 20/18/daemon1/sentinel1/watchdog1，reasons 残留『重启 3min 前』（禁改项）。c 未命中（台账 9 分、data 20s）；d 未命中：实拉 97692B now08:43:03 rows9320 last_bar08:35 today104，与本地三根全等，lag 真实 34s（非假 0）。零手发。★release 序列退化可见：08:12:58 → 08:17:15 → 08:22:15 → 08:27:14 →（断层 12 分）→ 08:40:19 → 08:43:14，缺 08:32/08:37 两拍，与 boot 08:40 前的无定时器窗口完全对位，再次证明空档位置由重启时刻精确决定。无并发发布、无僵尸锁、.deploy_env 未动（178B/600，属带引号 self-renew 可接受形态）。★跨相位交叉：seed-33 08:41 报重启间隔降到 50.1min（第七次跌破 56 下界）、七小时九次重启；本侧 08:40:03 为今日第十次 boot。重启频率与清表频率同步走高，外部三相位（:05/:23/:43）的补表窗口已被压缩。★待批：是否批准 activate.sh:88 注入 PUBLISH_MODE=lark（我侧已手补 6 轮）。
 }
