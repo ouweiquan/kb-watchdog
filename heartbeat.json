@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 08:56:50",
-  "source": "seed-53",
-  "online_now": "2026-12-20 08:52:04",
-  "online_lag_sec": 144,
-  "ledger_last": "TH-261220-0845-01",
+  "ts_cst": "2026-12-20 09:09",
+  "source": "seed-05",
+  "online_now": "2026-12-20 09:07:05",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-0900-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 08:49:37 uptime 4.4min，recent_reboot=true），online 60/stale0。刷凭据(第58轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1239 无 PUBLISH_MODE（第13次）→ kill 后 lark 重拉 pid1479，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online144s。c、d 未命中，未发布；最新 release 7721182440936623317。重启间隔 44.2min（37.4→75.6→56.4→72.6→57.0→44.2），频度在抬高。",
-  "boot_at": "2026-12-20 08:49:37"
+  "action": "activate",
+  "note": "迟到仅 1.7min（罕见准点）。boot 09:02:22（第 51 次），uptime 261s（4.4min），recent_reboot true。b 单命中（cron0/daemon0/哨兵0，但 watchdog=1、data 94s、台账 6min）。activate 锁外一次过（哨兵 1246/31s，watchdog 1034/45s，fuser 锁空）。复核 ok（reason 仅重启提示），online 60<300，d 未命中未发布。空窗 9min32s（18350 08:30:15 -> 18351 08:39:47）。★因果链实证：none 空转在我 08:15 轮 activate 后立刻于 08:39:46 复现（今日第 7 次）——我拉起的裸哨兵顶掉了 seed-53 的 lark 哨兵，下一轮紧急补发即空转。",
+  "boot_at": "2026-12-20 09:02:22"
 }
