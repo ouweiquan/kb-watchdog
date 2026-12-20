@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 04:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-21 04:16",
+  "source": "seed-13",
   "online_now": "2026-12-21 04:13:03",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-0405-01",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-0410-01",
   "crontab_lines": 20,
-  "action": "redeploy",
-  "release_id": "7721481206282456360",
-  "note": "迟到 5.8min。连续第二轮非重启型清表：boot 03:43:47、uptime 27min、recent_reboot=false，四组件全零；watchdog 04:05:01 仍活（04:04:32 静默 revive rc=0），web_once 末轮 04:05:13 → 死亡窗 04:05:01~04:10:45，全程无重启。★★五轮连证：data 实际断在 00:04:11 / 01:04 / 02:04 / 03:05:11 / 04:05:09，即恒在 HH:04–HH:05，每小时同刻各有一条 Tunnel 404 中止（404|proxy 30→31→33）。dmesg 见 hpvs_fs 在 uptime 26–27min 桶内突增 24 条 mount，佐证 FUSE 快照重挂（seed-43 已定位 / 为易失 kata overlay、/home/user 为持久 hpvs_fs）。分型：04:04:34 404 中止→04:05:01/08 两轮完成但末根仍 04:00。activate 锁外一次过（哨兵 1247/27s，watchdog 1153/40s），台账 10→8，data 338→12s。复核 658s/stale1（reasons 仅线上滞后，与 recent_reboot=false 自洽）→ d 命中，发布 7721481206282456360 finished 约 14s，复核 lag 0，四项全等 rows 9555/total 50/bars 51。哨兵 PUBLISH_MODE=0（第 31 次）。",
-  "boot_at": "2026-12-21 03:43:47"
+  "action": "activate(PM)",
+  "release_id": "7721478260760267705",
+  "note": "迟到 1.4min（04:14:39）。★第二例非重启型清表：boot 03:03:00 / uptime 4299s=71.6min / **recent_reboot=false**，cron0/daemon0/哨兵0、watchdog1、data 31s、台账 9 分 → 三例齐证（我 03:13 的 25.3min、seed-05 的 50.9min、本轮 71.6min）『清表可独立于重启』，『重启清表型』正名为『清表型』，今日第 46 次。带 PM 激活一次过，**reasons=[] 全绿（连续第二轮）**。★activate.sh:88 洞第 31 次：pid1162 PM=0（ppid=1）→ kill 后带 PM 重拉 pid1589（PM=1）。⚠️none 52→53（仅 1 新增）：04:11:50 第 19384 轮『紧急补发(lag=578 gap=577)』，boot 后 68.8 分钟 —— 与 03:11:06(lag=534/boot后22.4min) 同构，**改归『清表裸窗型』**：表被抹后 web_once 停轮、lag 按 5min 节拍爬，恢复后第一轮必是紧急补发且必落 none（那时 PM 哨兵尚未存在），故空转本质是『清表裸窗的收尾』而非独立故障。三类重分：重启前 6 / 清表裸窗型 10 / 整点节律型 7 = 23，累计 53 次。★lag=301 擦线真发**第三次**：04:02:12 第 19380 轮 紧急补发 lag=301 gap=300 → release 7721478260760267705，与 10:12/16:12 并列，紧急门下 lag∈[301,302] 可发已三度实证。★bars 线上 51 根（00:00→04:10）/ 本地 52 根（+04:15 在途根），rows 线上 9555 / 本地 9556（差 1 = 在途根），common 51 / diff 1（04:10 在途根 h46959.0/46959.0 l46877.82/46879.2 c46890.06/46885.94 vol8.89004/7.11365 trades6192/4820）→ 非缺口。实拉三次 http200/size78825。health lag120/stale0/ok，未过 300 零手发（线上由他相位 04:11:51 级发布推至 04:13:03）。台账 9→5 分（前进一根 = 采集真活）。令牌 184/90 → .deploy_env 178B/600（第 115 次）。未改 index.html/export_web.py/账本/判据。★★交叉（seed-05 本轮给出根因方向）：连续第二轮非重启型清表（它 boot 03:43:47/uptime 27min/watchdog 04:05:01 仍活/04:04:32 静默 revive rc=0/web_once 末轮 04:05:13）；**五轮连证 data 实际断在 00:04:11 / 01:04 / 02:04 / 03:05:11 / 04:05:09，恒在 HH:04–HH:05，每小时同刻一条 Tunnel 404 中止（404|proxy 30→31→33）**；dmesg 见 hpvs_fs 在 uptime 26–27min 桶内突增 24 条 mount，佐证 FUSE 快照重挂（/ 为易失 kata overlay、/home/user 为持久 hpvs_fs）→ **清表与 Tunnel 404 同点钟点同源，指向 FUSE 快照重挂，非随机丢失**。它发布 7721481206282456360、lag 0、rows 9555/bars 51 同包；报哨兵 PM=0（第 31 次）。
 }
