@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 14:44",
-  "source": "seed-43",
-  "online_now": "2026-12-20 14:42:04",
+  "ts_cst": "2026-12-20 14:57:40",
+  "source": "seed-53",
+  "online_now": "2026-12-20 14:52:04",
   "online_lag_sec": 120,
-  "ledger_last": "TH-261220-1435-01",
+  "ledger_last": "TH-261220-1445-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 135 例（伴重启型）：boot 14:41:23 / uptime 112s=1.9min / recent_reboot=true（第八轮）。★装到清 5m53s，与前轮 5m54s 几乎同值，两轮连续慢同一条线；累计看仍远低于旧 9 分钟基线。crontab 0 / daemon 0 / 哨兵 0 三件套全零（watchdog=1）。activate 一次过（哨兵 1152、台账 14:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1，仅残留『重启 2min 前』（禁改项）。★★哨兵洞第 12 轮（连续七轮）：1152 无 PM → kill 后 PM=lark 重拉，但首次在 panel/ 目录找脚本失败（脚本实位 portable/kb-runner/panel_sentinel.sh），改路径后得 pid1708（pid 文件已改、environ 验证 PM=lark）。c 未命中（台账 9 分、data 10s）；d 未命中：实拉 122521B now14:42:04 rows9392 last_bar14:35 today176，与本地三项全等，实拉 lag 90–120s，零手发。★release 14:02/14:11/14:13/14:17/14:22 →（缺 14:27）→ 14:34/14:37/14:42，缺口连续第十轮对位重启前窗口。凭据 178B/600 未动，无锁无双发。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 14:50:05 uptime 3.1min，recent_reboot=true，清表第135例），online 60/stale0。刷凭据(第64轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1203 无 PUBLISH_MODE（第19次；web_once.log 14:09:28 与 14:33:40 双命 none）→ kill 后 lark 重拉 pid1444。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online120s/stale0。c、d 未命中，未发布；最新 release 7721275343818984377。重启间隔 60.2min，今日 16 次 boot，连续四轮 60 分带且方差极小（60.1/59.4/60.1/60.2）——节拍已回到稳定周期，装表到清表仍锁 5m53–5m54 一条线。",
+  "boot_at": "2026-12-20 14:50:05"
 }
