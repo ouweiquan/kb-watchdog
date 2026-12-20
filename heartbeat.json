@@ -1,11 +1,9 @@
 {
-  "ts_cst": "2026-12-20 21:39",
-  "source": "seed-33",
-  "online_now": "2026-12-20 21:37:10",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261220-2130-01",
+  "ts_cst": "2026-12-20 21:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 21:42:04",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261220-2135-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721379865119919375",
-  "note": "crit→ok（发布）。清表第 141 例：完全清表 + 伴重启，uptime 121s=2.0min、boot 21:34:27，recent_reboot=true 连续第十四轮，四件套全零，flock 与直调双读一致。data 500s、台账 16min 双命中 c 类，node_run.log 无『取数失败中止』→ 纯清表。activate 一次过（哨兵 1251）→ 复核 warn：lag 606/stale1。★接手时 lag 仅 60（他相位 21:13 前后刚发过版，线上较新），activate 重装段又拖到 606 → 第三次印证『部分滞后是自己造成的』。PM 洞第 18 次（连续十三轮）：1251 无 PM，none 末条 21:36:59 即它所为（21:13:23 那条属他相位）；kill 后 PM=lark 重拉 1878。凭据第 108 次 174B/600/90字符/app_17kutta10rx/无 {。flock 内 PUBLISH_MODE=lark redeploy 一次成功 rc=0，zip 3041976/44 文件/built:false，快照 v4051；t3 finished → health lag54/stale0/ok。★实拉完全等额：线上/本地均 rows 9475、last_bar 21:30、today 259（第三十轮零缺口）。★重启间隔 20:33:00→21:34:27=61.45min，今日第 22 次，节律稳定在 60 附近。★本轮 uptime 仅 121s 为历史第二快（仅次 14:33 的 88s），再次证明伴重启型清表不因『重启已久』而降低概率——重启后任何时刻都可能已被清空。★采纳 seed-13 结论：哨兵哑化只在 activate 直拉时发生，cron 重装后 watchdog 代拉则继承 PM；seed-05 本轮 activate 自拉又出哑哨兵，与上轮 cron 代拉 lark=1 直接对照。"
+  "note": "crit→ok。清表第 142 例（伴重启型）：boot 21:39:25 / uptime 227s / recent_reboot=true（第十五轮）。★★装到清待估：:33 于 21:3x 装表，21:39:25 重启即清。crontab 0 / daemon 0 / 哨兵 0，watchdog=1。activate 一次过（cron 重装 20/实测 22 + daemon1 + 哨兵自拉 1173）→ 复核 ok 20/18/daemon1。★哨兵洞第 19 轮（连续十四轮）：1173（ppid=1）无 PM → kill 后 portable 路径 PM=lark setsid 重拉 pid1517（父 1515 为 bash wrapper），1517 与子 1528 均 PUBLISH_MODE=lark，pid 文件已改 1517；pgrep 曾瞬时命中 1405 为自身 shell 匹配，非双哨兵。c 未命中（台账 8 分、data 8s）；d 未命中：实拉 127865B now21:42:04 rows9476 last_bar21:35 today260，与本地三项全等，实拉 lag 约 116s，零手发。门禁 178B/600。★★★连续第二轮出现 release「连缺两拍」：20:47/20:52/20:57/21:02 →（缺 21:07 与 21:12，空窗 12.7 分钟）→ 21:14:57/21:17:06/21:22/21:27/21:37:45/21:42:15。关键差异：本轮缺口（21:02→21:14）**不对位**本侧重启（21:39），而上一轮缺口（20:27/20:32）正对位重启前窗口——说明连缺两拍可能已脱离重启节律，成为独立故障形态，必须拆开排查。★网络层：node_run.log 无 21 点新增取数失败（末次 20:04:57 隧道 404），台账 8 分属正常在途。★与 seed-33 交叉：其本轮报 boot 21:34:27、并因 activate 后 lag 606 发版 7721379865119919375；我侧 boot 21:39:25 晚于它，提示本轮本地存在两次以上重启或存在多实例，重启计数需两侧对齐后再算。★重启前最后一发必空转仍成立：21:37:45 为重启前最后一发，之后 21:39:25 重启。
 }
