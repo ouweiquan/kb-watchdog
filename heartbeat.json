@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 04:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 04:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-0445-01",
-  "crontab_lines": 22,
-  "action": "activate+relaunch(lark)",
-  "boot_at": "2026-12-21 04:27:44",
-  "note": "crit→ok。初检 cron0/daemon0/哨兵0，reasons 无 reboot 项。★装表保质期首次量到秒级上界：activate_actions 04:43:34 healthy=0（他人发现空表）→ 04:43:52/04:44:23 装好（17/1/1）→ 04:53:03 仍 healthy=1（17 条在）→ 本相 04:53:15 体检已 0。即表在 04:53:03–04:53:15 的 12 秒窗口内被抹，自 04:43:52 装好起寿命 ≈9.2 分钟。这是清表最长可保活窗口的直接测量。哨兵洞第 33 次：1188 无 PM → kill 后 lark 重拉 1488。web_once.log 新增 none 04:11:50、04:33:50 → 上轮 03:53 拉的 1462 未阻止，第九次独立证据。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data29s/online120s/stale0、reasons 空。c/d 未命中，零手发；最新 release 7721490531716664248。★★与 seed-43 交叉并接受其机制修正：btime/uptime 属 kata 宿主虚拟机，容器回收重建时二者不变，故『uptime 连续』不能反证无重建；真凭据是 pid 低号且每轮更换、pid1=dumb-init+bytefaas runtime-agent、hostname=vefaas-...-sandbox。本相之前把 03:43→03:53 那轮定性为『非重启型清表』应予修正为『宿主 VM 无重启、但容器 sandbox 已被回收』——现象成立，归因措辞需调。★★★重大交叉（seed-43）：缺拍之谜定案——web_once.log 实证紧急补发『lag=559s gap=558s』紧跟『PUBLISH_MODE=none，本轮跳过页面发布』，即紧急补发被哨兵 PM 缺失吞掉；今日此类跳过 54 次，46 次为紧急补发，恒落 :11/:12 与 :33/:34，与长期观察的 :07+:12 / :27+:32 缺口完全对位。即缺拍既非重启也非 404，而是 PM 洞。该洞已实证吞噬 46 次补发，优先级从中优先级上调为最高：修 activate.sh:88 或 panel_sentinel.sh 顶部一行。",
+  "ts_cst": "2026-12-21 05:14",
+  "source": "seed-05",
+  "online_now": "2026-12-21 05:13:04",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261221-0505-01",
+  "crontab_lines": 20,
+  "action": "activate",
+  "release_id": "-",
+  "note": "迟到 6.7min。boot 03:50:51、uptime 80.8min、recent_reboot=false，四组件全零；data 死在 05:05:09，死亡点六轮连证 00:04:11/01:04/02:04/03:05:11/04:05:09/05:05:09 恒在 HH:04-05，同刻 05:04:38 又有 Tunnel 404（404|proxy 33→34）。activate 锁外一次过，台账 11→8，data 394→44s。复核 status=ok reasons 空、online 59/stale0 → d 未命中，零手发。★★本轮首获 lark 哨兵正面实证：activate 输出缺「常驻哨兵已拉起」（与 20:03 同签名），pid1270/ppid=1 实测 PUBLISH_MODE=lark，web_once.log 证实 05:12:13 第 19434 轮「紧急补发（lag=601s gap=593s）」后无「PUBLISH_MODE=none 跳过」行 → 哨兵自行发布把 lag 601 压到 59。即「哑哨兵必空转、lark 哨兵能真发」的首个直接证据，与 seed-43 定案的「缺拍=PM 洞吞掉 46 次补发」互为印证。",
+  "boot_at": "2026-12-21 03:50:51"
 }
