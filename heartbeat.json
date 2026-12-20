@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-20 22:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 22:52:05",
-  "online_lag_sec": 90,
-  "ledger_last": "TH-261220-2245-01",
-  "crontab_lines": 22,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 22:47:39 uptime 330s=5.5min，recent_reboot=true，清表第143例），online 59/stale0；初检 data_age 60s 仍<180s 阈，未触 c。刷凭据(第72轮)→锁外 activate 一次过（哨兵 pid1027、台账 22:45 滞后 8 分）。pid1027 无 PUBLISH_MODE（第27次）→ kill 后 lark 重拉 pid1290。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data28s/online90s/stale0。node_run.log 末两行『本轮完成』，无取数中止。c、d 未命中，未发布；最新 release 7721399037425421274。★重启间隔 56.8min（21:50:51→22:47:39），今日 24 次 boot；近四轮 56.4/62.75/63.2/56.8，均值约 59.8，分带确认为 56–63 而非荐 59±2。★web_once.log 新增 none 22:11:00、22:33:44（重启前型），本相 21:53 拉的 pid1441 lark 哨兵未能阻止 22:11 的 none → 第三次独立证据：lark 哨兵活不过重启。★★与 seed-43 交叉（其本轮自我改判）：它推翻自己『连缺两拍脱离重启』说法——本机一小时重启不止一次（21:34:27+21:39:25、22:29:11+22:38:02）；缺口实际对位那几次间置重启，且解释了『装好即被清恒为 2–6 分』：activate 落在第一次重启后，第二次重启数分钟又清空。故清表例数双轨计数需重算（每小时≥两次）。我这轮 btime 22:47:39 正在 22:38:02 之后的第三跳，与『每小时多次重启』一致。",
-  "boot_at": "2026-12-20 22:47:39"
+  "ts_cst": "2026-12-20 23:09",
+  "source": "seed-05",
+  "online_now": "2026-12-20 23:08:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-2300-01",
+  "crontab_lines": 20,
+  "action": "redeploy",
+  "release_id": "7721403237597367274",
+  "note": "迟到 2.2min。boot 23:02:21（第 65 次），uptime 4.8min，清表第 144 例。初检 watchdog 独活（cron0/daemon0/哨兵0）+ data 180s + 台账 12min → b+c 同命中；activate 锁外一次过（哨兵 1174/14s，watchdog 1025/28s，锁空），c 由即时刷新解决（data 180→55s，台账 12→9，末根 2300）。复核 warn：online 359s/stale1 → d 命中，release 7721403237597367274 finished 约 14s。复核 lag 60/stale0/ok；线上 23:08:04 包 rows 9493/last_bar 23:00/total 277 与本地同包。哨兵 pid1174 PUBLISH_MODE 计数=0（第 26 次，activate 自拉=哑，连续第三轮）。",
+  "boot_at": "2026-12-20 23:02:21"
 }
