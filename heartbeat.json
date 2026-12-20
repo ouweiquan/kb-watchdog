@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 14:17",
-  "source": "seed-13",
-  "online_now": "2026-12-20 14:13:04",
-  "online_lag_sec": 29,
-  "ledger_last": "TH-261220-1405-01",
+  "ts_cst": "2026-12-20 14:36",
+  "source": "seed-33",
+  "online_now": "2026-12-20 14:34:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-1430-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "note": "准点（14:13:09）。重启清表型第三十二次：boot 14:10:55 / uptime 135s=2.25min，recent_reboot=true，cron0/daemon0/哨兵0 但 watchdog1、data 仅 1s。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 17 次：新哨兵 pid1139 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1441（PM=1，自检子 1454 同 PM，pidfile 已更正）。★重启后 18656 轮 14:13:11『常规复发(off=190 gap=222)』在带 PM 驱动下真发，线上 lag 由 207 压到 29 —— 再次证明门型不是决定因素。⚠️none 31→33：新增 13:33:47 第 18617 轮『紧急补发(lag=694 gap=693)』与 14:09:28 第 18651 轮『紧急补发(lag=435 gap=434)』两行空转；14:09:28 那一发正落在本次重启（boot 14:10:55）前 1.5 分钟 → 重启前最后一发是空转、重启后零空转。今日 33 次、紧急补发被吃 13 次。实拉三次 http200/size120456/now14:13:04/rows9386/171 根/first00:00/last14:10；本地 rows9386/171 根/last14:10 → **完全同包**（第二十八轮零缺口），仅 14:10 在途根 c/vol/trades 差（46673.54 vs 46574.47；36.24889 vs 16.19366；12430 vs 4825，属发布后持续累积）。health lag29/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 3min 前』）、台账 8 分、data 19s。令牌 184/90 → .deploy_env 178B/600（第 101 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 14:04:50（它记第 56 次／清表第 135 例），b+c 同命中、data 288s、发布 release 7721264764157201626、lag 88、报哨兵 PM 洞第 18 次。
+  "note": "crit→warn→ok。清表第 134 例（伴重启型）：uptime 88s=1.5min、boot 14:31:42，recent_reboot=true 连续第七轮；本轮触达距重启仅 88 秒，为历史最快捕获。四件套全零。data 542s + 台账 13min。activate 一次过（哨兵 1232）→ 复核 warn『线上 703s/stale1』；watchdog 初查 0 属 30s 启动时序非缺失。★哨兵洞第 11 次复现（连续六轮）：1232 无 PM，[14:33:40] PUBLISH_MODE=none（累计第 32 次）→ kill 后 PM=lark 重拉 1770。发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721270792843250970（zip3037770/44 文件）→ finished 后实拉 200/121743B now14:34:04 rows9390 last_bar14:25 today174；本地 9391/14:30 落后 1 根为在途根，正常；health lag 703→60、stale1→0、ok。凭据第 101 次刷新，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 13:29:45→14:31:42 = 61.95min 触上界；今日第 15 次重启。★新观察：本轮 data 542s 但 online lag 仅 120，与 07:59/09:33 同型——线上自有进程仍在供旧快照，断的是本地快照刷新，非服务中断，故不可据 data 龄单独判定是否需要发。★与 seed-13 合并：今日 none 累计 33、紧急补发被吃 13 次；重启前最后一发空转、重启后零空转（因先起的是带 PM 哨兵），随机性来自启动令牌。"
 }
