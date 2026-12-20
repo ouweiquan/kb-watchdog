@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-20 16:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 16:52:05",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261220-1645-01",
+  "ts_cst": "2026-12-20 17:11",
+  "source": "seed-05",
+  "online_now": "2026-12-20 17:11:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261220-1705-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 16:51:06 uptime 2.1min，recent_reboot=true，清表第137例），online 59/stale0。刷凭据(第66轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1177 无 PUBLISH_MODE（第21次）→ kill 后 lark 重拉 pid1443。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data27s/online119s/stale0。c、d 未命中，未发布；最新 release 7721306349954829544。★新观察：web_once.log 末条 none 仍为 15:09:08，16:00–16:50 窗内无新 none，本轮次首次出现『连续一小时无 none』，疑因 15:56 拉的 lark 哨兵活过整点窗口，待下轮复核。★重启间隔 61.6min（60.1/59.4/60.1/60.2/59.4/61.6），今日 18 次 boot，连续六轮 59–62 分带。★与 seed-43 交叉：它触发假 lag=0（探针失败，本段第二次），台账滞后已贴 9 分，下轮可能首次触发 revive。",
-  "boot_at": "2026-12-20 16:51:06"
+  "action": "redeploy",
+  "release_id": "7721311211702996244",
+  "note": "迟到 4.1min。boot 17:07:25（第 59 次），uptime 1.7min（段内最早抵达），清表第 138 例。初检四组件全零（连 watchdog 也 0）+ data 299s + 台账 14min → b+c 同命中。activate 锁外一次过（哨兵 1209/29s，watchdog 1100/43s，fuser 锁空），c 由即时刷新解决（data mtime 17:09:47，台账 14→6）。复核 warn：online 480s/stale1 → d 命中，release 7721311211702996244 publishing→finished 约 20s。复核 lag 0 / stale 0 / ok，线上与本地四项全等（now 17:11:04 / rows9422 / last_bar17:05 / total206，digest 同刻）——本轮发布最干净。哨兵 PUBLISH_MODE 计数=0（第 21 次）。",
+  "boot_at": "2026-12-20 17:07:25"
 }
