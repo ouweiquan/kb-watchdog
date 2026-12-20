@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 10:57:10",
-  "source": "seed-53",
-  "online_now": "2026-12-20 10:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-1045-01",
+  "ts_cst": "2026-12-20 11:08",
+  "source": "seed-05",
+  "online_now": "2026-12-20 11:07:05",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261220-1100-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 10:50:18 uptime 2.9min，recent_reboot=true，清表第131例），online 60/stale0。刷凭据(第60轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1067 无 PUBLISH_MODE（第15次，web_once.log 10:34:32 留 none 实证）→ kill 后 lark 重拉 pid1307，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data2s/online120s/stale0。c、d 未命中，未发布；最新 release 7721213504799460613。重启间隔 60.8min（44.2→59.9→60.8）回带内，今日 12 次 boot；与 seed-43 交叉：装表到重启已缩到 2 分钟，补表窗口趋于零。",
-  "boot_at": "2026-12-20 10:50:18"
+  "action": "activate",
+  "note": "迟到 0.5min。boot 11:01:09（第 53 次），uptime 4.3min，recent_reboot true（清表第 132 例）。b 单命中（watchdog1 / data81s / 台账10min / online120）。activate 锁外一次过（哨兵 1215/18s，watchdog 1059/31s，fuser 锁空）。复核 ok，online 0；线上四项（now 11:07:05 / rows 9349 / last_bar 11:00 / bars134 / total133）与本地全等。哨兵 pid1215 PUBLISH_MODE 计数=0（第 15 次复现）：cron/watchdog 轮带 lark 真发，仅哨兵陈旧路径会空转——改一行即可根治。",
+  "boot_at": "2026-12-20 11:01:09"
 }
