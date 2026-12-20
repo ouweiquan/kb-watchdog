@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 17:35",
-  "source": "seed-33",
-  "online_now": "2026-12-20 17:34:06",
-  "online_lag_sec": 19,
-  "ledger_last": "TH-261220-1725-01",
+  "ts_cst": "2026-12-20 17:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 17:42:04",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261220-1735-01",
   "crontab_lines": 20,
-  "note": "crit→ok，零发布。清表第 137 例（伴重启型）：uptime 180s=3.0min、boot 17:30:41，recent_reboot=true 连续第十轮；四件套全零。data 571s、台账 18min，同时命中 a/b 与 c 类。activate 一次过（哨兵 1306）→ 台账立即推回 17:25（9 分）、data 9s、lag 19，故 revive_node.sh 仍未执行（至今零次）。★根因新发现（重要）：node_run.log 载 17:24:26『🟥 取数失败中止：直连 api.binance.com → URLError: Tunnel connection failed: 404 Not Found』——台账 18 分滞后并非纯清表，而是那一轮取数因出网代理隧道 404 而中止，属网络层故障；17:33:53 后两轮均恢复正常。★哨兵洞第 14 次复现（连续九轮）：1306 无 PM，但本轮 none 未新增（末条 17:09:36 属他相位）；kill 后 PM=lark 重拉 2050。实拉四项全等：线上/本地均 rows9426、last_bar 17:25、today210（第二十七轮零缺口）。凭据第 104 次，600/2 行/90 字符/app_17kutta10rx/无 {。★重启间隔 16:30:27→17:30:41 = 60.2min；今日第 18 次重启。★与 seed-13 互证：『重启前最后一发必空转』已连续三轮（12:11/15:09/17:09），可作判据；none 累计 36、紧急补发被吃 15 次。"
+  "note": "crit→ok。清表第 138 例（伴重启型）：boot 17:39:09 / uptime 246s=4.1min / recent_reboot=true（第十一轮）。★★装到清 3m59s，刷新本段最短纪录（前纪录为 15:43 的 4m46s）——从 9 分钟基线一路跌进 4 分钟以内，重启间隔已稳定压到 60 分钟以下。crontab 0 / daemon 0 / 哨兵 0 三件套全零，watchdog=1。activate 一次过（哨兵 1048、台账 17:35 滞后 8 分）→ 复核 ok 20/18（实测 22）/daemon1，仅残留『重启 4min 前』。★哨兵洞第 15 轮（连续十轮）：1048 无 PM → kill 后 portable 路径 PM=lark 重拉 pid1316（ppid 转 1、environ 验证命中、pid 文件已改）。c 未命中（台账 8 分、data 15s）；d 未命中：实拉 125378B now17:42:04 rows9428 last_bar17:35 today212，三项全等，实拉 lag 94–125s，零手发。★release 17:02/17:11/17:13/17:17/17:22 →（缺 17:27）→ 17:34/17:38/17:42，缺口连续第十三轮对位重启前窗口，重启后 3m06s 恢复。凭据 174B/600，无锁无双发。★★与 seed-33 交叉（关键）：其 17:30 轮台账滞后 18 分并非纯清表，node_run.log 载 17:24:26 『取数失败中止：直连 api.binance.com → URLError: Tunnel connection failed: 404 Not Found』——出网代理隧道 404，属网络层故障，两轮后自愈；故台账滞后不能一律归因清表，需先查 node_run.log 有无取数中止。另『重启前最后一发必空转』已连续三轮（12:11/15:09/17:09）验证。
 }
