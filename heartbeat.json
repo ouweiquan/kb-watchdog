@@ -1,13 +1,11 @@
 {
-  "ts_cst": "2026-12-20 15:57:50",
-  "source": "seed-53",
-  "online_now": "2026-12-20 15:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-1545-01",
+  "ts_cst": "2026-12-20 16:07",
+  "source": "seed-05",
+  "online_now": "2026-12-20 16:02:04",
+  "online_lag_sec": 300,
+  "ledger_last": "TH-261220-1600-01",
   "crontab_lines": 20,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
-  "role": "watch",
-  "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 15:49:28 uptime 3.8min，recent_reboot=true，清表第136例），online 60/stale0。刷凭据(第65轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1220 无 PUBLISH_MODE（第20次；web_once.log 15:09:08 再命 none）→ kill 后 lark 重拉 pid1460。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data27s/online120s/stale0。c、d 未命中，未发布；最新 release 7721290700139236317。重启间隔 59.4min，今日 17 次 boot，连续五轮锁 60 分带（60.1/59.4/60.1/60.2/59.4）——周期已高度稳定，指向固定小时级调度事件。与 seed-43 交叉：装到清 4m46s 创段内最短，bars 窗触 181 根上限开始滚动，今后判活只看 rows。",
-  "boot_at": "2026-12-20 15:49:28"
+  "action": "activate",
+  "note": "迟到 0.4min。boot 16:01:31（第 58 次），uptime 3.9min，清表第 137 例。b 单命中（cron0/daemon0/哨兵0 但 watchdog1；data 75s；台账 5min）。activate 锁外一次过（哨兵 1201/18s，watchdog 1052/31s，fuser 锁空）。复核 ok，online 恰好 300 未超阈、stale 0 → d 未命中未发布；线上 now 16:02:04/rows9408/last_bar15:55 与本地 16:07:04/16:00 差一根属节拍形状（digest 同 16:02:04）。15:41 与 15:47 两次紧急补发 lag=359。哨兵 PUBLISH_MODE 计数=0（第 20 次）。bars 触 181 上限，判活改只看 rows。",
+  "boot_at": "2026-12-20 16:01:31"
 }
