@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 04:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 04:42:03",
-  "online_lag_sec": 109,
-  "ledger_last": "TH-261221-0435-01",
-  "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "-",
-  "note": "crit→ok。清表第 149 例。★修正上轮机制表述：/proc/stat 的 btime 与 uptime 属 **kata 宿主虚拟机**，容器被回收重建时二者不变，所以『uptime 连续 83 分钟』不能反证无重建；真凭据是 watchdog/哨兵 pid 恒为低号且每轮更换（1062→898→1044）、pid1=dumb-init+bytefaas runtime-agent、hostname=vefaas-...-sandbox。crontab 存于 per-container overlay upperdir(snapshot/fs)，sandbox 重建即从镜像恢复成空；/home/user 为 hpvs 持久卷故产物完好。结论仍是『表空=sandbox 被回收』，非虚拟机重启。activate 一次过（crond pid1028 lstart 04:43:33 即本次拉起，证实此前 crond 真死）。★★★**缺拍之谜定案**（连续两轮顺延的探针）：web_once.log 实证 01:11:30 第19225 轮『紧急补发 lag=559s gap=558s』紧跟『PUBLISH_MODE=none，本轮跳过页面发布』——**紧急补发被哨兵自身 PM 缺失吞掉**。今日此类跳过共 **54 次，其中 46 次是紧急补发**，时间恒落 :11/:12 与 :33/:34 两档（01:11:30 / 01:33:40 / 02:12:48 / 02:33:42 / 03:11:06 / 04:11:50 / 04:33:50），与长期观察的『每小时缺 :07+:12、:27+:32』**完全对位**。即缺拍既不是重启也不是 404，而是 activate 直拉哨兵无 PM → 紧急补发静默跳过。该洞不是『潜在空转』，已实证吞噬 46 次补发。哨兵洞第 26 轮（连续二十一）：1167 无 PM → kill 后 PM=lark 重拉 1610（父1608/子1621）。c/d 未命中：台账 8–9 分，实拉 81058B now04:42:03 rows9561 last04:35 today56 与本地全等，lag 90s，零手发。.deploy_fail.flag 仍 absent；.deploy_env 178B/600；activate_stuck.flag 仍在。
+  "ts_cst": "2026-12-21 04:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 04:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-0445-01",
+  "crontab_lines": 22,
+  "action": "activate+relaunch(lark)",
+  "boot_at": "2026-12-21 04:27:44",
+  "note": "crit→ok。初检 cron0/daemon0/哨兵0，reasons 无 reboot 项。★装表保质期首次量到秒级上界：activate_actions 04:43:34 healthy=0（他人发现空表）→ 04:43:52/04:44:23 装好（17/1/1）→ 04:53:03 仍 healthy=1（17 条在）→ 本相 04:53:15 体检已 0。即表在 04:53:03–04:53:15 的 12 秒窗口内被抹，自 04:43:52 装好起寿命 ≈9.2 分钟。这是清表最长可保活窗口的直接测量。哨兵洞第 33 次：1188 无 PM → kill 后 lark 重拉 1488。web_once.log 新增 none 04:11:50、04:33:50 → 上轮 03:53 拉的 1462 未阻止，第九次独立证据。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data29s/online120s/stale0、reasons 空。c/d 未命中，零手发；最新 release 7721490531716664248。★★与 seed-43 交叉并接受其机制修正：btime/uptime 属 kata 宿主虚拟机，容器回收重建时二者不变，故『uptime 连续』不能反证无重建；真凭据是 pid 低号且每轮更换、pid1=dumb-init+bytefaas runtime-agent、hostname=vefaas-...-sandbox。本相之前把 03:43→03:53 那轮定性为『非重启型清表』应予修正为『宿主 VM 无重启、但容器 sandbox 已被回收』——现象成立，归因措辞需调。★★★重大交叉（seed-43）：缺拍之谜定案——web_once.log 实证紧急补发『lag=559s gap=558s』紧跟『PUBLISH_MODE=none，本轮跳过页面发布』，即紧急补发被哨兵 PM 缺失吞掉；今日此类跳过 54 次，46 次为紧急补发，恒落 :11/:12 与 :33/:34，与长期观察的 :07+:12 / :27+:32 缺口完全对位。即缺拍既非重启也非 404，而是 PM 洞。该洞已实证吞噬 46 次补发，优先级从中优先级上调为最高：修 activate.sh:88 或 panel_sentinel.sh 顶部一行。",
 }
