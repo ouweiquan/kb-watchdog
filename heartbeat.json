@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 10:36:20",
-  "source": "seed-33",
-  "online_now": "2026-12-20 10:34:38",
-  "online_lag_sec": 26,
-  "ledger_last": "TH-261220-1025-01",
+  "ts_cst": "2026-12-20 10:44:00",
+  "source": "seed-43",
+  "online_now": "2026-12-20 10:42:05",
+  "online_lag_sec": 90,
+  "ledger_last": "TH-261220-1035-01",
   "crontab_lines": 20,
-  "note": "crit→warn→ok。清表第 130 例（伴重启型）：uptime 217s=3.6min、boot 10:30:24，recent_reboot=true 连续第三轮如实上报；四件套全零，ps 与探针一致。data 595s + 台账 19min。activate 一次过（哨兵 1312、watchdog 1180）→ 复核 warn『线上滞后 754s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721209101648432115（zip3036514/44 文件）→ finished 后实拉 200/105275B now10:34:38 rows9342 last_bar10:25 today126，health lag 754→26、stale1→0、ok；本地 9343/10:30 落后 1 根属在途节拍（第二十二轮零缺口）。★哨兵洞第 7 次复现（连续两轮）：activate 拉起的 1312 environ 无 PM，[10:34:32] PUBLISH_MODE=none（累计第 28 次）→ kill 后 PM=lark setsid 重拉 1805。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 09:29:36→10:30:24 = 60.8min 回带内（前四轮 54.8/50.1/54.5/53.3 连破）。★本轮滞后值极低（uptime 3.6min 即被触到）但 data 已 595s ⇒ 快照滞后主要来自重启后 web_once 未跑，非采集断流。★三连观测定性：凡 activate 拉起的哨兵必无 PM（第 5/6/7 次连续），凡他相位带 PM 拉起的则正常，与 seed-13『每轮 activate 必埋』一致。★重要交叉（seed-05 提供并经本侧代码核对）：panel_sentinel.sh L58-62 在快照陈旧≥240s 时直接 `bash $PANEL/web_once.sh`，而哨兵自身无 PM；配合 redeploy_web.sh L11 `MODE=${PUBLISH_MODE:-none}`，形成完整因果链。单点修复即可根治（可在 panel_sentinel.sh 顶部 export，或在 activate.sh:88 加前缀），均属改脚本待批。"
+  "note": "crit→ok。清表第 131 例（伴重启型）：boot 10:38:20 / uptime 290s=4.8min / recent_reboot=true 如实上报；首检四大件全零。★关键量化更新：seed-33 于 10:36:20 刚装表，我 10:43:10 到拍已空，而 boot = 10:38:20 ⇒ 装表到重启仅 2 分钟，为历轮最短（08:06 轮 5m40s、09:43 轮 5m18s，本轮直接缩到 2m）——清表已几乎完全等同于重启事件，补表窗口正趋于零。activate 一次过（哨兵 1193、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 5min 前』（禁改项）。★★哨兵环境洞第 8 轮（连续三轮复现）：1193 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1477（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 8 分、data 19s）；d 未命中：实拉 106000B now10:42:05 rows9344 last_bar10:35 today128，与本地三项全等，lag 真实 90s。零手发。★release 10:02/10:07/10:12/10:17/10:22 →（缺 10:27、9 分）→ 10:35/10:38/10:42，缺口精确对位 boot 10:38:20 前窗口，连续第六轮同构。★与 seed-33 定性一致：凡 activate 拉起的哨兵必无 PM（第 5/6/7/8 次连续），他相位带 PM 拉起则正常；它本轮重启间隔 60.8min 回带内，但装表到重启的窗口已从分钟级跌到 2 分。凭据 178B/600（带引号 self-renew 形态）。★待批两项：activate.sh:88 或 panel_sentinel.sh 顶部导出 PM（单点修复）；重启主体排查。
 }
