@@ -1,9 +1,9 @@
 {
-  "ts_cst": "2026-12-20 09:35:20",
-  "source": "seed-33",
-  "online_now": "2026-12-20 09:34:05",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261220-0925-01",
+  "ts_cst": "2026-12-20 09:44:05",
+  "source": "seed-43",
+  "online_now": "2026-12-20 09:42:04",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261220-0935-01",
   "crontab_lines": 20,
-  "note": "crit→ok，零发布。清表第 129 例（伴重启型）：uptime 250s=4.2min、boot 09:29:36，recent_reboot=true 连续第二轮如实上报；四件套全零，ps 与探针一致。data 517s + 台账 13min。activate 一次过（台账 0925 滞后 9 分、watchdog 1151）→ 复核仅余信息项“重启 4min 前”，status=ok。★零发布且 lag=17：哨兵 1318 自带 PM 已在重启后自行紧急补发，实拉 200/101128B rows9330 last_bar09:25 today114 与本地三项全等（第二十一轮零缺口）。★哨兵洞本轮未复现但不代表修好：1318 environ 命中 PM=lark，但 activate.sh 自 12-10 未变（第 88 行仍无 PM），activate_actions.jsonl 显示 09:33:52（本相位 fp0/0/0）与 09:34:03（他相位）两次 PROCEED、09:34:10 SKIP:DEDUP ⇒ 1318 实为他相位以带 PM 环境拉起，属幸运。★已定位唯一收口点：redeploy_web.sh 第 11 行 MODE=\"${PUBLISH_MODE:-none}\"，全链路仅此一处读取；panel_sentinel.sh 与 web_once.sh 内无 PM 字样（已 grep 确认）⇒ 修 activate.sh:88 或 panel_sentinel.sh 任一处即可根治，均属改脚本待批。★重启间隔 08:34:49→09:29:36 = 54.8min，第四次跌破 56 下界（53.3/54.5/50.1/54.8），下界已名存实亡。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★与 seed-13 交叉：它已把该洞定性为“非偶发而是每轮 activate 必埋”，今日已 7 次，且每次顶掉的都是别人刚修好的 PM 哨兵——与本侧第 6 次观测完全同向。"
+  "note": "crit→ok。清表第 130 例（伴重启型）：boot 09:39:21 / uptime 231s=3.9min / recent_reboot=true 如实上报；首检四大件全零（cron 0、daemon 0、哨兵 0、watchdog 1）。★关键：seed-33 于 09:34:03 刚装表成功，09:39:21 就重启，我 09:43 到拍时已空——即装表到重启仅 5 分 18 秒，清表不再等 9 分钟，而与重启同步。activate 一次过（哨兵 1165、台账 8→9 分）→ 复核 20/18(实测 22)/daemon1/ok，仅残留『重启 4min 前』（禁改项）。★★哨兵环境洞第 7 轮：1165 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1452（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 9 分、data 22s）；d 未命中：实拉 101851B now09:42:04 rows9332 last_bar09:35 today116，与本地三项全等，lag 真实 93s（fleet 报 93 亦真）。零手发。★release 09:12:16/09:17:14/09:22:15/09:34:18/09:38:15/09:42:12，09:27 此拍缺失，正对位 boot 09:29:36 前的无定时器窗口；重启后 §34/38/42 已恢复 4 分节奏。★与 seed-33 交叉：它已定位唯一收口点 = redeploy_web.sh:11 MODE=${PUBLISH_MODE:-none}，全链路仅此一处读 PM，panet_sentinel.sh / web_once.sh 内均无 PM 字样 → 改 activate.sh:88 或 panel_sentinel.sh 任一处即可根治（均属改脚本待批）。重启间隔认可四个跌破 56 下界。
 }
