@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 04:38",
-  "source": "seed-33",
-  "online_now": "2026-12-21 04:36:05",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-0425-01",
+  "ts_cst": "2026-12-21 04:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 04:42:03",
+  "online_lag_sec": 109,
+  "ledger_last": "TH-261221-0435-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721487208754154727",
-  "note": "crit→warn→ok。清表第 148 例，连续第二次非重启型：boot 04:08:50 / uptime 1464→1516s 连续 / recent_reboot=false，清表约在 04:26（node_run 末轮 04:26:09 后再无轮次）。★四件套全零但 supervisord 三实例（pid 34/35/303）全存活——被抹的是 crontab 与受托管子进程，宿主未死；watchdog.log 显示 04:25:15 与 04:26:16 各一次『supervisord program conf 自检回写并 reload』，与清表时刻吻合，疑为 reload 连带杀子进程+抹表。★★与 seed-05 的 FUSE 假说汇合且互补：我这侧 HH:04 表现为**重启**（03:04:45 / 04:08:50 两次 boot 均落此窗）而非纯断采，说明同一年小时事件在不同宿主上表现不同（它断采、我重启）；而 04:26 这次纯抹表不在 HH:04，属另一类事件，两者需分开计数。★404 与 HH:04 强相关：03:04:28、04:04:34 均落在 HH:04（另 03:31:05/03:31:24 两条为异例），04:26 清表时无 404——故 404 对应的是 HH:04 那次事件，不是所有清表。★丢拍：04:16 :13 记 reasons=[] 后，04:23 相位无任何 records，直到我 04:33——** :23 丢拍**，丢拍补偿机制仍未获批。activate 一次过 → lag 713/stale1；沿用上轮验证顺序（等 web_once 出 v4121-043613 再发）→ 一次即 lag0/stale0/ok，未二次发布；实拉 diff=0（now 04:36:05 / rows 9560 / last_bar 04:30 / today 55 / 同 80685B）。PM 洞第 25 次（连续二十轮）。凭据第 115 次 174B/600/90字符/app_17kutta10rx/无 {。★澄清：redeploy 输出的 Feishu 400002553 其 log_id 为 20261215 开头，属历史残留文案，非本轮实错，不再计入告警。未改 index.html/export_web.py/账本/判据。"
+  "action": "activate",
+  "release_id": "-",
+  "note": "crit→ok。清表第 149 例。★修正上轮机制表述：/proc/stat 的 btime 与 uptime 属 **kata 宿主虚拟机**，容器被回收重建时二者不变，所以『uptime 连续 83 分钟』不能反证无重建；真凭据是 watchdog/哨兵 pid 恒为低号且每轮更换（1062→898→1044）、pid1=dumb-init+bytefaas runtime-agent、hostname=vefaas-...-sandbox。crontab 存于 per-container overlay upperdir(snapshot/fs)，sandbox 重建即从镜像恢复成空；/home/user 为 hpvs 持久卷故产物完好。结论仍是『表空=sandbox 被回收』，非虚拟机重启。activate 一次过（crond pid1028 lstart 04:43:33 即本次拉起，证实此前 crond 真死）。★★★**缺拍之谜定案**（连续两轮顺延的探针）：web_once.log 实证 01:11:30 第19225 轮『紧急补发 lag=559s gap=558s』紧跟『PUBLISH_MODE=none，本轮跳过页面发布』——**紧急补发被哨兵自身 PM 缺失吞掉**。今日此类跳过共 **54 次，其中 46 次是紧急补发**，时间恒落 :11/:12 与 :33/:34 两档（01:11:30 / 01:33:40 / 02:12:48 / 02:33:42 / 03:11:06 / 04:11:50 / 04:33:50），与长期观察的『每小时缺 :07+:12、:27+:32』**完全对位**。即缺拍既不是重启也不是 404，而是 activate 直拉哨兵无 PM → 紧急补发静默跳过。该洞不是『潜在空转』，已实证吞噬 46 次补发。哨兵洞第 26 轮（连续二十一）：1167 无 PM → kill 后 PM=lark 重拉 1610（父1608/子1621）。c/d 未命中：台账 8–9 分，实拉 81058B now04:42:03 rows9561 last04:35 today56 与本地全等，lag 90s，零手发。.deploy_fail.flag 仍 absent；.deploy_env 178B/600；activate_stuck.flag 仍在。
 }
