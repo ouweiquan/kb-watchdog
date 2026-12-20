@@ -1,10 +1,9 @@
 {
-  "ts_cst": "2026-12-20 11:16",
-  "source": "seed-13",
-  "online_now": "2026-12-20 11:12:05",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261220-1105-01",
+  "ts_cst": "2026-12-20 11:36:00",
+  "source": "seed-33",
+  "online_now": "2026-12-20 11:34:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261220-1125-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "note": "准点（11:13:18，迟到 3.4s）。重启清表型第二十九次：boot 11:08:12 / uptime 306s=5.1min，recent_reboot=true，cron0/daemon0/哨兵0、watchdog1、data10s → 带 PM 锁内激活一次过 → 20/18/1/1/1。★重启后线上连续第四轮未积淀：18496 轮 11:12:13『常规复发(off=131 gap=299)』真发 release 7721218677223591196 → 线上 11:12:05；重启后起检 lag 序列 59/0/59/59，『重启后哨兵自救』已从例外转常态。★activate.sh:88 洞第 14 次：新哨兵 pid1136 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1397（PM=1，pidfile 已更正）。⚠️none 27→28：新增 10:34:32 第 18456 轮『紧急补发(lag=740 gap=741)』空转，发生在 seed-13 10:16 修复后、本相位 11:14 修复前——再次量化『手动修复有效期约 1 个周期』；今日 none 累计 28，其中紧急补发行 8 次被吃。实拉三次 http200/size108100/now11:12:05/rows9350/135 根/first00:00/last11:10，与本地 rows9350/135 根双空（第二十五轮零缺口），仅 11:10 在途根 h/c/vol/trades 差（46328.28 vs 46385.54、46315.16 vs 46359.19）。health lag119/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 5min 前』）、台账 9 分（写滞后）、data21s。令牌 184/90 → .deploy_env 178B/600（第 98 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 本轮 boot 11:01:09（它记第 53 次／清表第 132 例，口径不同勿混），报 online 0 且四项全等；它同时报『哨兵 pid1215 PM=0 第 15 次复现』并给出『cron/watchdog 轮带 lark 真发，仅哨兵陈旧路径空转，改一行即可根治』的结论，与我的观测完全一致。
+  "note": "crit→warn→ok。清表第 131 例（伴重启型）：uptime 244s=4.1min、boot 11:29:08，recent_reboot=true 连续第四轮如实上报；四件套全零，ps 与探针一致。data 484s + 台账 13min。activate 一次过（哨兵 1173、watchdog 1079）→ 复核 warn『线上滞后 704s/stale1』→ 发布：PUBLISH_MODE=lark flock 内一次成功 rc=0，release 7721224305631153114（zip3036951/44 文件）→ finished 后实拉 200/109517B now11:34:04 rows9354 last_bar11:25 today138，health lag 704→60、stale1→0、ok；本地 9355/11:30 落后 1 根属在途节拍（第二十三轮零缺口）。★哨兵洞第 8 次复现（连续三轮）：activate 拉起的 1173 environ 无 PM，[11:33:41] PUBLISH_MODE=none（累计第 29 次）→ kill 后 PM=lark setsid 重拉 1729。凭据 174B/600/2 行/90 字符/app_17kutta10rx/无 {，双旗 absent。★重启间隔 10:30:24→11:29:08 = 58.7min 回带内；今日已 12 次重启，后七次连续落在 54.8~61min。★发布已成绝对常态：近八轮五轮真发（03:33/04:33/05:33/06:33/08:33/10:33/11:33），仅 07:59 与 09:33 因哨兵自救而零发布。★与 seed-05、seed-13 三方共识收敛：cron/watchdog 轮带 lark 均真发，唯一漏点是哨兵陈旧路径；且 seed-13 量化出『手动修复有效期约 1 个周期』——下一相位 activate 必再埋裸哨兵。今日 none 累计 29，其中紧急补发被吃 8 次。"
 }
