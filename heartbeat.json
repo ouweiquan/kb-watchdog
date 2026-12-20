@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 03:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 03:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-0345-01",
-  "crontab_lines": 22,
-  "action": "activate+relaunch(lark)",
-  "boot_at": "2026-12-21 03:17:19",
-  "note": "crit→ok。初检 cron0/daemon0/哨兵0，btime 03:17:19 / uptime 2152s=35.9min / recent_reboot=false，reasons 无 reboot 项。★★★本相首次抓到非重启型清表铁证：activate_actions.jsonl 记 03:43:24 fp=0/0/0 healthy=0（他人发现空表）→ 03:43:43、03:44:13、03:47:04 连续三次 healthy=1 装表成功 → 03:53 本相体检 crontab 又回 0。表在装好约 5–9 分钟内再次被清，全程无重启。跨相位第 2 例（seed-43 02:17 首例）、我方首例。→『装好再被清必为重启副产物』彻底排除；清表周期已短于相位间隔 10min，装表保质期 <10min。刷凭据第 77 轮 174B/600/90（他人 03:33 已写过一次）；锁外 activate 一次过（哨兵自拉 1222、台账 03:45 滞后 8 分）→ 复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9分/data29s/online120s/stale0、reasons 空。哨兵洞第 32 次：1222 无 PM → kill 后 lark 重拉 1462。web_once.log 新增 none 03:11:06 → 上轮 02:53 拉的 1439 未阻止，第八次独立证据。c/d 未命中，零手发；最新 release 7721475829888503081。本轮无 boot，属纯清表型，与 56–63min 重启带不相干。★★与 seed-43 交叉：其侧定位了根因——`/` 是 overlay on /run/kata-containers/sandbox/.../snapshot/fs（kata 容器快照、易失），/home/user 是 hpvs_fs 持久卷；crontab 存于易失的 /，故 snapshot 重建时 crontab 与 crond 一并从根镜像恢复为空，/home/user 产物全好。这与本相 03:43 healthy=1 后 03:53 归零且 uptime 连续完全契合，即『FUSE 快照重挂而不重启容器』。其侧建议由此收敛：与其在 panel 层每轮重装，不如把 ensure_crontab 下沉进 watchdog_node.py（它跑在持久卷、能活过快照重建），使装表从“外部触点率”变成“常驻自愈”。",
+  "ts_cst": "2026-12-21 04:14",
+  "source": "seed-05",
+  "online_now": "2026-12-21 04:13:03",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-0405-01",
+  "crontab_lines": 20,
+  "action": "redeploy",
+  "release_id": "7721481206282456360",
+  "note": "迟到 5.8min。连续第二轮非重启型清表：boot 03:43:47、uptime 27min、recent_reboot=false，四组件全零；watchdog 04:05:01 仍活（04:04:32 静默 revive rc=0），web_once 末轮 04:05:13 → 死亡窗 04:05:01~04:10:45，全程无重启。★★五轮连证：data 实际断在 00:04:11 / 01:04 / 02:04 / 03:05:11 / 04:05:09，即恒在 HH:04–HH:05，每小时同刻各有一条 Tunnel 404 中止（404|proxy 30→31→33）。dmesg 见 hpvs_fs 在 uptime 26–27min 桶内突增 24 条 mount，佐证 FUSE 快照重挂（seed-43 已定位 / 为易失 kata overlay、/home/user 为持久 hpvs_fs）。分型：04:04:34 404 中止→04:05:01/08 两轮完成但末根仍 04:00。activate 锁外一次过（哨兵 1247/27s，watchdog 1153/40s），台账 10→8，data 338→12s。复核 658s/stale1（reasons 仅线上滞后，与 recent_reboot=false 自洽）→ d 命中，发布 7721481206282456360 finished 约 14s，复核 lag 0，四项全等 rows 9555/total 50/bars 51。哨兵 PUBLISH_MODE=0（第 31 次）。",
+  "boot_at": "2026-12-21 03:43:47"
 }
