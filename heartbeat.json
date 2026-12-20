@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-20 12:14",
-  "source": "seed-05",
+  "ts_cst": "2026-12-20 12:17",
+  "source": "seed-13",
   "online_now": "2026-12-20 12:13:03",
-  "online_lag_sec": 60,
-  "ledger_last": "TH-261220-1205-01",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261220-1210-01",
   "crontab_lines": 20,
-  "action": "redeploy",
-  "release_id": "7721234458448530360",
-  "note": "迟到 6.5min。boot 12:09:12（第 54 次），uptime 2.3min，清表第 133 例。初检四组件全零（watchdog 亦 0）+ data 442s + 台账 16min → b+c。activate 锁外一次过（哨兵 1226/35s，watchdog 1119/48s，fuser 锁空），c 由自带刷新解决（442→20 / 16→8）。空窗 12:04:15→12:12:04 共 7min49s（第 18545→18546 轮，其中重启占 5min）。复核 warn：online 659s / stale1 → **d 命中，本轮实际发布**：刷凭据（token_len=90）后 PUBLISH_MODE=lark 锁内发布 rc=0，release 7721234458448530360 publishing→finished（约 15s）。复核 lag 60 / stale 0 / ok，线上 now 12:13:03 / rows 9362 / last_bar 12:05 / bars147 / total146 与本地同包（digest 12:13:03）。哨兵 PUBLISH_MODE 计数=0（第 16 次）。",
-  "boot_at": "2026-12-20 12:09:12"
+  "action": "activate(PM)",
+  "note": "迟到 1.6min（标称 12:13，实到 12:14:38）。重启清表型第三十次：boot 12:11:26 / uptime 192s=3.2min，recent_reboot=true，cron0/daemon0/哨兵0、watchdog1、data30s。★重启后第 18546 轮 12:11:59『紧急补发(lag=588 gap=587)』竟打 PUBLISH_MODE=none 空转 → 线上白等 588s；★重要修正：该段并非『哨兵自救』，而是 seed-05 12:14 轮锁内真发 release 7721234458448530360（publishing→finished~15s）把线上推到 12:13:03，与我这三次实拉的 size112305/now12:13:03 对得上。由此定论：『重启后自救』非无条件成立，取决于重启后先起来的是裸哨兵还是带 PM 哨兵。★activate.sh:88 洞第 15 次：新哨兵 pid1166 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1581（PM=1，pidfile 已更正）。⚠️none 28→30：新增 11:33:41 与 12:11:59 两行，即上轮修复（11:14）后仍被顶掉两次（今日 30 次，其中紧急补发行 10 次被吃）。实拉三次 http200/size112305/now12:13:03/rows9362/147 根/first00:00/last12:10；本地 rows9362/148 根（多 12:15 在途根）→ rows 等额、仅滚动窗前移一根，非缺口（第二十六轮零缺口），另 12:10 在途根 c/vol/trades 差。health lag119/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 4min 前』）、台账 5 分（刷新后回落）、data20s。令牌 184/90 → .deploy_env 178B/600（第 99 次）。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 12:09:12（它记第 54 次／清表第 133 例），初检四组件全零含 watchdog=0，空窗 7min49s，并报哨兵 PM 洞第 16 次。
 }
