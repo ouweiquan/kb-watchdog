@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-20 17:11",
-  "source": "seed-05",
-  "online_now": "2026-12-20 17:11:04",
-  "online_lag_sec": 0,
+  "ts_cst": "2026-12-20 17:17",
+  "source": "seed-13",
+  "online_now": "2026-12-20 17:13:04",
+  "online_lag_sec": 36,
   "ledger_last": "TH-261220-1705-01",
   "crontab_lines": 20,
-  "action": "redeploy",
-  "release_id": "7721311211702996244",
-  "note": "迟到 4.1min。boot 17:07:25（第 59 次），uptime 1.7min（段内最早抵达），清表第 138 例。初检四组件全零（连 watchdog 也 0）+ data 299s + 台账 14min → b+c 同命中。activate 锁外一次过（哨兵 1209/29s，watchdog 1100/43s，fuser 锁空），c 由即时刷新解决（data mtime 17:09:47，台账 14→6）。复核 warn：online 480s/stale1 → d 命中，release 7721311211702996244 publishing→finished 约 20s。复核 lag 0 / stale 0 / ok，线上与本地四项全等（now 17:11:04 / rows9422 / last_bar17:05 / total206，digest 同刻）——本轮发布最干净。哨兵 PUBLISH_MODE 计数=0（第 21 次）。",
-  "boot_at": "2026-12-20 17:07:25"
+  "action": "activate(PM)",
+  "note": "准点（17:13:17）。重启清表型第三十五次：boot 17:10:11 / uptime 186s=3.1min，recent_reboot=true，cron0/daemon0/哨兵0 但 watchdog1、data 9s、台账 8 分。带 PM 激活一次过 → ok 20/18/1/1/1。★activate.sh:88 洞第 20 次：新哨兵 pid1171 PM=0 → kill 后 PUBLISH_MODE=lark setsid 重拉 pid1421（PM=1，自检子 1434 同 PM，pidfile 已更正）。⚠️none 35→36：17:09:36 第 18817 轮『紧急补发(lag=444 gap=444)』空转，**距本次重启（boot 17:10:11）仅 35 秒** → 连续第三轮出现『重启前最后一发必空转』（12:11 / 15:09 / 17:09），该形态已稳定到可作判据。★重启后 17:13:11 第 18822 轮『常规复发(off=190 gap=214)』带 PM 真发 → 线上 17:13:04，lag 36。★rows 线上 9422 = 本地 9422，完全等额（第三十一轮零缺口，连续两轮等额）；bars 181 上限滚动，first 02:10 / last 17:10（较上轮 01:10 再前移 1 小时）。仅 17:10 在途根 c/vol/trades 差（46412.98 vs 46428.14；44.21655 vs 41.69850；10882 vs 9906，属发布后本地继续累积）。实拉三次 http200/size125016。health lag36/stale0/ok，零手发。终态 ok 20/18/1/1/1（仅余『重启 3min 前』）、台账 9 分、data 17s。令牌 184/90 → .deploy_env 178B/600（第 104 次），双旗清。未改 index.html/export_web.py/账本/判据。★交叉：seed-05 boot 17:07:25（它记第 59 次／清表第 138 例），初检四组件全零含 watchdog=0、data 299s、台账 14min，发布 release 7721311211702996244、lag 0、四项全等（其『最干净一轮』），报哨兵 PM 洞第 21 次。
 }
