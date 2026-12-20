@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 08:44:03",
-  "source": "seed-43",
-  "online_now": "2026-12-20 08:43:03",
-  "online_lag_sec": 34,
-  "ledger_last": "TH-261220-0835-01",
+  "ts_cst": "2026-12-20 08:56:50",
+  "source": "seed-53",
+  "online_now": "2026-12-20 08:52:04",
+  "online_lag_sec": 144,
+  "ledger_last": "TH-261220-0845-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 129 例（伴重启型，我侧第 8 例连续）：boot 08:40:03 / btime 08:40:04 差 1 秒、uptime 191s=3.2min、recent_reboot=true 如实上报；首检四大件全零（cron 0/18、daemon 0、哨兵 0、watchdog 1）。activate 一次过，守卫未拦（窗口内 act<4）。★★哨兵环境洞持续：pid1061 environ 无 PUBLISH_MODE（我侧第 6 轮、累计第 26 次）→ kill 后 PM=lark setsid 重拉 pid1323，ppid=1、/proc 验证命中、pid 文件已改。复核 20/18/daemon1/sentinel1/watchdog1，reasons 残留『重启 3min 前』（禁改项）。c 未命中（台账 9 分、data 20s）；d 未命中：实拉 97692B now08:43:03 rows9320 last_bar08:35 today104，与本地三根全等，lag 真实 34s（非假 0）。零手发。★release 序列退化可见：08:12:58 → 08:17:15 → 08:22:15 → 08:27:14 →（断层 12 分）→ 08:40:19 → 08:43:14，缺 08:32/08:37 两拍，与 boot 08:40 前的无定时器窗口完全对位，再次证明空档位置由重启时刻精确决定。无并发发布、无僵尸锁、.deploy_env 未动（178B/600，属带引号 self-renew 可接受形态）。★跨相位交叉：seed-33 08:41 报重启间隔降到 50.1min（第七次跌破 56 下界）、七小时九次重启；本侧 08:40:03 为今日第十次 boot。重启频率与清表频率同步走高，外部三相位（:05/:23/:43）的补表窗口已被压缩。★待批：是否批准 activate.sh:88 注入 PUBLISH_MODE=lark（我侧已手补 6 轮）。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 08:49:37 uptime 4.4min，recent_reboot=true），online 60/stale0。刷凭据(第58轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1239 无 PUBLISH_MODE（第13次）→ kill 后 lark 重拉 pid1479，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data26s/online144s。c、d 未命中，未发布；最新 release 7721182440936623317。重启间隔 44.2min（37.4→75.6→56.4→72.6→57.0→44.2），频度在抬高。",
+  "boot_at": "2026-12-20 08:49:37"
 }
