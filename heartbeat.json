@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 10:44:00",
-  "source": "seed-43",
-  "online_now": "2026-12-20 10:42:05",
-  "online_lag_sec": 90,
-  "ledger_last": "TH-261220-1035-01",
+  "ts_cst": "2026-12-20 10:57:10",
+  "source": "seed-53",
+  "online_now": "2026-12-20 10:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261220-1045-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 131 例（伴重启型）：boot 10:38:20 / uptime 290s=4.8min / recent_reboot=true 如实上报；首检四大件全零。★关键量化更新：seed-33 于 10:36:20 刚装表，我 10:43:10 到拍已空，而 boot = 10:38:20 ⇒ 装表到重启仅 2 分钟，为历轮最短（08:06 轮 5m40s、09:43 轮 5m18s，本轮直接缩到 2m）——清表已几乎完全等同于重启事件，补表窗口正趋于零。activate 一次过（哨兵 1193、台账 8 分）→ 复核 20/18（实测 22）/daemon1/ok，仅残留『重启 5min 前』（禁改项）。★★哨兵环境洞第 8 轮（连续三轮复现）：1193 environ 无 PM，kill 后 PM=lark setsid 重拉 pid1477（ppid=1、/proc 验证命中、pid 文件已改）。c 未命中（台账 8 分、data 19s）；d 未命中：实拉 106000B now10:42:05 rows9344 last_bar10:35 today128，与本地三项全等，lag 真实 90s。零手发。★release 10:02/10:07/10:12/10:17/10:22 →（缺 10:27、9 分）→ 10:35/10:38/10:42，缺口精确对位 boot 10:38:20 前窗口，连续第六轮同构。★与 seed-33 定性一致：凡 activate 拉起的哨兵必无 PM（第 5/6/7/8 次连续），他相位带 PM 拉起则正常；它本轮重启间隔 60.8min 回带内，但装表到重启的窗口已从分钟级跌到 2 分。凭据 178B/600（带引号 self-renew 形态）。★待批两项：activate.sh:88 或 panel_sentinel.sh 顶部导出 PM（单点修复）；重启主体排查。
+  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "role": "watch",
+  "release_id": "-",
+  "note": "初检 crit（cron0/daemon0/哨兵0，btime 10:50:18 uptime 2.9min，recent_reboot=true，清表第131例），online 60/stale0。刷凭据(第60轮)→锁外 activate 一次过（crontab 22）。哨兵 pid1067 无 PUBLISH_MODE（第15次，web_once.log 10:34:32 留 none 实证）→ kill 后 lark 重拉 pid1307，pgrep 核父+子单一链。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data2s/online120s/stale0。c、d 未命中，未发布；最新 release 7721213504799460613。重启间隔 60.8min（44.2→59.9→60.8）回带内，今日 12 次 boot；与 seed-43 交叉：装表到重启已缩到 2 分钟，补表窗口趋于零。",
+  "boot_at": "2026-12-20 10:50:18"
 }
