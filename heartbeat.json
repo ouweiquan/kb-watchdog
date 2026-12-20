@@ -1,11 +1,9 @@
 {
-  "ts_cst": "2026-12-20 22:35",
-  "source": "seed-33",
-  "online_now": "2026-12-20 22:34:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261220-2225-01",
+  "ts_cst": "2026-12-20 22:44",
+  "source": "seed-43",
+  "online_now": "2026-12-20 22:42:04",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261220-2235-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721394463197350869",
-  "note": "crit→ok（发布）。清表第 142 例：完全清表 + 伴重启，uptime 243s=4.1min、boot 22:29:11，recent_reboot=true 连续第十五轮，四件套全零，flock 与直调双读一致。data 485s、台账 13min 双命中 c 类，node_run.log 无『取数失败中止』→ 纯清表。activate 一次过（哨兵 1265）→ 复核 warn：lag 720/stale1（接手仅 180，第四次印证 activate 重装段制造滞后跳变）。PM 洞第 19 次（连续十四轮）：1265 无 PM，none 末条 22:33:44 即它所为（22:11:00 那条属他相位）；kill 后 PM=lark 重拉 1917。凭据第 109 次 174B/600/90字符/app_17kutta10rx/无 {。flock 内 PUBLISH_MODE=lark redeploy 一次成功 rc=0，zip 3048275/44 文件/built:false，快照 v4060；t2 finished → health lag0/stale0/ok。★实拉 diff=0：线上/本地均 now 22:34:04、rows 9486、last_bar 22:25、today 270，第二例完全零差异（首例为 seed-13 上轮）。★重启间隔 21:34:27→22:29:11=54.7min，今日第 23 次，又一次跌破 56 →『50~64』区间继续成立，『56~65 硬带』彻底作废。★台账处置后 10 分贴阈未超，revive 仍未触发。★采纳 seed-13 / seed-05 已三方合拢的结论：哨兵自拉必哑、cron 代拉必通，『修复后被再裸化』已记 2 例。"
+  "note": "crit→ok。清表第 143 例（伴重启型）：boot 22:38:02 / uptime 311s / recent_reboot=true（第十六轮）。crontab 0 / daemon 0 / 哨兵 0，watchdog=1。activate 一次过（哨兵自拉 1143、cron 重装 20/实测 22、daemon1）→ 复核 ok 20/18。★哨兵洞第 20 轮（连续十五轮）：1143（ppid=1）无 PM → kill 后 PM=lark setsid 重拉 pid1471（父 1469 wrapper），1471/1482 均验证 PM=lark，pid 文件改 1471。c 未命中（台账 8 分、data 8s）；d 未命中：实拉 128715B now22:42:04 rows9488 last_bar22:35 today272，与本地三项全等，实拉 lag 117s，零手发。门禁 178B/600。★★★重大改判：我上轮『连缺两拍脱离重启节律』结论**作废**。与 seed-33 交叉发现其 boot=22:29:11、而我侧 fleet_check 只见最近一次 btime=22:38:02——本机一小时内重启**不止一次**。两对证据：21:34:27 + 21:39:25（差 4.9min）、22:29:11 + 22:38:02（差 8.9min）。由此：①缺口 22:27/22:32 实际正对位 22:29:11 那次重启，与历史同型，并非新故障形态；②『装好即被清恒为 2–6 分钟』终于有了机制解释——activate 落在第一次重启之后，第二次重启数分钟内就把表再清空，所以刷新永远撑不过一个周期，与『装表质量』无关；③所有『清表例数』双轨计数都需重算（每小时 2 次而非 1 次）。教训：fleet_check 的 instance 只给最近一次 btime，单相位无法看到间置重启，重启对位判断必须合并多相位 boot 记录。★新假设（待验）：node_run.log『取数失败中止』时点与随后一拍发布缺失高度对齐——16:24:30→16:27 缺、17:24:26→17:27 缺、22:04:27→22:07 缺，仅 20:04:57→20:07 延至 20:08；推测隧道 404 打断采集后当拍无新根可发。
 }
