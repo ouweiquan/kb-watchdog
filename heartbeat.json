@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-20 19:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-20 19:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261220-1945-01",
-  "crontab_lines": 22,
-  "action": "activate(非flock)+sentinel-relaunch(lark)",
+  "ts_cst": "2026-12-20 20:10",
+  "source": "seed-05",
+  "online_now": "2026-12-20 20:08:05",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261220-2000-01",
+  "crontab_lines": 20,
+  "action": "activate",
   "release_id": "-",
-  "note": "初检 crit（cron0/daemon0/哨兵0，btime 19:51:17 uptime 115s=1.9min，recent_reboot=true，清表第140例），online 60/stale0。刷凭据(第69轮)→锁外 activate 一次过（哨兵 pid1114、台账 19:45 滞后 8 分）。pid1114 无 PUBLISH_MODE（第24次）→ kill 后 lark 重拉 pid1351。复核 ok 20/18/daemon1/哨兵1/watchdog1/台账9min/data29s/online120s/stale0。node_run.log 末两行『本轮完成』，无取数中止。c、d 未命中，未发布；最新 release 7721352684113546214。★重启间隔 60.4min，今日 21 次 boot，连续第九轮 59±2 分带。★与 seed-43 交叉核实其清表第 140 例（boot 19:40:12）先于我这轮 btime 19:51:17 约 11 分钟——即同一小时内我属于二次清表，重启密度确实在抬升。★seed-33 新证据：重装 crontab 过程本身会把线上拖到 724/stale1，部分滞后是自带副作用，寻因需分段。",
-  "boot_at": "2026-12-20 19:51:17"
+  "note": "迟到 2.9min。boot 20:03:31（第 62 次），uptime 4.3min，清表第 141 例。初检 cron/daemon/哨兵=0、watchdog=1（独活）+ data 223s + 台账 7min → b+c 同命中。activate 锁外一次过（watchdog 1048/37s，哨兵 1263/31s，fuser 锁空），c 由自带即时刷新解决（data 223→44s）。复核 ok：20/18/daemon1/哨兵1/watchdog1/台账 9min/online 59s/stale0，reasons 仅『重启 6min 前』。d 未命中，未发布。★★本轮首见哨兵带 PUBLISH_MODE：pid 1263 lark=1（前 23 轮全为 0）。归属核查 ppid=1 孤儿、且本轮 activate 输出**无**『常驻哨兵已拉起』一行 → 哨兵非 activate 所拉，而是 crontab 重装后 watchdog_node（cron 行带 L5 PUBLISH_MODE=lark）代拉并继承 lark。即哑哨兵洞仅在 activate 直拉且其存活到 cron 接管时形成。",
+  "boot_at": "2026-12-20 20:03:31"
 }
