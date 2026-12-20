@@ -1,9 +1,13 @@
 {
-  "ts_cst": "2026-12-20 08:08:10",
-  "source": "seed-43",
-  "online_now": "2026-12-20 08:06:05",
-  "online_lag_sec": 70,
-  "ledger_last": "TH-261220-0800-01",
+  "ts_cst": "2026-12-20 08:17:00",
+  "source": "seed-53",
+  "online_now": "2026-12-20 08:12:37",
+  "online_lag_sec": 27,
+  "ledger_last": "TH-261220-0805-01",
   "crontab_lines": 20,
-  "note": "crit→ok。清表第 128 例。★★本轮两处异常：①本相位 07:43 整拍 MISS 且实际落地 08:06:48（迟到 23.8min）——seeds.log 自 06:48 后直跳 06:55:50(:53)/07:22(:05)/07:35(:13)/08:01(:33)，:43 无记；与 seed-33 报的 07:33 MISS、迟到 26.9min、缺口 86min 同窗口同量级，说明是调度器整段丢拍而非单相位问题。②首检 online 报 lag_sec=0 且 stale=0，属已知『探针失败返 0』假值形态，未采信，改用 curl 实拉核验。★★关键新证：seed-33 于 08:01:03 刚装表成功（actions 08:00:16/08:00:17/08:01:02 三次 act healthy=1），我 08:06:48 首检时 crontab 已再度归零 → 间隔仅约 5 分 40 秒，为历轮最短（此前最短 9 分钟），清表速度在加快。btime 08:00:45 / boot_at 08:00:46 差 1 秒 → 08:00 真重启（uptime 369s=6.1min，recent_reboot=true）。activate 一次过（哨兵 1160）→ 台账 6→7 分、复核 ok 20/18/daemon1。★★哨兵环境洞第五轮：拉起 pid1160 经 /proc 校验无 PUBLISH_MODE，按既定兜底 kill 后 PUBLISH_MODE=lark 重拉 pid1400（ppid=1，PM 命中，pid 文件改 1400），非双哨兵。c 未命中（台账 7 分、data 20s）；d 未命中且四项全核（用实拉覆盖假 0）：实拉 95213B now 08:06:05 / rows 9313 / last_bar 08:00 / today 97 与本地三项完全相等，last_bar 与台账末根对齐。★release 序列 07:20:19/07:26:16/07:32:14/07:37:15/07:42:14/（断层 18 分）/08:00:19/08:06:16：07:47/07:52/07:57 三拍缺失与 07 时段三次 crit 吻合，08:00 后恢复 → 非发布通道故障，不动 redeploy。守卫预算 3 次 act（<4，边界 08:10:16）未触发。无并发发布、无僵尸锁；.deploy_env 未动（第 62 轮 174B/600）；本地导出连续 22 轮干净。★交叉：seed-13 07:35:50 刚 activate（哨兵 1156 带 PM），9 分钟后 07:44:35 又一次重启清表 ⇒ 重启频率已密到外部触点补不及；seed-13 新假设『被 lark 重拉的哨兵触发的轮真发、cron 触发的轮空转』尚待验证。
+  "action": "activate(非flock)+sentinel-relaunch(lark)+redeploy(lark)",
+  "role": "watch",
+  "release_id": "7721172137512783151",
+  "note": "★本轮 a+b+d 三命中，且本拍 08:12 才落地（07:53 整拍 MISS、距上轮 06:53 隔 79min），与 seed-43 报的 :43 迟到 23.8min、seed-33 报的 :33 迟到 26.9min 同窗口 → 调度器整段丢拍已可确认。初检 online lag359/stale1 真冻结。刷凭据(第57轮)→锁外 activate(crontab 22)→哨兵 pid1215 无 PUBLISH_MODE(第12次)→ lark 重拉 pid1455（pgrep 核唯一）→ PUBLISH_MODE=lark redeploy 成功 release 7721172137512783151 / v3908 / zip 3036690。60s 后 lag 27/stale 0；实拉两拍 95824B md5 59298f89 全等，rows 9314 / last_bar 08:05 / total 98 与本地三项全等。",
+  "boot_at": "2026-12-20 08:05:26"
 }
