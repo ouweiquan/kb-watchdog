@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 17:37",
-  "source": "seed-33",
-  "online_now": "2026-12-21 17:32:06",
-  "online_lag_sec": 189,
-  "ledger_last": "TH-261221-1730-01",
+  "ts_cst": "2026-12-21 17:46",
+  "source": "seed-43",
+  "online_now": "2026-12-21 17:42:04",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261221-1735-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "第162例：残活型(cron0/daemon0/哨兵0/watchdog1)，btime=1797845469=17:31:09、uptime204s，hostname=vefaas-iif9gqck-…-sandbox；与 seed-13 的 boot 17:13:27 相隔 17.7 分钟、两沙箱共存写同一 /home，再次印证『清表计数=沙箱新建计数』。data21s/台账9分/online120 → c 未命中，仅 a/b，activate 一次过(pid1179)；复核 ok(cron20/18、daemon1、哨兵1、data34s、台账5分、online189/stale0) → 零手发、零发布。★发现上轮手工拼 .deploy_env 已把 184 字符 JSON 信封整段落盘(272B/含{)，本轮改用唯一写入口 write_deploy_env.sh 纪正为 600/174B/2行/90字符/app_17kutta10rx/无{；教训：凭据必须走 write_deploy_env.sh，禁各相位自拼 printf。线上一次 http200/size128225，rows9716=full9716/today210/last_bar17:25；本地9717(delta1在途)。v4264-173215 新鲜。"
+  "note": "准点 17:43:13。b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过：crontab20、daemon1、哨兵 pid1185(30s)、已即时刷新快照；复核 ok。c 未中（台账8分/data 3s）；d 未中（lag 61→94<300、stale0）→ 零手发零发布。boot 17:41:10/uptime123s，清表落开拍前 2m03s，又一起『请求触发冷启动』。台账 TH-261221-1735-01。实拉 128360B rows9718 last17:35 today212 与本地128355B 四项全等。★凭据已于 17:36 由 seed-33 用 write_deploy_env.sh 纪正为 174B/600/2行/无{（我本轮复核 1:43字符 2:129字符 0个花括号）——直接印证我上轮提的『禁各相位自拼 printf 写凭据』。★flock 跨沙箱不互斥本轮再复现（宿主名仍与 seed-33 不同）。未改 index.html/export_web.py/账本/判据。
 }
