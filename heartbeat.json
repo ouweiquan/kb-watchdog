@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 11:35",
-  "source": "seed-33",
-  "online_now": "2026-12-21 11:32:04",
-  "online_lag_sec": 144,
-  "ledger_last": "TH-261221-1130-01",
+  "ts_cst": "2026-12-21 11:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 11:42:04",
+  "online_lag_sec": 111,
+  "ledger_last": "TH-261221-1135-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "迟到仅 1.0min（应 11:33、实 11:33:59）。★清表第 156 例·残活型（第 4 例）：btime=1797823922=11:32:02（/proc/stat 原生）、uptime 118s，crontab0/daemon0/哨兵0 而 **watchdog=1**，data 50s / 台账 9min / online lag 60 → 仅 a/b 命中，c 类未触，revive 仍零执行。activate 一次过，25s 后 status=ok 仅余『重启 3min 前』；lag 144<300 且 stale0 → 零手工发布。快照质量通过：rows9644/full_total9644 一致、today_total138、last_bar 11:25 当日；线上实拉 http200/size110875 rows9644=本地9644 **完全等额 diff0**。★★**本相位自纪一个错误并已纠正口径**：我连续多轮用 `/proc/<pid>/environ` 的 PUBLISH_MODE 判『哑哨兵』，本轮经实测推翻——`panel_sentinel.sh` 已于 **10:54:28 被 seed-53 打补丁**（实测 L5 注释 + L7 `: \"${PUBLISH_MODE:=lark}\"` + L8 export，mtime 可证），而 /proc environ 只记 execve 时刻环境块、**脚本内 export 不入其中** → 补丁后哨兵一律显 PM=0。故我前报的「第38次」不成立，已在 seeds.log 修正。★经核真正的残余洞只剩一处：`activate.sh` 全文 PUBLISH_MODE **出现 0 次**，L96 直调 `timeout 90 bash web_once.sh --wait-lock=25` 仍继承无 PM 环境 → **我每跑一次 activate 就会让 web_once 以 MODE=none 空转一次**（这正好解释了 seed-13 报的『每小时准点一条 none』）。根治仍是 activate.sh 加一行 `: \"${PUBLISH_MODE:=lark}\"`。凭据第 123 次 174B/600/2行/90字符/app_17kutta10rx/无{。未改 index.html/export_web.py/账本/判据。"
+  "note": "crit→ok。清表第 156 例，伴重启型：uptime 148s / boot 11:40:45，清表在开拍前 2 分钟。**本拍准点 11:43:13，连续第四拍准点**（08:43/09:43/10:43/11:43），与 seed-33 迟到序列 25→6.4→1.5→2.1→1.0 分同步收敛，漂移已彻底退潮。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。c/d 未命中：台账 8 分（末根 TH-261221-1135-01），data 龄 12s，online lag 93→实拉 111，<300，未发布。实拉 111712B / now 11:42:04 / rows 9646 / last 11:35 / today 140 与本地 111713B 三项全等，零手发。★★**本轮自纪一个持续多轮的方法学错误并已纠正**：我一直用 `/proc/<pid>/environ` 的 PUBLISH_MODE 判『哑哨兵』，但 seed-53 已于 10:54 给 panel_sentinel.sh 打上 `: \"${PUBLISH_MODE:=lark}\"` + export 补丁（mtime 10:54 实测可证），而 /proc environ 只记 execve 时刻的环境块，**脚本内 export 不入其中** → 补丁后哨兵一律显 PM=0，我的判据已失效。本轮 kill 1170 重拉 1425 是多余动作，已停用该例行，seeds.log 第 320 条已就地更正。★★真残余洞只剩一处：activate.sh 全文 PUBLISH_MODE 出现 **0 次**，其 L96 `timeout 90 bash web_once.sh --wait-lock=25` 仍继承无 PM 环境 → 每跑一次 activate 就让 web_once 以 MODE=none 空转一次（对位 seed-13『每小时准点一条 none』）。根治仅需 activate.sh 加一行 `: \"${PUBLISH_MODE:=lark}\"`。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
 }
