@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 00:36",
-  "source": "seed-33",
-  "online_now": "2026-12-22 00:33:38",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261222-0025-01",
+  "ts_cst": "2026-12-22 00:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 00:39:04",
+  "online_lag_sec": 268,
+  "ledger_last": "TH-261222-0035-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "第169例：完全清表型(cron/daemon/哨兵/watchdog 四项全零)，boot 00:20:50 uptime739s。a/b+c 同时命中(台账13分/data.json 484s) → 判 recent_reboot=true 派生，只跑 activate(pid1271) → c 自消(484s→8s、13分→9分)，revive 仍未执行(第4次实证)。零手发：activate 后 web_once 已自发新版，接手 online lag 14/stale0 未过门。实拉 rows9800=full9800=today6 与本地 delta0。★守卫 PASS(跨日首小时 today6 小值正常)。★持续观察第2轮：采集停 00:25 而 state.bar_close=00:25/lag_min=4.0，实际 9 分，mirror 源端固有 2 根延迟，node 无报错，未过 10 分门。凭据第136次600/174B/90字。"
+  "note": "准点 00:43:08。仅 b 命中（cron0/daemon0/哨兵0/watchdog1，boot00:29:00 uptime848s），activate 一次过（哨兵982），复核 ok（cron22/daemon1/哨兵1）。c 未命中（8分/6s）；d 未命中（240→268<300、stale0）→ 零手发零发布。★**日切假缩水**：体积132990B→63360B、today.total 284→8（00:00日切清零），rows 9802 正常递增、last_bar 00:35 当根 → 非旧帧。**若发布守卫用体积或今日累计判定，午夜必误报**，必须改用 rows 回退+last_bar 非当日。★模板未再动（mtime 23:08:39/3133B/20条），三口径20/22/23稳定。★开拍前空窗 848s（14min），本段最长重启前空窗。
 }
