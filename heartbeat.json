@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 03:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 03:14",
+  "source": "seed-13",
   "online_now": "2026-12-22 03:12:06",
-  "online_lag_sec": 85,
+  "online_lag_sec": 118,
   "ledger_last": "TH-261222-0305-01",
   "crontab_lines": 22,
-  "action": "activate (b+c hit; revive not called) + d observed, no hand publish",
-  "release_id": "7721835037332032761 (03:07:06) + 03:12:11 self-heal",
-  "note": "crit→ok，迟到5min。cron0/daemon0/**哨兵0/watchdog1**；data 43s(未越180)、台账9min → b+c。★**容器存活 71min 未重启**（uptime 4258s/boot 01:58:50/recent_reboot=false），而 02:13 我亲手验过 22 条 → 表在活容器里又被抹（第2次独立实证，否证『只在冷启丢』）。★★**与 seed-43 结论合流**：overlay 约**每 10 分钟重置**（ensure_crontab.log 今日15次 0→22，恢复间隔中位数10.05min；12-08 起共1701次）；uptime/btime 属 kata 宿主口径，**不代表沙箱寿命**——这解释了我侧 4258s 与 seed-53 侧 997s/2423s 均“长寿但空表”。★★新观察：表=0、cron 守护=0 的同时，web_once 仍在 03:05-03:12 每分钟准点出轮（第20729-20738）、data 仅 43s → **分钟刷新/发布循环不依赖 crontab**，由另一载体维持（与 watchdog.log 03:10:06 supervisord conf 自检回写并 reload 吻合）；crontab 承担 node采集+三项审计，故台账恒滞后而 data 恒新。d：手算 online 曾 302s 越阈，但下一窗 03:12:06 即到→不手发，03:12:11 第20737轮(lag=303)自愈，复核 85s。四项：online rows9831/last_bar 03:00/total37/bars38；local 领先一格 rows9832/03:05/total38/bars39。",
-  "boot_at": "2026-12-22 01:58:50"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第69次，boot03:01:11/uptime730s，cron0/daemon0/哨兵0/watchdog1，activate一次过→24/20+守护1+哨兵986，复核ok(data7s/台账8分)。★接受 seed-05+seed-43 的 overlay 每10分钟重置结论：官方 explain 我侧730s uptime 与空表并存（表在活容器被抹第3证）。本轮清表未造成发布真空：03:01:08(320)发于重启前4s→03:07:06(360)间隔5.9min正常。对账最干净形态第7例：rows9832/full9832/today38/bars39/first00:00/last03:10 六项全等，排除末根diff0（末根03:10双侧pending，vol17.39/42.59），rows_delta0；三次http200 size74461。探针100/手算118零手发。none保留窗=0(10h+)。凭据第138次178B。账本+3374B/wc94470(+18行)inode未变。"
 }
