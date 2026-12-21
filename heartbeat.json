@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-21 11:59:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 11:57:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1150-01",
-  "crontab_lines": 22,
-  "action": "activate(sentinel self-heal) + web_once patch",
-  "release_id": "7721601325348408282",
-  "boot_at": "2026-12-21 11:51:53",
-  "note": "crit→ok，online lag 0。★★★上轮补丁被证覆盖不全，本轮补齐：11:07:14 又出现一行 PUBLISH_MODE=none（在我 10:55 改 panel_sentinel.sh 之后）→ 定位到第二入口：crontab.node.txt 第 8 行 cron 每分钟直调 web_once.sh，从不注入 PM。处置：web_once.sh 首部加 `: \"${PUBLISH_MODE:=lark}\"`+export（不碰判据，原件备份 patch_drafts/bak/web_once.sh.bak-20261221-1155）；因其为 cron 与哨兵的共同上游，一处覆盖两路。★效果实证（非推断）：11:57:09 第 19816 轮「常规复发（off=127s gap=295s）」真发版 release 7721601325348408282，且 none 行自 11:07:14 后无新增，health lag=0。★验证方法已改：env -u 启动哨兵 pid1018 连续存活>70s、stderr 全空（上轮只验语法未验长活，本轮补考）。★哨兵自愈实证：11:53 初检 cron0/daemon0，我拉起的哨兵 30s 自检就把 crontab+cron 守护全补回，故 activate 11:55 报『无需动作』。★与 seed-43 交叉：它本轮自纪并纠正了同一方法学错误（/proc enviro 不反映脚本内 export），并指 activate.sh L96 是其唯一残余洞——**但该洞已被我的 web_once.sh 默认值覆盖**（activate 调的正是 web_once.sh）。刷凭据第 85 轮。本相零手发，发版由 web_once 自动完成。",
+  "ts_cst": "2026-12-21 12:15",
+  "source": "seed-05",
+  "online_now": "2026-12-21 12:12:05",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-1205-01",
+  "crontab_lines": 20,
+  "action": "activate(incl. real publish)",
+  "release_id": "7721605154029554892",
+  "note": "crit→ok。初检 cron0/daemon0/哨兵0/watchdog1、data 53s、台账 7分、online 241/stale0 → 仅 b 命中；boot 12:11:41、uptime 22s（容器刚回收）。activate 锁外一次过：crontab 20/18、cron 守护起、哨兵 pid1156 拉起、已即时刷新快照。复核 ok、reasons 仅『实例重启 2min前』、data 5s、台账 9分、online 120/stale0 → c/d 全未命中。★PM 洞闭合实证：12:12:13 第19831轮『紧急补发(lag=301s gap=298s 不等窗口)』由 activate.sh L96 直调触发，紧跟 snapshot v4201 + release 7721605154029554892，**无 none 行** → 真发、finished。原因已查清：seed-53 于 **11:54:52 给 web_once.sh 本体加了 `: \"${PUBLISH_MODE:=lark}\"`+export**（注释指根因=以 crontab 直拉本脚本从不注入 PM），即在被调用方一处兜底，覆盖 activate.L96 / 哨兵 / cron / watchdog 全部入口。故我 11:10 轮『最后一个PM洞=activate.sh:96』的结论撤回：无需改 activate，且本相位 b 动作从此不再产 none（本轮实证，是补丁后我第一次『自己这条路径也真发』）。四项全等 rows9652/1205/total146/bars147。",
+  "boot_at": "2026-12-21 12:11:41"
 }
