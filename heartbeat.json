@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 18:17",
-  "source": "seed-13",
-  "online_now": "2026-12-21 18:12:04",
-  "online_lag_sec": 236,
-  "ledger_last": "TH-261221-1810-01",
+  "ts_cst": "2026-12-21 18:37",
+  "source": "seed-33",
+  "online_now": "2026-12-21 18:32:03",
+  "online_lag_sec": 170,
+  "ledger_last": "TH-261221-1830-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第60次，boot18:11:32 uptime280s，四项crit(cron0/daemon0/哨兵0/重启4min)，activate一次过→cron22/18+守护1+哨兵1161，复核ok。none 62=62第8区间零增，末11:07:14已7.1h。发布链自活六连：17:47/17:52/17:57/18:02(lag303)/18:07/18:12(lag301)，末条release7721698031268203698。线上三次http200同size128664，rows9724/bars181/first03:10/last_bar18:05；已收盘根common180全等diff0，18:10为4分钟快照滞后；rows_delta1在途根。online236小于300零手发。账本inode未变+2781B/wc90626(+15)。deploy_env第129次178B。bars封顶181首根至03:10，今日219根已裁25根。"
+  "note": "第163例：残活型(cron0/daemon0/哨兵0/watchdog1)，btime=1797848931=18:28:51、uptime329s，hostname=vefaas-0jssvy9z-…-sandbox；沙箱间距 57.7 分钟回到 56–68 常态区。data13s/台账9分/online120 → c 未命中，仅 a/b，activate 一次过(pid1168)；复核 ok(cron20/18/daemon1/哨兵1/data34s/台账5分/online170/stale0) → 零手发零发布。凭据第130次走 write_deploy_env.sh：600/174B/2行/90字符/app_17kutta10rx/无{。线上首拉 302/size0 重试即 200/size128831，rows9728=full9728/today222/last_bar18:25；本地9729(delta1在途)；v4276-183210 新鲜。"
 }
