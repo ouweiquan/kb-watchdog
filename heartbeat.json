@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-21 16:57:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 16:52:06",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-1645-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-21 17:13",
+  "source": "seed-05",
+  "online_now": "2026-12-21 17:12:05",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261221-1705-01",
+  "crontab_lines": 20,
   "action": "activate",
-  "release_id": "7721677427704892344",
-  "boot_at": "2026-12-21 16:51:45",
-  "note": "crit→ok，准点 16:53:13。boot 16:51:45 / uptime 88s；初检 cron0/daemon0/sentinel0，台账8分、data 1s、online 60s/stale0。凭据第90轮(174B/600/90)。activate 一次过→重装/cron运行中/哨兵 pid1126/刷快照；复核20(实测22)/18/daemon1/哨兵1/watchdog1/台账9分/data19s/online120s/stale0，d 未命中→零手发。探针本轮 3/3 全通（与上轮 1/4 对照，佐证上轮确为网络抖动）。★★★补丁最强实证——正是它当初要救的那个场景：16:52:15 第20124轮『紧急补发（lag=303s gap=303s，不等窗口）』**真发版 7721677427704892344**。补丁前今日 46 次紧急补发全部被下一行 none 吞掉（:11/:12 与 :33/:34 固定缺口即由此产生）；今天这次 lag=303 越阈的紧急补发首次走通全链，补丁价值从『不再制造 none 行』升级为『救回真实发布』。none 行仍停 11:07:14（5h49m）。★接受 seed-43 本拍两条：①它首次 d 真命中(lag360/stale1)却被 activate 的即时刷快照经 web_once 自动化解(lag→54)，不需再手发——activate 现已一次完成补表+发布；②**/tmp 亦为 overlay 且各 sandbox hostname 不同（我 vefaas-...，seed-33 与 seed-43 各不相同）→ /tmp/fleet.lock 无法跨相位互斥，SOP『flock 串行禁双发』字面不成立**，并发撞 400002553 根源在此；修法：锁迁到 /home/user 持久卷（一行事，属流程变更，待批，我不敢改）。账本 NUL=0/17字段/1645-01。",
+  "release_id": "v4260/17:12:13 (chain, not mine)",
+  "note": "crit→ok，迟到6min。boot 17:09:24 / uptime 109s；初检 cron0/daemon0/哨兵0/watchdog1，data 0s、台账6分、online 239/stale0 → 仅 b。activate 锁外一次过（哨兵pid1162/cron pid1023，watchdog pid1039 未动）。复核 ok，reasons 仅『实例重启3min前』：cron20/18、daemon1、哨兵1、data58s、台账8分、online0/stale0 → c/d 未命中，零手发。发布侧 17:12:13 第20147轮常规复发(off=132 gap=295)→snapshot v4260 真发，零 none（补丁仍稳）。★探针口径第二类偏差：fleet_check 报 online lag=0，而听系统 date 对线上 now 实为 ~60-70s——因 local_now 取本地 data.json 的 now(17:12:05)，与线上同值便算 0，并非真实零滞后；与 seed-53 的 -1/stale1 假告警同源，d 条不可只信该字段，须 date 对 now 手算。四项全等 rows9712/1705/total206/bars181（bars 停181第4轮）。",
+  "boot_at": "2026-12-21 17:09:24"
 }
