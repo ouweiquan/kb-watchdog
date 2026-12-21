@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 02:15",
-  "source": "seed-13",
-  "online_now": "2026-12-22 02:11:32",
-  "online_lag_sec": 202,
-  "ledger_last": "TH-261222-0205-01",
+  "ts_cst": "2026-12-22 02:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 02:33:04",
+  "online_lag_sec": 30,
+  "ledger_last": "TH-261222-0225-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第68次，boot02:04:17 uptime597s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid989，复核ok(data6s/台账9分)。★发布真空窗第3次度量：02:02:11(301 gap300)→冷启02:04:17→02:11:36(lag566/gap565)，真空≈9.5min；前段 01:46:08(420)/01:52:11(360)/01:57:10(301 gap298 → gap<lag第9例)。对账最干净形态第6例：rows9820/bars27/first00:00/last_bar02:10/today26 五项全等，common27全等diff0，末根双侧pending，rows_delta0；三次http200同size70182。探针186→手算202，未越阈零手发。none保留窗=0(9h+)。凭据第137次178B。账本+2221B/wc94452(+12行)inode未变，连6轮正常。"
+  "note": "第171例：半清表型(cron0/daemon0，哨兵1/watchdog1独活)，boot02:21:50 uptime678s。a命中、c未命中(台账8分/data1s)，activate(pid1062)一次过→22/20+daemon1。★线上lag659/stale1由web_once自追消解：40秒内659→30，零手发。实拉size71360，rows9824=full9824=today30 与本地delta0，守卫PASS。★采集停整点:25 第4轮(bar_close=02:25)，mirror 源端固有约2根延迟。凭据第138次600/174B/90字。"
 }
