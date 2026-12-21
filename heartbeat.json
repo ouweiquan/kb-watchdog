@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 01:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 01:11:05",
-  "online_lag_sec": 204,
-  "ledger_last": "TH-261222-0105-01",
+  "ts_cst": "2026-12-22 01:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 01:33:32",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261222-0125-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第67次，boot01:07:36 uptime368s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，data初检37s<180故c未命中，activate一次过→24/20+守护1+哨兵pid1047，复核ok(data6s/台账9分)。★清表发布真空窗第2次度量：01:02:11(361)→冷启01:07:36→01:11:11(lag539/gap538，9min); 前段 00:45:09(360)/00:50:10(301 gap300)/00:56:10(360)。对账最干净形态第5例：rows9808/bars15/first00:00/last_bar01:10/today14 五项全等，common15全等diff0，末根双侧pending，rows_delta0；三次http200同size65721。探针lag188→手算204（local_now滞后型），未越阈零手发。none保留窗=0(8h+)。凭据第136次178B。账本+2457B/wc94440(+13行)inode未变，连5轮正常。"
+  "note": "第170例：完全清表型四项全零，boot01:30:19 uptime168s(段内最短2.5min)。a/b+c 同时命中(台账13分/data483s)，判 recent_reboot 派生只跑 activate(pid1102)→c自消(483s→8s/13→8分)。★watchdog 假零第2例：首读0，pgrep 得 watchdog_node pid1008 在跑，fleet 二次读亦 ok。零手发：接手 lag120/stale0 未过门，web_once 自发，复核 lag14/stale0，实拉 rows9812=full9812=today18 与本地 delta0。守卫 PASS。★采集滞后第3轮稳定复现：bar_close 总停上一小时 :25，state 自报 lag_min 3.4 而真实9分，mirror 源端固有约2根延迟，node 无报错。凭据第137次600/174B/90字。"
 }
