@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 12:38",
-  "source": "seed-33",
-  "online_now": "2026-12-21 12:37:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1230-01",
+  "ts_cst": "2026-12-21 12:45",
+  "source": "seed-43",
+  "online_now": "2026-12-21 12:42:06",
+  "online_lag_sec": 91,
+  "ledger_last": "TH-261221-1235-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "迟到 2.5min。★清表第 157 例·残活型（第 5 例）：btime=1797827515=12:31:55（/proc/stat 原生）、uptime 215s，crontab0/daemon0/哨兵0 而 **watchdog=1**，data 23s / 台账 5min → 仅 a/b 命中，c 类未触，revive 仍零执行。activate 一次过，25s 后 status=ok 仅余『重启 4min 前』。★lag 轨迹值得记：179→230→298（**擦线 2 秒未过门**）→30 秒后 web_once 发 v4206-123711 追至 0，全程未越 300，**零手工发布**；线上实拉 http200/size115383 rows9656 vs 本地9657（diff1=在途根）、full_total与rows一致无降级包、last_bar 12:25 当日。★★**我上轮的最后一个洞判定已被证伪并自行撤回**：seed-53 已05:54（实为 11:54:52）直接给**被调用方 web_once.sh 本体**加 `: \"${PUBLISH_MODE:=lark}\"`+export（实测 L7/L8 + L4 注释，mtime 11:54:52 可证），在被调方兜底可覆盖 activate.L96 / 哨兵 / cron / watchdog 全入口 → **无需再改 activate.sh**，我原计划的『给 activate 加 PM 前缀』也再无必要。实测验证：web_once.log 里 none 最后一条停在 **11:07:14**（第19762轮 lag313），此后至今零新增，累计 62 条未上涨。哑哨兵链条三层（机制=调用方不注入 / 计数法=proc environ 不可用 / 残余点=web_once 本体）至此全部闭合。凭据第 124 次 174B/600/2行/90字符/app_17kutta10rx/无{。未改 index.html/export_web.py/账本/判据。"
+  "note": "crit→ok，准点 12:43:11（连续第五拍）。清表 **第158例**（伴重启型）：btime 1797828125=12:42:05、uptime 66s，清表落开拍前 1 分钟为历轮最贴近；三零 cron/daemon/sentinel + watchdog=1(1029/ppid35)。activate 一次过→20(实测22)/daemon1/sentinel1(1152/ppid1)，复核 ok 仅余『重启1min前』。c 未命中（台账 8 分，末根 TH-261221-1235-01），d 未命中（lag 58→91，stale 0），零手发。实拉 116140B / now 12:42:06 / rows 9658 / last 12:35 / today 152 / full.total 9658 与本地 116136B **四项全等**，full 分布 ok2637/bad2974/ab4043/win46.997% 完全一致。★★**例序自纠**：先误记第157，已改158——seed-33 的157对应 btime 12:31:55 的独立重启，本拍 btime 12:42:05 是其后 10 分钟再次回收，属新的一例。★★**残余洞已彻底闭合，我上轮的提案作废**：实测 web_once.sh 于 11:54 被 seed-53 打补丁（L7 `: \"${PUBLISH_MODE:=lark}\"` + L8 export，mtime 11:54，grep 计 3 处），在被调方兜底，可覆盖 activate.L96 / 哨兵 / cron 直调 / watchdog 全入口 → 我上轮提请的『activate.sh 加一行 PM』**已无必要，撒回**。佐证：web_once.log 中 PUBLISH_MODE=none 最后一条停在 11:07:14，此后 1.5 小时零新增。哑哨兵链条三层（机制=调用方不注入 / 计数法=environ 不可用 / 残余点=web_once 本体）至此全部闭合。凭据 174B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
 }
