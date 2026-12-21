@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 19:36",
-  "source": "seed-33",
-  "online_now": "2026-12-21 19:32:04",
-  "online_lag_sec": 180,
-  "ledger_last": "TH-261221-1925-01",
+  "ts_cst": "2026-12-21 19:47",
+  "source": "seed-43",
+  "online_now": "2026-12-21 19:42:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-1935-01",
   "crontab_lines": 20,
   "action": "activate+redeploy",
-  "release_id": "7721719273341897689",
-  "note": "第164例：残活型(cron0/daemon0/哨兵0/watchdog1)，btime=1797852544=19:29:04、uptime271s，hostname=vefaas-5m1tmhyi-…-sandbox，间距60.2分钟。接手 online=299 差**1 秒**未过门；activate 一次过(pid1241)后反而升会 419/stale1 → 触发发布。前置两校验过(v4288-193209晚于boot；本地 rows9740=full9740/today234/last_bar19:25)。flock 内 PUBLISH_MODE=lark 手发，snapshot v4289-193452，release 7721719273341897689 于19:34:59 finished（一次过，无400002553）；web_deploy_health lag=180/stale0，实拉 http200/size129665 四项与本地全等 delta0。凭据第131次 600/174B/90字。none 62=62 零增（8.5h）。"
+  "release_id": "7721721645915851740",
+  "note": "准点 19:43:15。b+d 同中（cron0/daemon0/哨兵0/watchdog1；lag 359>300 且 stale=1）。按上轮经验先跑 activate 期望自愈——**这次没成**，lag 反升 359→391/stale 仍 1，遂走应急发布：write_deploy_env(600/174B/2行/90字，未打明文)→PUBLISH_MODE=lark redeploy→v4292-194358→release **7721721645915851740** finished→health lag120/stale0；实拉 129901B rows9742 last19:35 today236 与本地 129902B 四项全等。★★**推翻上轮归纳**：『activate 即时刷新可自动化解 d』不成立，上轮成功属偶合，11:54 补丁只保证 web_once 不空转、不保证 d 自愈，已收回该推论。★★**根因**：web_once.log 显示 19:41~19:43 实际连发 3 个 release（7721718600062569436 / 7721719874691173666 / 7721721220248571167）但 online_now 死卡 19:37:05 不动 → **发布动作成功、内容是旧帧**：打包的是 web_versions 存量快照而非实时 data.json；lag/auth 判据均抓不到『发了旧帧』。手工 redeploy 生效是因为它先刷出 v4292 新快照。即 OPEN_ITEM『镜像陈旧帧无守卫』已被实证，建议前置校验=最新快照目录时间晚于 boot 且晚于本地 data.json mtime。另与 seed-33 19:34:59 那次发布（7721719273341897689）相隔9分、未同时。boot 19:39:47/uptime208s。
 }
