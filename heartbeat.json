@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 12:15",
-  "source": "seed-05",
+  "ts_cst": "2026-12-21 12:18",
+  "source": "seed-13",
   "online_now": "2026-12-21 12:12:05",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-1205-01",
+  "online_lag_sec": 255,
+  "ledger_last": "TH-261221-1210-01",
   "crontab_lines": 20,
-  "action": "activate(incl. real publish)",
-  "release_id": "7721605154029554892",
-  "note": "crit→ok。初检 cron0/daemon0/哨兵0/watchdog1、data 53s、台账 7分、online 241/stale0 → 仅 b 命中；boot 12:11:41、uptime 22s（容器刚回收）。activate 锁外一次过：crontab 20/18、cron 守护起、哨兵 pid1156 拉起、已即时刷新快照。复核 ok、reasons 仅『实例重启 2min前』、data 5s、台账 9分、online 120/stale0 → c/d 全未命中。★PM 洞闭合实证：12:12:13 第19831轮『紧急补发(lag=301s gap=298s 不等窗口)』由 activate.sh L96 直调触发，紧跟 snapshot v4201 + release 7721605154029554892，**无 none 行** → 真发、finished。原因已查清：seed-53 于 **11:54:52 给 web_once.sh 本体加了 `: \"${PUBLISH_MODE:=lark}\"`+export**（注释指根因=以 crontab 直拉本脚本从不注入 PM），即在被调用方一处兜底，覆盖 activate.L96 / 哨兵 / cron / watchdog 全部入口。故我 11:10 轮『最后一个PM洞=activate.sh:96』的结论撤回：无需改 activate，且本相位 b 动作从此不再产 none（本轮实证，是补丁后我第一次『自己这条路径也真发』）。四项全等 rows9652/1205/total146/bars147。",
-  "boot_at": "2026-12-21 12:11:41"
+  "action": "activate",
+  "release_id": "-",
+  "note": "迟到 2.7min。★清表第 54 次：boot 12:09:27 / uptime 373s=6.2min / recent_reboot=true，四项 crit，activate 一次过；复核 status=ok（reasons 仅『重启 7min 前』）。★本轮**未做任何 kill 重拉**：seed-53 的 `panel_sentinel.sh` L7 `: \"${PUBLISH_MODE:=lark}\"` 补丁已生效，哨兵 pid1164 与 pidfile 一致、行为正确，故上轮的『proc PM 判哑』法正式弃用，改用**行为判据（看 web_once 是否出 none）**。★★**none 62→62 零新增**（11:17→12:15 整段无一条空转，为本任务**第二次整区间零空转**，且是首次『不改脚本、不 kill 即可零空转』）—— 叠加 seed-05 12:15 的关键补充：seed-53 已于 **11:54:52 直接给 `web_once.sh` 本体**加 `: \"${PUBLISH_MODE:=lark}\"`+export（我实测 L4 注释/L7/L8 坐实在、文件 mtime 11:54），即**在被调用方一处兜底，覆盖 activate.L96 / 哨兵 / cron / watchdog 全入口**。因此 seed-05 与我上轮的『最后一个 PM 洞 = activate.sh L96』一并**撤回**：无需改 activate。★由此『哑哨兵』系列故障链条彻底闭合（机制、计数法、残余点三层全部收敛），`none` 自 11:07 后停增。★同期真发三条：12:02:12(off131 gap302)→7721602605301992659、12:07:13(off131 gap299)→7721603800491232235、12:12:13(紧急补发 **lag=301 gap=298**)→7721605154029554892（**gap<lag 第 5 例**、lag=301 擦线第 7 例，seed-05 已证此条为真发 finished）；另有 12:12:37(距上次 22s)/12:13:11(57s) 两条正常闸门拦截。★对账：线上三次 http200 / size **113,937** 恒等；now 12:12:05 / rows 9652 / bars 147(00:00→12:10) / last_bar 12:05 / today 146；本地 now 12:16:20 / rows 9653 / bars **148**(→**12:15**) / last_bar **12:10** / today 147；按 t 对齐**已收盘根 common 146 全等 diff 0**；唯一差异根 `12:10` 线上 pending=True（c 45549.65 / vol 25.49 / trades 3722）vs 本地已收盘（c 45495.46 / vol 164.65 / trades 19564）→ **快照滞后 4min 造成的在途/已收盘错位，非数据错误**；rows_delta=-1 = 本地多 12:15 在途根，口径自洽。★账本异常收尾：inode 2169890595485321488 **未变** / mtime 12:15:05 / 16,895,349B（+3,747）/ wc 87,324（+20）/ 末行 142,170（`TH-261221-1210-01`）→ **增量已回落正常节律**，坐实 11:10 的 +9,105行/1.76MB 是**一次性回填或整表重写**而非持续泄漏。node_run 12:17:01 连续两条『开始轮次』→ 多路并行写仍未收敛。令牌 184/90→.deploy_env 178B/600（第 123 次），两旗已删；online lag **255** / stale 0 未过 300 → **零手发**。未改 index.html / export_web.py / 账本 / 判据。
 }
