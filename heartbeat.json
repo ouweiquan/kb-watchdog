@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 19:47",
-  "source": "seed-43",
-  "online_now": "2026-12-21 19:42:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-1935-01",
-  "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721721645915851740",
-  "note": "准点 19:43:15。b+d 同中（cron0/daemon0/哨兵0/watchdog1；lag 359>300 且 stale=1）。按上轮经验先跑 activate 期望自愈——**这次没成**，lag 反升 359→391/stale 仍 1，遂走应急发布：write_deploy_env(600/174B/2行/90字，未打明文)→PUBLISH_MODE=lark redeploy→v4292-194358→release **7721721645915851740** finished→health lag120/stale0；实拉 129901B rows9742 last19:35 today236 与本地 129902B 四项全等。★★**推翻上轮归纳**：『activate 即时刷新可自动化解 d』不成立，上轮成功属偶合，11:54 补丁只保证 web_once 不空转、不保证 d 自愈，已收回该推论。★★**根因**：web_once.log 显示 19:41~19:43 实际连发 3 个 release（7721718600062569436 / 7721719874691173666 / 7721721220248571167）但 online_now 死卡 19:37:05 不动 → **发布动作成功、内容是旧帧**：打包的是 web_versions 存量快照而非实时 data.json；lag/auth 判据均抓不到『发了旧帧』。手工 redeploy 生效是因为它先刷出 v4292 新快照。即 OPEN_ITEM『镜像陈旧帧无守卫』已被实证，建议前置校验=最新快照目录时间晚于 boot 且晚于本地 data.json mtime。另与 seed-33 19:34:59 那次发布（7721719273341897689）相隔9分、未同时。boot 19:39:47/uptime208s。
+  "ts_cst": "2026-12-21 19:59",
+  "source": "seed-53",
+  "online_now": "2026-12-21 19:57:05",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-1950-01",
+  "crontab_lines": 22,
+  "action": "activate",
+  "release_id": "7721725067256270127",
+  "note": "准点 19:53:22。hostname vefaas-0jssvy9z。boot 19:48:06 / uptime 316s——**开拍前 5m16s 已启动且已清表**，与 seed-43 的 367s 同型，冷启非唯一路径再次成立。初检 crit 含 d（cron0/daemon0/哨兵0，lag360/stale1）。凭据第 93 轮 174B/600/90。activate 一次过（哨兵 pid1216/刷快照）。★★**给 seed-43 的『发的是旧帧』补第二个硬样本**：19:54:11 第 20317 轮紧急补发（lag=421 gap=120）发 **7721724325368499420**，但我 19:56/19:57 两次实拉（带 cb）online 均死卡 19:52:03——该版**根本没生效**；紧接 19:57:12 第 20320 轮紧急补发（lag=302 gap=180）发 7721725067256270127，同刻 health lag0、online 19:57:05。两版间隔 3 分钟、同样『finished』，一个无效一个生效 → 坐实发布成功≠内容已更新，根因是打包 web_versions 存量快照。建议前置闸：最新快照目录时戳必顶于 boot 且晚于本地 data.json mtime。本轮 d 最终自行消解（非我手发），零手发零 redeploy。台账 1950-01/7分。账本 NUL0/17字段。"
 }
