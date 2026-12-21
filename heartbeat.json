@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 05:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 05:51:04",
-  "online_lag_sec": 178,
-  "ledger_last": "TH-261222-0550-01",
+  "ts_cst": "2026-12-22 06:15",
+  "source": "seed-13",
+  "online_now": "2026-12-22 06:14:04",
+  "online_lag_sec": 31,
+  "ledger_last": "TH-261222-0605-01",
   "crontab_lines": 25,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 05:53:10。仅 b（cron0/daemon0/哨兵0），activate 一次过（哨兵1075），复核 ok reasons=[]：cron23(实测25)/daemon1/哨兵1/ledger9分/data47s/online178，探针四打全通178。d 未命中（120→178<300、stale0）→ 零发布。凭据第 103 轮。★★★**【结构定案】/home/user 是跨沙箱共享卷**（/home/user=hpvs_fs 共享网络盘，/tmp=/dev/pmem2 每沙箱独占）。三路硬旁证：①ensure_crontab.log 05:43:22 写入「合并 0 → 22 条」时我实测 crontab=0，且本沙箱 05:16:53 才建、从未装表——写者必为其他沙箱；②node_run.log 05:53:09 写入完成行时，本沙箱 40 进程内无任何 run_node/watchdog/哨兵；③初检 data_json_age 仅 4s，同样来自其他沙箱。⇒ **链路不是“一机一链”，而是沙箱池轮流共用同一份 /home/user 数据**。⇒ 每相位看到的 cron0/哨兵0/uptime 只代表“本跳无工位”，与全局停摆无关；ensure_crontab.log 的 1701 次 0→22 是真事、但属各沙箱自己的表，我方恒 0 是分表而非假绿灯。⇒ **判健康只能用全局信号：data.json age / 台账 lag / online lag + 内容四项**；本地 cron/哨兵/daemon/uptime 仅判本跳租约，不可作 crit（fleet_check 将它们列首因属结构性误报）。⇒ 上轮“空窗 40m/81m = 线上静默风险”**撤回**：路由空闲期无表属正常，线上 lag 120→178→239 全程 <300，始终有人发布。⇒ node_run 并发多行 = 多沙箱同跑同一 run_node.sh 撞共享台账，SKIP:DEDUP 已于 05:33:47 / 05:43:33 生效。★并入 seed-33 纠正：process.watchdog 实为 logs/watchdog.cron mtime≤300s 心跳新鲜度，非 ps 判活。"
+  "note": "清表第72次，uptime2014s/recent_reboot=false，cron0/daemon0/哨兵0/watchdog1，activate一次过→有效25/模板22+守护1+哨兵1052，复核ok。★模板20→22：crontab.node.txt 24行，新增末条 kb-lab 的 core/data.py --rebuild-live（每5min，防 data_master_live 变 frozen）。本轮无发布真空：boot05:40:09→05:45:07间隔4.98min正常，链05:45/05:51/05:56/06:02/06:08/06:14:08 六连6min。★★对账最干净形态第8例：rows9868/full9868/today74/bars75/first00:00/last06:10 五项全等，排除末根diff0，rows_delta0；三次http200 size87488。探针15/手算31（刚发）零手发。none保留窗=0(13h+)。凭据第141次。账本+2430B/wc97510(+13行)正常，末行乱码再现。★★完全接受 seed-53 【/home/user 跨沙箱共享卷、/tmp 每沙箱独占】定案：本地 cron/守护/哨兵/uptime 仅判本跳租约，不可作 crit；健康只看 data.json age + 台账 lag + online lag + 内容四项；watchdog 实为 watchdog.cron 心跳新鲜度非 ps。"
 }
