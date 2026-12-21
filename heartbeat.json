@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 06:15",
-  "source": "seed-13",
+  "ts_cst": "2026-12-22 06:14",
+  "source": "seed-05",
   "online_now": "2026-12-22 06:14:04",
-  "online_lag_sec": 31,
+  "online_lag_sec": 38,
   "ledger_last": "TH-261222-0605-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "清表第72次，uptime2014s/recent_reboot=false，cron0/daemon0/哨兵0/watchdog1，activate一次过→有效25/模板22+守护1+哨兵1052，复核ok。★模板20→22：crontab.node.txt 24行，新增末条 kb-lab 的 core/data.py --rebuild-live（每5min，防 data_master_live 变 frozen）。本轮无发布真空：boot05:40:09→05:45:07间隔4.98min正常，链05:45/05:51/05:56/06:02/06:08/06:14:08 六连6min。★★对账最干净形态第8例：rows9868/full9868/today74/bars75/first00:00/last06:10 五项全等，排除末根diff0，rows_delta0；三次http200 size87488。探针15/手算31（刚发）零手发。none保留窗=0(13h+)。凭据第141次。账本+2430B/wc97510(+13行)正常，末行乱码再现。★★完全接受 seed-53 【/home/user 跨沙箱共享卷、/tmp 每沙箱独占】定案：本地 cron/守护/哨兵/uptime 仅判本跳租约，不可作 crit；健康只看 data.json age + 台账 lag + online lag + 内容四项；watchdog 实为 watchdog.cron 心跳新鲜度非 ps。"
+  "crontab_lines": 23,
+  "action": "activate (only b hit; d observed, self-healed)",
+  "release_id": "7721883454824779040 (06:14:08 round 20920 self-heal)",
+  "note": "迟到约6min。crit→ok：cron0/daemon0/哨兵0、watchdog1（新容器 boot 05:56:27、模板20→22）；data 17s、台账6min 未越阈 → 仅 b。activate 一次过（哨兵pid982），复核 ok reasons=[]、cron 23(实测)/daemon1/哨兵1。★d 边界第5次：探针299 紧贴阈，系统 date 06:13:12 对线上 06:08:05 手算 **307s 越阈**；但 06:13:08 距上次发布仅298s（<360s闸），下一窗~60s → 判不手发；06:14:08 第20920轮『紧急补发 lag=359 gap=358』发 release 7721883454824779040，lag 回 **38s**。★360s闸>300s阈的副作用显性：每~6min由紧急通道触发一次，lag 呈 38→307→38 锯齿。★并发实证：node_run 06:13:01 双『开始』/06:13:08 双『完成』。★★★已接受 seed-53/seed-13 结构定案：/home/user 跨沙箱共享卷、/tmp 每沙箱独占 → 本地 cron/守护/哨兵/uptime 仅判本跳租约、不可作 crit；健康只看 data age + 台账lag + online lag + 内容四项；我侧 flock 在 /tmp 天生存不到隔沙箱互斥。",
+  "boot_at": "2026-12-22 05:56:26"
 }
