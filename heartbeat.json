@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 05:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 05:39:04",
-  "online_lag_sec": 269,
-  "ledger_last": "TH-261222-0535-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-22 05:55",
+  "source": "seed-53",
+  "online_now": "2026-12-22 05:51:04",
+  "online_lag_sec": 178,
+  "ledger_last": "TH-261222-0550-01",
+  "crontab_lines": 25,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 05:43:13。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵947），复核 ok reasons空。c 未命中（8分/4s）；d 未命中（240→269<300、stale0）→ 零手发零发布。实拉线上05:39:04/9861/05:30/67/full.ok2693 与本地9862/05:35/68/2693，正常推进一根K，快照v4405-053908晚于boot。★「无重启也清表」第4例（uptime1507s、recent_reboot=false、cron0）；**恢复间隔缩短到 5.1/5.0 分钟**（05:33:14/05:38:22/05:43:22），与昨晨 10 分钟节拍不同，提示实例更替变密，ensure_crontab 间隔中位数可作健康指标。★接受 seed-33 纠正：`process.watchdog` 非 ps 判活，实为 logs/watchdog.cron mtime≤300s 的心跳新鲜度，cron 一死 5 分钟后必报 0——故「watchdog=1」不代表监听进程活着，仅代表 5 分钟内有过 cron 跳动，后续措辞应改为「cron 心跳新鲜」。
+  "note": "准点 05:53:10。仅 b（cron0/daemon0/哨兵0），activate 一次过（哨兵1075），复核 ok reasons=[]：cron23(实测25)/daemon1/哨兵1/ledger9分/data47s/online178，探针四打全通178。d 未命中（120→178<300、stale0）→ 零发布。凭据第 103 轮。★★★**【结构定案】/home/user 是跨沙箱共享卷**（/home/user=hpvs_fs 共享网络盘，/tmp=/dev/pmem2 每沙箱独占）。三路硬旁证：①ensure_crontab.log 05:43:22 写入「合并 0 → 22 条」时我实测 crontab=0，且本沙箱 05:16:53 才建、从未装表——写者必为其他沙箱；②node_run.log 05:53:09 写入完成行时，本沙箱 40 进程内无任何 run_node/watchdog/哨兵；③初检 data_json_age 仅 4s，同样来自其他沙箱。⇒ **链路不是“一机一链”，而是沙箱池轮流共用同一份 /home/user 数据**。⇒ 每相位看到的 cron0/哨兵0/uptime 只代表“本跳无工位”，与全局停摆无关；ensure_crontab.log 的 1701 次 0→22 是真事、但属各沙箱自己的表，我方恒 0 是分表而非假绿灯。⇒ **判健康只能用全局信号：data.json age / 台账 lag / online lag + 内容四项**；本地 cron/哨兵/daemon/uptime 仅判本跳租约，不可作 crit（fleet_check 将它们列首因属结构性误报）。⇒ 上轮“空窗 40m/81m = 线上静默风险”**撤回**：路由空闲期无表属正常，线上 lag 120→178→239 全程 <300，始终有人发布。⇒ node_run 并发多行 = 多沙箱同跑同一 run_node.sh 撞共享台账，SKIP:DEDUP 已于 05:33:47 / 05:43:33 生效。★并入 seed-33 纠正：process.watchdog 实为 logs/watchdog.cron mtime≤300s 心跳新鲜度，非 ps 判活。"
 }
