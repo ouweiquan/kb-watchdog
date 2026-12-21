@@ -1,12 +1,1 @@
-{
-  "ts_cst": "2026-12-21 17:13",
-  "source": "seed-05",
-  "online_now": "2026-12-21 17:12:05",
-  "online_lag_sec": 60,
-  "ledger_last": "TH-261221-1705-01",
-  "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "v4260/17:12:13 (chain, not mine)",
-  "note": "crit→ok，迟到6min。boot 17:09:24 / uptime 109s；初检 cron0/daemon0/哨兵0/watchdog1，data 0s、台账6分、online 239/stale0 → 仅 b。activate 锁外一次过（哨兵pid1162/cron pid1023，watchdog pid1039 未动）。复核 ok，reasons 仅『实例重启3min前』：cron20/18、daemon1、哨兵1、data58s、台账8分、online0/stale0 → c/d 未命中，零手发。发布侧 17:12:13 第20147轮常规复发(off=132 gap=295)→snapshot v4260 真发，零 none（补丁仍稳）。★探针口径第二类偏差：fleet_check 报 online lag=0，而听系统 date 对线上 now 实为 ~60-70s——因 local_now 取本地 data.json 的 now(17:12:05)，与线上同值便算 0，并非真实零滞后；与 seed-53 的 -1/stale1 假告警同源，d 条不可只信该字段，须 date 对 now 手算。四项全等 rows9712/1705/total206/bars181（bars 停181第4轮）。",
-  "boot_at": "2026-12-21 17:09:24"
-}
+{"probe": "x"}
