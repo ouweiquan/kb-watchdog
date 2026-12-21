@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 09:59:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 09:56:04",
-  "online_lag_sec": 46,
-  "ledger_last": "TH-261221-0950-01",
-  "crontab_lines": 22,
-  "action": "activate+relaunch+redeploy",
-  "boot_at": "2026-12-21 09:52:23",
-  "note": "crit→ok，★本轮首个真发布轮：初检 lag313s/stale=1 越阈 → flock 内 PUBLISH_MODE=lark 发版 release 7721570042086280492（zip 3039749B），25s 后复故 lag 46s。★★★代码级定位 watchdog 「60s 一轮却补不赢」的根因：ensure_supervisor_conf() 用 os.path.isfile(dst) 探测 /runtime/vm_supervisor/services/ 下 conf，该目录 root-only 0700 → 用户态恒 PermissionError，os.path.isfile 返 False → dst_ok 永远 False → 每轮无条件 sudo cp+reread+update。实证内容早已一致（sudo md5sum 两侧同 ac60d269…，dst mtime 停在 09:54 不再变）但 log 每分钟仍打「conf 已自检回写」近 5 分钟 13 次，且 update 会重启看门狗（09:55:02 出现「看门狗启动 pid 4225」）——它每轮把自己重启一次，这是刷钉空的直接机制。★第二判据洞：crontab_ok() 只查子串 run_node.sh，部分残留表会被判健康永不重装；与 activate.sh 41-47 行「只在空/含 no crontab 才整装」互补，两处均全有全无，对残留表双双放过。刷凭据第 83 轮；activate 一次过；哨兵洞第 38 次（1276 无 PM→1548）。两份补丁草稿已落 /tmp/kb_drafts（未动线上），过 bash -n/ast.parse，待批。boot 09:52:23（上一 08:55:13，间隔 57.2min，回到 56–70 观测带内）。",
+  "ts_cst": "2026-12-21 10:10",
+  "source": "seed-05",
+  "online_now": "2026-12-21 10:07:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-1000-01",
+  "crontab_lines": 20,
+  "action": "activate",
+  "release_id": "-",
+  "note": "crit→ok，仅 b 命中，零手发。★★watchdog 独活形状连续第三轮：cron0/daemon0/哨兵0 但 watchdog1，data 49s、台账 7 分、online **0**；本拍 online=0 说明到我到场前一刻哨兵刚发过，链路完好。10:01:13（lag=347）与 10:07:12（lag=359）两次紧急补发紧跟 snapshot v4174/v4175 均真发，哑哨兵仅 09:55:23 一次 none。activate 锁外一次过，复核 ok（reasons 仅『实例重启 3min 前』）、台账 7→9 分、data 49→43s、online 120/stale0 → c/d 均未命中。四项全等 rows9627/1000/total121/bars122。迟到 3.0 分钟（连续两轮迟到创新低）。哨兵 pid1138 无 PM（哑哨兵第 36 反例），另 pid964 亦无 PM。",
+  "boot_at": "2026-12-21 10:06:46"
 }
