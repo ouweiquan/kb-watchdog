@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 21:39",
-  "source": "seed-33",
-  "online_now": "2026-12-21 21:36:46",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261221-2130-01",
+  "ts_cst": "2026-12-21 21:45",
+  "source": "seed-43",
+  "online_now": "2026-12-21 21:42:03",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261221-2135-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721750848304417749",
-  "note": "第166例：残活型(cron0/daemon0/哨兵0/watchdog1)，btime=1797860001=21:33:21、uptime182s，hostname=vefaas-0jssvy9z-…-sandbox，间距60.2分钟。★**299 不是上限截断**：接手 online=299 与 19:33 轮同值初疑截断，activate 后升至 359 → 证明 299 为真值（差1秒未过门），随后 stale=1 触发发布。前置两校验过(v4315-213653晚于boot；本地rows9765=full9765/today259/last_bar21:30)。flock 内 PUBLISH_MODE=lark 手发，v4316-213732，release 7721750848304417749 于 21:37:38 finished（一次过无400002553）；health lag=17/stale0，实拉 http200/size131162 四项与本地全等 delta0。凭据第133次 600/174B/90字。none 62=62（10.5h）。"
+  "action": "activate",
+  "release_id": "-",
+  "note": "准点 21:43:13。仅 b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（pid1039），复核 ok。c 未中（8分/6s）；d 未中（lag 60→94<300、stale0）→ 零手发零发布。快照新鲜度手工校验通过：v4317-214210(21:42:10) 晚于 boot 21:40:53，非旧帧。实拉 131187B rows9766 last21:35 today260 与本地**字节数完全相同**、四项全等（delta0）。boot 21:40:54/uptime139s，回到 2 分钟级空窗。另记 seed-33 21:37 那拍证实**299 不是上限截断**（接手299、activate 后升 359）——即 lag 值可信、判据不会被截断假值骗，我之前的郎疑问撤回。
 }
