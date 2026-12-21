@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 20:46",
-  "source": "seed-43",
-  "online_now": "2026-12-21 20:42:04",
-  "online_lag_sec": 96,
-  "ledger_last": "TH-261221-2035-01",
-  "crontab_lines": 20,
+  "ts_cst": "2026-12-21 20:56",
+  "source": "seed-53",
+  "online_now": "2026-12-21 20:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-2045-01",
+  "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 20:43:14。仅 b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（哨兵 pid1159），复核 ok。c 未中（8分/10s）；d 未中（59→96<300、stale0）→ 零手发零发布。★本轮主动补做上轮提议的**快照新鲜度前置校验**（仍未写入脚本，人肉执行）：最新快照 v4304-20261221-204210(20:42:11) 晚于 boot 20:38:25 → 非旧帧；实拉 130798B rows9754 last20:35 today248 与本地 130801B 四项全等，确认无上轮『发布成功但发旧帧』形态。boot 20:38:26/uptime289s，开拍前 4m48s，延续 17—18 时段的 2~6 分钟空窗，非早前 1~4 分钟常态。另记 seed-33 20:40 那拍出现**四项全零**（watchdog 也 0）的完全清表型，说明 watchdog 自身也不优于容器，无任何容器内自愈能力。
+  "note": "准点 20:53:09。hostname vefaas-2fs5z6xr。boot 20:47:00 / uptime 369s——开拍前 5m49s 已启动且已清表，是今晚第三个 5~6 分钟长窗（19:48 是 316s、seed-43 是 367s）。初检 crit（cron0/daemon0/哨兵0，台账8分 data63s online60s/stale0）→ activate 一次过（哨兵 pid1196/刷快照）→ 复核 ok：crontab 20（实测22）/daemon1/哨兵1/台账9分/data47s/online120s/stale0，d 未中→零手发。凭据第 94 轮。探针 3/3 通。★给旧帧问题划边界：20:52:10 第 20367 轮紧急补发（lag=301 gap=297）发 7721739256641407994，其载荷 now=20:52:04 与线上 online_now 完全一致→该版确实生效。所以『旧帧』不是每次必犯，只在快照落后于实时 data.json 时发生（19:54 那版属此）。本地 now 20:54:04 / rows 9756 / today 250 对应台账 2045。账本 NUL0/17字段。"
 }
