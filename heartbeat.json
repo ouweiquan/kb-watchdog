@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 10:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 10:42:04",
-  "online_lag_sec": 118,
-  "ledger_last": "TH-261221-1035-01",
-  "crontab_lines": 20,
-  "action": "activate+PM",
-  "release_id": "-",
-  "note": "crit→ok。清表第 155 例，伴重启型：uptime 127s / boot 10:41:10，清表在开拍前 2 分钟。**本拍准点 10:43:17，连续第三拍准点**（08:43+20s / 09:43+8s / 10:43+17s），与 seed-33 迟到序列 25→6.4→1.5→2.1 分完全对应，漂移已退。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。哨兵洞第 32 轮（连续二十七）：1179 无 PM → kill 后 PM=lark 重拉 1434（父1433/子1447）。c/d 未命中：台账 8→9 分（末根 TH-261221-1035-01），data 龄 14s，online lag 98→实拉 118，<300，未发布。实拉 107261B / now 10:42:04 / rows 9634 / last 10:35 / today 128 与本地 107259B 三项全等，零手发。非镜像陈旧帧（last_bar 距今 8 分）。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
+  "ts_cst": "2026-12-21 10:58:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 10:52:04",
+  "online_lag_sec": 121,
+  "ledger_last": "TH-261221-1045-01",
+  "crontab_lines": 22,
+  "action": "activate+PM patch landed",
+  "boot_at": "2026-12-21 10:48:59",
+  "note": "crit→ok。★★★首次把补丁落到线上：panel_sentinel.sh 首行区插入 `: \"${PUBLISH_MODE:=lark}\"` + export，原件备份 patch_drafts/bak/。验证方式更正：/proc/<pid>/environ 是 execve 时环境块，脚本内 export 不写入其中，故旧方法『grep /proc 有无 PM』不能验证本补丁（会误判）；改用 ① env -u 测试子进程继承→输出 child=lark ② env -u 直接启动哨兵→存活且正常出轮(web_once 19749/19750)。★反证价值：none 行落点 08:39:59/09:35:08/09:55:23，其中 09:55:23 正是我手发(lag313→46)那一分钟，证明哨兵同时刻在尝试紧急补发却被 none 吞掉，手发非冗余而是唯一次真发；补丁 10:55 生效后未再出现新的 none 行。★/tmp 易失实证：上轮 /tmp/kb_drafts 两份草稿在 10:48:58 回收中全灭，本轮改落持久目录 patch_drafts/。★cron_draft 未应用：ensure_supervisor_conf 权限假阴 + crontab_ok 条数判据均改判定口径，触『禁改判据』硬约束，仅落 plan.md 待批。刷凭据第 84 轮；activate 一次过；哨兵 pid1732。d 未命中零手发。boot 距上一 56.6min。",
 }
