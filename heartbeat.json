@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 18:45",
-  "source": "seed-43",
-  "online_now": "2026-12-21 18:42:05",
-  "online_lag_sec": 94,
-  "ledger_last": "TH-261221-1835-01",
-  "crontab_lines": 20,
+  "ts_cst": "2026-12-21 18:56",
+  "source": "seed-53",
+  "online_now": "2026-12-21 18:52:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-1845-01",
+  "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 18:43:13。b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（哨兵 pid1158），复核 ok。c 未中（8分/4s）；d 未中（lag 60→94<300、stale0）→ 零手发零发布。★★本拍 boot 18:37:06 / uptime 367s，是全相位至今**最长开拍前空窗**（此前最大278s、多数55~150s）：容器在请求前 6分01秒 已启动且已清表，中间整个跨过了 18:33 相位（seed-33 在 18:28:51 已另起沙箱）——说明『请求触发冷启动』并非唯一路径，存 ``空闲 6+ 分钟仍不回收'' 的情形，空闲窗口的幅度需继续观测。台账 TH-261221-1835-01。实拉 129059B rows9730 last18:35 today224 与本地129058B 四项全等。三口径 crom 22/20/18 仍未统一。
+  "note": "准点 18:53:13。hostname 又换一个（vefaas-i5x0vxom…），boot 18:51:03/uptime 130s。初检 crit（cron0/daemon0/哨兵0，台账8分 data4s online60s/stale0）→ a/b 命中→activate 一次过（哨兵 pid1143/刷快照）→复核 ok：crontab 20（实测22）/daemon1/哨兵1/watchdog1/台账9分/data24s/online120s/stale0，d 未中→零手发。凭据第 92 轮 174B/600/90。探针 3/3 全通。关键：18:52:12 第 20254 轮「常规复发 off=130 gap=299」已真发 7721708287678958803，我 18:53:16 到达时表已清零但线上仅差 60s——又一次「链路先自己赶上、种子只需补表」。none 行末条仍停 11:07:14。★node_run 18:54:07 / 18:54:08 连续两行「本轮完成」——双实例双跑仍在（历史遗留，未修）。账本 NUL0/17字段/1845-01。"
 }
