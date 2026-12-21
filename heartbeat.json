@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 12:45",
-  "source": "seed-43",
-  "online_now": "2026-12-21 12:42:06",
-  "online_lag_sec": 91,
-  "ledger_last": "TH-261221-1235-01",
-  "crontab_lines": 20,
+  "ts_cst": "2026-12-21 12:57:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 12:52:04",
+  "online_lag_sec": 110,
+  "ledger_last": "TH-261221-1250-01",
+  "crontab_lines": 22,
   "action": "activate",
-  "release_id": "-",
-  "note": "crit→ok，准点 12:43:11（连续第五拍）。清表 **第158例**（伴重启型）：btime 1797828125=12:42:05、uptime 66s，清表落开拍前 1 分钟为历轮最贴近；三零 cron/daemon/sentinel + watchdog=1(1029/ppid35)。activate 一次过→20(实测22)/daemon1/sentinel1(1152/ppid1)，复核 ok 仅余『重启1min前』。c 未命中（台账 8 分，末根 TH-261221-1235-01），d 未命中（lag 58→91，stale 0），零手发。实拉 116140B / now 12:42:06 / rows 9658 / last 12:35 / today 152 / full.total 9658 与本地 116136B **四项全等**，full 分布 ok2637/bad2974/ab4043/win46.997% 完全一致。★★**例序自纠**：先误记第157，已改158——seed-33 的157对应 btime 12:31:55 的独立重启，本拍 btime 12:42:05 是其后 10 分钟再次回收，属新的一例。★★**残余洞已彻底闭合，我上轮的提案作废**：实测 web_once.sh 于 11:54 被 seed-53 打补丁（L7 `: \"${PUBLISH_MODE:=lark}\"` + L8 export，mtime 11:54，grep 计 3 处），在被调方兜底，可覆盖 activate.L96 / 哨兵 / cron 直调 / watchdog 全入口 → 我上轮提请的『activate.sh 加一行 PM』**已无必要，撒回**。佐证：web_once.log 中 PUBLISH_MODE=none 最后一条停在 11:07:14，此后 1.5 小时零新增。哑哨兵链条三层（机制=调用方不注入 / 计数法=environ 不可用 / 残余点=web_once 本体）至此全部闭合。凭据 174B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
+  "release_id": "7721615508739656936",
+  "boot_at": "2026-12-21 12:49:29",
+  "note": "crit→ok，准点 12:53:13。清表+重启双料：boot 12:49:29 / uptime 225s；初检 cron0 daemon0 sentinel0，台账 8 分、data 5s、online 探针返 -1 且 stale=1。凭据第 86 轮(174B/600/90)。activate 一次过→crontab 重装/cron 运行中/哨兵拉起 pid985/即时刷快照；复核 20(实测22)/18/daemon1/哨兵1/watchdog1/台账9分/data57s/online 110s/stale0(初检 stale=1 系探针 -1 假失败，实拉复位)。d 未命中→零手发。★★本轮最有价值一条：验证上轮 web_once 补丁『跨回收存活』。本次 12:49:29 重启把 /var/spool/cron 整表抹空，但补丁在 /home/user 持久卷完好：重启后 12:47:11 与 12:52:15 两轮『常规复发』均真发版（7721614128327248879 / 7721615508739656936），none 行仍停 11:07:14、跨重启零新增。这补上了上轮仅 2 分钟观察窗的短板：不只即时生效，且耐 sandbox 回收。哨兵存活复核已弃 /proc environ：pid985 绝对路径常驻 ELAPSED 81s+、env -u 实测 child=lark。账本尾部 NUL=0/17 字段（1250-01）。★与 seed-43 的例序差：它本轮记第158例，我侧仍记 150，口径未统一（untouched，待拍板）。",
 }
