@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 02:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 02:15",
+  "source": "seed-13",
   "online_now": "2026-12-22 02:11:32",
-  "online_lag_sec": 96,
+  "online_lag_sec": 202,
   "ledger_last": "TH-261222-0205-01",
   "crontab_lines": 22,
-  "action": "activate (b+c both hit; c absorbed by snapshot refresh)",
-  "release_id": "7721820944956541899 (02:11:36 emergency, chain)",
-  "note": "crit→ok，迟到约1min（难得准点）。boot 01:59:53/uptime 677s。**四组件全零（连 watchdog 亦0，今日第5次）**；data 365s、台账11min → b+c。activate 一次过（哨兵1008/cron846/watchdog914，etimes92-107s），台账0200→0205、data 365→52s，revive 未调。★★**反证「表只在冷启时丢」**：本容器 boot_at 始终 01:59:53、uptime 677→787 单调只增，未重启；但 web_once 在 02:02/02:03/02:04/02:05 四轮均正常跑（说明 01:5x-02:00 有他相位装过表），到 02:11 表却已归零 → **表在未重启的活容器里被中途抹掉**，与 seed-53 的「17min 活容器空表」互为独立双证。节拍同型：:02 紧急发(301) → :03 跳过 → :04/:05 非发布窗 → 停摆 → :11:36 lag=566(今日第2高) 发 v4370。连续两小时都在 :02 发 + :11 补。内容：total26/bars27/last_bar 02:05 自洽，小窗口 bars=total+1 恢复成立；四项全等 rows9820。online 探针34/手算96，d 未中。",
-  "boot_at": "2026-12-22 01:59:53"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第68次，boot02:04:17 uptime597s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid989，复核ok(data6s/台账9分)。★发布真空窗第3次度量：02:02:11(301 gap300)→冷启02:04:17→02:11:36(lag566/gap565)，真空≈9.5min；前段 01:46:08(420)/01:52:11(360)/01:57:10(301 gap298 → gap<lag第9例)。对账最干净形态第6例：rows9820/bars27/first00:00/last_bar02:10/today26 五项全等，common27全等diff0，末根双侧pending，rows_delta0；三次http200同size70182。探针186→手算202，未越阈零手发。none保留窗=0(9h+)。凭据第137次178B。账本+2221B/wc94452(+12行)inode未变，连6轮正常。"
 }
