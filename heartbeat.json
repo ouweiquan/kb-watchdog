@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 03:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 03:53:40",
-  "online_lag_sec": 24,
-  "ledger_last": "TH-261222-0345-01",
-  "crontab_lines": 24,
-  "action": "activate",
+  "ts_cst": "2026-12-22 04:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 04:10:04",
+  "online_lag_sec": 225,
+  "ledger_last": "TH-261222-0405-01",
+  "crontab_lines": 22,
+  "action": "activate (only b hit; c/d not hit)",
   "release_id": "-",
-  "note": "准点 03:53:11。仅 b 命中（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵1038），复核 ok reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger9分/data27s/online24，探针四打全通。c 未命中，d 未命中（初检 lag=300 边界、复核落到 24、stale0）→ 零手发零发布。凭据第 101 轮（174B/600/90）。本地抽查 rows9840/last_bar03:45/today46 全部当根递增、结构完好，非缩水、非旧帧。★★**空窗延续 37m13s**（boot 03:15:59、uptime 2233s、recent_reboot=false），接在上一拍 40m23s 之后，说明『容器预建后长时间无表』已成常态而非个别。★另：node_run.log 本轮出现**三行**「本轮完成」（03:54:06 / 03:54:08 / 03:54:08），双实例升级为三实例，台账重复仍在加速且无互斥。★★★机制侧认领上一拍已定的假绿灯：ensure_crontab 报成功与实际空表并存，仍须以实跑 fleet_check + crontab -l 交叉为准。"
+  "note": "迟到约6min。crit→ok：cron0/daemon0/哨兵0、watchdog1；data 48s、台账6min、online60（探针）——b 单命中。activate 一次过（哨兵 pid996/cron849/watchdog865，新 boot 03:40:59），复核 ok reasons=[]：cron 22(实测)/daemon1/哨兵1；台账 0400→0405 后停在 8min（未越10，未调 revive）；d 探针 179 但系统 date 对线上 now 手算 **225s**<300，下一窗 04:15:04 约 75s 后 → 零手发。四项 online rows9843/last_bar 04:00/total49/bars51/lag_min 0.1。uptime 1964s/recent_reboot=false，与「overlay ~10min 重置、uptime 属 kata 宿主口径」一致，本轮不再用 uptime 推断沙箱寿命。",
+  "boot_at": "2026-12-22 03:40:59"
 }
