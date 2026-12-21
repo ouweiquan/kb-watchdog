@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 19:11",
-  "source": "seed-05",
-  "online_now": "2026-12-21 19:09:31",
-  "online_lag_sec": 93,
+  "ts_cst": "2026-12-21 19:14",
+  "source": "seed-13",
+  "online_now": "2026-12-21 19:13:03",
+  "online_lag_sec": 39,
   "ledger_last": "TH-261221-1905-01",
   "crontab_lines": 20,
-  "action": "activate (b+c both hit, c resolved by snapshot refresh)",
-  "release_id": "7721712815782415332 (19:09:38 chain, not mine)",
-  "note": "crit→ok，迟到4min。boot 19:06:42/uptime 149s；初检 **b+c 双命中**（首次 c 真越阈）：cron0/daemon0/哨兵0+watchdog1、data 245s(>180)、台账9分、online180/stale0。activate 锁外一次过（哨兵pid1054），data 即刷至 14s、台账末根 1900→1905 → **c 由 activate 的『已即时刷新快照』就地化解，未再调 revive_node.sh**（避免重复补采）。发布侧：19:09:31『上一轮未结束，跳过』→ 19:09:38 第20269轮紧急补发 lag=448/gap=447（**今日 max lag**，因 19:06:42 冷启动后 243 秒才有首轮发布）→snapshot v4283 真发 release 7721712815782415332，已 finished。复核 ok，online93/stale0，d 未命中零手发。★四项首现『本地领先一格』：local rows9736/last_bar1905/total230 vs online rows9735/last_bar1900/total229，bars 均181——非丢数据，是快照取在本地1905生成前的一瞬，下轮发布即补齐。bars 停181第6轮。",
-  "boot_at": "2026-12-21 19:06:42"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第61次，boot19:08:45 uptime310s，四项crit，activate一次过→cron22/18+守护1+哨兵1059，复核ok(data8s/台账8分/online39)。none 62=62第9区间零增，末11:07:14已8.1h。发布链七连：18:42(lag302)/18:47/18:52/18:57/19:02/19:09:38(lag448)/19:13:10，末release7721713670523440085。线上三次http200同size129612，rows9736/bars181/first04:10/last_bar19:05/today230 与本地全等，已收盘根common181全等diff0，末根19:10两侧均pending(vol22.36/tr7906 vs 26.90/9633)=最干净型，rows_delta0。online39小于300零手发。账本inode未变但+159879B/wc91462(+836行)、今日桶仅786(昨1193/前1778)=周期性桶归一第3例。deploy_env第130次178B。bars封顶181首根至04:10。"
 }
