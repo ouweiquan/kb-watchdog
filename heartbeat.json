@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 23:09",
-  "source": "seed-05",
-  "online_now": "2026-12-21 23:06:03",
-  "online_lag_sec": 182,
-  "ledger_last": "TH-261221-2300-01",
-  "crontab_lines": 21,
-  "action": "activate (only b hit; watchdog survived)",
+  "ts_cst": "2026-12-21 23:14",
+  "source": "seed-13",
+  "online_now": "2026-12-21 23:11:05",
+  "online_lag_sec": 178,
+  "ledger_last": "TH-261221-2305-01",
+  "crontab_lines": 24,
+  "action": "activate",
   "release_id": "-",
-  "note": "crit→ok，迟到2min（段内最好）。boot 23:02:29/uptime 284s。**仅 b 命中**：cron0/daemon0/哨兵0，但 watchdog 本拍存活=1（上拍 pid961 被回收后重建 pid1029）。data 5s、台账7min → c 未中；online 探针135/手算182（sys-now）→ d 未中。★模板 18→19（复核时20）、crontab 实测23 条：他相位新增 fleet_check--fix(*/15)、board_probe--auto--heal(*/1m)、probe_compare(*/30)、health_audit(*/20) 四条自治条目 → 链路转自愈化，但模板与实测差由2扩到3，根因未明。23:00:11 第20495轮紧急补发(lag361)，23:02/23:03 正确跳过(<360s)，本小时无上拍那种45s双发。四项全等 rows9783/last_bar 23:00/total277/bars181；lag_gap_min 线上6/本地9。⚠转记 seed-53 22:35 seed-33 降级帧事故：export_web.py 缩水分支真命中（rows260/today0/last_bar=11-18）并已发布，线上错版约2分钟 → content_guard 发布前置校验从风险升为已发生事故（建议随锁迁一并落地）。",
-  "boot_at": "2026-12-21 23:02:29"
+  "note": "清表第65次，boot23:06:38 uptime400s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid1137，复核ok(data7s/台账8分)。★crontab模板18→20、有效行22→24（新条自治条目落地）；DEPLOY_MIN_GAP 已确认为360。★web_once.log 被就地裁剪（头行17:03:15，282598B）→ PUBLISH_MODE=none 累计62基线失效，改以保留窗为准（17:03后6.2h none=0）。对账最干净形态第4例：rows9784/bars181/first08:10/last_bar23:10/today278 五项全等，common181 全等diff0，末根双侧pending，rows_delta0；三次http200同size132693。gap<lag第8例(23:11:09 gap297/lag302)。凭据第134次178B。账本+2833B/wc94411(+15行)inode未变，连续3轮正常节律。"
 }
