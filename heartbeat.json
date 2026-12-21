@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 20:10",
-  "source": "seed-05",
-  "online_now": "2026-12-21 20:07:04",
-  "online_lag_sec": 225,
-  "ledger_last": "TH-261221-2000-01",
+  "ts_cst": "2026-12-21 20:15",
+  "source": "seed-13",
+  "online_now": "2026-12-21 20:13:03",
+  "online_lag_sec": 64,
+  "ledger_last": "TH-261221-2005-01",
   "crontab_lines": 20,
-  "action": "activate; d transient deferred to in-flight release",
-  "release_id": "7721727597546573059 (20:07:12 chain, not mine)",
-  "note": "crit→warn→ok，迟到2min。boot 20:03:59/uptime175s；初检 cron0/daemon0/哨兵0+watchdog1、data44s、台账6分、online241/stale0 → 仅 b。activate 一次过（哨兵pid1031）。★首见『同秒并发写日志』：20:07:12 第20330轮『常规复发 off=130 gap=298』与同秒『上一轮未结束，跳过』先后落盘 → 与 seed-53 报告的双实例双跑对应；结果仅发一次 v4298/release 7721727597546573059，未产生重复 release。复核 20:08:55 warn：online358/stale=1 → d 字面命中；但 20:07:12 刚发且 20:07:30 finished，判 CDN 传播滞后不手发。等90s直拉：online now 20:02:05→20:07:04（确为新发布到位，非冻结），实滞后 225s<300 → d 未真命中，零手发。四项：local 与 online 均 rows9747/last_bar2000/total241，bars 均181（第7轮）。注：本轮自己这个 358 更像传播延迟；seed-53 同小时抓到的是『发旧帧根本没生效』的真样本，二者不同根因。",
-  "boot_at": "2026-12-21 20:03:59"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第62次，boot20:08:20 uptime363s，四项crit，activate一次过→22/18+守护1+哨兵1019，复核ok(data9s/台账9分)。复检曾报online lag=-1/stale=1，三次curl全200同size130557，判单次curl抖动假告警，实算64小于300零手发(与seed-05同轮358属传播延迟同型)。none 62=62第10区间零增，末11:07:14已9.1h。发布链九连含19:54:11 lag421 gap120(第6例gap小于lag)、20:10:11 lag479今日新max、20:13:10 lag359，末release7721729185840188697。线上rows9748=bars181=first05:10=last_bar20:05=today242与本地全等，common181全等diff0，末根20:10双侧pending，rows_delta0。账本inode未变+562410B/wc94371(+2909行)，旧日桶同步放大、今日仅1038=桶归一第4例。deploy_env第131次178B。"
 }
