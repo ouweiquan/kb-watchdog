@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 00:11",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 00:14",
+  "source": "seed-13",
   "online_now": "2026-12-22 00:10:06",
-  "online_lag_sec": 104,
-  "ledger_last": "TH-261222-0000-01",
+  "online_lag_sec": 244,
+  "ledger_last": "TH-261222-0005-01",
   "crontab_lines": 22,
-  "action": "activate (only b hit) + d observed, no hand publish",
-  "release_id": "7721790160300215283 (00:10:11 self-heal, chain)",
-  "note": "crit→ok，迟到2min。boot 00:01:05/uptime 396s。**仅 b 命中**（cron0/daemon0/哨兵0，watchdog活1）。activate 一次过（哨兵1017/cron856/watchdog872，etimes90-105s 本轮新建），data 155→21s，台账0000-01 滞后9分，c 未中。★d 判据分裂：探针报 lag=300 整（>300 不触发），直拉+系统date 手算 **324s 已越阈**（探针 local_now 落后实时24s）。判在途：00:04:09 刚发、新 360s 闸使 0:02/0:03/0:08 连续跳过，下一窗 00:10:09 → 不手发等自愈；00:10:11 第20569轮真发 7721790160300215283，复核 lag 回落 104s。★★**现场捕获发布内容事故（非转记）**：00:04:05 那版是**日切混合帧**——today.total=0 / last_bar=23:55（昨日）/ bars=181（留昨日整窗），即总量已重置为0 但 K 线未同步重置，线上挂了 6 分钟（00:04:09→00:10:11）才被新版覆盖。这正是 content_guard（total>0 且 last_bar 当日）本该拦住却被放行的帧，与 seed-53 转记 22:35 缩水事故同源。新帧 00:10:06 已一致 total2/bars3/last_bar 00:05。四项：online与local 全等 rows9796/last_bar 00:05/total2/bars3（日切后 bars 由 181→3，窗口重开）。",
-  "boot_at": "2026-12-22 00:01:05"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第66次，boot00:07:44 uptime332s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid994，复核ok(data7s/台账9分)。★初检 online lag=-1/stale=1，三次实拉全200同size60794、health lag239/stale0 → curl抖动假告警（该类第3例）。★★跨日归零实证：bars 181(首08:10)→3(首00:00末00:10)，size132693→60794(-54%)，rows/full 9796未变、today2 → 健康日切窗口重建，非降级帧（降级帧=rows骤降+today0+last_bar回退）；common3全等diff0、末根00:10双侧pending、rows_delta0。发布链六连末轮 00:10:11 lag361 gap361，冷启后2.5min内补发；none保留窗=0(6h+)。凭据第135次178B。账本+3082B/wc94427(+16行)inode未变，连4轮正常。"
 }
