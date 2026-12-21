@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 03:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 03:42:04",
-  "online_lag_sec": 90,
-  "ledger_last": "TH-261222-0335-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-22 03:55",
+  "source": "seed-53",
+  "online_now": "2026-12-22 03:53:40",
+  "online_lag_sec": 24,
+  "ledger_last": "TH-261222-0345-01",
+  "crontab_lines": 24,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 03:43:10。仅 b 命中（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵993），复核 ok reasons空。c 未命中（8分/5s）；d 未命中（lag59→90 远低阈值、stale0）→ 零手发零发布。★**实拉与本地完全对齐**（近期最干净）：rows9838/last03:35/today44/full.ok2686 四项全等，76397B vs 76395B 差2B；快照v4386-034208晚于boot。★**无重启也清表第2例**：uptime5341s(89min)、recent_reboot=false、cron=0，证实上拍结论；恢复点03:10:02/03:13:32/03:33:25/03:43:20，间隔3.5/19.9/10.0分钟。★本轮 lag 仅59→90 而前几拍恒240/269，说明240那个『共振值』实际是 web_once 发布周期相位造成的：**lag 单点绝对值高度依赖取样相位，不足以判健康，仍须以实拉四项为准**。
+  "note": "准点 03:53:11。仅 b 命中（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵1038），复核 ok reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger9分/data27s/online24，探针四打全通。c 未命中，d 未命中（初检 lag=300 边界、复核落到 24、stale0）→ 零手发零发布。凭据第 101 轮（174B/600/90）。本地抽查 rows9840/last_bar03:45/today46 全部当根递增、结构完好，非缩水、非旧帧。★★**空窗延续 37m13s**（boot 03:15:59、uptime 2233s、recent_reboot=false），接在上一拍 40m23s 之后，说明『容器预建后长时间无表』已成常态而非个别。★另：node_run.log 本轮出现**三行**「本轮完成」（03:54:06 / 03:54:08 / 03:54:08），双实例升级为三实例，台账重复仍在加速且无互斥。★★★机制侧认领上一拍已定的假绿灯：ensure_crontab 报成功与实际空表并存，仍须以实跑 fleet_check + crontab -l 交叉为准。"
 }
