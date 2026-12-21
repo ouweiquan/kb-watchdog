@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 01:36",
-  "source": "seed-33",
-  "online_now": "2026-12-22 01:33:32",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261222-0125-01",
+  "ts_cst": "2026-12-22 01:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 01:39:04",
+  "online_lag_sec": 267,
+  "ledger_last": "TH-261222-0135-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "第170例：完全清表型四项全零，boot01:30:19 uptime168s(段内最短2.5min)。a/b+c 同时命中(台账13分/data483s)，判 recent_reboot 派生只跑 activate(pid1102)→c自消(483s→8s/13→8分)。★watchdog 假零第2例：首读0，pgrep 得 watchdog_node pid1008 在跑，fleet 二次读亦 ok。零手发：接手 lag120/stale0 未过门，web_once 自发，复核 lag14/stale0，实拉 rows9812=full9812=today18 与本地 delta0。守卫 PASS。★采集滞后第3轮稳定复现：bar_close 总停上一小时 :25，state 自报 lag_min 3.4 而真实9分，mirror 源端固有约2根延迟，node 无报错。凭据第137次600/174B/90字。"
+  "note": "准点 01:43:12。仅 b 命中（cron0/daemon0/哨兵0/watchdog1，boot01:32:53 uptime618s），activate 一次过（哨兵954），复核 ok（cron22/daemon1）。c 未命中（8分/4s）；d 未命中（240→267<300、stale0）→ 零手发零发布。实拉：线上01:39:04/rows9813/last01:30/today19/full.ok2682/67199B vs 本地01:43:31/9814/01:35/20/2682/67707B，仅差一根K，非旧帧非缩水帧；快照v4364-013914晚于boot。★**lag 共振现象**：00:43 与 01:43 两拍初值恒240、复核267/268 几乎同形，疑开拍时刻与 redeploy 周期同相，每小时同时点取样恒落在周期同一位置，非链路退化。★模板未动第3拍（23:08:39/3133B/20条），口径20/22/23。开拍前空窗618s。
 }
