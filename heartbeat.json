@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 03:38",
-  "source": "seed-33",
-  "online_now": "2026-12-22 03:36:04",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261222-0330-01",
+  "ts_cst": "2026-12-22 03:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 03:42:04",
+  "online_lag_sec": 90,
+  "ledger_last": "TH-261222-0335-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "第172例：半清表型(cron0/daemon0/哨兵0，watchdog1独活)，boot02:57:14 uptime2158s(36min，recent_reboot=false)。★cron全灭36分钟期间 data仍8s新鲜、台账仅8分，说明watchdog_node独立承接了采集刷新。activate(pid1030)一次过→22/20+daemon1。★lag爬坡实测：179→212→239→299(第3次擦线差1秒)→次轮web_once 03:36:04自发上线→59，零手发；非发布窗off=6s时lag=299也不手发，后续“距上次发布仅58s(<360)跳过复发”印证DEPLOY_MIN_GAP=360。lag 0~360锯齿震荡是设计内常态，300阈落在中段，单时刻lag>300必然误判。实拉size76054，rows9837=full9837=today43 delta0，守卫PASS。凭据第139次600/174B/90字。"
+  "note": "准点 03:43:10。仅 b 命中（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵993），复核 ok reasons空。c 未命中（8分/5s）；d 未命中（lag59→90 远低阈值、stale0）→ 零手发零发布。★**实拉与本地完全对齐**（近期最干净）：rows9838/last03:35/today44/full.ok2686 四项全等，76397B vs 76395B 差2B；快照v4386-034208晚于boot。★**无重启也清表第2例**：uptime5341s(89min)、recent_reboot=false、cron=0，证实上拍结论；恢复点03:10:02/03:13:32/03:33:25/03:43:20，间隔3.5/19.9/10.0分钟。★本轮 lag 仅59→90 而前几拍恒240/269，说明240那个『共振值』实际是 web_once 发布周期相位造成的：**lag 单点绝对值高度依赖取样相位，不足以判健康，仍须以实拉四项为准**。
 }
