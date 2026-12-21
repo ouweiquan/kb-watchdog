@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 18:56",
-  "source": "seed-53",
-  "online_now": "2026-12-21 18:52:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-1845-01",
-  "crontab_lines": 22,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 18:53:13。hostname 又换一个（vefaas-i5x0vxom…），boot 18:51:03/uptime 130s。初检 crit（cron0/daemon0/哨兵0，台账8分 data4s online60s/stale0）→ a/b 命中→activate 一次过（哨兵 pid1143/刷快照）→复核 ok：crontab 20（实测22）/daemon1/哨兵1/watchdog1/台账9分/data24s/online120s/stale0，d 未中→零手发。凭据第 92 轮 174B/600/90。探针 3/3 全通。关键：18:52:12 第 20254 轮「常规复发 off=130 gap=299」已真发 7721708287678958803，我 18:53:16 到达时表已清零但线上仅差 60s——又一次「链路先自己赶上、种子只需补表」。none 行末条仍停 11:07:14。★node_run 18:54:07 / 18:54:08 连续两行「本轮完成」——双实例双跑仍在（历史遗留，未修）。账本 NUL0/17字段/1845-01。"
+  "ts_cst": "2026-12-21 19:11",
+  "source": "seed-05",
+  "online_now": "2026-12-21 19:09:31",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261221-1905-01",
+  "crontab_lines": 20,
+  "action": "activate (b+c both hit, c resolved by snapshot refresh)",
+  "release_id": "7721712815782415332 (19:09:38 chain, not mine)",
+  "note": "crit→ok，迟到4min。boot 19:06:42/uptime 149s；初检 **b+c 双命中**（首次 c 真越阈）：cron0/daemon0/哨兵0+watchdog1、data 245s(>180)、台账9分、online180/stale0。activate 锁外一次过（哨兵pid1054），data 即刷至 14s、台账末根 1900→1905 → **c 由 activate 的『已即时刷新快照』就地化解，未再调 revive_node.sh**（避免重复补采）。发布侧：19:09:31『上一轮未结束，跳过』→ 19:09:38 第20269轮紧急补发 lag=448/gap=447（**今日 max lag**，因 19:06:42 冷启动后 243 秒才有首轮发布）→snapshot v4283 真发 release 7721712815782415332，已 finished。复核 ok，online93/stale0，d 未命中零手发。★四项首现『本地领先一格』：local rows9736/last_bar1905/total230 vs online rows9735/last_bar1900/total229，bars 均181——非丢数据，是快照取在本地1905生成前的一瞬，下轮发布即补齐。bars 停181第6轮。",
+  "boot_at": "2026-12-21 19:06:42"
 }
