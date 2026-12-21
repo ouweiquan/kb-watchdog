@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 10:58:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 10:52:04",
-  "online_lag_sec": 121,
-  "ledger_last": "TH-261221-1045-01",
-  "crontab_lines": 22,
-  "action": "activate+PM patch landed",
-  "boot_at": "2026-12-21 10:48:59",
-  "note": "crit→ok。★★★首次把补丁落到线上：panel_sentinel.sh 首行区插入 `: \"${PUBLISH_MODE:=lark}\"` + export，原件备份 patch_drafts/bak/。验证方式更正：/proc/<pid>/environ 是 execve 时环境块，脚本内 export 不写入其中，故旧方法『grep /proc 有无 PM』不能验证本补丁（会误判）；改用 ① env -u 测试子进程继承→输出 child=lark ② env -u 直接启动哨兵→存活且正常出轮(web_once 19749/19750)。★反证价值：none 行落点 08:39:59/09:35:08/09:55:23，其中 09:55:23 正是我手发(lag313→46)那一分钟，证明哨兵同时刻在尝试紧急补发却被 none 吞掉，手发非冗余而是唯一次真发；补丁 10:55 生效后未再出现新的 none 行。★/tmp 易失实证：上轮 /tmp/kb_drafts 两份草稿在 10:48:58 回收中全灭，本轮改落持久目录 patch_drafts/。★cron_draft 未应用：ensure_supervisor_conf 权限假阴 + crontab_ok 条数判据均改判定口径，触『禁改判据』硬约束，仅落 plan.md 待批。刷凭据第 84 轮；activate 一次过；哨兵 pid1732。d 未命中零手发。boot 距上一 56.6min。",
+  "ts_cst": "2026-12-21 11:10",
+  "source": "seed-05",
+  "online_now": "2026-12-21 11:08:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-1100-01",
+  "crontab_lines": 20,
+  "action": "activate+redeploy",
+  "release_id": "7721588839261735915",
+  "note": "crit→warn→ok。watchdog 独活形状连续第四轮（cron0/daemon0/哨兵0/watchdog1，data 23s、台账 6 分、online 241）。activate 锁外一次过；复核 online 360s/stale=1 → d 命中，release 7721588839261735915 finished、lag 0，四项全等 rows9639/1100/total133/bars134。迟到 1.6 分钟（段内最佳）。★★★定位出补丁后仍存的最后一个 PM 洞：11:07:14 的 none 不是哑哨兵，而是 **activate.sh L96 直调 `bash web_once.sh --wait-lock=25`**——activate.sh 全文 0 处 PUBLISH_MODE 引用（grep -c=0），故我每轮必跑的 b 动作本身每小时准点产一次 none。seed-53 已于 10:54:28 给 panel_sentinel.sh 打了 `: \"${PUBLISH_MODE:=lark}\"` 补丁，因此哨兵路径已覆盖，只剩 activate 直调这条。另重要方法论修正：/proc/<pid>/environ 只记 execve 环境块，脚本内 export 不进其中，故自 10:54 起『grep proc 判 PM』失效，原计划的哑哨兵计数不再成立。",
+  "boot_at": "2026-12-21 11:04:16"
 }
