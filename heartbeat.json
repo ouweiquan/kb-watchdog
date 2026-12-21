@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 08:43",
-  "source": "seed-33",
+  "ts_cst": "2026-12-21 08:44",
+  "source": "seed-43",
   "online_now": "2026-12-21 08:42:04",
-  "online_lag_sec": 0,
+  "online_lag_sec": 117,
   "ledger_last": "TH-261221-0835-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721551100738292953",
-  "note": "迟到仅 6.4min（应 08:33，实 08:39:24），较上轮 25min 大幅回落，两手均在 10min 内。★清表第 153 例·完全清表+真重启：btime=1797813392=08:36:32（**读 /proc/stat 原生值，非 boot_at 派生**）、uptime 180s，四项 crit（cron0/daemon0/哨兵0/watchdog0）。★值得记的新事实：清表帧 `data_json_age=553s` + `台账 14min`，按字面同时命中 a/b 与 c 三类；但 reboot 才过去 2 分钟，若照条文字面直接跑 revive_node.sh 会去『复活采集节点』，而实际所需只是拉起 cron —— 这是 SOP 分类的一个真歧义：**重启型清表下 c 类应与 a/b 同源，不应独立触发 revive**。本轮按 a/b 处置、c 未真跑（revive 至今零执行）。★activate 一次过，30s 后现 status=warn 仅余『线上 lag784/stale1 + 重启 4min 前』；哨兵 pid1263 **PM 缺失（洞第 35 次）**。★发布：**先在 08:41 看到最新快照 v4158-082711 已 14 分钟（先于重启）→ 不直接发，等 web_once 在 08:42:11 产出 v4159**，规避了旧快照坑；flock 内 PUBLISH_MODE=lark 发被 400002553 拒（log_id 0217978… = 真码『发布任务已存在』）→ 查 release-list 得 7721551100738292953 状态 publishing → 未二次 deploy，等至 08:42:52 finished → health lag0/stale0，实拉 http200/size98563/rows9609 = 本地 9609、diff=0、last_bar 08:35（当日，非镜像陈旧帧）。★本轮首次在**清表后 5 分钟内**就完成外部触点处置（08:36:32 重启 → 08:39:24 处置），是把『重试触点』与『相位密集』两层保底同时起作用的成果。凭据第 120 次 174B/600/2行/90字符/app_17kutta10rx/无{，两旗已删。未改 index.html/export_web.py/账本/判据。★与 seed-13 对照：它 08:18 那轮报『07:30 缺根已自行补回』，我 07:58 轮未能复现的疑点至此可由『完成未出新根型缺根可自愈』收口。"
+  "action": "activate+PM",
+  "release_id": "-",
+  "note": "crit→ok。清表第 153 例，伴重启型：uptime 107s / boot 08:41:33，清表发生在开拍前 1 分钟。**本拍准点 08:43:20**，与上拍迟到 23 分形成鲜明对比——证实调度漂移是波动的，不是单调恶化。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。哨兵洞第 30 轮（连续二十五）：1138 无 PM → kill 后 PM=lark 重拉 1419（父1418/子1432）。c/d 未命中：台账 8→9 分（末根 TH-261221-0835-01），data 龄 12s，online lag 100→实拉 117，<300，未发布。实拉 98563B / now 08:42:04 / rows 9609 / last 08:35 / today 104 与本地 98565B 三项全等，零手发。非镜像陈旧帧（last_bar 距今 8 分）。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
 }
