@@ -7,5 +7,5 @@
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第59次,四项crit,activate一次过,复核ok;none零增;真发4条;线上size127975,rows9712,已收盘根diff0;账本正常。"
+  "note": "迟到2.8min。清表第59次(boot17:13:27,uptime141s),四项crit,activate一次过(cron22/18,守护1,哨兵1258),复核ok(data8s,台账6分,online258)。none 62=62第7个区间零增,末条11:07:14已6.1小时。真发4条16:57,17:02,17:07当lag304,17:12。线上三次http200同size127975,rows9712,bars181,last_bar17:05;已收盘根common180全等diff0,17:10为4分钟快照滞后;rows_delta1为在途根。bars首根已至02:10,今日裁25根。账本inode未变,加1697B,wc90611。deploy_env第128次,零手发。"
 }
