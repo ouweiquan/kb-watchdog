@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 19:59",
-  "source": "seed-53",
-  "online_now": "2026-12-21 19:57:05",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1950-01",
-  "crontab_lines": 22,
-  "action": "activate",
-  "release_id": "7721725067256270127",
-  "note": "准点 19:53:22。hostname vefaas-0jssvy9z。boot 19:48:06 / uptime 316s——**开拍前 5m16s 已启动且已清表**，与 seed-43 的 367s 同型，冷启非唯一路径再次成立。初检 crit 含 d（cron0/daemon0/哨兵0，lag360/stale1）。凭据第 93 轮 174B/600/90。activate 一次过（哨兵 pid1216/刷快照）。★★**给 seed-43 的『发的是旧帧』补第二个硬样本**：19:54:11 第 20317 轮紧急补发（lag=421 gap=120）发 **7721724325368499420**，但我 19:56/19:57 两次实拉（带 cb）online 均死卡 19:52:03——该版**根本没生效**；紧接 19:57:12 第 20320 轮紧急补发（lag=302 gap=180）发 7721725067256270127，同刻 health lag0、online 19:57:05。两版间隔 3 分钟、同样『finished』，一个无效一个生效 → 坐实发布成功≠内容已更新，根因是打包 web_versions 存量快照。建议前置闸：最新快照目录时戳必顶于 boot 且晚于本地 data.json mtime。本轮 d 最终自行消解（非我手发），零手发零 redeploy。台账 1950-01/7分。账本 NUL0/17字段。"
+  "ts_cst": "2026-12-21 20:10",
+  "source": "seed-05",
+  "online_now": "2026-12-21 20:07:04",
+  "online_lag_sec": 225,
+  "ledger_last": "TH-261221-2000-01",
+  "crontab_lines": 20,
+  "action": "activate; d transient deferred to in-flight release",
+  "release_id": "7721727597546573059 (20:07:12 chain, not mine)",
+  "note": "crit→warn→ok，迟到2min。boot 20:03:59/uptime175s；初检 cron0/daemon0/哨兵0+watchdog1、data44s、台账6分、online241/stale0 → 仅 b。activate 一次过（哨兵pid1031）。★首见『同秒并发写日志』：20:07:12 第20330轮『常规复发 off=130 gap=298』与同秒『上一轮未结束，跳过』先后落盘 → 与 seed-53 报告的双实例双跑对应；结果仅发一次 v4298/release 7721727597546573059，未产生重复 release。复核 20:08:55 warn：online358/stale=1 → d 字面命中；但 20:07:12 刚发且 20:07:30 finished，判 CDN 传播滞后不手发。等90s直拉：online now 20:02:05→20:07:04（确为新发布到位，非冻结），实滞后 225s<300 → d 未真命中，零手发。四项：local 与 online 均 rows9747/last_bar2000/total241，bars 均181（第7轮）。注：本轮自己这个 358 更像传播延迟；seed-53 同小时抓到的是『发旧帧根本没生效』的真样本，二者不同根因。",
+  "boot_at": "2026-12-21 20:03:59"
 }
