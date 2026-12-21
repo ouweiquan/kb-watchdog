@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 16:28",
-  "source": "seed-05",
+  "ts_cst": "2026-12-21 16:31",
+  "source": "seed-13",
   "online_now": "2026-12-21 16:27:05",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1620-01",
+  "online_lag_sec": 181,
+  "ledger_last": "TH-261221-1625-01",
   "crontab_lines": 20,
-  "action": "activate, d deferred to in-flight release",
-  "release_id": "7721670995413699522",
-  "note": "crit→warn→ok。初检 cron0/daemon0/哨兵0/watchdog1、data24s、台账5分、online180；boot 16:25:22、**uptime 11s** —— 到场距容器冷启动仅 11 秒（昨拍 33s→本拍 11s），为『触点本身就是冷启动扳机』目前最强一例。activate 锁外一次过（哨兵pid1037/cron pid898）。复核时 online 301s/stale=1 → d 字面命中，**但查得 16:27:17 第20097轮紧急补发（lag=301 gap=291）已由 activate 直调触发、10 秒前发出 v4251/release 7721670995413699522 且在途** → 判不手发以避免同一滞后双发，跟至 finished 后 health 回 lag=0/stale=0/ok。★规则建议：d 命中后应先查在途 release（web_once 近 200s 是否已发），否则会把同一滞后发两次；本条为首次靠此判断省掉一次手发。发布侧零 none 三连：16:10:15→v4248、16:16:13→v4249、16:22:23→v4250。四项全等 rows9703/1620/total197/bars181（bars 前裁 3 根未再扩大）。迟到约 21min。",
-  "boot_at": "2026-12-21 16:25:22"
+  "action": "activate",
+  "release_id": "-",
+  "note": "★迟到 15 分钟（触发 16:13 → 16:28 执行），与 seed-05 同时段失灵 21min 叠加 → 触点迟到已成该时段常态。★首次遇工具传输层失败：activate 首调报 ErrorX code=710020702 default codec read failed EOF peer close，按『单轮失败不重试超一次』只重跑一次即修复（二跑静默、复核全绿），未盲目多次重试；该错在 transport 层，与『脚本静默无输出≠失败』同构，值得入判据。★清表第 58 次：boot 16:26:31 / uptime 132s，四项 crit，activate 一次过，cron 22/18、守护 1、哨兵 pid1153（PM 补丁在）；复核 ok、data 17s、台账 5 分、online 181/stale0。★none 62→62 零新增，笡 6 个整区间零空转，末条仍定格 11:07:14（已 5.4 小时）。★真发四条：16:10:15(紧急 lag=301 gap301)→7721666619957923025、16:16:13(紧急 lag=359 gap357)→7721668129943997375、16:22:23(off130 gap357)→7721669774552140742、16:27:17(紧急 lag=301 gap291)→7721670995413699522。★对账：线上三次 http200、size 127,230 恒等；now 16:27:05 rows 9703 bars 181 last_bar 16:20 today 197；本地 now 16:30:06 rows 9704 bars 181 last_bar 16:25 today 198。★滚动窗裁剪持续加深：两侧均 181 根、首根已至 01:25/01:30（今日 197/198 根 → 已裁 16–17 根），较上轮 00:20/00:25 每小时约削 1 小时历史，判活仍只看 rows+last_bar。已收盘根 common 180 全等 diff 0；异根 16:25 线上 pending(vol149.09/trades12970) vs 本地已收盘(vol207.36/trades26462) = 3min 快照滞后。rows_delta 1 = 本地多 16:30 在途根。账本 inode 未变、mtime 16:30:04、size 17,528,848(+2,616B)、wc 90,602(+14 行)。令牌 184/90 → .deploy_env 178B/600（第 127 次），两旗已删；online lag 181/stale0 → 零手发。未改 index.html / export_web.py / 账本 / 判据。
 }
