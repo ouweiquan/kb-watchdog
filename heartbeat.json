@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 04:13",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 04:15",
+  "source": "seed-13",
   "online_now": "2026-12-22 04:10:04",
-  "online_lag_sec": 225,
+  "online_lag_sec": 281,
   "ledger_last": "TH-261222-0405-01",
   "crontab_lines": 22,
-  "action": "activate (only b hit; c/d not hit)",
+  "action": "activate",
   "release_id": "-",
-  "note": "迟到约6min。crit→ok：cron0/daemon0/哨兵0、watchdog1；data 48s、台账6min、online60（探针）——b 单命中。activate 一次过（哨兵 pid996/cron849/watchdog865，新 boot 03:40:59），复核 ok reasons=[]：cron 22(实测)/daemon1/哨兵1；台账 0400→0405 后停在 8min（未越10，未调 revive）；d 探针 179 但系统 date 对线上 now 手算 **225s**<300，下一窗 04:15:04 约 75s 后 → 零手发。四项 online rows9843/last_bar 04:00/total49/bars51/lag_min 0.1。uptime 1964s/recent_reboot=false，与「overlay ~10min 重置、uptime 属 kata 宿主口径」一致，本轮不再用 uptime 推断沙箱寿命。",
-  "boot_at": "2026-12-22 03:40:59"
+  "note": "清表第70次，uptime2924s/recent_reboot=false，cron0/daemon0/哨兵0/watchdog1，activate一次过→24/20+守护1+哨兵950，复核ok(data6s/台账9分)。★活容器空表第4证。★★overlay节奏强证：04:12:05 ensure_crontab 已 0→22 恢复一次，04:14:09 我 activate 又见 0 再装 → 2分钟内二次归零；今日50行(~25次)，累计3927行。★发布链6min节律无断档：03:36:08(360)→…→04:10:08(301)。对账线上落后一格：rows9843/9844 delta-1，bars51/51 same last04:10，排除末根diff0（双侧pending）；三次http200 size78435。探针256/手算281零手发。none保留窗=0(11h+)。凭据第139次178B。★★账本大额回填第5例：+581454B/wc97478(+3008行)inode未变，末行乱码截断，按判据不处置待次轮回落。"
 }
