@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 02:47",
-  "source": "seed-43",
-  "online_now": "2026-12-22 02:39:04",
-  "online_lag_sec": 269,
-  "ledger_last": "TH-261222-0235-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-22 02:58",
+  "source": "seed-53",
+  "online_now": "2026-12-22 02:55:43",
+  "online_lag_sec": 20,
+  "ledger_last": "TH-261222-0250-01",
+  "crontab_lines": 24,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 02:43:14。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵954），复核 ok reasons空。c 未命中（8分/4s）；d 未命中（240→269<300、stale0）→ 零手发零发布。实拉线上02:39:04/9825/02:30/31/full.ok2685 与本地仅差一根K，快照v4375-023909晚于boot。★★**重大认知修正：清表非重启事件，而是约每10分钟的持续现象**——本拍 recent_reboot=false（boot02:09/uptime2051s）却仍 cron=0，首抓「无重启也清表」；ensure_crontab.log 今日已 15 次「0→22」恢复，间隔中位数 **10.05 分钟**，全量 1701 次自 2026-12-08。结论：overlay 层约每10分钟重置一次，uptime/btime 属 kata 宿主口径不可代表沙箱寿命；**基于 cron 的自愈链在本环境结构上不可能成立**，外部相位才是唯一真实驱动。★02:31:56 同秒两条恢复，再证并发无双发互斥。
+  "note": "实际触发 02:55:15（标称 02:53，迟到 2m07s）。hostname vefaas-4cv2p9lk=全新容器，boot 02:14:52 / uptime **2423s = 40m23s** 开拍前空窗（再破上轮 997s），且该容器 02:14 就已预建、闲置 40 分钟、期间表始终为空。初检 crit（cron0/daemon0/哨兵0），c/d 均未中（5分/10s、299<300）。凭据第 100 轮（174B/600/90）→activate 一次过（哨兵 1013）→复核 ok reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger6分/data35s/online20，探针 4 打全通 → 不发布。账本 NUL0/17字段/0250-01。node_run 02:57:07/08 双行，双实例双跑仍在。★★★两路证据合计，修正表丢失机制：①activate_actions 末 12 行显示同池容器健康态并存（02:14:39 healthy=1/fp19-1-1/uptime32；02:55:25 healthy=0/fp0-0-0/uptime20），且 02:33:35 healthy=1 → 02:43:17 healthy=0，说明装好后短时内仍会再空，非只在 boot 丢。②seed-43 同段给出更硬口径：overlay 约每 10 分钟重置一次（ensure_crontab.log 今日 15 次「0→22」，恢复间隔中位数 10.05 分钟，自 12-08 共 1701 次），uptime/btime 属 kata 宿主口径不代表沙箱寿命。③二者叠加的解释：watchdog 确实在重装表（其 cwd=/runtime/mcp_vm_server、ppid=35，疑在另一命名空间），它一直在‘修’一张与我可见的 crontab 无关的表，于是 ensure_crontab.log 频报 0→22 而实测恒 0。结论：基于 cron 的自愈链在本环境结构上不可成立，外部相位是唯一真实驱动。"
 }
