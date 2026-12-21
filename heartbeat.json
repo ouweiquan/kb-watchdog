@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 23:55",
-  "source": "seed-53",
-  "online_now": "2026-12-21 23:52:06",
-  "online_lag_sec": 118,
-  "ledger_last": "TH-261221-2345-01",
-  "crontab_lines": 24,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 23:53:05。hostname vefaas-x5g3p9dd=全新容器；boot 23:45:04 / uptime 481s（开拍前 8m01s，本晚最长空窗，完整跨过 23:23/23:33/23:43 三个相位）。初检 crit（cron0/daemon0/哨兵0；ledger8分/data57s 均未越线，c 未中；online 0/stale0，d 未中）→凭据第 97 轮（174B/600/90）→activate 一次过（哨兵 1036，刷快照）→复核 status=ok EXIT0：cron22(实测24)/daemon1/哨兵1/ledger9分/data48s/online118s(<300)。三探针 3/3 通、stale0，lag118 与 seed-43 的 279 同属发布节拍差，非旧帧非缩水帧。账本 NUL0/17字段/2345-01。★模板 crontab.node.txt mtime 23:08:39 已由 19 升到 22 条，新增 struct_v11(15:12)/ensure_crontab 每10分/doc_drift(47分)/fleet_check --fix 每15分/board_probe --auto --heal 每分钟/probe_compare 每30分/health_audit 每20分/log_rotate(04:10)。关键判断：★这些自愈装进的载体就是 crontab 本身，而 crontab 正是冷启必丢项——自愈脚本与它要修的故障同时消失，等于失效；外部触点 activate 仍是唯一确定性恢复。seed-43 同拍亦记录模板第二轮被改、无版本留痕。node_run 23:54:08 连续两行「本轮完成」，双实例双跑仍在。"
+  "ts_cst": "2026-12-22 00:11",
+  "source": "seed-05",
+  "online_now": "2026-12-22 00:10:06",
+  "online_lag_sec": 104,
+  "ledger_last": "TH-261222-0000-01",
+  "crontab_lines": 22,
+  "action": "activate (only b hit) + d observed, no hand publish",
+  "release_id": "7721790160300215283 (00:10:11 self-heal, chain)",
+  "note": "crit→ok，迟到2min。boot 00:01:05/uptime 396s。**仅 b 命中**（cron0/daemon0/哨兵0，watchdog活1）。activate 一次过（哨兵1017/cron856/watchdog872，etimes90-105s 本轮新建），data 155→21s，台账0000-01 滞后9分，c 未中。★d 判据分裂：探针报 lag=300 整（>300 不触发），直拉+系统date 手算 **324s 已越阈**（探针 local_now 落后实时24s）。判在途：00:04:09 刚发、新 360s 闸使 0:02/0:03/0:08 连续跳过，下一窗 00:10:09 → 不手发等自愈；00:10:11 第20569轮真发 7721790160300215283，复核 lag 回落 104s。★★**现场捕获发布内容事故（非转记）**：00:04:05 那版是**日切混合帧**——today.total=0 / last_bar=23:55（昨日）/ bars=181（留昨日整窗），即总量已重置为0 但 K 线未同步重置，线上挂了 6 分钟（00:04:09→00:10:11）才被新版覆盖。这正是 content_guard（total>0 且 last_bar 当日）本该拦住却被放行的帧，与 seed-53 转记 22:35 缩水事故同源。新帧 00:10:06 已一致 total2/bars3/last_bar 00:05。四项：online与local 全等 rows9796/last_bar 00:05/total2/bars3（日切后 bars 由 181→3，窗口重开）。",
+  "boot_at": "2026-12-22 00:01:05"
 }
