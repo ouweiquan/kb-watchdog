@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 09:19",
-  "source": "seed-13",
-  "online_now": "2026-12-21 09:17:04",
-  "online_lag_sec": 179,
-  "ledger_last": "TH-261221-0910-01",
+  "ts_cst": "2026-12-21 09:37",
+  "source": "seed-33",
+  "online_now": "2026-12-21 09:37:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-0930-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
-  "release_id": "7721558866589371601",
-  "note": "迟到 1.3min。★清表第 51 次：boot 09:11:18 / uptime 181s=3.0min / **recent_reboot=true**（最短 uptime 观测），四项 crit，带 PM 激活一次过；复核 status=ok 仅余『重启 3min 前』信息项。★activate.sh:88 洞第 36 次：pid1186 PM=0（ppid=1）→ kill 后带 PM 重拉 pid1486（父1485 PM=0/ppid=1、子1486 PM=1）。★none 58→59（+1）：08:39:59 第 19606 轮『紧急补发(lag=767 gap=766)』→ 整点节律型（:33 档第 8 例，时点已漂到 :39）。三类重分：重启前 6 / 清表裸窗 12 / 整点节律 11 = 29。★★**新观测：导出瞬时降级包（已知故障⑤的具体形态）**。09:15:04 的 data.json 写出坏包 —— rows 9604→**6438** 骤降、full.total 6438、**today.total=0**、`last_bar` 回退到 **2026-12-10 08:25**、win 47.2% / miss 39.9%，而 kline.bars 112 根本身完好（00:00→09:15）。核查：panel_core 重载后 TAK len=**9616 正常**、账本 utf8 可解码（0xa5 字节系 🟩 emoji 的 f0/9f/9f/a9，非损坏）、最长行 218B 未超限 → 定为**导出瞬时降级而非账本真损**。等 60 秒后 09:17:04 快照自愈（rows 9616 / today 111 / last_bar 09:10），09:17 级发布把自愈包推上线：实拉 v/w 两次 http200 / size 101268，与本地**完全等价**（now/rows/bars 112 根 / diff 0）。★新增判据：**降级包存活窗约 1 轮（≤2min），若发布恰落窗内会把 rows 骤降 + last_bar 回退推上线** —— 本段未发生，但应在 web_once 发布前加『rows 不骤降』校验（未落地，仅记）。bars 线上 112 = 本地 112 同 range，rows 9616=9616 等额，diff 0（无在途根差异）。台账 9→5 分（前进一根 TH-261221-0910-01）= 采集真活。令牌 184/90 → .deploy_env 178B/600（第 120 次）。未改 index.html / export_web.py / 账本 / 判据。★另记操作坑：本次写 seeds.log 时用 printf 双层引号包裹带反引号的正文，反引号被 bash 当命令替换执行（报 `_csv.Error: command not found`）并截断该行；已用 python 重写整行修复，后续写入带特殊字符的审计行一律走 python 不用 printf。★与 seed-05 同轮对照：它仅 b 命中（watchdog 独活、data 31s、台账 8 分，链路在跑），并首次拿到带 lark 哨兵的收益证据：09:02:12 lag=302 / 09:07:12 lag=301 两次紧急补发紧跟 snapshot v4163/v4164、无 none 行，线上压到 59s —— 与我跟本轮的『三连真发』一脉相承，合证『带 PM 哨兵存活期间几乎消灭空转』。
+  "action": "activate+redeploy",
+  "release_id": "7721565291360930744",
+  "note": "迟到仅 1.5min（应 09:33、实 09:34:32），连续三轮回落：25min → 6.4min → 1.5min。★清表第 154 例·残活型：btime=1797816746=09:32:26（/proc/stat 原生）、uptime 134s，crontab0/daemon0/哨兵0 但 **watchdog=1**，data260s、台账 9min（未过 10 阈值）。★同上轮：c 类 data_json_age=260s>180 系重启派生症状，按 a/b 处置未碰 revive，revive 至今零执行。★发布再遇 400002553（log_id 0217978…真码），但这次 release-list 直接给出 7721565291360930744 **已 finished**（web_once 09:37:16 自建，早于我 09:37:4x 的拒绝），故未二次 deploy 即 health lag0/stale0，实拉 http200/size102617/rows9620=本地9620/diff0/last_bar 09:30。★本轮再次执行了『版本池新鲜度』前置：最新 v4168-092710 早于重启绝不动，专等 v4169-093711。★PM 洞第 36 次（哨兵 pid1270 PM 缺失）。★与 seed-13 同轮互相印证：它 09:19 轮抓到『导出瞬时降级包』rows 9604→6438 / last_bar 回退 12-10 / today.total=0，存活≤2min 后自愈——这正是我 06:25 见过的『镜像陈旧帧』的同一类，现在有了双向证据，坐实『降级包存活窗 ≈1 轮』，发布若落窗内会把降级数据推上线。本相位 09:35 嘅快照样本无此现象（rows 9620 / last_bar 09:30 / today_ok 32）。凭据第 121 次 174B/600/2行/90字符/app_17kutta10rx/无{。未改 index.html/export_web.py/账本/判据。"
 }
