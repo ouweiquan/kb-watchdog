@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 22:38",
-  "source": "seed-33",
-  "online_now": "2026-12-21 22:36:11",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261221-2230-01",
-  "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721766062182648768",
-  "note": "第167例：残活型(cron0/daemon0/哨兵0/watchdog1)，boot22:28:41 uptime282s。★今日首次『降级帧已上线』事故：activate后本地data.json变 rows260/full260/today0/last_bar2026-11-18 21:35/gap47580（resolve穿透到T-A实时数据11-18日切文件），win_once(PUBLISH_MODE=lark) 22:35:04 直接发布上线，线上9775→260错版约2分钟。本侧前置校验拦下手发(rows≠full/today0/last_bar非当日三中)，重跑export_web.py得9777=9777/today271/last_bar22:30 后才发；release 7721766062182648768 22:36:52 finished，v4333-223633，lag54/stale0，实拉四项与本地全等delta0。教训：web_once 无发布前置守卫（rows骤降>10%/today=0/last_bar非当日 → 拒发），旧待办升级为已发生事故。凭据第134次600/174B/90字。none 62=62。"
+  "ts_cst": "2026-12-21 22:46",
+  "source": "seed-43",
+  "online_now": "2026-12-21 22:42:04",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261221-2235-01",
+  "crontab_lines": 21,
+  "action": "activate",
+  "release_id": "-",
+  "note": "准点 22:43:13。仅 b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（pid1001），复核 ok。c 未命中（8分/4s）；d 未命中（60→94<300、stale0）→ 零手发零发布。快照 v4334-224212 晚于 boot，实拉 132192B rows9778 last22:35 today272 与本地132194B 四项全等。★两项结构变化：①**模板被改** crontab.node.txt 22:36:17 由 18→19 条，新增 board_probe.py(每分钟)/probe_compare.py(每30分)/health_audit.sh(每20分)，三口径 18/20/22 整体变 19/21/23、差值+2/+4 不变；非本相位所为，仅记录。②本拍 boot 22:32:06 / uptime **667s**，再破开拍前空窗纪录（上轮367s），已完整跨过 22:33 相位 → 容器寿命明显变长，请求触发冷启动已非主路径。③转记 seed-33 22:35 的**降级帧上线事故**：export_web.py 缩水分支真实命中（rows260/today0/last_bar=2026-11-18），web_once 无守卫直接发布，线上错版约 2 分钟；我方 22:43 首拉已为正确 9778，确认已恢复。该待办从『未证实风险』升级为『已发生事故』。
 }
