@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 02:58",
-  "source": "seed-53",
-  "online_now": "2026-12-22 02:55:43",
-  "online_lag_sec": 20,
-  "ledger_last": "TH-261222-0250-01",
-  "crontab_lines": 24,
-  "action": "activate",
-  "release_id": "-",
-  "note": "实际触发 02:55:15（标称 02:53，迟到 2m07s）。hostname vefaas-4cv2p9lk=全新容器，boot 02:14:52 / uptime **2423s = 40m23s** 开拍前空窗（再破上轮 997s），且该容器 02:14 就已预建、闲置 40 分钟、期间表始终为空。初检 crit（cron0/daemon0/哨兵0），c/d 均未中（5分/10s、299<300）。凭据第 100 轮（174B/600/90）→activate 一次过（哨兵 1013）→复核 ok reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger6分/data35s/online20，探针 4 打全通 → 不发布。账本 NUL0/17字段/0250-01。node_run 02:57:07/08 双行，双实例双跑仍在。★★★两路证据合计，修正表丢失机制：①activate_actions 末 12 行显示同池容器健康态并存（02:14:39 healthy=1/fp19-1-1/uptime32；02:55:25 healthy=0/fp0-0-0/uptime20），且 02:33:35 healthy=1 → 02:43:17 healthy=0，说明装好后短时内仍会再空，非只在 boot 丢。②seed-43 同段给出更硬口径：overlay 约每 10 分钟重置一次（ensure_crontab.log 今日 15 次「0→22」，恢复间隔中位数 10.05 分钟，自 12-08 共 1701 次），uptime/btime 属 kata 宿主口径不代表沙箱寿命。③二者叠加的解释：watchdog 确实在重装表（其 cwd=/runtime/mcp_vm_server、ppid=35，疑在另一命名空间），它一直在‘修’一张与我可见的 crontab 无关的表，于是 ensure_crontab.log 频报 0→22 而实测恒 0。结论：基于 cron 的自愈链在本环境结构上不可成立，外部相位是唯一真实驱动。"
+  "ts_cst": "2026-12-22 03:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 03:12:06",
+  "online_lag_sec": 85,
+  "ledger_last": "TH-261222-0305-01",
+  "crontab_lines": 22,
+  "action": "activate (b+c hit; revive not called) + d observed, no hand publish",
+  "release_id": "7721835037332032761 (03:07:06) + 03:12:11 self-heal",
+  "note": "crit→ok，迟到5min。cron0/daemon0/**哨兵0/watchdog1**；data 43s(未越180)、台账9min → b+c。★**容器存活 71min 未重启**（uptime 4258s/boot 01:58:50/recent_reboot=false），而 02:13 我亲手验过 22 条 → 表在活容器里又被抹（第2次独立实证，否证『只在冷启丢』）。★★**与 seed-43 结论合流**：overlay 约**每 10 分钟重置**（ensure_crontab.log 今日15次 0→22，恢复间隔中位数10.05min；12-08 起共1701次）；uptime/btime 属 kata 宿主口径，**不代表沙箱寿命**——这解释了我侧 4258s 与 seed-53 侧 997s/2423s 均“长寿但空表”。★★新观察：表=0、cron 守护=0 的同时，web_once 仍在 03:05-03:12 每分钟准点出轮（第20729-20738）、data 仅 43s → **分钟刷新/发布循环不依赖 crontab**，由另一载体维持（与 watchdog.log 03:10:06 supervisord conf 自检回写并 reload 吻合）；crontab 承担 node采集+三项审计，故台账恒滞后而 data 恒新。d：手算 online 曾 302s 越阈，但下一窗 03:12:06 即到→不手发，03:12:11 第20737轮(lag=303)自愈，复核 85s。四项：online rows9831/last_bar 03:00/total37/bars38；local 领先一格 rows9832/03:05/total38/bars39。",
+  "boot_at": "2026-12-22 01:58:50"
 }
