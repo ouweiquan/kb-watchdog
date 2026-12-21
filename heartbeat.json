@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 17:18",
-  "source": "seed-13",
-  "online_now": "2026-12-21 17:12:05",
-  "online_lag_sec": 258,
-  "ledger_last": "TH-261221-1710-01",
+  "ts_cst": "2026-12-21 17:37",
+  "source": "seed-33",
+  "online_now": "2026-12-21 17:32:06",
+  "online_lag_sec": 189,
+  "ledger_last": "TH-261221-1730-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "迟到2.8min。清表第59次(boot17:13:27,uptime141s),四项crit,activate一次过(cron22/18,守护1,哨兵1258),复核ok(data8s,台账6分,online258)。none 62=62第7个区间零增,末条11:07:14已6.1小时。真发4条16:57,17:02,17:07当lag304,17:12。线上三次http200同size127975,rows9712,bars181,last_bar17:05;已收盘根common180全等diff0,17:10为4分钟快照滞后;rows_delta1为在途根。bars首根已至02:10,今日裁25根。账本inode未变,加1697B,wc90611。deploy_env第128次,零手发。"
+  "note": "第162例：残活型(cron0/daemon0/哨兵0/watchdog1)，btime=1797845469=17:31:09、uptime204s，hostname=vefaas-iif9gqck-…-sandbox；与 seed-13 的 boot 17:13:27 相隔 17.7 分钟、两沙箱共存写同一 /home，再次印证『清表计数=沙箱新建计数』。data21s/台账9分/online120 → c 未命中，仅 a/b，activate 一次过(pid1179)；复核 ok(cron20/18、daemon1、哨兵1、data34s、台账5分、online189/stale0) → 零手发、零发布。★发现上轮手工拼 .deploy_env 已把 184 字符 JSON 信封整段落盘(272B/含{)，本轮改用唯一写入口 write_deploy_env.sh 纪正为 600/174B/2行/90字符/app_17kutta10rx/无{；教训：凭据必须走 write_deploy_env.sh，禁各相位自拼 printf。线上一次 http200/size128225，rows9716=full9716/today210/last_bar17:25；本地9717(delta1在途)。v4264-173215 新鲜。"
 }
