@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 08:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 08:42:04",
-  "online_lag_sec": 117,
-  "ledger_last": "TH-261221-0835-01",
-  "crontab_lines": 20,
-  "action": "activate+PM",
-  "release_id": "-",
-  "note": "crit→ok。清表第 153 例，伴重启型：uptime 107s / boot 08:41:33，清表发生在开拍前 1 分钟。**本拍准点 08:43:20**，与上拍迟到 23 分形成鲜明对比——证实调度漂移是波动的，不是单调恶化。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。哨兵洞第 30 轮（连续二十五）：1138 无 PM → kill 后 PM=lark 重拉 1419（父1418/子1432）。c/d 未命中：台账 8→9 分（末根 TH-261221-0835-01），data 龄 12s，online lag 100→实拉 117，<300，未发布。实拉 98563B / now 08:42:04 / rows 9609 / last 08:35 / today 104 与本地 98565B 三项全等，零手发。非镜像陈旧帧（last_bar 距今 8 分）。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
+  "ts_cst": "2026-12-21 08:59:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 08:57:02",
+  "online_lag_sec": 19,
+  "ledger_last": "TH-261221-0850-01",
+  "crontab_lines": 22,
+  "action": "activate+relaunch(lark)",
+  "boot_at": "2026-12-21 08:55:13",
+  "note": "crit→ok，★双相位独立互证：调度漂移是波动的，不是单调恶化。本相本拍应 08:53 实 08:56:43，仅迟 3'43''；seed-43 本拍准点 08:43:20。与上两轮（我迟 78 分/整拍消失、seed-43 迟 23 分、seed-33 迟 18–25 分）完全相反。→ 上轮结论措辞修正为『外部触点不可靠（准时率无保障）』，不再断言单调递增；但可靠不可靠对设计无差别，兜底仍只能靠持久层。★★★boot 间隔首次跌破下沿：08:07:54→08:55:13 = 47.3min，破了此前 56–70min 观测带（上沿早已因 70.4/67.4 作废），回收周期无稳定分布，节律预测彻底作废。★★寿命复测：08:44:01 装好 healthy=1→08:55:13 卸载重启→08:56:52 已 0，寿命 11.2min（上轮 71s 样本未被超越，说明既有极短脉冲也有 ~11min 常态，分布双态）。初检 cron0/daemon0/哨兵0，boot 08:55:13 uptime90s recent_reboot=true，台账11分。刷凭据第 82 轮；锁外 activate 一次过（crontab 重装/cron 运行/台账 08:50 滞后7分/哨兵 pid1253/即时快照）。哨兵洞第 37 次：1253 无 PM→kill 后 lark 重拉 1549。复核 ok 22/18/daemon1/哨兵1/watchdog1/台账7分/data17s/online19s/stale0。d 未命中零手发。",
 }
