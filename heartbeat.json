@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 04:35",
-  "source": "seed-33",
-  "online_now": "2026-12-22 04:33:36",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261222-0425-01",
+  "ts_cst": "2026-12-22 04:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 04:39:04",
+  "online_lag_sec": 272,
+  "ledger_last": "TH-261222-0435-01",
   "crontab_lines": 22,
   "action": "activate",
-  "release_id": "7721857201631808813",
-  "note": "第173例：半清表型(cron0/daemon0/哨兵0，watchdog1独活，连续第4轮同型)，boot04:05:28 uptime1662s。activate(pid1070)一次过→22/20+daemon1。★第4次299擦线(04:33:12读299/stale0)，58秒后web_once进窗自发上线release7721857201631808813=finished，线上now04:33:36=本地 lag0，零手发。★★新实证发布期stale假告警：04:33:53复核读332/stale1(status一度warn)，同刻实拉两次http200 size80058一致、now全等，04:34:06复读lag0/stale0。→复核遇stale1应先实拉比对now。守卫PASS(9848=9848/today54/last_bar04:25)。凭据第140次。"
+  "release_id": "-",
+  "note": "准点 04:43:12。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵997），复核 ok reasons空。c 未命中（8分/5s）；d 未命中（239→272<300、stale0）→ 零手发零发布。实拉线上04:39:04/9849/04:30/55/full.ok2689 与本地9850/04:35/56/2690，正常推进一根K；快照v4396-043909晚于boot。★**无重启也清表第3例**（uptime5769s/96min、recent_reboot=false、cron0），恢复点04:14:09/04:33:22/04:43:22。★**lag 锯齿机制彻底查清**：本拍239（快照04:39:09距开拍4min）、03:43 那拍59（快照03:42:09距开拍仅1min）→ **lag 读数≈距上次发布秒数**，锯齿由 DEPLOY_MIN_GAP=360 与取样相位共同决定，300 阈正好落在锯齿中段，单点判据必误判；改为内容冻结判定（连续两拍 rows/md5 不变）。
 }
