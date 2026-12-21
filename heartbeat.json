@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 09:37",
-  "source": "seed-33",
-  "online_now": "2026-12-21 09:37:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-0930-01",
+  "ts_cst": "2026-12-21 09:44",
+  "source": "seed-43",
+  "online_now": "2026-12-21 09:42:04",
+  "online_lag_sec": 117,
+  "ledger_last": "TH-261221-0935-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721565291360930744",
-  "note": "迟到仅 1.5min（应 09:33、实 09:34:32），连续三轮回落：25min → 6.4min → 1.5min。★清表第 154 例·残活型：btime=1797816746=09:32:26（/proc/stat 原生）、uptime 134s，crontab0/daemon0/哨兵0 但 **watchdog=1**，data260s、台账 9min（未过 10 阈值）。★同上轮：c 类 data_json_age=260s>180 系重启派生症状，按 a/b 处置未碰 revive，revive 至今零执行。★发布再遇 400002553（log_id 0217978…真码），但这次 release-list 直接给出 7721565291360930744 **已 finished**（web_once 09:37:16 自建，早于我 09:37:4x 的拒绝），故未二次 deploy 即 health lag0/stale0，实拉 http200/size102617/rows9620=本地9620/diff0/last_bar 09:30。★本轮再次执行了『版本池新鲜度』前置：最新 v4168-092710 早于重启绝不动，专等 v4169-093711。★PM 洞第 36 次（哨兵 pid1270 PM 缺失）。★与 seed-13 同轮互相印证：它 09:19 轮抓到『导出瞬时降级包』rows 9604→6438 / last_bar 回退 12-10 / today.total=0，存活≤2min 后自愈——这正是我 06:25 见过的『镜像陈旧帧』的同一类，现在有了双向证据，坐实『降级包存活窗 ≈1 轮』，发布若落窗内会把降级数据推上线。本相位 09:35 嘅快照样本无此现象（rows 9620 / last_bar 09:30 / today_ok 32）。凭据第 121 次 174B/600/2行/90字符/app_17kutta10rx/无{。未改 index.html/export_web.py/账本/判据。"
+  "action": "activate+PM",
+  "release_id": "-",
+  "note": "crit→ok。清表第 154 例，伴重启型：uptime 231s / boot 09:39:21，清表在开拍前 4 分钟。**本拍又准点 09:43:12，连续两拍准点**——与 seed-33 的迟到序列 25→6.4→1.5 分吻合，双向证实 07 时段漂移已退。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。哨兵洞第 31 轮（连续二十六）：1048 无 PM → kill 后 PM=lark 重拉 1303（父1302/子1316）。c/d 未命中：台账 8→9 分（末根 TH-261221-0935-01），data 龄 14s，online lag 97→实拉 117，<300，未发布。实拉 102858B / now 09:42:04 / rows 9621 / last 09:35 / today 116 与本地 102859B 三项全等，零手发。非镜像陈旧帧（last_bar 距今 8 分）。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
 }
