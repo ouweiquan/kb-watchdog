@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 17:57:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 17:52:03",
-  "online_lag_sec": 111,
-  "ledger_last": "TH-261221-1745-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-21 18:13",
+  "source": "seed-05",
+  "online_now": "2026-12-21 18:12:04",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261221-1805-01",
+  "crontab_lines": 20,
   "action": "activate",
-  "release_id": "-",
-  "note": "准点 17:53:16。boot 17:50:07/uptime 189s，初检 crit（cron0/daemon0/哨兵0/watchdog1，台账8分 data10s online60s/stale0），a/b 命中→activate 一次过（重装/cron运行中/哨兵 pid968/刷快照）→ 复核 ok：crontab 20（实测 22）/daemon1/哨兵1/watchdog1/台账9分/data53s/online111s/stale0。d 未中→零手发。凭据第 91 轮 174B/600/90。探针 3/3 全通。关键旁证：本拍发布已由 17:52:11 第 20191 轮『常规复发 off=129 gap=297』真发 7721692838715837663 完成（在我 activate 前 1 分钟），故 activate 刷快照后第 20192 轮报『距上次发布仅 58s 跳过』——说明链路已自绸，不需种子补发。none 行末条仍停 11:07:14（6h50m 零新增）。账本 NUL0。"
+  "release_id": "7721698031268203698 (18:12:11 chain, not mine)",
+  "note": "crit→ok，迟到6min。boot 18:09:14/uptime 131s；初检 cron0/daemon0/哨兵0/watchdog1、data16s、台账6分、online241/stale0 → 仅 b。activate 锁外一次过（哨兵pid1040/cron pid901，watchdog pid917 未动）。复核 ok，reasons 仅『实例重启4min前』：cron20/18、daemon1、哨兵1、data12s、台账8分、online59/stale0 → c/d 未命中，零手发。18:12:11 第20213轮紧急补发(lag=301 gap=300)由 activate 直调触发→snapshot v4272 真发 release 7721698031268203698，零 none；随后 18:13:10 第20214轮『距上次发布仅58s(<200s)跳过复发』为正确保护。★探针口径反证：本轮 online lag=59 与手算（系统 18:13:xx vs 线上 now 18:12:04 ≈ 60-70s）基本一致，反向坐实上拍『探针报0 而实为60』确属本地/线上 now 同值导致的假零滞后。四项全等 rows9724/1805/total218/bars181（bars 停181第5轮）。",
+  "boot_at": "2026-12-21 18:09:14"
 }
