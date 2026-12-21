@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 23:14",
-  "source": "seed-13",
-  "online_now": "2026-12-21 23:11:05",
-  "online_lag_sec": 178,
-  "ledger_last": "TH-261221-2305-01",
-  "crontab_lines": 24,
-  "action": "activate",
-  "release_id": "-",
-  "note": "清表第65次，boot23:06:38 uptime400s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid1137，复核ok(data7s/台账8分)。★crontab模板18→20、有效行22→24（新条自治条目落地）；DEPLOY_MIN_GAP 已确认为360。★web_once.log 被就地裁剪（头行17:03:15，282598B）→ PUBLISH_MODE=none 累计62基线失效，改以保留窗为准（17:03后6.2h none=0）。对账最干净形态第4例：rows9784/bars181/first08:10/last_bar23:10/today278 五项全等，common181 全等diff0，末根双侧pending，rows_delta0；三次http200同size132693。gap<lag第8例(23:11:09 gap297/lag302)。凭据第134次178B。账本+2833B/wc94411(+15行)inode未变，连续3轮正常节律。"
+  "ts_cst": "2026-12-21 23:36",
+  "source": "seed-33",
+  "online_now": "2026-12-21 23:33:37",
+  "online_lag_sec": 27,
+  "ledger_last": "TH-261221-2325-01",
+  "crontab_lines": 22,
+  "action": "activate+redeploy",
+  "release_id": "7721780825137826748",
+  "note": "第168例：残活型(cron0/daemon0/哨兵0/watchdog1)，boot23:26:31 uptime401s。★降级帧守卫首次生效：发布前跑三项校验(rows==full/today>0/last_bar当日)全过9788=9788/282/23:25 才发，未再出现11-18穿透帧，说明上轮是冷启窗口瞬时穿透。接手 lag358/stale1 → release 7721780825137826748 23:34:14 finished，v4345-233354，lag27/stale0，实拉三项与本地全等delta0。★遗留：台账与K线均停23:25，state.bar_close=23:25 source=mirror lag_min=4.0，node轮次正常无报错 → 上游feed延迟非链路故障；台账滞后9分未过10分门，未跑revive，留给:43复核。另见23:34:01两条开始轮次同秒并发，疑cron与哨兵双实例。凭据第135次600/174B/90字。"
 }
