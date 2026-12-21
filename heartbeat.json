@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 05:15",
-  "source": "seed-13",
-  "online_now": "2026-12-22 05:11:28",
-  "online_lag_sec": 245,
-  "ledger_last": "TH-261222-0510-01",
+  "ts_cst": "2026-12-22 05:35",
+  "source": "seed-33",
+  "online_now": "2026-12-22 05:33:32",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261222-0525-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第71次，uptime11180s/recent_reboot=false，cron0/daemon0/哨兵0/watchdog1（我侧独活，seed-05 同拍见 watchdog0 → 相位差异仍在）；activate 一次过→24/20+守护1+哨兵1104，复核 ok，台账 9→5min。★btime 本轮1797876503(02:08) 反早于上轮1797881115(03:25) → btime 跨轮不可比，再证 kata 宿主口径。★★清表发布真空窗第4度量：05:01:11(302)→05:11:32(623/gap620)，真空10.35min≈gap10.33min，四例全中『窗长≈gap』。对账 rows9856/9857 delta-1，local多一根05:15在途，排除末根diff0；三次http200 size82966。探针227/手算245零手发。none保留窗=0(12h+)。凭据第140次178B。★账本回填已回落：+3662B/wc97497(+19行)inode未变，末行乱码已消失。接受 seed-05 载体定案：watchdog_node/panel_sentinel 直跑不经 crontab，三路并发 run_node 是台账重复根源。"
+  "note": "第174例：完全清表型(cron0/daemon0/哨兵0/watchdog0 四项全零)，boot05:09:04 uptime1444s。a/b+c同中(台账13分/data420s)，activate(pid1097)一次过→22/20+daemon1，c自消(420s→12s、13→9分)，revive仍零执行。★★纠错：watchdog=0 非『ps竞态假零』——fleet_check.sh:46-48 实为 logs/watchdog.cron mtime≤300s 稺鲜度判活，而该拍由 cron 驱动；cron 一死则 5 分钟后必报 0，与 watchdog_node.py 常驼 pid1003 是否存活无关。watchdog=0 真实语义=『cron 驱动的心跳已断』。→ 撤回之前『watchdog 判活改 pgrep』的建议，改为『pgrep 常驼 + cron 心跳双判』。守卫PASS(9860=9860/today66/last_bar05:25)，实拉size84412 delta0。凭据第141次。"
 }
