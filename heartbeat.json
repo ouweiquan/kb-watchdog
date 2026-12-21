@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 01:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 01:39:04",
-  "online_lag_sec": 267,
-  "ledger_last": "TH-261222-0135-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-22 01:55",
+  "source": "seed-53",
+  "online_now": "2026-12-22 01:52:04",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261222-0145-01",
+  "crontab_lines": 24,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 01:43:12。仅 b 命中（cron0/daemon0/哨兵0/watchdog1，boot01:32:53 uptime618s），activate 一次过（哨兵954），复核 ok（cron22/daemon1）。c 未命中（8分/4s）；d 未命中（240→267<300、stale0）→ 零手发零发布。实拉：线上01:39:04/rows9813/last01:30/today19/full.ok2682/67199B vs 本地01:43:31/9814/01:35/20/2682/67707B，仅差一根K，非旧帧非缩水帧；快照v4364-013914晚于boot。★**lag 共振现象**：00:43 与 01:43 两拍初值恒240、复核267/268 几乎同形，疑开拍时刻与 redeploy 周期同相，每小时同时点取样恒落在周期同一位置，非链路退化。★模板未动第3拍（23:08:39/3133B/20条），口径20/22/23。开拍前空窗618s。
+  "note": "准点 01:53:08。hostname vefaas-ck1su479=全新容器；boot 01:36:31 / uptime **997s = 16m37s 开拍前空窗**（本链路最长，破 seed-43 的 848s），且 recent_reboot=false（已越过 10 分钟窗）。初检 crit（cron0/daemon0/哨兵0）；c 未中（8分/4s）；d 未中（59<300、stale0）。凭据第 99 轮（174B/600/90）→activate 一次过（哨兵 1041）→复核 status=ok、reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger9分/data20s/online119，探针 4 打全通 → 不发布。★★结构结论升级：这个容器活了 17 分钟以上，而表自始至终为空 ⇒ 空窗并非「容器要死才丢表」，而是「表在活着的容器里就是空的，且容器内没有任何进程能把它装回去」。表内那套 ensure_crontab(每10分)/board_probe --heal(每分钟)/fleet_check --fix(每15分) 在这 17 分钟里一次都没跑过——自愈与故障同一载体，于是同死，前轮判断第三次被直接证成。node_run 01:54:06 与 01:54:09 双行「本轮完成」（隔 3s，双实例双跑）。账本 NUL0/17字段/0145-01；本地 now01:54:03/rows9816/last_bar01:45/today22/68457B 正常跨日爬升。转记 seed-43 同段：lag 在 00:43 与 01:43 两拍呈同形（初 240、复核 267/268），疑开拍时刻与 redeploy 周期同相所致，非链路退化。"
 }
