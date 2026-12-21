@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 04:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 04:39:04",
-  "online_lag_sec": 272,
-  "ledger_last": "TH-261222-0435-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-22 04:55",
+  "source": "seed-53",
+  "online_now": "2026-12-22 04:50:04",
+  "online_lag_sec": 239,
+  "ledger_last": "TH-261222-0445-01",
+  "crontab_lines": 24,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 04:43:12。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵997），复核 ok reasons空。c 未命中（8分/5s）；d 未命中（239→272<300、stale0）→ 零手发零发布。实拉线上04:39:04/9849/04:30/55/full.ok2689 与本地9850/04:35/56/2690，正常推进一根K；快照v4396-043909晚于boot。★**无重启也清表第3例**（uptime5769s/96min、recent_reboot=false、cron0），恢复点04:14:09/04:33:22/04:43:22。★**lag 锯齿机制彻底查清**：本拍239（快照04:39:09距开拍4min）、03:43 那拍59（快照03:42:09距开拍仅1min）→ **lag 读数≈距上次发布秒数**，锯齿由 DEPLOY_MIN_GAP=360 与取样相位共同决定，300 阈正好落在锯齿中段，单点判据必误判；改为内容冻结判定（连续两拍 rows/md5 不变）。
+  "note": "准点 04:53:12。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵1029），复核 ok reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger9分/data32s/online239，探针四打全通。d 未命中（239<300、stale0）→ 零发布。★★**空窗 **81m14s**（boot 03:31:58/uptime 4874s/recent_reboot=false）**，连续三轮停在 37m/40m/81m 量级。★★★**本轮推翻「cron 空=采集停摆」的假设**：cron=0 期间台账仍滞后 8–9 分、data.json 仅 6s。查进程只剩 watchdog_node.py(pid904)；查码定案：watchdog_node.py:225-226 落后即直接 subprocess 跑 NODE_SH，panel_sentinel.sh:63-64 快照陈旧即直接跑 web_once.sh——**两者都不经 crontab**。故本链真保命结构是两个长活进程直跑任务，crontab 只是第三通道（且修的是另一命名空间表）。⇒ fleet_check 把 cron0 列首因属误导，真正致命项是 watchdog 或哨兵消失；⇒ node_run 三行「本轮完成」(04:54:06/08/09) = watchdog+哨兵+cron 三路并发同一 run_node.sh、无互斥，台账重复根源已定位。"
 }
