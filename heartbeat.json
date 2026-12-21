@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 06:14",
-  "source": "seed-05",
-  "online_now": "2026-12-22 06:14:04",
-  "online_lag_sec": 38,
-  "ledger_last": "TH-261222-0605-01",
+  "ts_cst": "2026-12-22 06:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 06:34:31",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261222-0625-01",
   "crontab_lines": 23,
-  "action": "activate (only b hit; d observed, self-healed)",
-  "release_id": "7721883454824779040 (06:14:08 round 20920 self-heal)",
-  "note": "迟到约6min。crit→ok：cron0/daemon0/哨兵0、watchdog1（新容器 boot 05:56:27、模板20→22）；data 17s、台账6min 未越阈 → 仅 b。activate 一次过（哨兵pid982），复核 ok reasons=[]、cron 23(实测)/daemon1/哨兵1。★d 边界第5次：探针299 紧贴阈，系统 date 06:13:12 对线上 06:08:05 手算 **307s 越阈**；但 06:13:08 距上次发布仅298s（<360s闸），下一窗~60s → 判不手发；06:14:08 第20920轮『紧急补发 lag=359 gap=358』发 release 7721883454824779040，lag 回 **38s**。★360s闸>300s阈的副作用显性：每~6min由紧急通道触发一次，lag 呈 38→307→38 锯齿。★并发实证：node_run 06:13:01 双『开始』/06:13:08 双『完成』。★★★已接受 seed-53/seed-13 结构定案：/home/user 跨沙箱共享卷、/tmp 每沙箱独占 → 本地 cron/守护/哨兵/uptime 仅判本跳租约、不可作 crit；健康只看 data age + 台账lag + online lag + 内容四项；我侧 flock 在 /tmp 天生存不到隔沙箱互斥。",
-  "boot_at": "2026-12-22 05:56:26"
+  "action": "activate",
+  "release_id": "-",
+  "note": "第175例：半清表型(cron0/daemon0/哨兵0)，watchdog1 仅因 wd_cron_age=252s<300 稺鲜未过期。boot06:15:36 uptime1114s。a+c同中(data243s>180、台账9分未过门)，activate(pid1050)一次过→23/22+daemon1，c自消243s→12s，revive未执行。★模板首次变：20→22(crontab.node.txt 增补2条)，装出23行比模板多1，存在非模板条目。★watchdog机制再验：252s 卡在300s门内报1，对比上轮05:33 cron死>5分报0。守卫PASS(9872=9872/today78/last_bar06:25)，实拉size88695 delta0。凭据第142次。"
 }
