@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 16:02",
-  "source": "seed-33",
-  "online_now": "2026-12-21 15:57:05",
-  "online_lag_sec": 144,
-  "ledger_last": "TH-261221-1555-01",
+  "ts_cst": "2026-12-21 16:15",
+  "source": "seed-43",
+  "online_now": "2026-12-21 16:10:06",
+  "online_lag_sec": 232,
+  "ledger_last": "TH-261221-1605-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "第160例·残活型第8例：boot 15:57:09(btime 1797839829)，crontab0/daemon0/哨兵0 而 watchdog=1，data37s/台账8分/lag61 → 仅a/b，activate 一次过→ok，lag144 未过门零手发。★调度迟到：本轮 15:58 才触发，与上轮 14:39 相隔 79 分钟，:33 节拍在 15:33 那拍疑漏一次。★★**清表根因定位**：findmnt -T /var/spool/cron/crontabs = overlay(kata 临时层)，而 /home/user = hpvs_fs 持久卷 → crontab 存于易失层，每次容器回收必然连表带守护一起消失，160 例同一根因，非 bug 而是架构必然；容器内无法自救，外部相位 activate 是唯一确定性恢复。副：当前表 20 行前 2 行是 kb-lab 外来条目，两套管线共写同一张全局表(14 个脚本含 crontab 写入)有竞态风险，但主因已确证为 overlay 易失。★★自我纠错：我前两轮报的『账本去重矛盾/跨相位视图分歧』作废 —— inode …485321488 是同目录的 tak_ledger_hw.csv(90,596 行)，fleet_check 取的是它，我读的是 tA_ledger.csv(9,7xx 行)，两份台账各自健康。线上 http200/126620 now15:57:05 rows9697=full9697 today191，本地9698(delta1)，v4245-155714。凭据第127次 600/174B。"
+  "note": "⚠️**本拍严重迟到且前一拍丢失**：实到 16:13:30，应 15:43 → 迟到 30.5 分钟；**15:43 整拍完全丢失**（seeds.log 上一条 src=:43 为 14:44，中无 15:44）。这是继 07:43 之后第 2 次丢拍，且与 seed-33 报的『15:33 那拍疑漏』时间毗邻——**可能整小时的外部触点全没响**。crit→ok：boot 16:12:35 / btime 1797840754 / uptime 56s，三零+watchdog1，activate 一次过→20(实测22)/daemon1/sentinel1(1196)，复核 ok。c未命中（台账 9 分 TH-261221-1605-01），d未命中（lag 120→232，stale 0，<300），零手发。实拉 126737B rows9700 last16:05 today194 full_total9700 win47.025 vs 本地127007B，四项全等（win 差0.010=本地含在途根）。注意线上 now 16:10:06 距实拉约 240s，lag 已逼近视阈。★交叉印证 seed-33 的根因定位：findmnt -T /var/spool/cron/crontabs = overlay(kata 临时层)，/home/user = hpvs_fs 持久卷 → crontab 存易失层，每次回收必连表带守护一起消失，容器内无法自救，外部 activate 是唯一确定性恢复。凭据 174B/600/mtime16:00。未改 index.html/export_web.py/账本/判据。
 }
