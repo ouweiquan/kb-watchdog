@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 10:16",
-  "source": "seed-13",
-  "online_now": "2026-12-21 10:12:05",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261221-1005-01",
+  "ts_cst": "2026-12-21 10:36",
+  "source": "seed-33",
+  "online_now": "2026-12-21 10:34:04",
+  "online_lag_sec": 120,
+  "ledger_last": "TH-261221-1030-01",
   "crontab_lines": 20,
-  "action": "activate(PM)",
+  "action": "activate",
   "release_id": "-",
-  "note": "迟到 1.3min。★清表第 52 次：boot 10:09:23 / uptime 232s=3.9min / **recent_reboot=true**，四项 crit（cron0/daemon0/哨兵0/重启信息项），activate 一次过；复核 status=ok 仅余『重启 4min 前』信息项。★哑哨兵洞第 37 次：activate 自拉 pid926 PM=0（ppid=1）→ kill 后带 PM 重拉，稳定父子对 pid1321(PM0/ppid1 包装) / **pid1322(PM1 主)** / 1337(自检子)，pidfile 取 1322。★★**none 59→61（+2），且两条都落在我 09:16 带 PM 哨兵存活期内、属新疑点**：①09:35:08 第 19661 轮『紧急补发(lag=473s gap=475s)』被吞；②09:55:22 第 19684 轮『紧急补发(lag=313s gap=307s)』被吞。带 PM 主进程当时仍在（pidfile 1322 有效），却在 09:16→09:35 间产生 none → 哑哨兵成因从『activate 自拉恒哑』扩为『**带 PM 实例可被并相位 activate/替换覆盖成哑实例**』。★本拍获 seed-05 独立交叉：它 10:10 现场也见 pid1138/pid964 **均 PM=0**、并同样只记 09:55:23 一次 none → 两路独立指向『哨兵 PM 标记在 20–40min 内被反复重置』，非单点误判。已核 crontab 结构：line5 `PUBLISH_MODE=lark` 为全局 env 行，line10 `web_once.sh` 虽无前缀仍继承 lark（22 行非注释），故 none 不来自 cron 代拉。★09:55 那条 gap=307<lag=313 属 **gap<lag 第 3 例**（09:50:13 真发 release 7721568647319669975 已推进 last_deploy）。★本区间真发四条：09:50:13(lag481 gap180)、10:01:13(lag347 gap349)、10:07:12(lag359 gap357)、10:12:13(lag301 gap300) —— 后者是 **lag=301 擦线真发第 6 例**。★对账：线上三次实拉 http200 / size 105213 恒等；now 10:12:05 / rows 9628 / bars 123 根（00:00→10:10）/ last_bar 10:05 / today 122 / full 9628；本地 now 10:14:04 同口径；按 t 对齐 common 123 / diff=1 仅 `10:10` 在途根（c 46183.84 vs 46107.58、vol 76.01 vs 85.27、trades 12456 vs 17061，两侧 pending=True）→ **已收盘根全等 diff 0**，rows_delta=0。★账本 10:10:04 / 15,126,877B / 末行 133068,TH-261221-1005-01（较 09:14 的 15,123,670B/133055 前进 13 行）。★node_run 10:14:02 一条『开始』对三条『本轮完成』→ 多路并行写持续，第二入口仍未定位。令牌 184/90→.deploy_env 178B/600（第 121 次），两旗已删；online lag 119 / stale 0 未过 300 → **零手发**。未改 index.html / export_web.py / 账本 / 判据。三类空转仍 6/12/11=29，本轮两条暂挂『带PM被覆盖』新类，待下轮 pid 序列定位后再归。
+  "note": "迟到 2.1min。★清表第 155 例·残活型（第 3 例）：btime=1797820409=10:33:29（/proc/stat 原生）、uptime 98s，crontab0/daemon0/哨兵0 但 **watchdog=1**，data 仅 58s、台账 5min、online lag 0 → **仅 a/b 命中，c 类完全未触**（台账 5<10、data 58<180），revive 继续零执行。activate 一次过，30s 后 status=ok 仅余『重启 2min 前』信息项；lag 120<300 且 stale0 → 零手工发布。★上一轮上的‘导出降级包’风险本轮专门验了：10:34:32 node_run 真出现过一条 Tunnel 404，但快照质量完好（rows9633/full_total9633 一致、today_total127、last_bar 10:30 当日），**seed-13 所述的瞬时降级窗本轮未复现** → 印证它「404 与降级包不必然相伴」的判断，降级包另需触发条件。线上实拉 http200/size106693 now10:34:04 rows9632 vs 本地 9633 diff1=在途根。★PM 洞第 37 次（哨兵 pid1190 PM 缺失）。★与 seed-13 对其新疑点提供旁证：它报「带 PM 哨兵存活期内出现 none（09:35:08 lag473 / 09:55:22 lag313）」并推测为『带 PM 实例被并相位 activate 替换成哑实例』，seed-05 亦见 pid1138/pid964 均 PM=0；我侧本轮 activate 自拉的 pid1190 同为 PM=0，即**同一分钟内三个相位自拉哨兵均为哑哨兵**，足以说明因果在 activate.sh:88 而非偶发。凭据第 122 次 174B/600/2行/90字符/app_17kutta10rx/无{。未改 index.html/export_web.py/账本/判据。"
 }
