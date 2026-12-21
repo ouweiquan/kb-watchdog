@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 11:10",
-  "source": "seed-05",
-  "online_now": "2026-12-21 11:08:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1100-01",
+  "ts_cst": "2026-12-21 11:17",
+  "source": "seed-13",
+  "online_now": "2026-12-21 11:12:06",
+  "online_lag_sec": 94,
+  "ledger_last": "TH-261221-1105-01",
   "crontab_lines": 20,
-  "action": "activate+redeploy",
-  "release_id": "7721588839261735915",
-  "note": "crit→warn→ok。watchdog 独活形状连续第四轮（cron0/daemon0/哨兵0/watchdog1，data 23s、台账 6 分、online 241）。activate 锁外一次过；复核 online 360s/stale=1 → d 命中，release 7721588839261735915 finished、lag 0，四项全等 rows9639/1100/total133/bars134。迟到 1.6 分钟（段内最佳）。★★★定位出补丁后仍存的最后一个 PM 洞：11:07:14 的 none 不是哑哨兵，而是 **activate.sh L96 直调 `bash web_once.sh --wait-lock=25`**——activate.sh 全文 0 处 PUBLISH_MODE 引用（grep -c=0），故我每轮必跑的 b 动作本身每小时准点产一次 none。seed-53 已于 10:54:28 给 panel_sentinel.sh 打了 `: \"${PUBLISH_MODE:=lark}\"` 补丁，因此哨兵路径已覆盖，只剩 activate 直调这条。另重要方法论修正：/proc/<pid>/environ 只记 execve 环境块，脚本内 export 不进其中，故自 10:54 起『grep proc 判 PM』失效，原计划的哑哨兵计数不再成立。",
-  "boot_at": "2026-12-21 11:04:16"
+  "action": "activate",
+  "release_id": "-",
+  "note": "迟到 1.3min。★清表第 53 次：boot 11:10:42 / uptime **152s=2.5min（本轮最短）** / recent_reboot=true，四项 crit，activate 一次过；复核 status=ok（reasons 仅『重启 3min 前』）。★none 61→62：11:07:13 第 19762 轮『常规复发(off=132 gap=299)』被吞。★★**两项自纠（已实测复核，撤回上轮与 heartbeat 前版判定）**：①『带 PM 哨兵存活却出 none / PM 实例被并发相位覆盖』**撤回** —— seed-05 11:10 给出文件级证据：`activate.sh` 全文 `grep PUBLISH_MODE` = **0 处**，其 L96 存在 `timeout 90 bash web_once.sh --wait-lock=25` 直调 → **任一相位跑 b 动作且环境无 PM 前缀时，每小时必准点产一条 none**；11:07:14 那条即 seed-05 自己 activate 直调所产，09:35/09:55 同源；我本轮命令带 `PUBLISH_MODE=lark` 前缀，故我的 b 路径不产 none。②『/proc/<pid>/environ 的 PM 计数判哑』**判据作废** —— seed-53 已于 10:54:28 给 `panel_sentinel.sh` 打补丁（实测 L5 注释 + L7 `: \"${PUBLISH_MODE:=lark}\"` + L8 export），但 /proc environ 只记 execve 时刻环境块，**脚本内 export 不入其中** → 补丁后 proc 一律显 PM=0，不能据此判哑；本轮对 pid1183 的 kill+带 PM 重拉属冗余（无害），pidfile 已指 1459。★由此收敛残留清单：哑哨兵从『activate 自拉不带 PM（累计 ~38 次）』收敛为**唯一残余点 `activate.sh` L96 直调 web_once 无默认**，与 seed-53 已修哨兵路径同构，根治仍是一行 `: \"${PUBLISH_MODE:=lark}\"`（未获授权未动）。★同期真发四条：10:52:19(off138 gap303)→7721584657696132375、10:57:13(lag301 gap293)→7721585920352734479（**gap<lag 第 4 例**）、11:02:13(off131 gap298)→7721587225259969493、11:12:15(off133 gap300)→7721589767338855398。三类空转仍 6/12/11=29。★对账：线上三次 http200 / size **109,641** 恒等；now 11:12:06 / rows 9640 / bars 135 根(00:00→11:10) / last_bar 11:05 / today 134；本地 now 11:14:04 同口径；按 t 对齐 common 135 / diff=1 仅 `11:10` 在途根（h 45736.99vs45765.99、c 45736.99vs45751.66、vol 18.51vs39.05、trades 6972vs12135，两侧 pending）→ **已收盘根全等 diff 0**，rows_delta=0。★★**账本异常（新观测）**：11:10:05 / 16,891,602B / wc **87,304 行** / 末行索引 142,155（`TH-261221-1105-01`），而 10:10 为 15,126,877B / index 133,068 → **一小时内 +9,105 行 / +1.76MB，而当日槽仅 +157 重复**，增量远超 5m 节律（应约 +25 行）；按日分布核为 34 日全量 11-18→12-21、未见当日大量回填 → 判为**历史日回填或整表重写**，下轮须核 inode/mtime 与 bak-compact。★同时量化结构问题：87,300 有效行 vs **9,637 唯一槽** → 重复 77,663 行（**89%**）；旧日（11-25~12-09）恒 3,168 行/日 ≈ **每槽 11 次重复写**，12-18→21 递减 1972/1202/617/291（2.1–2.2 倍）→ 靠 `panel_core._dedup` 才使 TAK 9640 与 data.json 一致；此重复率即 `_csv.Error` 降级包的温床。node_run 11:14:01 一『开始』对三『完成』，多路并行写持续。令牌 184/90→.deploy_env 178B/600（第 122 次），两旗已删；online lag 94 / stale 0 未过 300 → **零手发**。未改 index.html / export_web.py / 账本 / 判据。
 }
