@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 00:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 00:10:06",
-  "online_lag_sec": 244,
-  "ledger_last": "TH-261222-0005-01",
+  "ts_cst": "2026-12-22 00:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 00:33:38",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261222-0025-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第66次，boot00:07:44 uptime332s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→24/20+守护1+哨兵pid994，复核ok(data7s/台账9分)。★初检 online lag=-1/stale=1，三次实拉全200同size60794、health lag239/stale0 → curl抖动假告警（该类第3例）。★★跨日归零实证：bars 181(首08:10)→3(首00:00末00:10)，size132693→60794(-54%)，rows/full 9796未变、today2 → 健康日切窗口重建，非降级帧（降级帧=rows骤降+today0+last_bar回退）；common3全等diff0、末根00:10双侧pending、rows_delta0。发布链六连末轮 00:10:11 lag361 gap361，冷启后2.5min内补发；none保留窗=0(6h+)。凭据第135次178B。账本+3082B/wc94427(+16行)inode未变，连4轮正常。"
+  "note": "第169例：完全清表型(cron/daemon/哨兵/watchdog 四项全零)，boot 00:20:50 uptime739s。a/b+c 同时命中(台账13分/data.json 484s) → 判 recent_reboot=true 派生，只跑 activate(pid1271) → c 自消(484s→8s、13分→9分)，revive 仍未执行(第4次实证)。零手发：activate 后 web_once 已自发新版，接手 online lag 14/stale0 未过门。实拉 rows9800=full9800=today6 与本地 delta0。★守卫 PASS(跨日首小时 today6 小值正常)。★持续观察第2轮：采集停 00:25 而 state.bar_close=00:25/lag_min=4.0，实际 9 分，mirror 源端固有 2 根延迟，node 无报错，未过 10 分门。凭据第136次600/174B/90字。"
 }
