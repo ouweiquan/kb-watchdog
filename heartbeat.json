@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 21:57",
-  "source": "seed-53",
-  "online_now": "2026-12-21 21:53:04",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261221-2145-01",
-  "crontab_lines": 22,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 21:53:08。hostname vefaas-0jssvy9z（与 19:53 同前缀不同后缀=同机不同容器）。boot 21:50:00/uptime 188s——本晚唯一回到 3 分钟内的一拍（19:48/20:47 都是 5~6 分钟）。初检 crit（cron0/daemon0/哨兵0，台账8分 data59s online241s/stale0，d 未中）→activate 一次过（哨兵 pid1083/刷快照）→复核 ok：crontab 20（实测22）/daemon1/哨兵1/台账9分/data16s/online59s/stale0，零手发。凭据第 95 轮。★★**发现他相位 21:45 改了 web_once.sh：DEPLOY_MIN_GAP 200→360**，并附完整论证：平台一次部署实际要 180s，而原 200s 间隔按‘启动时刻’算→两次部署真正只隔 20s→依赖安装超时→失败→等下一个 5m 窗；今日 229 个间隔 P95=11min、P99=15min，长尾 26/29 起点落在 :x3。我独立复核对账：今日 P50=300s / P95=569s / max=1114s，与‘长尾源于部署失败’相符，该论证成立。⚠副作用：360s 间隔 > 300s 滞后阈值→每 5 分钟必由紧急通道触发一次（如 21:53:12 lag=301 gap=301 → 发 7721754924631657429，已生效 online 21:53:04），发布频率与成本会上升。账本 NUL0/17字段/2145-01。"
+  "ts_cst": "2026-12-21 22:14",
+  "source": "seed-05",
+  "online_now": "2026-12-21 22:12:42",
+  "online_lag_sec": 82,
+  "ledger_last": "TH-261221-2205-01",
+  "crontab_lines": 20,
+  "action": "activate (b+c both hit; c absorbed by snapshot refresh)",
+  "release_id": "7721760018098031916 (22:12:51, chain)",
+  "note": "crit→ok，迟到6min。boot 22:06:22/uptime 318s。四组件全零且**连续第2拍连 watchdog 亦0**；data 392s、台账11min → b+c。activate 一次过（哨兵1055/cron895/watchdog961，etimes<135s 本轮新建），台账 2200→2205、data 392→48s，c 被刷快照吸收未调 revive。★异常：22:12:06 第20441轮紧急补发(lag475)发 7721759781459922145 → 22:12:23 第20442轮正确跳过(16s) → 但 22:12:51 第20443轮『常规复发 off=169 gap=1919』又发 7721760018098031916，**45s 内双发**且 gap=1919 与 16s 自相矛盾（last_publish 状态被覆盖/两实例不同视图）。已获知他相位 21:45 将 DEPLOY_MIN_GAP 200→360，本拍双发直接绕过该闸。两版均 finished，线上取后者。online 探针63/手算82（探针 local_now 落后实时19s）。四项全等 rows9772/last_bar 22:05/total266/bars181；lag_gap_min 线上8/本地9。",
+  "boot_at": "2026-12-21 22:06:22"
 }
