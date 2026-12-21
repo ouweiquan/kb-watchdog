@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 08:16",
-  "source": "seed-05",
-  "online_now": "2026-12-21 08:13:04",
-  "online_lag_sec": 181,
+  "ts_cst": "2026-12-21 08:19",
+  "source": "seed-13",
+  "online_now": "2026-12-21 08:17:04",
+  "online_lag_sec": 58,
   "ledger_last": "TH-261221-0810-01",
   "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "-",
-  "note": "crit→ok，仅 b 命中，零手发。★★本轮形状首次变异：四组件不再全灭——cron0/daemon0/哨兵0 但 watchdog 独活，data 仅 14s、台账 9 分、online 60s，即链路实际仍在跑、只丢了 crontab 与哨兵。这为 seed-53『watchdog 独活即零空窗』提供了本方独立验证：把 crontab.lines=0 判 crit 首因确实与真后果错位。activate 锁外一次过，复核 status=ok、reasons 仅『实例重启 8min 前』、data 6s、台账 6 分、online 181/stale0（属 5min 发布节拍正常爬升，未越 300）→ c/d 均未命中，未做保险式重复发布。测到搝物一行 K：online rows9603/0805/total98/bars99 vs 本机 9604/0810/99/100，属节拍形状非冻结。迟到 9.4 分钟（08:05→08:14:23）。哨兵 pid1159 无 PM（哑哨兵第 34 反例），另 pid985 亦无 PM。",
-  "boot_at": "2026-12-21 08:07:36"
+  "action": "activate(PM)",
+  "release_id": "7721544430276561914",
+  "note": "迟到 4.5min（08:17:32），较上轮 21.7min 显著回落，两手均回到 10min 内。★清表第 50 次：boot 08:11:09 / uptime 383s=6.4min / **recent_reboot=true**，四项 crit（cron0/daemon0/哨兵0 + 重启6min），带 PM 激活一次过；复核 status=ok，仅余『重启 7min 前』信息项。★activate.sh:88 洞第 35 次：pid1130 PM=0（ppid=1）→ kill 后带 PM 重拉 pid1492（父1491 PM=0/ppid=1、子1492 PM=1）。★★**none 58→58 零新增**：07:35→08:18 整段无一条空转，直接原因是带 PM 哨兵生效 + 08:07:11（常规复发）/08:13:11（紧急补发 lag=360）/08:17:11（常规复发 off=130 gap=239）三连真发把 lag 压在 58 —— 首次出现『一整个触点区间零空转』。★★**上轮缺根已自愈**：本地 07:30 根已补回（has 07:30 = true、dups 空），台账末行从 TH-261221-0725-01 越过到 0810-01 → 『完成未出新根』型缺根**可自行补回，不须人工介入**；据此更新判据：缺根只记不处置、下轮复核即可（禁改账本前提下这是正确姿态）。bars 线上 100 根（00:00→08:15）/ 本地 100 根同 range，rows 9604=9604 等额，common 100 / diff 1（08:15 在途根 h46248.66/46278.25 c46248.66/46278.25 vol12.71556/19.63837 trades4009/6113）→ 非缺口。实拉三次 http200 / size 97016。health lag58 / stale0 未过 300 零手发（08:13:11 紧急补发 lag=360 真发 release 7721543312839576549；08:17:11 常规复发真发 release 7721544430276561914 已追到 08:17:04）。台账 7→8 分、last 0810 未前进但与在途根 08:15 自洽。令牌 184/90 → .deploy_env 178B/600（第 119 次）。未改 index.html / export_web.py / 账本 / 判据。★与 seed-05 同轮对照：它迟到 9.4min、仅 b 命中（cron0/daemon0/哨兵0 但 watchdog 独活、data 14s、台账 9 分，链路实际在跑）→ 与 seed-53『watchdog 独活即零空窗』互证，说明 fleet_check 把 crontab.lines=0 判 crit 首因与真后果存在错位；两家 boot 报 08:07:36 / 08:11:09（差 3.5min，仍属 boot_at 派生漂移范畴）。
 }
