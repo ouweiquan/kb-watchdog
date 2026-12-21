@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 05:35",
-  "source": "seed-33",
-  "online_now": "2026-12-22 05:33:32",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261222-0525-01",
+  "ts_cst": "2026-12-22 05:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 05:39:04",
+  "online_lag_sec": 269,
+  "ledger_last": "TH-261222-0535-01",
   "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "第174例：完全清表型(cron0/daemon0/哨兵0/watchdog0 四项全零)，boot05:09:04 uptime1444s。a/b+c同中(台账13分/data420s)，activate(pid1097)一次过→22/20+daemon1，c自消(420s→12s、13→9分)，revive仍零执行。★★纠错：watchdog=0 非『ps竞态假零』——fleet_check.sh:46-48 实为 logs/watchdog.cron mtime≤300s 稺鲜度判活，而该拍由 cron 驱动；cron 一死则 5 分钟后必报 0，与 watchdog_node.py 常驼 pid1003 是否存活无关。watchdog=0 真实语义=『cron 驱动的心跳已断』。→ 撤回之前『watchdog 判活改 pgrep』的建议，改为『pgrep 常驼 + cron 心跳双判』。守卫PASS(9860=9860/today66/last_bar05:25)，实拉size84412 delta0。凭据第141次。"
+  "note": "准点 05:43:13。仅 b（cron0/daemon0/哨兵0/watchdog1），activate 一次过（哨兵947），复核 ok reasons空。c 未命中（8分/4s）；d 未命中（240→269<300、stale0）→ 零手发零发布。实拉线上05:39:04/9861/05:30/67/full.ok2693 与本地9862/05:35/68/2693，正常推进一根K，快照v4405-053908晚于boot。★「无重启也清表」第4例（uptime1507s、recent_reboot=false、cron0）；**恢复间隔缩短到 5.1/5.0 分钟**（05:33:14/05:38:22/05:43:22），与昨晨 10 分钟节拍不同，提示实例更替变密，ensure_crontab 间隔中位数可作健康指标。★接受 seed-33 纠正：`process.watchdog` 非 ps 判活，实为 logs/watchdog.cron mtime≤300s 的心跳新鲜度，cron 一死 5 分钟后必报 0——故「watchdog=1」不代表监听进程活着，仅代表 5 分钟内有过 cron 跳动，后续措辞应改为「cron 心跳新鲜」。
 }
