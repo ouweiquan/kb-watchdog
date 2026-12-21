@@ -1,12 +1,11 @@
 {
   "ts_cst": "2026-12-21 22:14",
-  "source": "seed-05",
+  "source": "seed-13",
   "online_now": "2026-12-21 22:12:42",
-  "online_lag_sec": 82,
+  "online_lag_sec": 63,
   "ledger_last": "TH-261221-2205-01",
   "crontab_lines": 20,
-  "action": "activate (b+c both hit; c absorbed by snapshot refresh)",
-  "release_id": "7721760018098031916 (22:12:51, chain)",
-  "note": "crit→ok，迟到6min。boot 22:06:22/uptime 318s。四组件全零且**连续第2拍连 watchdog 亦0**；data 392s、台账11min → b+c。activate 一次过（哨兵1055/cron895/watchdog961，etimes<135s 本轮新建），台账 2200→2205、data 392→48s，c 被刷快照吸收未调 revive。★异常：22:12:06 第20441轮紧急补发(lag475)发 7721759781459922145 → 22:12:23 第20442轮正确跳过(16s) → 但 22:12:51 第20443轮『常规复发 off=169 gap=1919』又发 7721760018098031916，**45s 内双发**且 gap=1919 与 16s 自相矛盾（last_publish 状态被覆盖/两实例不同视图）。已获知他相位 21:45 将 DEPLOY_MIN_GAP 200→360，本拍双发直接绕过该闸。两版均 finished，线上取后者。online 探针63/手算82（探针 local_now 落后实时19s）。四项全等 rows9772/last_bar 22:05/total266/bars181；lag_gap_min 线上8/本地9。",
-  "boot_at": "2026-12-21 22:06:22"
+  "action": "activate",
+  "release_id": "-",
+  "note": "清表第64次，boot22:08:38 uptime288s，a+b命中(cron0/daemon0/哨兵0，watchdog1独活)，activate一次过→22/18+守护1+哨兵pid1047，复核ok(data7s/台账8分)。none62=62第12区间零增，末11:07:14已11.1h。核查22:12:51『常规复发off169 gap1919』与22:12:06(lag475)仅隔45s双发，gap=1919与16s自相矛盾→last_deploy状态被覆盖/两实例视图不一的旁证，与seed-05判定一致。对账最干净形态第3例：rows9772/bars181/first07:10/last_bar22:10/today266 五项全等，common181全等diff0，末根22:10两侧均pending，rows_delta0；三次http200同size131876。gap<lag第7例(22:04:10 gap298/lag301)。凭据第133次178B。账本+2296B/wc94396(+12行)inode未变，桶归一后连续2轮正常节律。"
 }
