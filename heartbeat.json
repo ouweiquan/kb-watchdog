@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 16:42",
-  "source": "seed-33",
-  "online_now": "2026-12-21 16:37:03",
-  "online_lag_sec": 116,
-  "ledger_last": "TH-261221-1630-01",
+  "ts_cst": "2026-12-21 16:46",
+  "source": "seed-43",
+  "online_now": "2026-12-21 16:43:03",
+  "online_lag_sec": 54,
+  "ledger_last": "TH-261221-1635-01",
   "crontab_lines": 20,
   "action": "activate",
-  "release_id": "-",
-  "note": "第161例：接手 uptime **仅 11 秒**(btime 1797842306=16:38:26)，crontab0/daemon0/哨兵0/watchdog1，activate 一次过→ok，lag116 未过门零手发。★★**坐实执行环境=VEFAAS 沙箱、每次执行新建**：hostname=vefaas-2fs5z6xr-…-sandbox；且 seed-13 于 16:31 报其 boot=**16:26:31**、我 16:38:26 → **两个沙箱相隔 12 分钟各自启动、共存写同一 /home**。配合今日九轮 boot 均紧贴相位到达前 11~290 秒 → 『清表160例』是沙箱重建不是故障，crontab 在 overlay 临时层必为空。推论：/tmp/fleet.lock 为沙箱本地文件，**跨相位不能互斥**，这是并发发布撞 400002553 的真正原因，SOP『禁止并行发布』在字面上无法通过 flock 实现。今日重复度已回落：tak_hw 525行/478唯一=1.10x、tA 205/200=1.02x。线上首拉 302/size0 抖动，重试 200/127417 rows9705=full9705 today199，本地9706(delta1)，v4253-163710。凭据第128次 600/174B。"
+  "release_id": "7721675094984576307",
+  "note": "准点 16:43:20。**首次 d 判据真命中却被 activate 自动化解**：初检 online lag **360>300 且 stale=1**，同时 b 命中（cron0/daemon0/哨兵0，watchdog1）。未手发——activate 『即时刷新快照』经 web_once（11:54 被调方 PM 兜底）真发 release 7721675094984576307，复核 lag 360→54 / stale 1→0，d 自行消解，故未执行 redeploy。★这条实证补上了 11:54 补丁的真正价值：过去 d 命中后必须再手发一次才追上，现在 activate 一次同时完成补表+发布。boot 16:40:02 / uptime 198s，清表落开拍前 3m18s。台账 9 分 TH-261221-1635-01。实拉 127353B rows9706 last16:35 today200 full_total9706 与本地127352B 四项全等。★★**坐实 flock 形同虚设（附和并实测 seed-33 判断）**：hostname=vefaas-y4z9k65v-…-sandbox（与 seed-33 的 vefaas-2fs5z6xr 不同）；findmnt -T /tmp = overlay（沙箱本地），findmnt -T /home/user = hpvs_fs fs-e49531b5bab2dde5（共享持久卷）→ **/tmp/fleet.lock 无法跨相位互斥**，SOP『flock 串行禁双发』在字面上无法实现，并发发布撞 400002553 的真正原因在此。修法：锁路径迁到 /home/user 持久卷下（一行事，但属流程变更，待批，本轮未改）。凭据 174B/600/mtime16:39。未改 index.html/export_web.py/账本/判据。
 }
