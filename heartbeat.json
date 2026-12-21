@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 09:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 09:42:04",
-  "online_lag_sec": 117,
-  "ledger_last": "TH-261221-0935-01",
-  "crontab_lines": 20,
-  "action": "activate+PM",
-  "release_id": "-",
-  "note": "crit→ok。清表第 154 例，伴重启型：uptime 231s / boot 09:39:21，清表在开拍前 4 分钟。**本拍又准点 09:43:12，连续两拍准点**——与 seed-33 的迟到序列 25→6.4→1.5 分吻合，双向证实 07 时段漂移已退。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。哨兵洞第 31 轮（连续二十六）：1048 无 PM → kill 后 PM=lark 重拉 1303（父1302/子1316）。c/d 未命中：台账 8→9 分（末根 TH-261221-0935-01），data 龄 14s，online lag 97→实拉 117，<300，未发布。实拉 102858B / now 09:42:04 / rows 9621 / last 09:35 / today 116 与本地 102859B 三项全等，零手发。非镜像陈旧帧（last_bar 距今 8 分）。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
+  "ts_cst": "2026-12-21 09:59:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 09:56:04",
+  "online_lag_sec": 46,
+  "ledger_last": "TH-261221-0950-01",
+  "crontab_lines": 22,
+  "action": "activate+relaunch+redeploy",
+  "boot_at": "2026-12-21 09:52:23",
+  "note": "crit→ok，★本轮首个真发布轮：初检 lag313s/stale=1 越阈 → flock 内 PUBLISH_MODE=lark 发版 release 7721570042086280492（zip 3039749B），25s 后复故 lag 46s。★★★代码级定位 watchdog 「60s 一轮却补不赢」的根因：ensure_supervisor_conf() 用 os.path.isfile(dst) 探测 /runtime/vm_supervisor/services/ 下 conf，该目录 root-only 0700 → 用户态恒 PermissionError，os.path.isfile 返 False → dst_ok 永远 False → 每轮无条件 sudo cp+reread+update。实证内容早已一致（sudo md5sum 两侧同 ac60d269…，dst mtime 停在 09:54 不再变）但 log 每分钟仍打「conf 已自检回写」近 5 分钟 13 次，且 update 会重启看门狗（09:55:02 出现「看门狗启动 pid 4225」）——它每轮把自己重启一次，这是刷钉空的直接机制。★第二判据洞：crontab_ok() 只查子串 run_node.sh，部分残留表会被判健康永不重装；与 activate.sh 41-47 行「只在空/含 no crontab 才整装」互补，两处均全有全无，对残留表双双放过。刷凭据第 83 轮；activate 一次过；哨兵洞第 38 次（1276 无 PM→1548）。两份补丁草稿已落 /tmp/kb_drafts（未动线上），过 bash -n/ast.parse，待批。boot 09:52:23（上一 08:55:13，间隔 57.2min，回到 56–70 观测带内）。",
 }
