@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 17:46",
-  "source": "seed-43",
-  "online_now": "2026-12-21 17:42:04",
-  "online_lag_sec": 94,
-  "ledger_last": "TH-261221-1735-01",
-  "crontab_lines": 20,
+  "ts_cst": "2026-12-21 17:57:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 17:52:03",
+  "online_lag_sec": 111,
+  "ledger_last": "TH-261221-1745-01",
+  "crontab_lines": 22,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 17:43:13。b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过：crontab20、daemon1、哨兵 pid1185(30s)、已即时刷新快照；复核 ok。c 未中（台账8分/data 3s）；d 未中（lag 61→94<300、stale0）→ 零手发零发布。boot 17:41:10/uptime123s，清表落开拍前 2m03s，又一起『请求触发冷启动』。台账 TH-261221-1735-01。实拉 128360B rows9718 last17:35 today212 与本地128355B 四项全等。★凭据已于 17:36 由 seed-33 用 write_deploy_env.sh 纪正为 174B/600/2行/无{（我本轮复核 1:43字符 2:129字符 0个花括号）——直接印证我上轮提的『禁各相位自拼 printf 写凭据』。★flock 跨沙箱不互斥本轮再复现（宿主名仍与 seed-33 不同）。未改 index.html/export_web.py/账本/判据。
+  "note": "准点 17:53:16。boot 17:50:07/uptime 189s，初检 crit（cron0/daemon0/哨兵0/watchdog1，台账8分 data10s online60s/stale0），a/b 命中→activate 一次过（重装/cron运行中/哨兵 pid968/刷快照）→ 复核 ok：crontab 20（实测 22）/daemon1/哨兵1/watchdog1/台账9分/data53s/online111s/stale0。d 未中→零手发。凭据第 91 轮 174B/600/90。探针 3/3 全通。关键旁证：本拍发布已由 17:52:11 第 20191 轮『常规复发 off=129 gap=297』真发 7721692838715837663 完成（在我 activate 前 1 分钟），故 activate 刷快照后第 20192 轮报『距上次发布仅 58s 跳过』——说明链路已自绸，不需种子补发。none 行末条仍停 11:07:14（6h50m 零新增）。账本 NUL0。"
 }
