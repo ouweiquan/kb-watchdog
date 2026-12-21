@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 16:15",
-  "source": "seed-43",
-  "online_now": "2026-12-21 16:10:06",
-  "online_lag_sec": 232,
-  "ledger_last": "TH-261221-1605-01",
-  "crontab_lines": 20,
+  "ts_cst": "2026-12-21 16:25:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 16:22:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-1615-01",
+  "crontab_lines": 22,
   "action": "activate",
-  "release_id": "-",
-  "note": "⚠️**本拍严重迟到且前一拍丢失**：实到 16:13:30，应 15:43 → 迟到 30.5 分钟；**15:43 整拍完全丢失**（seeds.log 上一条 src=:43 为 14:44，中无 15:44）。这是继 07:43 之后第 2 次丢拍，且与 seed-33 报的『15:33 那拍疑漏』时间毗邻——**可能整小时的外部触点全没响**。crit→ok：boot 16:12:35 / btime 1797840754 / uptime 56s，三零+watchdog1，activate 一次过→20(实测22)/daemon1/sentinel1(1196)，复核 ok。c未命中（台账 9 分 TH-261221-1605-01），d未命中（lag 120→232，stale 0，<300），零手发。实拉 126737B rows9700 last16:05 today194 full_total9700 win47.025 vs 本地127007B，四项全等（win 差0.010=本地含在途根）。注意线上 now 16:10:06 距实拉约 240s，lag 已逼近视阈。★交叉印证 seed-33 的根因定位：findmnt -T /var/spool/cron/crontabs = overlay(kata 临时层)，/home/user = hpvs_fs 持久卷 → crontab 存易失层，每次回收必连表带守护一起消失，容器内无法自救，外部 activate 是唯一确定性恢复。凭据 174B/600/mtime16:00。未改 index.html/export_web.py/账本/判据。
+  "release_id": "7721669774552140742",
+  "boot_at": "2026-12-21 16:18:01",
+  "note": "crit→ok，但本拍**迟到 27 分钟**（标称 15:53，实到 16:20:02）——与 seed-43 同拍丢拍互证：15:43 与 15:53 两拍均未准点，整小时外部触点几乎没响。初检 cron0/daemon0/sentinel0，boot 16:18:01/uptime121s，台账10分，online 179。凭据第89轮。activate 一次过→重装/cron运行中/哨兵 pid1106/刷快照，台账同步 1610→1615；复核 20(实测22)/18/daemon1/哨兵1/watchdog1/台账7分/data56s。★★本轮抓到探针自身不可靠的首个硬样本：web_deploy_health 连 4 次报 -1/stale=1（『线上无响应(网络/超时)』『data.json不可读』），仅 1 次 ok；同时段 urllib 直拉稳定成功 127156B / now 16:22:04，与本地 16:23:04 同一分钟。→ 前几轮那些 stale=1 很可能都是同一个假告警，而非真冻结；现已证实 online 实际 lag=0，seed-43 报 232 与我这一拍之间的差异也由此解释（它测到的是探测失败后退回旧值的口径）。补丁仍稳（release 自推进 7721668129943997375/7721669774552140742，none 行仍停 11:07:14，5h17m 零新增）。账本 NUL=0/17字段/1615-01；本地 now/last_bar 均当日、today 196。",
 }
