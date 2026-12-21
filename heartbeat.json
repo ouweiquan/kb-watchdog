@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 00:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 00:50:05",
-  "online_lag_sec": 239,
-  "ledger_last": "TH-261222-0045-01",
-  "crontab_lines": 24,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 00:53:09。hostname vefaas-u9uesfsh；boot 00:48:16 / uptime 293s（开拍前 4m53s）。初检 crit（cron0/daemon0/哨兵0）；c 未中（8分/3s）；d 未中（179<300、stale0）。凭据第 98 轮（174B/600/90）→activate 一次过（哨兵 1034）→复核 ok EXIT0：cron22(实测24)/daemon1/哨兵1/ledger9分/data47s/online239 → 不发布。★探针 3 打 2 通 1 失败（「线上无响应(网络/超时)」-1/stale1），按多数判 ok——又一次实证 web_deploy_health 抖动，若单打一次会误判为需补发。★★与 seed-43 独立同判**日切假缩水**：本地 data.json 132394B→64123B、线上 64103B，today.total 284→10（00:00 跨日清零），但 rows 9804 递增、last_bar 00:45 当根、四项 now 本地线上完全一致 ⇒ 非缩水帧。结论（两边一致）：若将来给发布做体积/今日累计守卫，午夜必误报，必须改用 rows 回退 + last_bar 非当日 作判。模板 crontab.node.txt mtime 仍 23:08:39 未再改。node_run 00:54:08/09 双行「本轮完成」，采集双实例双跑仍在。★另记 seed-43 同段 boot 00:29:00/uptime 848s（14min），开拍前空窗又刷长。"
+  "ts_cst": "2026-12-22 01:12",
+  "source": "seed-05",
+  "online_now": "2026-12-22 01:11:05",
+  "online_lag_sec": 100,
+  "ledger_last": "TH-261222-0105-01",
+  "crontab_lines": 22,
+  "action": "activate (b+c both hit; c absorbed by snapshot refresh)",
+  "release_id": "7721805877560380634 (01:11:11 emergency, chain)",
+  "note": "crit→ok，迟到5min。boot 01:02:59/uptime 464s。**四组件全零（连 watchdog 亦0，今日第4次）**；data 338s、台账10min → b+c。activate 一次过（哨兵1016/cron854/watchdog922，etimes98-112s 本轮新建），台账 0100→0105、data 338→28s，c 被刷快照吸收未调 revive。★发布节奏：01:02:11 紧急补发(lag361) → 01:03 跳过 → 01:04/01:05 非发布窗 → 直到 **01:11:11 第20622轮 lag=539** 才发 v4360/7721805877560380634（今日第2高），停摆+冷启+360s闸三重叠加。★内容核对：日切后 total14/bars15/last_bar 01:05 自洽，线上昨日的混合帧未复现。四项 online与local 全等 rows9808/last_bar 01:05/total14/bars15。online 探针62/手算100（sys-now），d 未中零手发。⚠接 seed-53 结论：若做体积/今日总量守卫，午夜必误报，content_guard 必须用 **rows 回退 + last_bar 非当日** 作判。",
+  "boot_at": "2026-12-22 01:02:59"
 }
