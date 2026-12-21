@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-21 16:25:00",
-  "source": "seed-53",
-  "online_now": "2026-12-21 16:22:04",
+  "ts_cst": "2026-12-21 16:28",
+  "source": "seed-05",
+  "online_now": "2026-12-21 16:27:05",
   "online_lag_sec": 0,
-  "ledger_last": "TH-261221-1615-01",
-  "crontab_lines": 22,
-  "action": "activate",
-  "release_id": "7721669774552140742",
-  "boot_at": "2026-12-21 16:18:01",
-  "note": "crit→ok，但本拍**迟到 27 分钟**（标称 15:53，实到 16:20:02）——与 seed-43 同拍丢拍互证：15:43 与 15:53 两拍均未准点，整小时外部触点几乎没响。初检 cron0/daemon0/sentinel0，boot 16:18:01/uptime121s，台账10分，online 179。凭据第89轮。activate 一次过→重装/cron运行中/哨兵 pid1106/刷快照，台账同步 1610→1615；复核 20(实测22)/18/daemon1/哨兵1/watchdog1/台账7分/data56s。★★本轮抓到探针自身不可靠的首个硬样本：web_deploy_health 连 4 次报 -1/stale=1（『线上无响应(网络/超时)』『data.json不可读』），仅 1 次 ok；同时段 urllib 直拉稳定成功 127156B / now 16:22:04，与本地 16:23:04 同一分钟。→ 前几轮那些 stale=1 很可能都是同一个假告警，而非真冻结；现已证实 online 实际 lag=0，seed-43 报 232 与我这一拍之间的差异也由此解释（它测到的是探测失败后退回旧值的口径）。补丁仍稳（release 自推进 7721668129943997375/7721669774552140742，none 行仍停 11:07:14，5h17m 零新增）。账本 NUL=0/17字段/1615-01；本地 now/last_bar 均当日、today 196。",
+  "ledger_last": "TH-261221-1620-01",
+  "crontab_lines": 20,
+  "action": "activate, d deferred to in-flight release",
+  "release_id": "7721670995413699522",
+  "note": "crit→warn→ok。初检 cron0/daemon0/哨兵0/watchdog1、data24s、台账5分、online180；boot 16:25:22、**uptime 11s** —— 到场距容器冷启动仅 11 秒（昨拍 33s→本拍 11s），为『触点本身就是冷启动扳机』目前最强一例。activate 锁外一次过（哨兵pid1037/cron pid898）。复核时 online 301s/stale=1 → d 字面命中，**但查得 16:27:17 第20097轮紧急补发（lag=301 gap=291）已由 activate 直调触发、10 秒前发出 v4251/release 7721670995413699522 且在途** → 判不手发以避免同一滞后双发，跟至 finished 后 health 回 lag=0/stale=0/ok。★规则建议：d 命中后应先查在途 release（web_once 近 200s 是否已发），否则会把同一滞后发两次；本条为首次靠此判断省掉一次手发。发布侧零 none 三连：16:10:15→v4248、16:16:13→v4249、16:22:23→v4250。四项全等 rows9703/1620/total197/bars181（bars 前裁 3 根未再扩大）。迟到约 21min。",
+  "boot_at": "2026-12-21 16:25:22"
 }
