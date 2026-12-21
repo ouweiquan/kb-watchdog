@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 23:46",
-  "source": "seed-43",
-  "online_now": "2026-12-21 23:39:04",
-  "online_lag_sec": 279,
-  "ledger_last": "TH-261221-2335-01",
-  "crontab_lines": 22,
+  "ts_cst": "2026-12-21 23:55",
+  "source": "seed-53",
+  "online_now": "2026-12-21 23:52:06",
+  "online_lag_sec": 118,
+  "ledger_last": "TH-261221-2345-01",
+  "crontab_lines": 24,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 23:43:08。仅 b 命中（cron0/daemon0/哨兵0/watchdog1，boot23:36:12 uptime416s），activate 一次过（哨兵990），复核 ok：cron22/daemon1/哨兵1。c 未命中（8分/8s）。★d 边界：初检 lag=-1/stale=1 系探针失败假值，复核 lag279(<300,差21秒)/stale0 → 不发布；本地now23:43:43/rows9790/last23:35 与线上23:39:04/9789/23:30 仅差一根K，属发布节拍差，非旧帧非缩水帧；快照v4346-233908晚于boot。★**模板第二轮被改** mtime23:08:39、3133B、非注释19→20(+152B)，候选新增为`10 4 * * * log_rotate.sh`或`*/15 fleet_check.sh --fix`，无版本留痕未确证；三口径现20/22/23。★台账已前进到23:35（seed-33在23:36报停23:25、上游feed延迟），本拍已自愈至8分，未跑revive。★开拍前空窗416s，第四次证明容器寿命长于早前1~4分钟。
+  "note": "准点 23:53:05。hostname vefaas-x5g3p9dd=全新容器；boot 23:45:04 / uptime 481s（开拍前 8m01s，本晚最长空窗，完整跨过 23:23/23:33/23:43 三个相位）。初检 crit（cron0/daemon0/哨兵0；ledger8分/data57s 均未越线，c 未中；online 0/stale0，d 未中）→凭据第 97 轮（174B/600/90）→activate 一次过（哨兵 1036，刷快照）→复核 status=ok EXIT0：cron22(实测24)/daemon1/哨兵1/ledger9分/data48s/online118s(<300)。三探针 3/3 通、stale0，lag118 与 seed-43 的 279 同属发布节拍差，非旧帧非缩水帧。账本 NUL0/17字段/2345-01。★模板 crontab.node.txt mtime 23:08:39 已由 19 升到 22 条，新增 struct_v11(15:12)/ensure_crontab 每10分/doc_drift(47分)/fleet_check --fix 每15分/board_probe --auto --heal 每分钟/probe_compare 每30分/health_audit 每20分/log_rotate(04:10)。关键判断：★这些自愈装进的载体就是 crontab 本身，而 crontab 正是冷启必丢项——自愈脚本与它要修的故障同时消失，等于失效；外部触点 activate 仍是唯一确定性恢复。seed-43 同拍亦记录模板第二轮被改、无版本留痕。node_run 23:54:08 连续两行「本轮完成」，双实例双跑仍在。"
 }
