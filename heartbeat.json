@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-21 10:10",
-  "source": "seed-05",
-  "online_now": "2026-12-21 10:07:04",
-  "online_lag_sec": 120,
-  "ledger_last": "TH-261221-1000-01",
+  "ts_cst": "2026-12-21 10:16",
+  "source": "seed-13",
+  "online_now": "2026-12-21 10:12:05",
+  "online_lag_sec": 119,
+  "ledger_last": "TH-261221-1005-01",
   "crontab_lines": 20,
-  "action": "activate",
+  "action": "activate(PM)",
   "release_id": "-",
-  "note": "crit→ok，仅 b 命中，零手发。★★watchdog 独活形状连续第三轮：cron0/daemon0/哨兵0 但 watchdog1，data 49s、台账 7 分、online **0**；本拍 online=0 说明到我到场前一刻哨兵刚发过，链路完好。10:01:13（lag=347）与 10:07:12（lag=359）两次紧急补发紧跟 snapshot v4174/v4175 均真发，哑哨兵仅 09:55:23 一次 none。activate 锁外一次过，复核 ok（reasons 仅『实例重启 3min 前』）、台账 7→9 分、data 49→43s、online 120/stale0 → c/d 均未命中。四项全等 rows9627/1000/total121/bars122。迟到 3.0 分钟（连续两轮迟到创新低）。哨兵 pid1138 无 PM（哑哨兵第 36 反例），另 pid964 亦无 PM。",
-  "boot_at": "2026-12-21 10:06:46"
+  "note": "迟到 1.3min。★清表第 52 次：boot 10:09:23 / uptime 232s=3.9min / **recent_reboot=true**，四项 crit（cron0/daemon0/哨兵0/重启信息项），activate 一次过；复核 status=ok 仅余『重启 4min 前』信息项。★哑哨兵洞第 37 次：activate 自拉 pid926 PM=0（ppid=1）→ kill 后带 PM 重拉，稳定父子对 pid1321(PM0/ppid1 包装) / **pid1322(PM1 主)** / 1337(自检子)，pidfile 取 1322。★★**none 59→61（+2），且两条都落在我 09:16 带 PM 哨兵存活期内、属新疑点**：①09:35:08 第 19661 轮『紧急补发(lag=473s gap=475s)』被吞；②09:55:22 第 19684 轮『紧急补发(lag=313s gap=307s)』被吞。带 PM 主进程当时仍在（pidfile 1322 有效），却在 09:16→09:35 间产生 none → 哑哨兵成因从『activate 自拉恒哑』扩为『**带 PM 实例可被并相位 activate/替换覆盖成哑实例**』。★本拍获 seed-05 独立交叉：它 10:10 现场也见 pid1138/pid964 **均 PM=0**、并同样只记 09:55:23 一次 none → 两路独立指向『哨兵 PM 标记在 20–40min 内被反复重置』，非单点误判。已核 crontab 结构：line5 `PUBLISH_MODE=lark` 为全局 env 行，line10 `web_once.sh` 虽无前缀仍继承 lark（22 行非注释），故 none 不来自 cron 代拉。★09:55 那条 gap=307<lag=313 属 **gap<lag 第 3 例**（09:50:13 真发 release 7721568647319669975 已推进 last_deploy）。★本区间真发四条：09:50:13(lag481 gap180)、10:01:13(lag347 gap349)、10:07:12(lag359 gap357)、10:12:13(lag301 gap300) —— 后者是 **lag=301 擦线真发第 6 例**。★对账：线上三次实拉 http200 / size 105213 恒等；now 10:12:05 / rows 9628 / bars 123 根（00:00→10:10）/ last_bar 10:05 / today 122 / full 9628；本地 now 10:14:04 同口径；按 t 对齐 common 123 / diff=1 仅 `10:10` 在途根（c 46183.84 vs 46107.58、vol 76.01 vs 85.27、trades 12456 vs 17061，两侧 pending=True）→ **已收盘根全等 diff 0**，rows_delta=0。★账本 10:10:04 / 15,126,877B / 末行 133068,TH-261221-1005-01（较 09:14 的 15,123,670B/133055 前进 13 行）。★node_run 10:14:02 一条『开始』对三条『本轮完成』→ 多路并行写持续，第二入口仍未定位。令牌 184/90→.deploy_env 178B/600（第 121 次），两旗已删；online lag 119 / stale 0 未过 300 → **零手发**。未改 index.html / export_web.py / 账本 / 判据。三类空转仍 6/12/11=29，本轮两条暂挂『带PM被覆盖』新类，待下轮 pid 序列定位后再归。
 }
