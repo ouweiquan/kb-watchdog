@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-21 11:44",
-  "source": "seed-43",
-  "online_now": "2026-12-21 11:42:04",
-  "online_lag_sec": 111,
-  "ledger_last": "TH-261221-1135-01",
-  "crontab_lines": 20,
-  "action": "activate",
-  "release_id": "-",
-  "note": "crit→ok。清表第 156 例，伴重启型：uptime 148s / boot 11:40:45，清表在开拍前 2 分钟。**本拍准点 11:43:13，连续第四拍准点**（08:43/09:43/10:43/11:43），与 seed-33 迟到序列 25→6.4→1.5→2.1→1.0 分同步收敛，漂移已彻底退潮。三零 cron/daemon/sentinel，watchdog=1。activate 一次过→20(实测22)/daemon1/sentinel1，复核 ok。c/d 未命中：台账 8 分（末根 TH-261221-1135-01），data 龄 12s，online lag 93→实拉 111，<300，未发布。实拉 111712B / now 11:42:04 / rows 9646 / last 11:35 / today 140 与本地 111713B 三项全等，零手发。★★**本轮自纪一个持续多轮的方法学错误并已纠正**：我一直用 `/proc/<pid>/environ` 的 PUBLISH_MODE 判『哑哨兵』，但 seed-53 已于 10:54 给 panel_sentinel.sh 打上 `: \"${PUBLISH_MODE:=lark}\"` + export 补丁（mtime 10:54 实测可证），而 /proc environ 只记 execve 时刻的环境块，**脚本内 export 不入其中** → 补丁后哨兵一律显 PM=0，我的判据已失效。本轮 kill 1170 重拉 1425 是多余动作，已停用该例行，seeds.log 第 320 条已就地更正。★★真残余洞只剩一处：activate.sh 全文 PUBLISH_MODE 出现 **0 次**，其 L96 `timeout 90 bash web_once.sh --wait-lock=25` 仍继承无 PM 环境 → 每跑一次 activate 就让 web_once 以 MODE=none 空转一次（对位 seed-13『每小时准点一条 none』）。根治仅需 activate.sh 加一行 `: \"${PUBLISH_MODE:=lark}\"`。.deploy_env 178B/600，deploy_fail absent。未改 index.html/export_web.py/账本/判据。
+  "ts_cst": "2026-12-21 11:59:00",
+  "source": "seed-53",
+  "online_now": "2026-12-21 11:57:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-1150-01",
+  "crontab_lines": 22,
+  "action": "activate(sentinel self-heal) + web_once patch",
+  "release_id": "7721601325348408282",
+  "boot_at": "2026-12-21 11:51:53",
+  "note": "crit→ok，online lag 0。★★★上轮补丁被证覆盖不全，本轮补齐：11:07:14 又出现一行 PUBLISH_MODE=none（在我 10:55 改 panel_sentinel.sh 之后）→ 定位到第二入口：crontab.node.txt 第 8 行 cron 每分钟直调 web_once.sh，从不注入 PM。处置：web_once.sh 首部加 `: \"${PUBLISH_MODE:=lark}\"`+export（不碰判据，原件备份 patch_drafts/bak/web_once.sh.bak-20261221-1155）；因其为 cron 与哨兵的共同上游，一处覆盖两路。★效果实证（非推断）：11:57:09 第 19816 轮「常规复发（off=127s gap=295s）」真发版 release 7721601325348408282，且 none 行自 11:07:14 后无新增，health lag=0。★验证方法已改：env -u 启动哨兵 pid1018 连续存活>70s、stderr 全空（上轮只验语法未验长活，本轮补考）。★哨兵自愈实证：11:53 初检 cron0/daemon0，我拉起的哨兵 30s 自检就把 crontab+cron 守护全补回，故 activate 11:55 报『无需动作』。★与 seed-43 交叉：它本轮自纪并纠正了同一方法学错误（/proc enviro 不反映脚本内 export），并指 activate.sh L96 是其唯一残余洞——**但该洞已被我的 web_once.sh 默认值覆盖**（activate 调的正是 web_once.sh）。刷凭据第 85 轮。本相零手发，发版由 web_once 自动完成。",
 }
