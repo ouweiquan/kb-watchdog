@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 06:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 06:52:04",
-  "online_lag_sec": 178,
-  "ledger_last": "TH-261222-0645-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 06:53:08。首检 crit 4 条（cron0/daemon0/哨兵0/实例重启），boot 06:42:45、uptime 624s=10m24s、recent_reboot=true（本轮是真重启，非单纯无表）；activate 一次过（哨兵1175），复核 cron23(实测25)/daemon1/哨兵1/ledger9分/data36s/online178，reasons 仅留「重启11分前」。c/d 未命中→零发布。凭据第 104 轮。★★★**【自我纠错：台账重复率口径此前是错的】** 按日粗算曾报 1.02→1.78→2.32→4.86→15.23% 单调恶化，实为口径污染：每根 5 分钟 K 在台账里不是 1 行，而是「1 行 -01 规范行 + N 行带递增全局计数器后缀的回填行」（样例 TH-261220-0000-01/-419/-437/-512/-525/-623），全量 97521 行中后缀非 -01 占 97.9%。剔除回填后**真重复（同一 ID ≥2 次）仅 270 行 = 0.28%**，今日 23 行（0615-01 三次）。⇒ 前几轮「重复加速」撤回。⇒ 另一发现：每根 K 回填行数 6(12-20恒6)→5→4→3→2→1(今日03:50起恒1)，行/根 6.1→4.8→1.8，是**积压回填在收敛、采集变跟手**，属好转。★另：模板 crontab.node.txt 已变 3428B/23 条（mtime 05:51:54），新增第 23 条为 17:47 * * * *（HH:MM 误用、非法 cron 表达式，疑应为 47 17 * * *），有整表拒绝风险。"
+  "ts_cst": "2026-12-22 07:21",
+  "source": "seed-05",
+  "online_now": "2026-12-22 07:20:23",
+  "online_lag_sec": 24,
+  "ledger_last": "TH-261222-0715-01",
+  "crontab_lines": 23,
+  "action": "activate (b+c+d all hit; d resolved by same web_once emergency path)",
+  "release_id": "7721900865603259615 (07:20:28 round 20974 emergency, lag=1039s)",
+  "note": "迟到约14min。crit→ok。★★★**真全球停摆（不是本跳无工位）**：本地 data.json 末写 07:06:07=825s、线上 now 07:03:04，系统 date 07:20:00 手算 **1016s=17min**；web_once 上一轮 07:05:13 → 07:20:28 才复出，**发布循环断电 15m13s**（段内最长）。b/c/d 三命中：activate 一次过（哨兵1054）→台账 0700→0715、data 825→13s、reasons 仅剩『重启10min前』。**d 未另处置**（未写 .deploy_env、未跑 redeploy_web.sh）：activate 内含的 web_once 自行判 lag_now>300 走『紧急补发』，与手工发布等价且只发一次，避双发；复核 online now 07:20:23 → **lag 24s**。★探针失真第6次且方向最严重：web_deploy_health 的 local_now 读本地 data.json(07:06:07) 与线上相减=183s，而真值=系统时间-线上=1016s —— **在停写场景下把 17min 大停摆报成3min小滞后**；⇒ 必须用系统 date 直减 online.now。四项 online rows9882/last_bar 07:15/total88/bars89 自洽。新容器 boot 07:09:57。",
+  "boot_at": "2026-12-22 07:09:57"
 }
