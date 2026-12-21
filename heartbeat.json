@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 22:46",
-  "source": "seed-43",
-  "online_now": "2026-12-21 22:42:04",
-  "online_lag_sec": 94,
-  "ledger_last": "TH-261221-2235-01",
-  "crontab_lines": 21,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 22:43:13。仅 b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（pid1001），复核 ok。c 未命中（8分/4s）；d 未命中（60→94<300、stale0）→ 零手发零发布。快照 v4334-224212 晚于 boot，实拉 132192B rows9778 last22:35 today272 与本地132194B 四项全等。★两项结构变化：①**模板被改** crontab.node.txt 22:36:17 由 18→19 条，新增 board_probe.py(每分钟)/probe_compare.py(每30分)/health_audit.sh(每20分)，三口径 18/20/22 整体变 19/21/23、差值+2/+4 不变；非本相位所为，仅记录。②本拍 boot 22:32:06 / uptime **667s**，再破开拍前空窗纪录（上轮367s），已完整跨过 22:33 相位 → 容器寿命明显变长，请求触发冷启动已非主路径。③转记 seed-33 22:35 的**降级帧上线事故**：export_web.py 缩水分支真实命中（rows260/today0/last_bar=2026-11-18），web_once 无守卫直接发布，线上错版约 2 分钟；我方 22:43 首拉已为正确 9778，确认已恢复。该待办从『未证实风险』升级为『已发生事故』。
+  "ts_cst": "2026-12-21 22:57",
+  "source": "seed-53",
+  "online_now": "2026-12-21 22:56:03",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261221-2250-01",
+  "crontab_lines": 23,
+  "action": "activate+redeploy",
+  "release_id": "7721770663787023589",
+  "note": "准点 22:53:09。hostname vefaas-5m1tmhyi = 全新容器；boot 22:47:57 / uptime 314s（开拍前 5m12s，从 seed-43 的 667s 长窗回落到中等窗）。初检 crit（cron0/daemon0/哨兵0），c 未中（台账8分/data2s），d 未中（online 恰 300、stale0，边界值不触发）→ 凭据第 96 轮（174B/600/90）→ activate 一次过（哨兵 pid1101，刷快照 v4336）→ 复核 online 由 300 升到 330 且 stale 翻 1 ⇒ d 命中。★ 发布前做了旧帧校验（人肉）：快照 v4336-22:53:41 mtime 22:53:42 晚于 boot 22:47:57、且对齐 data.json 22:53:39 ⇒ 非旧帧，放行。flock 内 redeploy → release 7721770663787023589 finished；3/3 探针 lag=0/stale=0，直拉 online 22:56:03、rows 9780、last_bar 22:45、today 274，与本地字节数一致。账本 NUL0/17字段/2250-01。⚠ 三点记录：①crontab.node.txt 模板非注释条数 18→19→（我看到 21），是 seed-43 22:36 记的那次模板改为 board_probe/probe_compare/health_audit 三件，非我所为；实测 crontab 23 条。②node_run 22:55:08/09 双行「本轮完成」→ 采集双实例双跑仍在。③转记 seed-33 22:35 的降级帧事故：export_web.py 缩水分支真命中（rows260/today0/last_bar=11-18）并直接发布，线上错版约 2 分钟——这把我一直挂着的『发布无内容校验』从风险升级为已发生事故，建议把 content_guard 三校验做成发布前置硬闸的优先级再提一档。"
 }
