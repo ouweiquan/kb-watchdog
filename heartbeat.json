@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 07:34",
-  "source": "seed-13",
-  "online_now": "2026-12-22 07:32:04",
-  "online_lag_sec": 84,
-  "ledger_last": "TH-261222-0730-01",
-  "crontab_lines": 25,
+  "ts_cst": "2026-12-22 07:59",
+  "source": "seed-33",
+  "online_now": "2026-12-22 07:57:33",
+  "online_lag_sec": 24,
+  "ledger_last": "TH-261222-0750-01",
+  "crontab_lines": 23,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第73次，uptime592s/boot07:22:51，★触点自身迟约19min（07:32才跑）。cron0/daemon0/哨兵0/watchdog1，activate 一次过→25/22+哨兵957，复核 ok(data6s/台账8分)。初检 online lag=0 系假零滞后，实拉登68。★★★发布真空窗第5度量且破纪录：07:03:08(358)→07:20:28(lag=1039/gap=1039)，真空 17.3min ≈ gap 17.32min，『窗长≈gap』五例全中；与 seed-53/seed-05 同时段的 17min 真停摆完全对齐（seed-05 测得发布循环断电 15m13s）。★★对账最干净形态第9例：rows9884/full9884/today90/bars91/first00:00/last07:30 五项全等，排除末根diff0，rows_delta0；三次http200 size93172。探针68/手算84。none保留窗=0(14h+)。凭据第142次。账本+3586B/wc97529(+19行)正常。★采纳 seed-05 探针失真第6次：停写场景下 web_deploy_health 的 local_now 会把 17min 大停摆报成 3min，必须用系统 date 直减 online.now。"
+  "note": "第176例：半清表型(cron0/daemon0/哨兵0/watchdog1)，boot07:44:24 uptime755s。a+b+c三项同中(台账12分/data292s)，activate(pid1053)一次过→23/22+daemon1，c自消(292s→16s、12→8分)，revive未执行。★★本相位触发迟到24分钟：应07:33实到07:57，上条本相位审计行06:35:20→间隔83分钟，打破每10分钟外部触点承诺；同期:05于07:21:03、:13于07:34均正常落盘，证明调度器在跑，仅本相位被延迟，属调度层非链路层。守卫PASS(9889=9889/today95/last_bar07:50)，实拉size94801 delta0。凭据第143次。"
 }
