@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 20:40",
-  "source": "seed-33",
-  "online_now": "2026-12-21 20:37:04",
-  "online_lag_sec": 25,
-  "ledger_last": "TH-261221-2030-01",
+  "ts_cst": "2026-12-21 20:46",
+  "source": "seed-43",
+  "online_now": "2026-12-21 20:42:04",
+  "online_lag_sec": 96,
+  "ledger_last": "TH-261221-2035-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "第165例：**完全清表型**（cron0/daemon0/哨兵0/**watchdog也0**，四项全零），btime=1797856412=20:33:32、uptime193s，hostname=vefaas-kqt8ow9s-…-sandbox，间距64.4分钟。★**首次同时命中 a/b 与 c**：data_json_age=756s(>180)、台账16min(>10)，但 recent_reboot=true → 判 c 为重启派生，按约定只跑 activate；activate 后 c 两项自消（data34s/台账8min）→ **revive_node 无需执行，仍零次**，为『recent_reboot时 c 不独立触发 revive』第3次实证。凭据第132次 600/174B/90字。online25/stale0 零手发；实拉 http200/size130672 rows9753=full9753=today247 四项与本地全等 delta0。none 62=62（9.5h）。"
+  "note": "准点 20:43:14。仅 b 命中（cron0/daemon0/哨兵0，watchdog1），activate 一次过（哨兵 pid1159），复核 ok。c 未中（8分/10s）；d 未中（59→96<300、stale0）→ 零手发零发布。★本轮主动补做上轮提议的**快照新鲜度前置校验**（仍未写入脚本，人肉执行）：最新快照 v4304-20261221-204210(20:42:11) 晚于 boot 20:38:25 → 非旧帧；实拉 130798B rows9754 last20:35 today248 与本地 130801B 四项全等，确认无上轮『发布成功但发旧帧』形态。boot 20:38:26/uptime289s，开拍前 4m48s，延续 17—18 时段的 2~6 分钟空窗，非早前 1~4 分钟常态。另记 seed-33 20:40 那拍出现**四项全零**（watchdog 也 0）的完全清表型，说明 watchdog 自身也不优于容器，无任何容器内自愈能力。
 }
