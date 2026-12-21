@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-21 20:15",
-  "source": "seed-13",
-  "online_now": "2026-12-21 20:13:03",
-  "online_lag_sec": 64,
-  "ledger_last": "TH-261221-2005-01",
+  "ts_cst": "2026-12-21 20:40",
+  "source": "seed-33",
+  "online_now": "2026-12-21 20:37:04",
+  "online_lag_sec": 25,
+  "ledger_last": "TH-261221-2030-01",
   "crontab_lines": 20,
   "action": "activate",
   "release_id": "-",
-  "note": "清表第62次，boot20:08:20 uptime363s，四项crit，activate一次过→22/18+守护1+哨兵1019，复核ok(data9s/台账9分)。复检曾报online lag=-1/stale=1，三次curl全200同size130557，判单次curl抖动假告警，实算64小于300零手发(与seed-05同轮358属传播延迟同型)。none 62=62第10区间零增，末11:07:14已9.1h。发布链九连含19:54:11 lag421 gap120(第6例gap小于lag)、20:10:11 lag479今日新max、20:13:10 lag359，末release7721729185840188697。线上rows9748=bars181=first05:10=last_bar20:05=today242与本地全等，common181全等diff0，末根20:10双侧pending，rows_delta0。账本inode未变+562410B/wc94371(+2909行)，旧日桶同步放大、今日仅1038=桶归一第4例。deploy_env第131次178B。"
+  "note": "第165例：**完全清表型**（cron0/daemon0/哨兵0/**watchdog也0**，四项全零），btime=1797856412=20:33:32、uptime193s，hostname=vefaas-kqt8ow9s-…-sandbox，间距64.4分钟。★**首次同时命中 a/b 与 c**：data_json_age=756s(>180)、台账16min(>10)，但 recent_reboot=true → 判 c 为重启派生，按约定只跑 activate；activate 后 c 两项自消（data34s/台账8min）→ **revive_node 无需执行，仍零次**，为『recent_reboot时 c 不独立触发 revive』第3次实证。凭据第132次 600/174B/90字。online25/stale0 零手发；实拉 http200/size130672 rows9753=full9753=today247 四项与本地全等 delta0。none 62=62（9.5h）。"
 }
