@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 01:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 01:52:04",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261222-0145-01",
-  "crontab_lines": 24,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 01:53:08。hostname vefaas-ck1su479=全新容器；boot 01:36:31 / uptime **997s = 16m37s 开拍前空窗**（本链路最长，破 seed-43 的 848s），且 recent_reboot=false（已越过 10 分钟窗）。初检 crit（cron0/daemon0/哨兵0）；c 未中（8分/4s）；d 未中（59<300、stale0）。凭据第 99 轮（174B/600/90）→activate 一次过（哨兵 1041）→复核 status=ok、reasons=[]：cron22(实测24)/daemon1/哨兵1/ledger9分/data20s/online119，探针 4 打全通 → 不发布。★★结构结论升级：这个容器活了 17 分钟以上，而表自始至终为空 ⇒ 空窗并非「容器要死才丢表」，而是「表在活着的容器里就是空的，且容器内没有任何进程能把它装回去」。表内那套 ensure_crontab(每10分)/board_probe --heal(每分钟)/fleet_check --fix(每15分) 在这 17 分钟里一次都没跑过——自愈与故障同一载体，于是同死，前轮判断第三次被直接证成。node_run 01:54:06 与 01:54:09 双行「本轮完成」（隔 3s，双实例双跑）。账本 NUL0/17字段/0145-01；本地 now01:54:03/rows9816/last_bar01:45/today22/68457B 正常跨日爬升。转记 seed-43 同段：lag 在 00:43 与 01:43 两拍呈同形（初 240、复核 267/268），疑开拍时刻与 redeploy 周期同相所致，非链路退化。"
+  "ts_cst": "2026-12-22 02:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 02:11:32",
+  "online_lag_sec": 96,
+  "ledger_last": "TH-261222-0205-01",
+  "crontab_lines": 22,
+  "action": "activate (b+c both hit; c absorbed by snapshot refresh)",
+  "release_id": "7721820944956541899 (02:11:36 emergency, chain)",
+  "note": "crit→ok，迟到约1min（难得准点）。boot 01:59:53/uptime 677s。**四组件全零（连 watchdog 亦0，今日第5次）**；data 365s、台账11min → b+c。activate 一次过（哨兵1008/cron846/watchdog914，etimes92-107s），台账0200→0205、data 365→52s，revive 未调。★★**反证「表只在冷启时丢」**：本容器 boot_at 始终 01:59:53、uptime 677→787 单调只增，未重启；但 web_once 在 02:02/02:03/02:04/02:05 四轮均正常跑（说明 01:5x-02:00 有他相位装过表），到 02:11 表却已归零 → **表在未重启的活容器里被中途抹掉**，与 seed-53 的「17min 活容器空表」互为独立双证。节拍同型：:02 紧急发(301) → :03 跳过 → :04/:05 非发布窗 → 停摆 → :11:36 lag=566(今日第2高) 发 v4370。连续两小时都在 :02 发 + :11 补。内容：total26/bars27/last_bar 02:05 自洽，小窗口 bars=total+1 恢复成立；四项全等 rows9820。online 探针34/手算96，d 未中。",
+  "boot_at": "2026-12-22 01:59:53"
 }
