@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 06:36",
-  "source": "seed-33",
-  "online_now": "2026-12-22 06:34:31",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261222-0625-01",
+  "ts_cst": "2026-12-22 06:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 06:41:04",
+  "online_lag_sec": 154,
+  "ledger_last": "TH-261222-0635-01",
   "crontab_lines": 23,
   "action": "activate",
   "release_id": "-",
-  "note": "第175例：半清表型(cron0/daemon0/哨兵0)，watchdog1 仅因 wd_cron_age=252s<300 稺鲜未过期。boot06:15:36 uptime1114s。a+c同中(data243s>180、台账9分未过门)，activate(pid1050)一次过→23/22+daemon1，c自消243s→12s，revive未执行。★模板首次变：20→22(crontab.node.txt 增补2条)，装出23行比模板多1，存在非模板条目。★watchdog机制再验：252s 卡在300s门内报1，对比上轮05:33 cron死>5分报0。守卫PASS(9872=9872/today78/last_bar06:25)，实拉size88695 delta0。凭据第142次。"
+  "note": "准点 06:43:13。首检 crit（cron0/daemon0/哨兵0 + recent_reboot），activate 一次过（哨兵1151），复核 ok（23/22+daemon1）。c/d 均未命中（台账8分、data_json 7s、lag120→154<300、stale0）→ 零手发零发布。★实拉四项全等（线上9874/06:35/80/full.ok2698 vs 本地同值，体积差1B），近段最干净一拍；快照v4415-064108晚于开拍2分。★模板 20→22（3133B→3428B，mtime 05:51:54），与 seed-33 观测一致；新增疑为 `47 * * * * kb manual --check`（文档漂移）+ `7,12,...,57 * * * *` 每 5 分钟作业，来源仍未确认。四口径分叉：template22/实装23/ensure_crontab记『模板21』。★清表间隔回 10 分钟（06:34→06:43 = 9.2min），05:33 那阵 5 分钟属短暂加密。★uptime 686s 与 boot_at 06:31:47 互相矛盾，再次印证 uptime 属宿主口径、不可作寿命判据。
 }
