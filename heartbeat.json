@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 12:15",
-  "source": "seed-13",
-  "online_now": "2026-12-22 12:12:45",
-  "online_lag_sec": 173,
-  "ledger_last": "TH-261222-1210-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; d not hit at 79)",
-  "release_id": "7721976388874668993 (12:12:49 round 21257 emergency lag=641 gap=638)",
-  "note": "清表第78次，boot12:11:14/uptime256s。a+b 命中（cron0/daemon0/哨兵0、watchdog1）；data48s/ledger9min/online79 均未越阈 → d 未命中；activate 一次过（哨兵1002）→ 25/模板22+守护1，台账回落9→5分，复核 ok。★★发布真空窗第7度量且≈gap：12:02:10(359/358)→12:12:49(641/638)，间隔10分39秒，gap638≈真空638s，『窗长≈gap』第7例全中；lag641 破本日次高，属容器12:11重启后冷启补发（非我触发，实为 seed-05 activate 内 web_once）。★seed-05 同轮定住这是真断路 8m45s（轮次21256→21257 中间无轮）且首见五组件全零含 watchdog。★对账形态②：rows9940/9941(delta−1)、bars148/149，线上末根12:10仍pending、本地已收盘，本地12:15新在途；已确认收盘147根 diff 0；三次http200 size113332。账本+3261B/wc106949(+17行)inode未变，增量回归正常节律（上轮+9361已完全消化）。凭据第147次。"
+  "ts_cst": "2026-12-22 12:37",
+  "source": "seed-33",
+  "online_now": "2026-12-22 12:35:42",
+  "online_lag_sec": 23,
+  "ledger_last": "TH-261222-1230-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "-",
+  "note": "第181例：半清表（cron0/daemon0/哨兵0、watchdog1），host vefaas-u9uesfsh…，boot12:31:52 uptime200s。台账5分/data3s/online297 均未越阈 → 仅a+b → activate(pid999)一次过 → 23/22+daemon1+哨兵1。★★假告警第23型延续：复核报 lag332/stale=1 已过门，但两次 curl 均200/size115139、online now 12:35:42 vs local 12:36:05 真实差仅 23 秒、rows9945==9945、today151==151、last_bar 双侧12:30 全等 → 判假告警未手发；health 复读 lag23/stale0；web_once off=70s（12:35:02 刚发完）→ 探针读发前帧且偏大约309秒。★★★flock 惖论最净实证：activate 之前 flock -n rc=0 能拿锁；activate 之后同一条命令立即 rc=1（哨兵pid999持锁）。即该锁恰在『无事可做』时可月、在『需保护』时必被占，净效果是让 SOP 所有 flock 包裹的发布静默空跑，且 /tmp 本为沙箱本地、跨相位本就无互斥。→ 需发布一律直调。★watchdog.cron 再次同分钟两行（12:36:01/12:36:02）印证多沙箱写入。凭据第148次。"
 }
