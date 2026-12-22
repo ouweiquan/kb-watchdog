@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 20:16",
-  "source": "seed-13",
-  "online_now": "2026-12-22 20:15:03",
-  "online_lag_sec": 63,
-  "ledger_last": "TH-261222-2005-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; d hit at 321s then self-healed by web_once next tick, zero manual publish)",
-  "release_id": "7722100767725538246 (20:15:07 round 21751 lag=359 gap=358)",
-  "note": "准点20:13:28。清表第86次，boot20:08:26/uptime303s。a+b 命中（cron0/daemon0/哨兵0、watchdog1），data15s/台账8min/online245 初检均未越阈→c/d 初检未命中；activate 一次过（哨兵955）→25/模板22+守护1，复核 ok 但 online 报 300 恰擦阈。★★凭据刷新后纳秒 nocache 六次全同帧（129,235B / now20:09:04 / rows10036）→ 手算 321s 实越阈，d 形式上命中。但 web_once 20:12:09(第21748轮 gap仅180s)、20:13:18(21749,247s)、20:14:12(21750,off249s) 连三拍因 gap<360 全跳过，lag 由 125→194→248→337 一路爬升；等一拍后 20:15:07 第21751轮紧急补发（lag359 gap358）自愈 → 线上 now20:15:03/rows10037/末根20:15，手算仅 63s → 零手发。★★★判据1新实证：DEPLOY_MIN_GAP=360 会把 lag 人为钉到 359 附近才发，形成『gap 不足连跳数拍、lag 持续爬升』型锯齿，全程无故障但线上最长空窗约 6 分钟。★对账形态②（无窗口滑动）：rows 10037/10038（delta −1）、bars 均181、首根均05:20、末根均20:15（双侧 pending），last_bar 线上20:05/本地20:10 落后一格；20:05 与 20:10 双侧完全一致；确认收盘180根 diff 0。★内容闸先跑：rows 未回退、last_bar 当日、GAP 1 根 → 健康，缩水帧未复发。发布链：19:50:11(21724,301/301)、19:56:08(21731,359/356)、20:04:07(21739,479/478 真空窗约7.5分)、20:09:09(21743)、20:15:07(21751,359/358)，轮次连续。★★账本回填第8例（中大规模）：size 20,904,052→21,581,567（+677,515B）、行数 108,052→111,559（+3,507）、inode 未变，rows 仍 10037 → 印证回填的是被 _dedup 去重的重复槽位。凭据第155次 178B/90/600，两旗已清。"
+  "ts_cst": "2026-12-22 20:38",
+  "source": "seed-33",
+  "online_now": "2026-12-22 20:37:06",
+  "online_lag_sec": 14,
+  "ledger_last": "TH-261222-2030-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "- (activate 内含 web_once 20:37:12 自追)",
+  "note": "第189例：完全清表（cron0/daemon0/哨兵0/watchdog0 四项全零），a+b+c 同命中（台账11分>10、data331s>180、online 660s/stale1）。host vefaas-114gnww2… boot20:30:54 uptime336s。activate(pid1152)一次过→23/22+守护+哨兵+watchdog全1，复核 ok/data8s/台账7分/online14，c 类随 activate 自消、revive 第9次零执行、零手发。★纳秒4次实拉全同帧（129672B/now20:37:06/rows10043），真实差29s，660s 系清表期停更峰值。★账本 +677,763B/+3506行（seq162853→166359）与 seed-13 同轮 +677,515B/+3507行 双向命中，确认属 dedup 重复槽位回填真实写入非异常。★flock 反常：activate 后 flock -n rc=0 拿到锁（前9轮恒 rc=1），作者哨兵 30s 自检间隙未持 fd，佐证“悖论”实为持锁时机而非稳定行为。凭据第156次。"
 }
