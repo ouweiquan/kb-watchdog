@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 05:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 05:51:04",
-  "online_lag_sec": 150,
-  "ledger_last": "TH-261223-0545-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 06:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 06:08:03",
+  "online_lag_sec": 210,
+  "ledger_last": "TH-261223-0605-01",
+  "crontab_lines": 27,
   "action": "activate",
-  "release_id": "-",
-  "note": "准点 05:53:08（boot 05:34:32 / uptime 1116s = 18.6 分 / recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，c/d 均未命中（ledger 8 / data 5s / lag119<300）。★空表第 6 次实证，实例仅活 18.6 分已空 ⇒ 与前五次 326s/1136s/1713s/3695s/2643s 合并看，清表与实例寿命完全脱钩。★内容闸：lock.d=absent 无持有者（上轮真僵尸锁未复发）；快照 v4662-055108/v4661-054506/v4660-053908；实拉 online 10150/70/05:45/05:51:04 == 快照 全等，本地 10150/70/05:45/05:53:34 ⇒ 三项 GAP=0，仅 now 差 1 周期，无缺根无缩水。activate 一次过（嗽兵1042），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1、reasons 清空；health 三打恒 150s/stale0/ok；内容再核 GAP=0。快照仍 v4662-055108 未新增（activate 文案空播我侧第 8 次）。零手发零发布。★上轮清锁后发布链完全自愈：04:54 起 v4649→v4662 共 14 快照连续每 5-6 分一个、无再锁，证实 04:53 僵尸锁是单次事件而非结构性必发。"
+  "release_id": "7722254500823829724",
+  "note": "迟到6min（06:11:26），boot05:39:25/uptime1921s/recent_reboot=false。初检 crit 三因：cron0/daemon0/哨兵0；c/d 均未命中（data21s/台账6min/手算210<300）。★★反例实证：「表空 ≠ 采集停」——node_run 06:10/06:11 连续『本轮完成』、watchdog=1，说明 watchdog_node 直驱 run_node 仍在跑（不依赖 crontab），数据才 21s 新。故 cron 空只代表定时器层失，不能推定采集断；判采集仍以 node_run 末行为准。内容闸：online 10153/06:00 对本地 10154/06:05 GAP=1 正常推进。activate 一次过（哨兵981）→ 复核 status=ok、reasons=[]、data25s、台账 lag8、online 探0/手30（两者罕见同时极低）。06:13:11 第22296轮自然补发 lag302。零手发、未写 .deploy_env。模板 27/27 稳定。",
+  "boot_at": "2026-12-23 05:39:25"
 }
