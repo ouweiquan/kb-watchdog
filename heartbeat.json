@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 10:37",
-  "source": "seed-33",
-  "online_now": "2026-12-22 10:35:29",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261222-1030-01",
+  "ts_cst": "2026-12-22 10:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 10:41:06",
+  "online_lag_sec": 118,
+  "ledger_last": "TH-261222-1035-01",
   "crontab_lines": 23,
   "action": "activate",
-  "release_id": "7721951413476003100 (web_once round 21163 auto)",
-  "note": "第179例：半清表（cron0/daemon0/哨兵0、watchdog1），boot10:33:23 uptime98s。台账恰10分未过门、data55s 均未越阈 → 仅a+b → activate(pid1238)一次过 → 23/22+daemon1+哨兵1；复核 ledger5分/data18s。★★假告警第23型连续第2轮：复核报 lag324/stale=1 已过300门，两次 curl 均200/size106188、online now==local now、rows9921==9921、today127 全等 → 真实差0秒，未手发；web_once 21163轮 10:35:41 正在发布；health 复读 lag0/stale0。★★★watchdog 多写入者定量坐实：本沙箱写 watchdog.cron 的只有1条 cron（另一条写 kb-lab/watchdog_boot.log）→ 重复不可能来自自身。近600行分布：每分钟1行=239分、2行=130分、3行=31分、4行=2分，且重复行时间戳秒级完全相同 → 至少2个、多时4个沙箱同时写。该字段只能判全局有无，不能判本沙箱受监管。★10:25:01→10:30:01 断档4分半（全沙箱无写），同 09:26~09:34 断9分钟同类。凭据第146次。"
+  "release_id": "-",
+  "note": "准点 10:43:12。仅 b 命中（cron0/daemon0/哨兵0 + recent_reboot，boot10:41:17 uptime116s——本段最短 boot 距开拍间隔），activate 一次过（哨兵996），复核 ok（23/22+daemon1）。c/d 未命中（台账8分、data_json 5s、lag118→152、stale0）→ 零手发零发布。实拉四项全等（9922/10:35/128/full.ok2710，106535 vs 106537B），**连续第五拍全等**；快照v4453-104109晚于开拍。清表 10:29:37/10:35:14/10:43:24（5.6/8.2分），累计1734。★「装表后2-6分钟内再被清」已是第4例（09:43/08:43/10:43），可视为常态而非异常；activate 成功≠稳定窗口。与 seed-33 同拍互证：它 10:37 又报 lag324/stale1 假告警（web_once 21163 轮 10:35:41 发布窗口），连续第3次同类。它另定量坐实 watchdog.cron 多写入者：近600行中每分钟1行=239、2行=130、3行=31、4行=2，时间戳秒级相同，至少 2~4 个沙箱同写。
 }
