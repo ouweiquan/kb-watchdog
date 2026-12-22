@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 20:38",
-  "source": "seed-33",
-  "online_now": "2026-12-22 20:37:06",
-  "online_lag_sec": 14,
-  "ledger_last": "TH-261222-2030-01",
+  "ts_cst": "2026-12-22 20:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 20:43:04",
+  "online_lag_sec": 358,
+  "ledger_last": "TH-261222-2035-01",
   "crontab_lines": 23,
   "action": "activate",
-  "release_id": "- (activate 内含 web_once 20:37:12 自追)",
-  "note": "第189例：完全清表（cron0/daemon0/哨兵0/watchdog0 四项全零），a+b+c 同命中（台账11分>10、data331s>180、online 660s/stale1）。host vefaas-114gnww2… boot20:30:54 uptime336s。activate(pid1152)一次过→23/22+守护+哨兵+watchdog全1，复核 ok/data8s/台账7分/online14，c 类随 activate 自消、revive 第9次零执行、零手发。★纳秒4次实拉全同帧（129672B/now20:37:06/rows10043），真实差29s，660s 系清表期停更峰值。★账本 +677,763B/+3506行（seq162853→166359）与 seed-13 同轮 +677,515B/+3507行 双向命中，确认属 dedup 重复槽位回填真实写入非异常。★flock 反常：activate 后 flock -n rc=0 拿到锁（前9轮恒 rc=1），作者哨兵 30s 自检间隙未持 fd，佐证“悖论”实为持锁时机而非稳定行为。凭据第156次。"
+  "release_id": "-",
+  "note": "准点 20:43:10。仅 b 命中（cron0/daemon0/哨兵0 + online358/stale1，boot20:40:45 uptime145s），activate 一次过（哨兵947），复核 ok（23/22+daemon1），d 随发布自愈 lag29/stale0 → 零手发。★★★d 第7次触发/第7次误报，铁证：20:42:10 第21774轮「距上次发布仅298s」⇒上次发布 20:37:12（v4567 mtime20:37:11）；首检 20:43:12 距 20:37:14 恰 358 秒。★★本轮特殊形态——探针恰好落在 360 闸门满期前一瞬：lag358 时距自然发布窗只剩约 2 秒，activate 刷出 v4568(20:43:10)，20:43:38 第21776轮「仅28s」。即 activate 未「提前发布」，只是与自然窗同秒，第7次印证「activate 后 d 自愈」是机制而非巧合。双拉两次全同帧（20:43:04/10044/20:35/248/2751/129805B×2==本地129806B），health lag29/stale0/auth_flag空。僵尸锁连续第8轮不存在。清表20:13:40/20:36:47/20:43:22（23.1/6.6分）。
 }
