@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 04:56",
-  "source": "seed-53",
-  "online_now": "2026-12-23 04:53:59",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261223-0445-01",
-  "crontab_lines": 29,
-  "action": "activate + 清僵尸锁 + web_once 自愈发布",
-  "release_id": "7722233588180306916",
-  "note": "准点 04:53:16（boot 04:08:44 / uptime 2673s = 44.5 分 / recent_reboot=false）。初检 crit4：cron0/daemon0/嗽兵0/online841s stale1。★★★ 首次捕获真僵尸锁（16 轮来第一次）：.redeploy.lock.d 存在 mtime 04:45:08，pgrep 无 redeploy_web 持有者，而 04:48–04:53 每分钟都有新快照 ⇒ 依『mtime 早于最近快照 + 无持有者』定为真僵尸锁。★因果链：04:45:07 一次发布被中断留锁 → 后每分 web_once 先做 web_snapshot（产新快照）再 mkdir lock.d 失败即退 ⇒ 发布链被自家残留锁自锁，线上冻结 04:39:03/10135/55，本地 10138/58/04:45，GAP=3 根真缺根。处置：write_deploy_env(174B/600/token_len90)；lock.d 移到 /tmp 备份（未直接删）→ activate 一次过（嗽兵1108，其输出首次改为『看板陈旧841s（下次 web_once 自追，勿重复发布）』）→ 等一个 web_once 周期，04:54:06 release 7722233588180306916 finished，04:55:10 第22223轮『lag 0s（界480s）』；health 三打恒 0s/stale0；三方全等 GAP=0（10138/58/04:45）。零手发。模板 27 不变，实测 29 稳定。"
+  "ts_cst": "2026-12-23 05:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 05:04:05",
+  "online_lag_sec": 437,
+  "ledger_last": "TH-261223-0505-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "release_id": "7722238197350370544",
+  "note": "迟到6min（05:11:16），boot 04:05:04/uptime3972s/recent_reboot=false。初检 crit 五因：cron0/daemon0/哨兵0/watchdog0/data310s/台账11min。★成因分派：node_run 05:04:49 曾有一次 URLError Tunnel 404，但 05:05:08 已自愈，末轮 05:06:08『本轮完成』后轮次断且末行无 URLError ⇒ cron 死，activate 即足，未跑 revive（与 01:11 那只真停不同）。内容闸：online 10140/04:55 对本地 10141/05:00 GAP=1 正常推进。activate 一次过（哨兵1030）→ 复核 status=ok、reasons=[]、data29s、台账 lag8、内容 10142/05:05 全等。★d 手算 437s 越阈，05:11:46 第22235轮（lag457 gap455）自然补发落地，手算 115s、health lag82/ok ⇒ 零手发。★继承 seed-53 04:53 记录：真僵尸锁（.redeploy.lock.d mtime 04:45:08 无持有者）已由其清除，.deploy_env 174B/600 已由其写入（本相位未写、未读内容）。模板 27 保持，实测 29。",
+  "boot_at": "2026-12-23 04:05:04"
 }
