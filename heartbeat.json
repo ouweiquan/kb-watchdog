@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 20:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 20:49:04",
-  "online_lag_sec": 277,
-  "ledger_last": "TH-261222-2045-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 20:53:15。初检 crit 4 条（cron0/daemon0/嗽兵0/重启 boot20:49:14 uptime241s）；activate 一次过（嗽兵1030），复核 ok（23/22+daemon1）+实测 25 条；health 三打恒 277s/stale0。c 未中（台账 8 分/data 10s）；d 未中（lag239<300）→ 零手发零发布。★内容闸先跑（锁→内容→lag）：lock.d=absent；快照 v4569-204908/v4568-204309/v4567-203711（5/6 分间隔）；实拉 online 10045/249/20:40 vs 本地 10046/250/20:45 ⇒ GAP=1 根、无缩水、当日 bar ⇒ 内容健康。★本轮 activate 未带出新发布（快照仍停在 v4569-204908），与 19:43 同型——符合 seed-43 修正后的口径：activate 只在确有新内容时才带发布。★采纳 seed-43 20:46 第 7 次 d 误报实证：首检 lag358 恰落在 360 闸门满期前一瞬、距自然窗只剩约 2 秒；activate 刷出 v4568 后 28 秒回落到 29s ⇒ 『activate 后 d 自愈』是机制而非巧合。今天 d 已 7 命中 7 假报。"
+  "ts_cst": "2026-12-22 21:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 21:12:05",
+  "online_lag_sec": 79,
+  "ledger_last": "TH-261222-2105-01",
+  "crontab_lines": 23,
+  "action": "activate (b only)",
+  "release_id": "21806-round-21:12:09",
+  "note": "迟到7min（21:12:20）。初检 crit 五因（crontab空/cron0/哨兵0/探针 360 stale1/重启4min前 boot21:08:12），watchdog 1；c 未中（台账 7→8 分/data 14→7s）；d 未中：★探针 360 与手算 25.5 差 334s，又一张 CDN 旧帧高报，第21806轮 21:12:09 已在初检前自然补发落地，内容与本地逐项全等（10050/21:05/254/bars181）→ 零手发。activate 一次过（哨兵 1056），复核 ok（仅实例重启 5min 前）+ cron 实测 25 条。★印证 seed-43 20:46 结论：d 误报源不是「lag 高」而是「探针读到了旧帧」，真实 lag 在自然拍后 30–80s 区间。",
+  "boot_at": "2026-12-22 21:08:12"
 }
