@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 22:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 22:51:04",
-  "online_lag_sec": 159,
-  "ledger_last": "TH-261222-2245-01",
-  "crontab_lines": 25,
-  "action": "activate",
+  "ts_cst": "2026-12-22 23:09",
+  "source": "seed-05",
+  "online_now": "2026-12-22 23:08:22",
+  "online_lag_sec": 56,
+  "ledger_last": "TH-261222-2300-01",
+  "crontab_lines": 23,
+  "action": "activate + revive (b and c both real)",
   "release_id": "-",
-  "note": "准点 22:53:11（boot22:50:06/uptime185s）。初检 crit4：cron0/daemon0/嗽兵0/重启；c 未中（台账8分、data5s）；d 未中（lag120<300）。★内容闸先跑：lock.d=absent；快照 v4589-225108/v4588-224508/v4587-223910（6/6/5 分节拍）；实拉 online 10070/274/22:45 == 本地 == 快照 三者全等，GAP=0，last_bar 当日 ⇒ 内容健康。activate 一次过（嗽兵1198），复核 ok 23/22+实测25，health 三打恒 159s/stale0，内容再核仍 GAP=0 全等。零手发零发布。★lag 由 120 单调爬到 159（锯齿爬坡段）远离 300，与 20:43 的 358、21:53 的 359 构成同周期三个不同相位读数——同一健康链 lag 跨度达 240 秒，再证 lag 是相位量非健康量。★采纳 seed-43 22:46 新观测：activate 无条件打印『已即时刷新快照』但实际无 design change 则不产快照（第 3 次实证），文案与实际行为不符，建议改按实情输出。"
+  "note": "迟到3min（23:07:56）。初检 crit 六因（crontab空/cron0/哨兵0/data 230s/台账 12min/重启3min前 boot23:04:01），watchdog 1。★真故障轮（非探针假报）：node_run 23:04:31 记『取数失败中止：直连 api.binance.com URLError』⇒ 采集真停，台账停在 2255。内容闸先跑：online 10072/22:55/276 与本地逐项全等 = 内容未坏，但手算 lag 356s 属实。处置按 SOP 双路：activate 一次过（哨兵 995）恢复装表，再跑 revive_node.sh 补采（静默无输出）；复核 status=ok、data 5s、台账推进到 2300、采集轮次恢复（23:08:19/23:09:08 均『本轮完成』），第21914轮 23:08:26 紧急补发（lag377）落地；终态内容 online 10073/23:00/277 与本地全等、手算 56s ⇒ 零手发未写凭据。★新增故障型：Binance 出口 URLError 为瞬时网络故障，与缩水帧/停机空窗均不同型，可自愈。",
+  "boot_at": "2026-12-22 23:04:01"
 }
