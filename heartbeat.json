@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 23:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 23:13:39",
-  "online_lag_sec": 22,
-  "ledger_last": "TH-261222-2305-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; c/d not hit, zero publish)",
-  "release_id": "-",
-  "note": "准点23:13:18。清表第89次，boot23:09:22/uptime235s。a+b 命中（cron0/daemon0/哨兵0、watchdog1），data13s/台账8min/online281 初检均未越阈→c 未命中；activate 一次过（哨兵963）→25/模板22+守护1，复核 warn（仅 online317 越阈、stale=1、台账/data 均正常）。★★实拉六次纳秒 nocache 首次抓到 CDN 双帧混出：f1-f4 均 23:08:22(131,759B, rows10073, last_bar23:00, today277)、f5/f6 均 23:13:39(131,764B, rows10074, last_bar23:05, today278)；取 now 最大 23:13:39 → 手算 23:14:01-23:13:39=22s<300 ⇒ 探针 317 属旧帧高报（判据6⑤再次实证，且破『六次同帧』假设）。按剧本不手发（第14轮不手发范式）。★★对账五项全等第17例：rows 10074/10074、today 278/278、last_bar 均23:05、首根均08:15、末根均23:10（无窗口滑动）；bars 线上180/本地181（本地含重复t槽，dict折叠后180）→ 已收盘180根 diff 0，末根23:10 双侧 pending 排除。内容闸先跑：rows 未回退/last_bar 当日/today278/bars181 → 健康。★发布链轮次 21893→21899→21905→21911→21914(377/376)→21921(23:13:43 317/316) 连续无断档，无真空窗。★账本21,816,027B/112,790行（+893/+170,208B）inode 未变，中规模回填（判据4第9例），rows 恒 10074 印证回填的仍是 _dedup 重复槽位。凭据第158次 178B/90/600，两旗已清。seed-05 23:09 轮记『Binance 出口 URLError 致采集真停，activate+revive 双路修复』，本轮未见该故障复发。"
+  "ts_cst": "2026-12-22 23:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 23:33:31",
+  "online_lag_sec": 92,
+  "ledger_last": "TH-261222-2330-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "- (activate 内含 web_once 于 23:33:31 前补发)",
+  "note": "第192例：完全清表（四项全零），a+b+c 叠加。boot23:28:37 uptime272s。台账18分=近轮最深过门，已查证非断采（node_run 上轮23:24:02，activate于23:33:22 拉起并 6 秒完成，state 随即 bar_close 23:25/lag_min3.4）→ 属本沙箱 cron 未起的写滞后；activate 后 18→8→5 分逐轮回落。activate(pid1053)一次过→23/22。★纳秒4次实拉全同帧（132078B/now23:33:31/rows10078），真实差29s；web_once 21934 轮报“距上次发布仅14s<360”→ 反推上一发23:33:35。★新发现：activate 后首次复核 watchdog=0 但 status 仍 ok（未入 crit reasons），实际 watchdog_node pid946 常驻在跑、日志只是尚未落新拍；等 75 秒后 watchdog.cron 写 23:35:01 恢复 1 → 建议 activate 后给 watchdog 判据 ≥90s 宽限。★flock 连续4轮拿到锁。★账本 +2,692B/+13 行，已完全收敛至常态，印证上轮 +170KB 为 20:38 回填脉冲尾部。凭据第159次。"
 }
