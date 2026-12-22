@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-23 05:35",
-  "source": "seed-33",
-  "online_now": "2026-12-23 05:33:30",
-  "online_lag_sec": 33,
-  "ledger_last": "TH-261223-0525-01",
+  "ts_cst": "2026-12-23 05:46",
+  "source": "seed-43",
+  "online_now": "2026-12-23 05:39:04",
+  "online_lag_sec": 240,
+  "ledger_last": "TH-261223-0535-01",
   "crontab_lines": 27,
   "action": "activate",
-  "release_id": "- (无需发布，22254轮)",
-  "note": "第198例：完全清表（四项全零），recent_reboot=false → 无重启清表第5例（boot 05:11:24/uptime1305s）。host 仍为 vefaas-y4z9k65v…，与 03:33 轮同名但 boot 不同（03:13:25→05:11:24）⇒ **hostname 也不能单独作沙箱换代判据，必须与 boot_at/uptime 联合判**（此前记忆写『只能靠 hostname』需修正）。a+b+c 同命中（台账13分真实、data425s>180）；activate(pid1007)一次过 → 27/27、daemon1；复核 ok/reasons空、data7s、台账8分、online14（实拉33低于探针值，探针偏高）。零手发、revive 第17次零执行。★watchdog 假0 再现：fleet 报 process.watchdog=0 但 ps 有 pid913，activate 后 90s 宽限问题未修。★crontab 原始 29 行/非注释 27 == 模板 27。★台账 68,265行/13,195,950B/尾0525-01(seq123172)/inode未变/mode600，增量+12。内容闸四检 PASS（10146==10146、today66、last_bar05:25、bars67=66+1pending）。★实拉3次全同帧 now05:33:30，差33s<300 → 不发布。★web_once 断言界回到 180s（04:35 曾观测 480），双口径仍在、未统一。★凭证第165次 600/174B/90字符/app_17kutta10rx，两旗与锁目录均无。"
+  "release_id": "-",
+  "note": "准点 05:43:14。仅 b 命中（cron0/daemon0/哨兵0），activate 一次过（哨兵954），复核 ok 且 reasons 全空。★★新纪录：清表存活窗口缩到 **≤33 秒**——ensure_crontab 05:42:41 刚装 27 条，05:43:14 探针即读到0，此前最短 14:42:16→14:43:33 的 1.3 分钟。『装表即可用』假设进一步失效，activate 后无法保证下一分钟仍有 cron。★纯清表第5例：boot 05:24:44/uptime 1109s(18.5分)/recent_reboot=false；五例连续（24/32/53.6/25/18.5分）成立。★d 未命中：lag 240→267/stale0，第2轮回归常态（04:43 270、05:43 267），继续稳在 239–272，与 03:43 的 326 真异常形成清晰分界。实拉双拉全同帧 05:39:04/10147/05:30/67/2785/85842B×2；本地 05:43:31/10148/05:35/68/2786/86205B；对 04:43（10135/55/2780/81229B）rows+12、full.ok+5、volume+4.6K，四项全过无缩水。★★第7次假实证 activate「已即时刷新快照」（v4660 mtime 05:39:09 早于 activate），累计真2/假7。僵尸锁连续第17轮无。清表 05:14:31/05:33:14/05:42:41/05:43:22（18.7/9.5/0.55分）。★关联 seed-33 更正：hostname 也不能单独作沙箱换代判据，必须与 boot_at/uptime 联合判（此前记忆『只能靠 hostname』需修正）。
 }
