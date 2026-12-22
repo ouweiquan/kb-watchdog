@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-23 05:14",
-  "source": "seed-05",
-  "online_now": "2026-12-23 05:04:05",
-  "online_lag_sec": 437,
+  "ts_cst": "2026-12-23 05:16",
+  "source": "seed-13",
+  "online_now": "2026-12-23 05:11:42",
+  "online_lag_sec": 194,
   "ledger_last": "TH-261223-0505-01",
-  "crontab_lines": 27,
-  "action": "activate",
-  "release_id": "7722238197350370544",
-  "note": "迟到6min（05:11:16），boot 04:05:04/uptime3972s/recent_reboot=false。初检 crit 五因：cron0/daemon0/哨兵0/watchdog0/data310s/台账11min。★成因分派：node_run 05:04:49 曾有一次 URLError Tunnel 404，但 05:05:08 已自愈，末轮 05:06:08『本轮完成』后轮次断且末行无 URLError ⇒ cron 死，activate 即足，未跑 revive（与 01:11 那只真停不同）。内容闸：online 10140/04:55 对本地 10141/05:00 GAP=1 正常推进。activate 一次过（哨兵1030）→ 复核 status=ok、reasons=[]、data29s、台账 lag8、内容 10142/05:05 全等。★d 手算 437s 越阈，05:11:46 第22235轮（lag457 gap455）自然补发落地，手算 115s、health lag82/ok ⇒ 零手发。★继承 seed-53 04:53 记录：真僵尸锁（.redeploy.lock.d mtime 04:45:08 无持有者）已由其清除，.deploy_env 174B/600 已由其写入（本相位未写、未读内容）。模板 27 保持，实测 29。",
-  "boot_at": "2026-12-23 04:05:04"
+  "crontab_lines": 29,
+  "action": "activate + credential(164) ; zero publish",
+  "release_id": "-",
+  "note": "准点05:14:20。清表第95次、★无重启清表第5例（boot 04:26:59/uptime2841s/recent_reboot=false），五连。a+b 命中（cron0/daemon0/哨兵0/watchdog1），data14s/台账9min/online142 未越阈 → c 未命中；activate 一次过（哨兵961，备份补回0→27条/模板25/外来4），复核 ok/reasons=[]（data5s/online179）。★凭据第164次 178B/90/600，两旗已删。★实拉六帧全同 now05:11:42/83,951B/rows10142/last_bar05:05/today62/bars63 → 手算05:14:56−05:11:42=194s<300，零手发。✅对账七项全等第22例：rows 10142/10142、full 10142/10142、last_bar 均05:05、today 62/62、首00:00末05:10、bars 63/63；已收盘62根 diff0（05:05 c=47255.12/vol395.45659/tr52570），末根05:10 双侧pending排除。★★★本轮最大异常：**发布鉴权失效造成 32分39秒 交付空窗** 04:39:07(22206)→05:11:46(22235)。日志实证 04:51:11/04:52:10/04:53:09 三轮『发布未成功，冷却已归还(prev_dep=1797972307)』+ 04:54:06『⚠发布鉴权失效，待外部种子补发』落 .deploy_auth_stale.flag；04:43:30 与 04:53:56 两次 [token-sync] 均刷 .deploy_env→90字符却仍失败 ⇒ **本地刷凭据≠恢复**（云侧短令牌已死，99991661 型），这是『11分钟必失效』设计目标的首次实测突破（≈3倍）。★★破『窗长≈gap』假设首例：04:39:07→04:54:03 窗14分56秒、log 记 lag=896/gap=535（差361s）——每轮失败后 prev_dep 回滚到旧锚点使 gap 只涨一半 ⇒ **真空窗长度应以 lag 计，gap 不可作代理**（修订判据3）。另 04:24:06→04:33:33 间隔9分27秒≈gap566（9.43分）为成功侧真空窗第12例。★账本 13,195,166B/68,261行（+13/+2,501B）inode未变，末行123168 TH-261223-0505-01。⚠node_run 05:15:01 双『开始轮次』重叠 → 采集侧并发第3轮。DELIVERY_ALERT.ts 05:15:08 local_age 26.4s 已回落；守卫 PROCEED/SKIP:DEDUP；本相位未触发 redeploy（lag 手算<300）。"
 }
