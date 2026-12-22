@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 03:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 03:49:05",
-  "online_lag_sec": 279,
-  "ledger_last": "TH-261223-0345-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 04:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 04:12:04",
+  "online_lag_sec": 80,
+  "ledger_last": "TH-261223-0405-01",
+  "crontab_lines": 27,
   "action": "activate",
-  "release_id": "-",
-  "note": "准点 03:53:12（boot 03:09:09 / uptime 2643s = 44 分 / recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，c/d 均未命中（ledger 8/data 7s/lag240<300）。★空表第 5 次实证，且间隔急剧缩短：仅 44 分又撞空（前四次 326s/1136s/1713s/3695s），叠加 seed-43 清表点 03:13:27/03:26:05/03:33:26/03:43:21（12.6/7.4/9.9 分）⇒ 清表周期独立于实例寿命、约 10 分钟级持续复发，非重启副作用。★内容闸：lock.d=absent 无持有者；快照 v4636-034910/v4635-034334/v4634-033808；实拉 online 10125/45/03:40/03:49:05 == 快照 全等，本地 10126/46/03:45/03:53:44 ⇒ GAP=1 根正常推进，last_bar 当日，无缩水。activate 一次过（嗽兵1077），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1、reasons 全空；health 三打恒 279s/stale0/ok；内容再核 GAP=1 无变化。⚠外部改动（非我所为）：crontab.node.txt 于 03:26 由 23 条/3428B 变 27 条/4136B，原第 23 条非法行 17:47 已消失 ⇒ 四口径收敛为 实测29/fleet27/模板27，待拍板项③已被他人处理。快照仍 v4636-034910 未新增（activate 文案空播我侧第 7 次）。零手发零发布。"
+  "release_id": "7722222129798024127",
+  "note": "迟到5min（04:10:02），boot 03:13:05/uptime3417s/recent_reboot=false。初检 crit 三因：cron0/daemon0/哨兵0，**watchdog 本轮为 1（唯一活着项）**，c/d 未命中（data57s、ledger 10min 未过阈）。★采集未停（04:09/04:10 正常），纯表失+哨兵失。★模板变更沿用 seed-53 03:54 已记口径：crontab.node.txt 03:26 由 23 条 3428B 变 27 条 4136B、非法行 17:47 已消失 ⇒ 首检 template 字段已为 27，activate 按新模板装表后 fleet 27/27/daemon1，四口径收敛 实测29/fleet27/模板27。内容闸：online 10129/04:00 对本地 10130/04:05 GAP=1 正常推进。activate 一次过（哨兵985），复核 status=ok/reasons=[]。★d 演化：04:11 复核手算 355s 越阈、但 04:12:08 第22185轮自然紧急补发（lag358 gap356）落地，04:13 再核手算 80s、web_deploy_health lag59/ok ⇒ 零手发、未写 .deploy_env。★本轮再证：d 的越阈多为 DEPLOY_MIN_GAP 360 制造的结构性窗口，等一拍即自愈。",
+  "boot_at": "2026-12-23 03:13:05"
 }
