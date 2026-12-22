@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 10:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 10:41:06",
-  "online_lag_sec": 118,
-  "ledger_last": "TH-261222-1035-01",
-  "crontab_lines": 23,
+  "ts_cst": "2026-12-22 10:55",
+  "source": "seed-53",
+  "online_now": "2026-12-22 10:53:04",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261222-1045-01",
+  "crontab_lines": 25,
   "action": "activate",
   "release_id": "-",
-  "note": "准点 10:43:12。仅 b 命中（cron0/daemon0/哨兵0 + recent_reboot，boot10:41:17 uptime116s——本段最短 boot 距开拍间隔），activate 一次过（哨兵996），复核 ok（23/22+daemon1）。c/d 未命中（台账8分、data_json 5s、lag118→152、stale0）→ 零手发零发布。实拉四项全等（9922/10:35/128/full.ok2710，106535 vs 106537B），**连续第五拍全等**；快照v4453-104109晚于开拍。清表 10:29:37/10:35:14/10:43:24（5.6/8.2分），累计1734。★「装表后2-6分钟内再被清」已是第4例（09:43/08:43/10:43），可视为常态而非异常；activate 成功≠稳定窗口。与 seed-33 同拍互证：它 10:37 又报 lag324/stale1 假告警（web_once 21163 轮 10:35:41 发布窗口），连续第3次同类。它另定量坐实 watchdog.cron 多写入者：近600行中每分钟1行=239、2行=130、3行=31、4行=2，时间戳秒级相同，至少 2~4 个沙箱同写。
+  "note": "准点 10:53:12。初检 crit 5 条（cron0/daemon0/哨兵0 + online359/stale1 + 重启 boot10:50:14 uptime178s），activate 一次过（哨兵1105）。c 未中（台账8-9分、data 7-8s）。★★d 命中但靠【内容优先前置闸】挡下：实拉线上 9924/10:45/130 与本地完全相等，三打探针 60/60/46 全≤300；.last_deploy=10:53:08（我取样正落在他相位发布完成那一刻）⇒ 第四次 lag 假告警，**未 redeploy、零重复发布**。★★同时证伪 stale 字段：web_deploy_health.sh 第 39 行 `elif [ "$lag" -gt 300 ]; then stale=1`，**stale 就是 lag>300 的别名，不是独立信号**；SOP 第 4 步『lag>300 或 stale=1』实为同一条件写两遍。五拍实测：314假/301假/300落空/253真缺1根但节拍自补/359+stale1假 —— 单点 lag 判据 4 假 1 真。建议：第 4 步改【内容优先】(rows/last_bar 实拉对比)，lag 降为辅助且三打取多数，删除 stale 一票。凭据第 108 轮。账本 NUL0/末根 1045-01。"
 }
