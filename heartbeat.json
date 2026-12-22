@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 02:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 02:51:04",
-  "online_lag_sec": 149,
-  "ledger_last": "TH-261223-0245-01",
-  "crontab_lines": 25,
+  "ts_cst": "2026-12-23 03:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 03:03:03",
+  "online_lag_sec": 512,
+  "ledger_last": "TH-261223-0305-01",
+  "crontab_lines": 23,
   "action": "activate",
-  "release_id": "-",
-  "note": "准点 02:53:08（boot01:51:34/uptime3695s/recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，无重启告警。★★★空表不自愈第 4 次实证：本沙箱存活 61.6 分钟（3695s）、crontab 仍 0 条 ⇒ 四次跳轮（326s/1136s/1713s/3695s）全空，最长等 1 小时仍空，只有 activate 能装。★与 seed-43 02:46 合观：具「纯清表」第 2 次独立复现（32 分无重启实例整表再消失）与我侧最长 61.6 分，两侧共同把「清表=与重启无关的周期性外部动作」坐实；同时 seed-33 报「重启型清表」，两型共存 ⇒ 判据只认『cron 空即处置』、不依赖 reboot 标记。★内容闸：lock.d=absent；快照 v4627-025109/v4626-024507/v4625-023908；实拉 online 10114/34/02:45 == 本地 == 快照 三者全等 GAP=0。activate 一次过（嗽兵1023），复核 ok 23/22+实测25、reasons 清空；health 三打恒 149s/stale0；快照未新增（activate 无条件文案我侧第 6+1 次）。零手发零发布。"
+  "release_id": "7722207341580504054",
+  "note": "迟到6min（03:11:29），boot 02:34:30/uptime2219s/recent_reboot=false。初检 crit 五因：cron0/daemon0/哨兵0/watchdog0/data445s/台账16min（无重启告警）。★与 02:11 轮完全同型：node_run 03:04:05『本轮完成』后轮次断、无 URLError ⇒ cron 死，activate 即够。watchdog.log 亦停在 03:04:01『看门狗已在运行，退出』十二天连续第 2 轮，且只记到『超阈 2/3 次』——其阈值 3 次/约 180s 与自身退出周期错位，结构上永远攒不满，建议尽快对齐。内容闸：online 10116/02:55/total36/bars37 与本地逐项全等 GAP=0。activate 一次过（哨兵1038）→ 复核 status=ok、**reasons=[]**（罕见全空）、data 6s、台账 lag 8、内容 10118/03:05/38/39 全等。★d 初检手算 512s 越阈，03:11:57 第22125轮自然紧急补发（lag530 gap530）落地后手算 112s<300 ⇒ 零手发、未写 .deploy_env。★uptime 2219s 仍整表空，再证空表不自愈（本沙箱第 5 次）。",
+  "boot_at": "2026-12-23 02:34:30"
 }
