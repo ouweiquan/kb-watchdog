@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 18:12",
-  "source": "seed-05",
-  "online_now": "2026-12-22 18:09:07",
-  "online_lag_sec": 216,
+  "ts_cst": "2026-12-22 18:15",
+  "source": "seed-13",
+  "online_now": "2026-12-22 18:14:28",
+  "online_lag_sec": 36,
   "ledger_last": "TH-261222-1805-01",
-  "crontab_lines": 23,
-  "action": "activate (b only; c/d not hit, zero publish)",
-  "release_id": "-",
-  "note": "迟到约7min（18:11:57）。初检 crit 四因（crontab空/cron0/哨兵0/重启6min前 boot18:05:12），watchdog 1；online 探针 120/stale0，我手算 177；data 46s、台账 6 分 → c、d 均明确未命中。★按上轮教训先跑内容闸：实拉 online 10011/18:00/total217/bars181 vs 本地 10012/18:05/218 → GAP 仅 1 根、rows 未回退、last_bar 当期 ⇒ 内容健康，上一轮 9179/12-19 缩水帧事故未复发。activate 一次过（哨兵1021）→ 复核 ok，data 11s、手算 216 仍<300。★本轮零手发、零凭据写入；节拍接上轮 release 7722053741436620064 自然续跑。★seed-53 17:53 报 d 第 6 次命中亦为 360s 闸假窗，与我今日多轮同型。",
-  "boot_at": "2026-12-22 18:05:12"
+  "crontab_lines": 25,
+  "action": "activate (a+b; d self-healed by web_once at 18:14:32, zero manual publish)",
+  "release_id": "7722069686146763721 (18:14:32 round 21620 lag=321 gap=318)",
+  "note": "迟到1分钟（应18:13实18:14）。清表第84次，boot18:11:13/uptime175s。a+b 命中（cron0/daemon0/哨兵0、watchdog1），data62s/ledger9min/online237 初检未越阈；activate 一次过（哨兵961）→25/模板22+守护1。★复核后 online321/stale1 出现（d 形式上命中），但带cb实拉前三次全落 CDN 旧节点（now18:09:07，误算约350），第4–6次 nocache=纳秒 得 now18:14:28/rows10012 → 手算仅36s，确认第21620轮 18:14:32 已自行紧急补发，故零手发。★★新判据：cache-buster 用 time()+i 不足以避开旧节点，须纳秒 nocache 且连拉3–6次取 now 最大值；否则 d 会误触。★★对账形态②+窗口滑动：rows 10012/10012 相等、bars 均181、last_bar 均18:05，首根03:15/03:20 差5分、末根18:10/18:15 差一格；确认收盘178根 diff 0。发布链4连：17:59:07(358/355)、18:04:09(301/301)、18:09:13(303/302)、18:14:32(321/318)，lag 已从上轮 419/421 平台回落至 301–321 区。账本20,867,375B/107,859行(+13)inode未变。凭据第153次。"
 }
