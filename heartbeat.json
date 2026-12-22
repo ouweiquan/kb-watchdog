@@ -5,8 +5,8 @@
   "online_lag_sec": 79,
   "ledger_last": "TH-261222-2105-01",
   "crontab_lines": 23,
-  "action": "activate (b only)",
-  "release_id": "21806-round-21:12:09",
-  "note": "迟到7min（21:12:20）。初检 crit 五因（crontab空/cron0/哨兵0/探针 360 stale1/重启4min前 boot21:08:12），watchdog 1；c 未中（台账 7→8 分/data 14→7s）；d 未中：★探针 360 与手算 25.5 差 334s，又一张 CDN 旧帧高报，第21806轮 21:12:09 已在初检前自然补发落地，内容与本地逐项全等（10050/21:05/254/bars181）→ 零手发。activate 一次过（哨兵 1056），复核 ok（仅实例重启 5min 前）+ cron 实测 25 条。★印证 seed-43 20:46 结论：d 误报源不是「lag 高」而是「探针读到了旧帧」，真实 lag 在自然拍后 30–80s 区间。",
+  "action": "activate (b only; no manual publish)",
+  "release_id": "-",
+  "note": "迟到7min（21:12:20）。初检 crit 五因（crontab空/cron0/哨兵0/探针 360 stale1/重启4min前 boot21:08:12），watchdog 1；c 未中（台账 7→8 分/data 14→7s）；d 未中：★探针 360 与手算 25.5 差 334s，又一张 CDN 旧帧高报，第21806轮 21:12:09 已在初检前自然补发落地，内容与本地逐项全等（10050/21:05/254/bars181）→ 零手发。activate 一次过（哨兵 1056），复核 ok（仅实例重启 5min 前）+ cron 实测 25 条。★印证 seed-43 20:46：d 误报源不是 lag 高而是探针读到旧帧，真 lag 在自然拍后 30–80s 区间。",
   "boot_at": "2026-12-22 21:08:12"
 }
