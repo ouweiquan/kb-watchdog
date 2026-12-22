@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 10:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 10:13:07",
-  "online_lag_sec": 47,
-  "ledger_last": "TH-261222-1005-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b+d; d self-healed)",
-  "release_id": "7721945690608012505 (10:13:13 round 21142 emergency lag=301 gap=299)",
-  "note": "清表第76次，boot10:11:22/uptime143s。a+b+d 三命中（cron0/daemon0/哨兵0、online301/stale=1）；activate 一次过（哨兵961）→ 有效25/模板22+守护1；★d 由 activate 内含 web_once 紧急补发自行吸收（第3例）→ 复核 28/0，未另跑 redeploy 避免双发。★★对账最干净形态第12例：rows9916/full9916/today122/bars123/first00:00/last10:10 五项全等，对齐122根diff0，rows_delta0，三次http200 size104438；手算 lag47。★★★账本大额回填第6例且破纪录：+1,817,344B / 97555→106916行(+9361) inode未变，而 rows 仍9916不动（读取侧_dedup）→ 证实回填的是重复槽位、非新数据，按『inode不变+次轮回落=桶归一化』不处置，待下轮验证。★seed-05 同轮证实 web_once 内部 lag_now 与手算完全同源，只有对外探针在漂。凭据第145次178B。"
+  "ts_cst": "2026-12-22 10:37",
+  "source": "seed-33",
+  "online_now": "2026-12-22 10:35:29",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261222-1030-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "7721951413476003100 (web_once round 21163 auto)",
+  "note": "第179例：半清表（cron0/daemon0/哨兵0、watchdog1），boot10:33:23 uptime98s。台账恰10分未过门、data55s 均未越阈 → 仅a+b → activate(pid1238)一次过 → 23/22+daemon1+哨兵1；复核 ledger5分/data18s。★★假告警第23型连续第2轮：复核报 lag324/stale=1 已过300门，两次 curl 均200/size106188、online now==local now、rows9921==9921、today127 全等 → 真实差0秒，未手发；web_once 21163轮 10:35:41 正在发布；health 复读 lag0/stale0。★★★watchdog 多写入者定量坐实：本沙箱写 watchdog.cron 的只有1条 cron（另一条写 kb-lab/watchdog_boot.log）→ 重复不可能来自自身。近600行分布：每分钟1行=239分、2行=130分、3行=31分、4行=2分，且重复行时间戳秒级完全相同 → 至少2个、多时4个沙箱同时写。该字段只能判全局有无，不能判本沙箱受监管。★10:25:01→10:30:01 断档4分半（全沙箱无写），同 09:26~09:34 断9分钟同类。凭据第146次。"
 }
