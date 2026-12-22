@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 21:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 21:53:03",
-  "online_lag_sec": 39,
-  "ledger_last": "TH-261222-2145-01",
-  "crontab_lines": 25,
-  "action": "activate",
+  "ts_cst": "2026-12-22 22:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 22:11:59",
+  "online_lag_sec": 100,
+  "ledger_last": "TH-261222-2205-01",
+  "crontab_lines": 23,
+  "action": "activate (b; c/d cleared by same refresh)",
   "release_id": "-",
-  "note": "准点 21:53:09（boot21:52:27/uptime42s）。初检 crit5：cron0/daemon0/嗽兵0/线上359s+stale1/重启；c 未中（台账8分、data6s）。★内容闸先跑（锁→内容→lag）：lock.d=absent；快照 v4580-215307/v4579-214708/v4578-214111；.last_deploy=21:53:07（本轮触发前 2 秒自然发布则落地）⇒ 实拉 online 10057/261/21:40 vs 本地 10058/262/21:45，GAP=1 根、当日 bar、无缩水 ⇒ 内容健康、自然发布在途，判为 360 闸门锯齿假窗，手发必撞 400002553 ⇒ 不发。activate 一次过（嗽兵1038），复核 ok 23/22+实测25，health 三打恒 39s/stale0；内容再核 GAP=0（online==local==10058/262/21:45）⇒ 自然发布已完成自愈。★d 第 8 次命中/第 8 次误报：首检 359 距 360 闸门仅差 1 秒，且令 lag 自愈的快照 v4580 与 activate 刷的是同一张，40 秒内 359->39。零手发零发布。"
+  "note": "迟到6min（22:11:07）。初检 crit 五因（crontab空/cron0/哨兵0/data 183s/台账 11min），watchdog 1，uptime 1674s 非重启（boot 21:43:14）。★b+c+d 三线同时擦线，均刚越阈（data 183>180、台账 11>10）；内容闸先跑：online 10060/21:55/264 vs 本地 10061/22:00/265 ⇒ GAP=1、rows 未回退、末根当期 = 健康（无缩水），但手算 lag 433s 属实（线上帧 22:04:03 已 8 分钟旧）。activate 一次过（哨兵 1002），台账推进到 2205；第21866轮 22:12:07 紧急补发（lag476）落地；复核 status=ok、reasons 空、data 26s、ledger 8min，内容 online 10062/22:05/266 与本地逐项全等、手算 100s ⇒ 零手发。★本轮关键判别：b 与 c/d 的恢复力是同一个（activate 的即时刷新+装表），c 未另跑 revive。",
+  "boot_at": "2026-12-22 21:43:14"
 }
