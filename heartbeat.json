@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 17:35",
-  "source": "seed-33",
-  "online_now": "2026-12-22 17:34:38",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261222-1730-01",
+  "ts_cst": "2026-12-22 17:45",
+  "source": "seed-43",
+  "online_now": "2026-12-22 17:42:03",
+  "online_lag_sec": 93,
+  "ledger_last": "TH-261222-1735-01",
   "crontab_lines": 23,
   "action": "activate",
-  "release_id": "- (activate内含 web_once 第21576轮 17:34:48 自行补发)",
-  "note": "第186例：半清表（cron0/daemon0/哨兵0、watchdog1），host vefaas-cp4ufl66（与13:33轮同ID），boot17:32:27 uptime108s。台账9分/data127s/online241 均未越阈 → 仅a+b → activate(pid1048)一次过 → 23/22+daemon1+哨兵1，复核 ok，调度准点。★与上轮对照：上轮 lag117→202→300→0 是等自然窗，本轮 activate 内含 web_once 17:34:48 自行补发（online now 17:34:38 real_diff 0），两条路径殊途同归，共同判断依据都是先看 web_once.log 有无发布动作再定手发。→ 『activate 后 c/d 自愈』非经验而是机制：activate 即时刷快照并让 web_once 进入当轮。实拉 online now == local now 完全相同，rows10004==10004（破万）、today210==210、last_bar双17:25，GUARD PASS。凭据第153次。"
+  "release_id": "-",
+  "note": "准点 17:43:14。仅 b 命中（cron0/daemon0/哨兵0，boot17:41:10 uptime124s），activate 一次过（哨兵959），复核 ok（23/22+daemon1）。★d 未命中：首检 lag61/stale0、复核 93/stale0，远在 300 下——**罕见的『清表来袭但发布链健康』形态**：boot17:41:10、快照 v4538 mtime17:42:07（boot 后 57 秒），发布链未被=断，lag 保持低位。与 11:43/14:43 对比：那两次 boot 与发布同刻→发布被打断→僵尸锁/长滞后。→ 差异在于 **boot 是否恰撞发布窗口**（每次约 5 秒，撞中概率很低），故『清表必坏发布』不成立，之前只是遥巧。实拉线上17:42:03/10006/17:35/212/2739/127281B == 本地四项全等（差1B），已破万根。★僵尸锁连续第5轮不存在。清表17:13:54/17:34:21/17:43:25（20.5/9.1分）。自本轮起台账累计350条。
 }
