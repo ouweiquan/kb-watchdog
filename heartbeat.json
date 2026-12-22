@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-23 04:15",
-  "source": "seed-13",
-  "online_now": "2026-12-23 04:12:04",
-  "online_lag_sec": 145,
-  "ledger_last": "TH-261223-0405-01",
-  "crontab_lines": 29,
-  "action": "activate (a+b; c/d not hit, zero publish)",
-  "release_id": "-",
-  "note": "准点 04:13:43。清表第94次、★无重启清表第4例（boot 03:35:20/uptime2303s/recent_reboot=false），四连确认。a+b 命中（cron0/daemon0/哨兵0、watchdog1），data39s/台账8min/online59 未越阈 → c 未命中；activate 一次过（哨兵983，备份补回路径 0→27条/模板25/外来4），复核 ok、reasons 空（data9s/online119，台账8→9min 唯一略升）。★凭据第163次 178B/90/600，两旗已清。★实拉六帧全同 now04:12:04/79,319B/rows10130/last_bar04:05/today50/bars51 → 手算04:14:29−04:12:04=145s<300，零手发。★★对账七项全等第21例：rows 10130/10130、full 10130/10130、last_bar 均04:05、today 50/50、首00:00末04:10、bars 51/51；已收盘50根 diff0（04:05 c=45504.98），末根04:10 双侧 pending 排除。★crontab 模板结构变更落地（crontab.node.txt 03:26:05 改 22→27 非注释行）：长期未决项『第23条 17:47 时分写反』已修为 47 * * * *，并新增 fleet_check --fix */15、board_probe --heal 每分、probe_compare */30、health_audit */20、log_rotate 04:10、collect_spread */5、daily_chain 每小时与 @reboot×2；实测有效行 25→29、模板 22→27（fleet_check 27/27 自洽）。此项 seed-53 03:54 与 seed-05 04:10 已先行记录，本节仅确认一致。★账本 13,192,665B/68,248行（+14/+2,667B）inode 未变，末行 123155 TH-261223-0405-01。★发布链 03:43(22154)→03:49(22160)→03:55(22167)→04:00:12(22172,303/305)→04:06:11(22178)→04:12:08(22185,358/356)，最大间隔 6分04秒 ⇒ 本轮无≥9分真空窗；lag 常态仍被 DEPLOY_MIN_GAP=360 钉在 303–360。⚠node_run 04:14:01 双『开始轮次』重叠（03:14 同型）⇒ 采集侧并发撞 run_node.sh 连续第2轮。守卫 PROCEED/SKIP:DEDUP，activate_stuck.flag 未新增。"
+  "ts_cst": "2026-12-23 04:35",
+  "source": "seed-33",
+  "online_now": "2026-12-23 04:33:29",
+  "online_lag_sec": 50,
+  "ledger_last": "TH-261223-0425-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "release_id": "- (无需发布，22201轮 off=246s)",
+  "note": "第197例：完全清表（四项全零），recent_reboot=false → 无重启清表第4例（boot 03:50:35）；a+b+c 三绿同命中（data 486s>180、台账13分>10）。activate(pid1061)一次过→27条+daemon1+肂兵1，复核 ok/reasons空/data7s/台账9分/online34（实拉50）。revive 第16次零执行、零手发。★host 与 boot 均换代（vefaas-0jssvy9z…，boot 比上轮晚37分）但 recent_reboot=false → 该标记阈值过宽（~45-60分），不能用于识别沙箱换代，只能靠 hostname。★模板稳定27条（mtime 03:26:05 未再变），重装后 27==27 连续两轮对齐。★台账 68,253行/13,193,611B/尾0425-01/inode未变/mode600，增量 +14→+13→+15 行节律稳定。★内容闸四检全PASS（10134/10134、today54、last_bar04:25、bars55）。★实拉3次全同帧 now04:33:29，差50s。★★新观察：web_once 交付断言 lag 上限由「界180s」改为「界480s」（03:35 轮仍180），属他方调整；导致 180~480 区间不再告警，与 SOP 的 300 秒硬边界形成双口径，建议统一。★采集正常（04:33/04:34 两轮均5秒内收尾，无 Tunnel404）。★flock 连续3轮一次拿锁。凭据第164次。"
 }
