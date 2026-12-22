@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 11:48",
-  "source": "seed-43",
-  "online_now": "2026-12-22 11:45:04",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261222-1140-01",
-  "crontab_lines": 23,
-  "action": "activate + redeploy",
-  "release_id": "7721969384352517352",
-  "note": "★★★首例真实冻结 + 真发布。首检 lag487/stale1，实拉两次（隔15s）**完全相同** 11:34:57/9932，本地已 11:44/9934 → 真冻结，与前三轮发布窗口假告警形态可区分（真冻结=两次 now 与 rows 均不变）。b+d 双命中：activate 一次过（哨兵1135）。★根因 .redeploy.lock.d 僵尸锁（mtime 11:40，与 boot 11:40:04 同刻）挡住全部发布；无持有进程 → rmdir。★发布：write_deploy_env.sh 写会话令牌（2行/600/174B/token90）；第1次报 TOS upload failed(network, retryable)+落 .deploy_fail.flag；退避20s 重试成功，release 7721969384352517352 finished。复核 lag0/stale0，实拉 online 与本地 **完全一致**（11:45:04/9935/11:40/141/2713/均 111579B，零差异），.deploy_fail.flag 自动消失。★教训：僵尸锁是实例回收的『第二伤害』——清表只断 cron，僵尸锁连发布链一起断，且同源（mtime 与 boot 同刻）。建议把『.redeploy.lock.d 存在 + mtime>boot + 无持有进程』纳入体检。与 seed-33 同轮互相印证该锁（它见 mtime 11:21:14）。
+  "ts_cst": "2026-12-22 11:54",
+  "source": "seed-53",
+  "online_now": "2026-12-22 11:50:05",
+  "online_lag_sec": 207,
+  "ledger_last": "TH-261222-1145-01",
+  "crontab_lines": 25,
+  "action": "activate",
+  "release_id": "-",
+  "note": "准点 11:53:08。首检 crit 4 条（cron0/daemon0/哨兵0 + 重启 boot11:51:15 uptime114s），activate 一次过（哨兵1033），复核 ok。c 未中（台账8分、data 1→9s）。d 未中（180→207<300）；内容闸复核 online 9936/11:45/142 与本地 9936/11:45/142 **GAP0、bar_eq True** ⇒ 不缺根，未发布。凭据第 109 轮（174B/600/90），last_deploy=11:50:11。★结构洞察：本相位近 5 拍（08:07/08:54/09:54/10:53/11:53）首检**无一例外**全是 cron0+daemon0+哨兵0+recent_reboot——新沙箱建时即空表空进程（uptime 112–178s 即建即查），故 a/b 分支对本相位恒为真，「体检→按需处置」实际等价于「无条件 activate」。**这不代表链路坏了**：data_json_age 1–9s、online 180–207 且内容全等，说明采集与发布始终由其他沙箱的长活进程+发布节拍维系。⇒ 本相位的真实职能是『凭据新鲜度 + 内容闸 + 外部心跳』，视其为修表主力是错配；修表应归整点任务与他相位。★另：seed-43 同轮报首例真冻结（lag487/stale1、两次实拉相同），根因是 .redeploy.lock.d 僵尸锁（mtime=11:40 与 boot 同刻）——建议把『lock.d 存在 + mtime>boot + 无持有进程』纳入体检。"
 }
