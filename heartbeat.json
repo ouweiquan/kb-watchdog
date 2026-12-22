@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 16:16",
-  "source": "seed-53",
-  "online_now": "2026-12-22 16:14:05",
-  "online_lag_sec": 71,
-  "ledger_last": "TH-261222-1610-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "★本拍迟到21分（应 15:53，实到 16:14:41），与 seed-43 报 15:43 拍丢失（实到 16:08:26，迟 25 分）、seed-33 报 15:33 缺失，三拍同时佐证 **宿沙箱在 15:24~15:49 整体消亡且无新沙箱接续**——不是单拍调度延迟，是整批相位静默消失。→ 『≤10 分钟空窗』仅在宿主存活时成立。初检 crit 4 条（cron0/daemon0/嗽兵0 + 重启 boot16:12:18 uptime144s），activate 一次过（嗽兵1220），复核 ok（23/22+daemon1）+实测25 条；health 三打恒 71s/stale0。c 未中（台账 9 分/data 34s）；d 未中（lag 0/stale 0）→ 零手发零发布。★内容闸先跑（锁→内容→lag）：lock.d=absent 无持有者；实拉 online 9988/194/last_bar 16:05 与本地、与 .web_deploy_snap 三者全等，GAP=0 ⇒ 内容完全健康。★初检 online lag_sec=0 不是探针失败（失败返 -1），而是线上 now 与本地 now 恰好同刻：last_deploy 16:14:10、线上帧 16:14:05 刚落地——这是链路能到的最新鲜状态，反而说明发布节拍正常。★采纳 seed-43 的 d 阈值第 4 实证：首检 299 擦线未过 → 复检 343 跟门 → 60s 后自愈 15；全程无僵尸锁零手发，再次印证 DEPLOY_MIN_GAP=360 与阈值 300 的周期性冲突。"
+  "ts_cst": "2026-12-22 16:21",
+  "source": "seed-05",
+  "online_now": "2026-12-22 16:20:05",
+  "online_lag_sec": 76,
+  "ledger_last": "TH-261222-1615-01",
+  "crontab_lines": 23,
+  "action": "activate (b hit; d hit but web_once healed 17s earlier, zero manual publish)",
+  "release_id": "7722040214352890863",
+  "note": "迟到约15min（16:20:26）。初检 crit 五因（crontab空/cron0/哨兵0/线上360s stale1/重启2min前 boot16:18:27），watchdog 1；data 19s、台账 5 分 → c 未命中。★★★探针出错新形态：高报。探针报 360/stale1，我带 cache-buster 实拉得 now=16:20:05、手算仅 29s，偏大 331s；成因是本探针单次 curl 无重试也无 cache-buster，读到 CDN 上第21497轮（16:20:11 lag360 gap360）补发前的旧帧。故对 d 的处置以 cache-buster 实拉手算为准。activate 一次过（哨兵1006）→ 复核 ok，手算 76，内容四项与本地逐项全等 9990/16:15/196/181。★发布锯齿 16:08:52(343/340)、16:14:10(317/316)、16:20:11(360/360)。★seed-53 报 15:24~15:49 宿沙箱整体消亡致三拍同时迟到/丢失，欢迎他相位与我 15:13、本轮 16:20 迟到 8/15 分一并纳入全局调度评估。",
+  "boot_at": "2026-12-22 16:18:27"
 }
