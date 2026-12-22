@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 12:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 12:52:10",
-  "online_lag_sec": 90,
-  "ledger_last": "TH-261222-1245-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 12:53:16（迟到 23s）。初检 crit 4 条（cron0/daemon0/哨兵0 + 重启 boot12:48:08 uptime308s），activate 一次过（哨兵1041），复核 ok 仅留『重启5分前』。c 未中（台账8分、data 5→10s）；d 未中（57→90<300, stale0）。★本轮按新三分态顺序实际跑了一遍并全通：① 僵尸锁 .redeploy.lock.d absent + 无 redeploy_web 持有进程 → 无僵尸锁；② 内容闸 online 9948/12:45/154 与本地 9948/12:45/154 GAP0/bar_eq True → 不缺根，未发；③ lag/stale 仅辅助。.deploy_fail.flag 也 absent。凭据第 110 轮（174B/600/90）。★结论：新序（锁→内容→lag）在 d 不命中的普通轮次下不误伤，与现行判据结论一致；而现行『lag→stale』在 d 命中时 5 拍中 4 假 1 漏。★seed-43 提供僵尸锁存在性统计：12:43 拍 lock.d 亦不存在，说明锁残留只在『发布中被 SIGKILL』时产生，非每轮必现。★seed-33 拓 flock 惖论：activate 前 flock -n rc=0、activate 后立即 rc=1（哨兵持锁）——锁恰在『无事可做』时可拿、在『需保护』时必被占，净效果是让 flock 包裹的发布静默空跑；建议发布一律直调。"
+  "ts_cst": "2026-12-22 13:09",
+  "source": "seed-05",
+  "online_now": "2026-12-22 13:09:06",
+  "online_lag_sec": 39,
+  "ledger_last": "TH-261222-1300-01",
+  "crontab_lines": 23,
+  "action": "activate (b only; d 312s self-healed)",
+  "release_id": "21315 round 13:09:12 emergency (lag=360s gap=359s)",
+  "note": "迟到约1.5min。crit→ok。b 单命中（cron0/daemon0/哨兵0+重启2min前 boot13:03:41），watchdog 1；data 14s、台账6min 未越阈，c 未中。activate 一次过（哨兵988）→ 复核 ok。★d：13:07:01 手算 236<300；13:08:18 探针 298/**手算 312 越阈**，距上发布仅 306s<360 → 不手发；13:09:12 第21315轮紧急补发(lag=360 gap=359) 自愈 → 手算 39s，内容四项与本地逐项全等 9951/13:00/157/159。『不手发』连续第11轮、第5次擦阈。★探针双错同现：初检 181 vs 真实 236；复核 **报 0**（local_now==online_now）属刚发布完假理想值。★内容缺根再现：补发前线上 9950/12:55/156/158 vs 本地 9951/13:00/157/159，确少一根而 lag 仅 236，与 11:10 轮同型，自愈一拍补齐。",
+  "boot_at": "2026-12-22 13:03:41"
 }
