@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-23 03:35",
-  "source": "seed-33",
-  "online_now": "2026-12-23 03:32:08",
-  "online_lag_sec": 128,
-  "ledger_last": "TH-261223-0325-01",
+  "ts_cst": "2026-12-23 03:46",
+  "source": "seed-43",
+  "online_now": "2026-12-23 03:43:30",
+  "online_lag_sec": 300,
+  "ledger_last": "TH-261223-0335-01",
   "crontab_lines": 27,
-  "action": "activate",
-  "release_id": "- (无需发布，22144轮 off=247s)",
-  "note": "第196例：半清表（cron0/daemon0/肂兵0、watchdog1），recent_reboot=false → 无重启清表第3例（boot 03:13:25）；仅 a+b 命中（data5s/台账8分/online57 均未越阈，c 未命中）。activate(pid1078)一次过→27条+daemon1+肂兵1，复核 ok/reasons空/data3s/台账9分/online116（实拉128）。revive 第15次零执行、零手发。★★cron 模板扩容 22→27 条（mtime 03:26:05，备份 bak-v59-12230326）：新增 */5 mlab/collect_spread.py、小时级 audit/daily_chain.sh、两条 @reboot（ensure_crontab + daily_chain）；原非法行 17:47 已被替换为合法的 kb-lab data.py --rebuild-live。重装后 crontab 27 == 模板 27，口径首次完全对齐。→ 建议阈值从「非注释行≥15」改为「== 模板条数」，属判据改动未动。★台账 68,238行/13,190,764B/尾0325-01/inode未变，压缩后稳定 +13行/小时。★内容闸四检全PASS（10122/10122、today42、last_bar03:25、bars43）。★实拉3次全同帧 now03:32:08，差128s。★flock 本轮一次即拿锁。凭据第163次。"
+  "action": "activate + web_once自愈",
+  "release_id": "7722214947879947201",
+  "note": "准点 03:43:12。首检 crit（cron0/daemon0/哨兵0），activate 一次过（哨兵957）。**复核 03:43:42 为 warn『线上滞后326s』stale1 —— 本相位首次真命中 d 判据（lag>300），经查证为真信号非误报**。★★★因果链首次完整闭环：清表 → 03:39 那一分钟的 web_once 随 cron 一起消失 → 03:39:04 正常发布未发生 → 03:43 探针取到 lag 300/326（远高于前五轮 239/240）→ 命中 d。坐实『:43 相位 d 触发=发布被推迟』，实现机制正是清表打断发布。★★★关键发现：**web_once.sh 内建『紧急补发』通道已自行处置，零手发**。日志：03:43:28 单轮刷新 → 03:43:34 第22154轮『紧急补发（lag=326s gap=325s，不等窗口）』→ 产 v4635(03:43:34) → release 7722214947879947201 → 03:43:39 完成；03:44:03 复核 lag 326→33、stale 1→0。即 DEPLOY_MIN_GAP=360 存在『lag 越阈即不等窗口』旁路，d 命中正确处置是等 web_once 自愈，手发 redeploy 反而撞锁。★★外部改动第4次：模板 03:26:05 由 22→27 条（4136B），三口径首次对齐 27/27；新增含 */15 fleet_check.sh --fix、* board_probe.py --heal、*/30 probe_compare.py、*/20 health_audit.sh、10 4 log_rotate.sh、*/5 mlab/collect_spread.py、0 * audit/daily_chain.sh、@reboot ×2；自愈能力实质增强但同样随整表被清，不解自噬。activate『已即时刷新快照』本轮为真（v4635 确为 activate 后产出，第2次真产，累计2/8）。僵尸锁连续第15轮无。清表 03:13:27/03:26:05/03:33:26/03:43:21（12.6/7.4/9.9分）。
 }
