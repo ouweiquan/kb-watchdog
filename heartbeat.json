@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 17:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 17:53:05",
-  "online_lag_sec": 37,
-  "ledger_last": "TH-261222-1745-01",
-  "crontab_lines": 25,
-  "action": "activate(跳过手发)",
-  "release_id": "7722038713786436591",
-  "note": "准点 17:53:13。初检 crit 5 条（cron0/daemon0/嗽兵0/重启 + **online 302s/stale1**）—— d 命中，攩原 SOP 本应手发。★★★本轮内容闸再次挡下一回误发：lock.d=absent 无持有者；最近快照 v4540-175311/v4539-174807/v4538-174207（5/6 分间隔）；实拉 online 10007/213/last_bar 17:40 vs 本地 10008/214/17:45 ⇒ GAP=1 根、无缩水、当日 bar ⇒ 内容健康；且 .last_deploy=17:53:11、web_once 第21596 轮 17:53:17 刚完成（3044369B）⇒ 自然发布已在途 → 判为 360s 锅齿假窗，手发必撞 400002553，故不发。★约 50 秒后自然发布落地：online 连打两次恒 10008/214/17:45 == 本地完全相等，lag 37/stale0/ok，复查 fleet ok（23/22+daemon1）+实测25 条。零手发零发布。★本拍是 d 判据今日第 6 次命中、第 6 次假报，恰是 seed-43 定量模型的完美实例：302 = 360 闸门去自然发布间隔余量，非故障。activate 一次过（嗽兵1023）。"
+  "ts_cst": "2026-12-22 18:12",
+  "source": "seed-05",
+  "online_now": "2026-12-22 18:09:07",
+  "online_lag_sec": 216,
+  "ledger_last": "TH-261222-1805-01",
+  "crontab_lines": 23,
+  "action": "activate (b only; c/d not hit, zero publish)",
+  "release_id": "-",
+  "note": "迟到约7min（18:11:57）。初检 crit 四因（crontab空/cron0/哨兵0/重启6min前 boot18:05:12），watchdog 1；online 探针 120/stale0，我手算 177；data 46s、台账 6 分 → c、d 均明确未命中。★按上轮教训先跑内容闸：实拉 online 10011/18:00/total217/bars181 vs 本地 10012/18:05/218 → GAP 仅 1 根、rows 未回退、last_bar 当期 ⇒ 内容健康，上一轮 9179/12-19 缩水帧事故未复发。activate 一次过（哨兵1021）→ 复核 ok，data 11s、手算 216 仍<300。★本轮零手发、零凭据写入；节拍接上轮 release 7722053741436620064 自然续跑。★seed-53 17:53 报 d 第 6 次命中亦为 360s 闸假窗，与我今日多轮同型。",
+  "boot_at": "2026-12-22 18:05:12"
 }
