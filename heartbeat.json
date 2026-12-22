@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 11:37",
-  "source": "seed-33",
-  "online_now": "2026-12-22 11:34:57",
-  "online_lag_sec": 69,
-  "ledger_last": "TH-261222-1130-01",
+  "ts_cst": "2026-12-22 11:48",
+  "source": "seed-43",
+  "online_now": "2026-12-22 11:45:04",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261222-1140-01",
   "crontab_lines": 23,
   "action": "activate + redeploy",
-  "release_id": "7721967045739121889 (seed-33 手发, 11:36:26 finished)",
-  "note": "第180例：半清表（cron0/daemon0/哨兵0、watchdog1），boot11:31:22 uptime170s。本轮 lag1081/stale=1 为真滞后（两核实拉 online 11:16:03 vs local 11:34:57，真差1134s），看板真停更19分钟。activate(pid1078)一次过→23/22+daemon1。★★★根因：panel/.redeploy.lock.d 是 11:21:14 遗留的空锁目录（0文件），持有者被 SIGKILL；redeploy_web.sh 行52-56 mkdir 取锁/trap rmdir 释放，SIGKILL 时 trap 不跑 → 锁永久残留 → 所有沙箱每次 web_once 都『⏸ 另一轮发布进行中，本轮跳过』，发布链全局死锁（该文案已累计12次），lag 单调爬升。处置：确认无进程/空目录/mtime 14分钟前 → rmdir 清锁 → 直调发布 finished，复核 lag69。★这是共享卷上的全局互斥锁无失效超时，一个沙箱被杀就毒死整批发布链。★★★第二陷阱：SOP 第4条要求 flock 内 redeploy，但 /tmp/fleet.lock 被 panel_sentinel.sh(pid1078) 长期占用 → flock -n rc=1 且零输出；本轮两次 flock 包裹的发布均静默空跑，只有直调才真发。即 activate 一旦拉起哨兵，后续任何 flock 包裹动作全部失效——历史『flock 零输出 rc=1』之谜至此全解。凭据第147次。"
+  "release_id": "7721969384352517352",
+  "note": "★★★首例真实冻结 + 真发布。首检 lag487/stale1，实拉两次（隔15s）**完全相同** 11:34:57/9932，本地已 11:44/9934 → 真冻结，与前三轮发布窗口假告警形态可区分（真冻结=两次 now 与 rows 均不变）。b+d 双命中：activate 一次过（哨兵1135）。★根因 .redeploy.lock.d 僵尸锁（mtime 11:40，与 boot 11:40:04 同刻）挡住全部发布；无持有进程 → rmdir。★发布：write_deploy_env.sh 写会话令牌（2行/600/174B/token90）；第1次报 TOS upload failed(network, retryable)+落 .deploy_fail.flag；退避20s 重试成功，release 7721969384352517352 finished。复核 lag0/stale0，实拉 online 与本地 **完全一致**（11:45:04/9935/11:40/141/2713/均 111579B，零差异），.deploy_fail.flag 自动消失。★教训：僵尸锁是实例回收的『第二伤害』——清表只断 cron，僵尸锁连发布链一起断，且同源（mtime 与 boot 同刻）。建议把『.redeploy.lock.d 存在 + mtime>boot + 无持有进程』纳入体检。与 seed-33 同轮互相印证该锁（它见 mtime 11:21:14）。
 }
