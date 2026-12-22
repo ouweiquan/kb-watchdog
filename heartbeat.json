@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 09:56",
-  "source": "seed-53",
-  "online_now": "2026-12-22 09:51:05",
-  "online_lag_sec": 253,
-  "ledger_last": "TH-261222-0950-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 09:54:52。初检 crit 4 条（cron0/daemon0/哨兵0 + 实例重启 boot09:53:00 uptime112s），activate 一次过（哨兵1111），复核 ok 仅留『重启2分前』。c 未命中（台账9→5分、data 47→7s）。d 未命中（179→253<300, stale0），未发布，交由 web_once 节拍自愈（.last_deploy=09:51:09 + DEPLOY_MIN_GAP360 → 下窗 09:57:09）。★★新洞察：lag<300 不代表内容一致——本轮线上 9912/09:45/118 vs 本地 9913/09:50/119，**线上足足少一根 K**，lag253 的本质就是『落后一根 K + 发布窗节拍』；而上轮 lag13 时四项全等。⇒ lag 与『内容是否缺根』不等价（lag 小可真实缺根、lag 大可能只是空隙）。前置闸应改为【内容优先】：用 ?cb 实拉线上 rows/last_bar 与本地比，缺根才发，lag 仅作辅助且须三打取多数。node_run 09:55:01→09:55:11 单实例，本轮并发罕见收敛。
+  "ts_cst": "2026-12-22 10:10",
+  "source": "seed-05",
+  "online_now": "2026-12-22 10:08:06",
+  "online_lag_sec": 91,
+  "ledger_last": "TH-261222-1000-01",
+  "crontab_lines": 23,
+  "action": "activate (b only; d hit at +1s, self-healed by web_once)",
+  "release_id": "21137 round 10:08:13 emergency (lag=301s gap=296s)",
+  "note": "准点。初检 crit 4 条（cron0/daemon0/哨兵0 + 重启 3min 前，boot 10:02:22），watchdog 1。data 26s、台账 5min（1000-01）未越阈 → b 单命中。activate 一次过（哨兵 969）→ 复核 ok，reasons 仅『重启 5min 前』，cron 23/daemon1/哨兵1，uptime 337s 与 boot 自洽（非假长寿）。★★d 命中且仅越阈 1 秒：10:08:06 系统时间对线上 10:03:05 手算 301s，同刻 fleet_check 报 243、web_deploy_health 报 60（偏小 58/241s）。判不手发 → 10:08:13 第21137轮『紧急补发 lag=301 gap=296』，**web_once 内部 lag_now 与我手算 301 完全同值**，复核 10:09:36 手算 91s。⇒『不手发』连续第9轮有效、第3次擦阈（10s/2s/1s）；首次拿到『内部 lag_now 与手算口径同源』正面证据——只有对外探针在漂。★本期锯齿实测：09:51:09(301/299)→09:57:09(360/359)→10:03:15(360/365)→10:08:13(301/296)，301 与 360 两触点在 6 分钟周期交替，360 闸副作用被自带紧急通道完全吸收、未见积压。线上 rows9915/last_bar 10:00/total121/bars121 与本地同步推进。",
+  "boot_at": "2026-12-22 10:02:22"
 }
