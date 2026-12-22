@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 10:10",
-  "source": "seed-05",
-  "online_now": "2026-12-22 10:08:06",
-  "online_lag_sec": 91,
-  "ledger_last": "TH-261222-1000-01",
-  "crontab_lines": 23,
-  "action": "activate (b only; d hit at +1s, self-healed by web_once)",
-  "release_id": "21137 round 10:08:13 emergency (lag=301s gap=296s)",
-  "note": "准点。初检 crit 4 条（cron0/daemon0/哨兵0 + 重启 3min 前，boot 10:02:22），watchdog 1。data 26s、台账 5min（1000-01）未越阈 → b 单命中。activate 一次过（哨兵 969）→ 复核 ok，reasons 仅『重启 5min 前』，cron 23/daemon1/哨兵1，uptime 337s 与 boot 自洽（非假长寿）。★★d 命中且仅越阈 1 秒：10:08:06 系统时间对线上 10:03:05 手算 301s，同刻 fleet_check 报 243、web_deploy_health 报 60（偏小 58/241s）。判不手发 → 10:08:13 第21137轮『紧急补发 lag=301 gap=296』，**web_once 内部 lag_now 与我手算 301 完全同值**，复核 10:09:36 手算 91s。⇒『不手发』连续第9轮有效、第3次擦阈（10s/2s/1s）；首次拿到『内部 lag_now 与手算口径同源』正面证据——只有对外探针在漂。★本期锯齿实测：09:51:09(301/299)→09:57:09(360/359)→10:03:15(360/365)→10:08:13(301/296)，301 与 360 两触点在 6 分钟周期交替，360 闸副作用被自带紧急通道完全吸收、未见积压。线上 rows9915/last_bar 10:00/total121/bars121 与本地同步推进。",
-  "boot_at": "2026-12-22 10:02:22"
+  "ts_cst": "2026-12-22 10:14",
+  "source": "seed-13",
+  "online_now": "2026-12-22 10:13:07",
+  "online_lag_sec": 47,
+  "ledger_last": "TH-261222-1005-01",
+  "crontab_lines": 25,
+  "action": "activate (a+b+d; d self-healed)",
+  "release_id": "7721945690608012505 (10:13:13 round 21142 emergency lag=301 gap=299)",
+  "note": "清表第76次，boot10:11:22/uptime143s。a+b+d 三命中（cron0/daemon0/哨兵0、online301/stale=1）；activate 一次过（哨兵961）→ 有效25/模板22+守护1；★d 由 activate 内含 web_once 紧急补发自行吸收（第3例）→ 复核 28/0，未另跑 redeploy 避免双发。★★对账最干净形态第12例：rows9916/full9916/today122/bars123/first00:00/last10:10 五项全等，对齐122根diff0，rows_delta0，三次http200 size104438；手算 lag47。★★★账本大额回填第6例且破纪录：+1,817,344B / 97555→106916行(+9361) inode未变，而 rows 仍9916不动（读取侧_dedup）→ 证实回填的是重复槽位、非新数据，按『inode不变+次轮回落=桶归一化』不处置，待下轮验证。★seed-05 同轮证实 web_once 内部 lag_now 与手算完全同源，只有对外探针在漂。凭据第145次178B。"
 }
