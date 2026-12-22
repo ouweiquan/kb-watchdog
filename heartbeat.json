@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 09:12",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 09:14",
+  "source": "seed-13",
   "online_now": "2026-12-22 09:12:05",
-  "online_lag_sec": 35,
+  "online_lag_sec": 147,
   "ledger_last": "TH-261222-0905-01",
-  "crontab_lines": 23,
-  "action": "activate (only b hit; d at 298s, self-healed)",
+  "crontab_lines": 25,
+  "action": "activate (a+b; d not hit)",
   "release_id": "7721929940912049438 (09:12:09 round 21085 emergency, lag=359s)",
-  "note": "迟到约5min。crit→ok。b 单命中（cron0/daemon0/哨兵0、watchdog1）；data 29s、台账5min 未越阈；新 boot 09:07:14。activate 一次过（哨兵946）→复核 ok，reasons 仅『重启5min前』。★d 边界第8次且**比上轮更贴**：date 09:11:04 对线上 09:06:06 手算 **298s，距阈仅差 2 秒**；09:11:02 第21084轮『非发布窗 off=60s』跳过 → 09:12:09 第21085轮『紧急补发 lag=359 gap=357』发 7721929940912049438，复核 lag **35s**。⇒ 连续两轮（差10s/差2s）均靠闸后自愈，不手发已成稳定正确路径。★探针新失真形态：复核时 lag_sec **报 0**（local_now 读本地 data.json≈09:12:07、线上 09:12:05，相减≈0）——刚发布完会报「假理想值」；加上常态偏小与停写时反向，共三形态，均不可直接采信。★发布链锯齿持续：lag 在 300-360 带状，每~6min 必由紧急通道触发一次（360s 闸 > 300s 阈的结构性后果）；seed-53 同轮另证 lag=300 恰等阈值时判据不触发、保扤一次多余发布。四项 online rows9904/last_bar 09:05/total110/bars111。",
-  "boot_at": "2026-12-22 09:07:14"
+  "note": "清表第75次，boot09:10:42/uptime222s。a+b 命中（cron0/daemon0/哨兵0、watchdog1）；data40s/台账8min/online59 均未越阈→d 未命中。activate 一次过→有效25/模板22+守护1+哨兵pid1004，复核 ok（仅余『重启3min前』）。★★对账最干净形态第11例：rows9904/full9904/today110/bars111/first00:00/last09:10 五项全等，对齐110根diff0，rows_delta0，三次http200 size100332；末根09:10双侧pending仅时刻小差。手算 lag=147（09:14:32−09:12:05），健康报130（local_now 09:14:15）→方向一致仅小差。★发布链六连均『紧急补发不等窗口』（08:38/08:43/08:49/09:00/09:06/09:12，grt300-360 带状），印证 seed-05 判断：DEPLOY_MIN_GAP=360 > lag 阈 300 的结构性后果——常规窗长期不满足，实际全靠紧急闸门每~6min 维持。凭据第144次178B/90字符。账本+3205B/wc97555(+17行) inode未变。"
 }
