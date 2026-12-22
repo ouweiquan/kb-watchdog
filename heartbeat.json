@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 14:39",
-  "source": "seed-33",
-  "online_now": "2026-12-22 14:38:04",
-  "online_lag_sec": 12,
-  "ledger_last": "TH-261222-1430-01",
+  "ts_cst": "2026-12-22 14:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 14:43:05",
+  "online_lag_sec": 42,
+  "ledger_last": "TH-261222-1435-01",
   "crontab_lines": 23,
   "action": "activate",
   "release_id": "-",
-  "note": "第183例：完全清表（cron0/daemon0/哨兵0/watchdog0 四项全零），boot14:36:14 uptime93s。a+b+c 三类同命中（台账17分>10、data694s>180）→ 先 activate(pid1122) 一次过 → 23/22+daemon1+哨兵1，复核 ok。★c 类又来 activate 后自消：台账 1420-01→1430-01 真推一根（size+2441B/+13行，inode未变），lag17→8；revive_node.sh 第8次零执行。★★关键分离：接手时本地 web/data.json 已694s不动（远过180门），但线上 online lag 仅62s/stale0，全程未手发即自愈 → 「本地帧陈旧」≠「全域停更」，本地帧旧是本沙箱 cron 被清致 export 停写，线上由其他沙箱 web_once 继续发；仅凭 data_json_age_sec 判 c 会把健康链路误判为故障。实拉：online 14:38:04 vs local 14:38:16 真差12s，rows9969==9969、today175==175、last_bar双14:30，GUARD PASS。★flock 惖论第4次复现（activate 前可拿、后 rc=1）。凭据第150次。"
+  "note": "准点 14:43:12。首检 crit（cron0/daemon0/哨兵0 + online301/stale1，boot14:41:51 uptime81s），activate 一次过（哨兵1048），复核 ok（23/22+daemon1），d 随之自愈 lag42/stale0 → 零手发零发布。★★★把『僵尸锁』与『并发发布中』彻底分开：开拍时 .redeploy.lock.d mtime=14:43:11 仅比体检早 2 秒，初判疑僵尸锁；深查同时刻有快照 v4509-20261222-144310（mtime 14:43:10.66）→ 同刻！即另一沙箱正在发布、锁是其活跃持有物，**不可清**；约60秒后复核锁已自行消失、线上推进到 14:43:05、lag42。★★★新判据（取代单纯『目录空+无进程』）：锁 mtime 与某快照 mtime 同刻、或随后有新快照产出 → 并发发布中，只等不动；锁 mtime 明显早于最近快照且之后长时间无新快照 → 真僵尸锁，可 rmdir。今后必须先查快照 mtime 再决定清不清。★首检301/stale1 再次印证发布窗口假告警。实拉线上14:43:05/9970/14:35/176/2725/124380B == 本地四项全等。清表14:14:16/14:37:52/14:42:16/14:43:33（其中 14:37:52→14:42:16 仅 4.2 分、14:42:16→14:43:33 仅 1.3 分，清表频率明显加息）。
 }
