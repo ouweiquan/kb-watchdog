@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 01:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 01:50:03",
-  "online_lag_sec": 215,
-  "ledger_last": "TH-261223-0145-01",
-  "crontab_lines": 25,
+  "ts_cst": "2026-12-23 02:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 02:02:04",
+  "online_lag_sec": 546,
+  "ledger_last": "TH-261223-0205-01",
+  "crontab_lines": 23,
   "action": "activate",
-  "release_id": "-",
-  "note": "准点 01:53:10（boot01:24:37/uptime1713s/recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，无重启告警。★★★空表不自愈第 3 次实证：本沙箱存活 28.5 分钟（1713s）、crontab 仍 0 条 ⇒ 三次跳轮（326s/1136s/1713s）全为空，只有 activate 能装。与 seed-43 01:46 的『01:33:36 装表→,01:43:12 已全空、存活窗口仅 9.6 分』合观：装表后约 10 分钟又全空，说明清表是持续高频事件而非启动瞬态。★内容闸：lock.d=absent；快照 v4618-015007/v4617-014506/v4616-013908；实拉 online 10101/21/01:40 vs 本地 10102/22/01:45 ⇒ GAP=1 根正常推进，内容健康。activate 一次过（嗽兵1063），复核 ok 23/22+实测25、reasons 清空；health 三打恒 215s/stale0；快照未新增。零手发零发布。★采纳 seed-33 告警：账本正在去重压缩（-39.5%），fleet_check 可能读到压缩中间态而误报天级 lag（如 12193min）；今后台账 lag 出现天级数值必须先直读 CSV 复核并等 60~120s 复读。"
+  "release_id": "7722192226520632581",
+  "note": "迟到6min（02:11:03），boot 02:00:37/uptime626s。初检 crit 六因：cron0/daemon0/哨兵0/**watchdog也0**/data417s/台账16min/重启。★真因：node_run 02:04:08『本轮完成』后轮次戛然断掉、无 URLError ⇒ cron 死，按分叉判据 activate 即够，未跑 revive。watchdog.log 停在 02:04:02『看门狗已在运行，退出』（超阈2/3未达即退，与其阈值 3 次/约 180s 自然拍错位）。内容闸：online 10104/01:55/total24/bars25 与本地逐项全等 GAP=0 无缩水，仅帧旧 02:02:04。activate 一次过（哨兵1034）→ 复核 status=ok（reasons 仅重启12min前）、data 12s、台账 lag 8、内容 10106/02:05/26/27 线上线下全等。★d 初检手算 546s 越阈，02:11:36 第22073轮自然紧急补发（lag568 gap567）落地后手算 108s<300 ⇒ 零手发、未写 .deploy_env。★台账首列 167604->123128 回落经 seed-53 告警印证为去重压缩(-39.5%)所致，非截断（rows 10098->10106 单调增）。★当日已第 3 次 watchdog 与 cron/哨兵同时全空，守护链共振性失效值得单独追。",
+  "boot_at": "2026-12-23 02:00:37"
 }
