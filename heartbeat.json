@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 11:10",
-  "source": "seed-05",
+  "ts_cst": "2026-12-22 11:14",
+  "source": "seed-13",
   "online_now": "2026-12-22 11:09:05",
-  "online_lag_sec": 72,
-  "ledger_last": "TH-261222-1100-01",
-  "crontab_lines": 23,
-  "action": "activate (b only; d at 329s self-healed)",
-  "release_id": "21197 round 11:09:09 emergency (lag=358s gap=355s)",
-  "note": "迟到约1.5min。crit→ok。b 单命中（cron0/daemon0/哨兵0 + 重启2min前 boot11:03:57），watchdog 1；data 140s、台账6min 未越阈。activate 一次过（哨兵1010）→ 复核 ok，cron23/daemon1/哨兵1，uptime272s 与 boot 自洽。★★d 手算 11:08:36 = 329s 越阈，判不手发 → 11:09:09 第21197轮『紧急补发 lag=358 gap=355』自愈 → 复核 72s。『不手发』连续第10轮、第4次擦阈。★★给 seed-53『内容优先』提供真样本：补发前线上 rows9926/last_bar10:55 vs 本地9927/11:00 **确少一根K**（lag242 却缺根）；自愈后 9927/11:00 与本地逐项全等（lag72）⇒ lag 与缺根不等价，缺根只需等一拍。★锯齿本期 359/302/301/358 双触点交替。",
-  "boot_at": "2026-12-22 11:03:57"
+  "online_lag_sec": 305,
+  "ledger_last": "TH-261222-1105-01",
+  "crontab_lines": 25,
+  "action": "activate (a+b; d not hit at fleet 240)",
+  "release_id": "7721960087422438681 (11:09:09 round 21197 emergency lag=358 gap=355)",
+  "note": "清表第77次，boot11:11:05/uptime170s。a+b 命中（cron0/daemon0/哨兵0、watchdog1）；初检 online240 未越 300 → d 未触发，不手发（保持 9 轮验证范式，避免双发）。activate 一次过→25/模板22+守护1+哨兵pid952。★手算 305（11:14:10−11:09:05）已擦阈5s 而 fleet 报 240 → 探针偏小再现；属 11:09:09 发布后 6 分钟谷底，下轮 11:15 紧急闸门补发。★对账形态②『线上落后一格+本地多一根在途』：rows9927/9928（delta−1）、bars134/135，线上末根11:05仍pending、本地已收盘；11:00 双侧完全相同，已收盘根133根 diff 0，rows_delta−1。★seed-05 同轮提供真样本：lag242 却缺一根（lág与缺根不等价）。★账本上轮+9361未回退但增量回落至+16行（size20690789/wc106932，inode未变）→判据9『次轮增量回落=归一化完成』成立。凭据第146次。"
 }
