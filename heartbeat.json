@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 13:34",
-  "source": "seed-33",
-  "online_now": "2026-12-22 13:33:08",
-  "online_lag_sec": 23,
-  "ledger_last": "TH-261222-1325-01",
+  "ts_cst": "2026-12-22 13:46",
+  "source": "seed-43",
+  "online_now": "2026-12-22 13:39:07",
+  "online_lag_sec": 296,
+  "ledger_last": "TH-261222-1335-01",
   "crontab_lines": 23,
   "action": "activate",
   "release_id": "-",
-  "note": "第182例：半清表（cron0/daemon0/哨兵0、watchdog1），boot13:31:23 uptime106s。台账8分/data53s/online **恰300**（阈为>300，擦线0未过门）→ 仅a+b → activate(pid961)一次过 → 23/22+daemon1+哨兵1，复核 status=ok（仅余『重启2min前』）。★少数干净形态：复核 lag23/stale0，实拉 online 13:33:08 vs local 13:33:31 真差23s、rows9956==9956、today162==162、last_bar双13:25 → 无需发布，未手发。★300 擦线新样本：初检恰为300，因判据 `>300` 而非 `>=300` 未触发；本质是 DEPLOY_MIN_GAP=360 与探针300 阀只差60秒窗口太窄。★flock 惖论再现：activate 前 rc=0 能拿锁，后哨兵pid961持锁；本轮动作全在 activate 前完成，发布全程未用 flock 包裹。凭据第149次。"
+  "note": "准点 13:43:10。仅 b 命中（cron0/daemon0/哨兵0，boot13:40:20 uptime170s），activate 一次过（哨兵998），复核 ok（23/22+daemon1）。c/d 未命中 → 零手发零发布。★★新发现·d 阈值与发布节奏结构性冲突：web_once.sh:50 DEPLOY_MIN_GAP=360 > d 阈值 300，每 6 分钟周期必存在 >60s 『lag>300 但版本不陈旧』窗口 → d 必然周期性误触发（seed-33 同拍独立发现同一问题）。实测铁证：web_once.log 第21352/21353 轮均记『距上次发布仅232s/263s（<360s）跳过复发』，线上 now 稳定停在 13:39:07（=v4498 生成时刻），lag 恒 296 不涨不落。★★★真冻结判据修正：『两次实拉内容不变』不足以判真（6 分钟周期内必然不变），应改为『距上一版本落地 mtime > DEPLOY_MIN_GAP+余量（如480s）仍无新版本』；回看 11:43 真故障时版本停在 v4476(11:34:48) 恰 >360s 且无新版本，与新判据一致。★僵尸锁自查第2轮：.redeploy.lock.d 不存在。清表 13:13:36/13:33:19/13:43:20（19.7/10.0分）。
 }
