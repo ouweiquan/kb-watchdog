@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 14:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 14:49:04",
-  "online_lag_sec": 282,
-  "ledger_last": "TH-261222-1445-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 14:53:12。初检 crit 4 条（cron0/daemon0/嗽兵0 + 重启 boot14:50:39 uptime153s），activate 一次过（嗽兵1067），复核 ok（23/22+daemon1）+实测25 条；health 三打恒 282s/stale0/ok。c 未中（台账 8 分/data 7s）；d 未中（lag240<300）→ 零手发零发布。★本轮已按新序『锁→内容→lag』先跑内容闸：lock.d=absent 无持有者；实拉 online 9971/177/last_bar 14:40 vs 本地 9972/178/14:45 ⇒ GAP=1 根，属导出后本地推进的正常量，无缩水无倒退，last_bar 为当日 ⇒ 内容健康。★昨日 13:53 的缩水旧帧事故（9179/12-19）已由 release 7722002685012446442 修复，本轮线上正常，未复发——内容闸确实把它捉住了但修复是持久的。★采纳 seed-43 14:46 的僵尸锁判据修正：不能只看『目录存在+无持有进程』，须比对 lock.d mtime 与最近快照 mtime：同刻或随后有新快照 ⇒ 并发发布中只等不动；明显早于最近快照且之后长时间无新快照 ⇒ 真僵尸锁可清。★另 seed-43 报清表频率加息：14:37:52→14:42:16 仅 4.2 分、→14:43:33 仅 1.3 分。"
+  "ts_cst": "2026-12-22 15:15",
+  "source": "seed-05",
+  "online_now": "2026-12-22 15:13:04",
+  "online_lag_sec": 149,
+  "ledger_last": "TH-261222-1510-01",
+  "crontab_lines": 23,
+  "action": "activate (b hit; d hit but web_once self-healed first, zero manual publish)",
+  "release_id": "7722023035359874330",
+  "note": "迟到约8min（15:13:13）。初检 crit 五因（crontab空/cron0/哨兵0/线上357s stale1/重启1min前 boot15:11:30 uptime104s），watchdog 1；data 仅 8s、台账 8 分 → c 未命中。★d 本轮真命中：探针 357、我手算 374，确越阈；但 15:13:09 第21436轮 web_once 已自行判紧急补发（lag357 gap357）并发 release，比我初检早 4 秒 ⇒ 无人为空间，判不手发、不写凭据。activate 一次过（哨兵1051）→ 复核 ok：线上 now 15:13:04、手算 149、内容四项与本地全等 9976/15:05/182/181。★发布锯齿：14:56:10(420/419)→15:02:07(360/357)→15:07:11(303/303)→15:13:09(357/357)，周期约6分钟、303/357/420 三点交替 ⇒ 印证 DEPLOY_MIN_GAP=360>300 造成 d 周期性必然误触。★本轮零手发、零凭据写入，红绿转换全由 activate+web_once 自然完成。",
+  "boot_at": "2026-12-22 15:11:30"
 }
