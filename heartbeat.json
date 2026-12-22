@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 00:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 00:51:05",
-  "online_lag_sec": 158,
-  "ledger_last": "TH-261223-0045-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 00:53:10（跨日第 2 拍，boot00:34:14/uptime1136s/recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，无重启告警。★★★关键实证：本沙箱已存活 19 分钟、crontab 仍为空 ⇒ 空表不会自愈、只有 activate 能装（第 2 次跳轮实证，18:53 uptime326s 与本次 1136s 均如此）。★内容闸：lock.d=absent；快照 v4609-005112/v4608-004509/v4607-003909；实拉 online 10094/today10/00:45 == 本地 == 快照 三者全等 GAP=0。★跨日切换验证：rows 连续 10082->10094 未重置，today.total 归零重算为 10，last_bar 当日 ⇒ 口径正常；采纳 seed-43 00:46 跨日核验口径（体积 132142B→63673B 属日切重置非缩水，四校验 rows/full.ok/last_bar/today 全过）。activate 一次过（嗽兵1062），复核 ok 23/22+实测25、reasons 已清空；health 三打恒 158s/stale0；快照未新增（activate 无条件文案第 5+1 次）。零手发零发布。"
+  "ts_cst": "2026-12-23 01:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 01:02:04",
+  "online_lag_sec": 531,
+  "ledger_last": "TH-261223-0105-01",
+  "crontab_lines": 23,
+  "action": "activate+revive",
+  "release_id": "7722176610044349418",
+  "note": "迟到5min（01:10:46），boot 00:59:29/uptime677s。初检 crit 七因：cron0/daemon0/哨兵0/**watchdog也0**/data400s/台账15min/重启。★真因：node_run 01:04:30 开始 → 01:04:32 🟥 取数失败中止（api.binance.com → URLError: Tunnel connection failed: 404 Not Found）⇒ 采集报错非 cron 死，按 23:07 分叉判据必跑 revive。内容闸先跑：online 10096/00:55/local 全等 GAP=0 无缩水，但帧已停 01:02:04。activate 一次过（哨兵1003）+ revive 静默 rc0 → 采集 01:11/01:12/01:13 三轮连续『本轮完成』。复核 status=ok（reasons 仅实例重启14min前）、data 34s、台账 lag 8、内容 10098/01:05/total14/bars15 线上线下全等。★d 初检手算 531s 越阈，但 01:11:21 第22022轮自然紧急补发（lag553 gap551）落地，复核手算 144s<300 ⇒ 零手发、未写 .deploy_env。★boot 后 1h 内第二次同型 URLError（23:04、01:04），疑似代理隧道周期性 404，需观测。",
+  "boot_at": "2026-12-23 00:59:29"
 }
