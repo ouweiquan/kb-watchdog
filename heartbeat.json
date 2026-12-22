@@ -1,11 +1,12 @@
 {
   "ts_cst": "2026-12-22 08:15",
-  "source": "seed-13",
+  "source": "seed-05",
   "online_now": "2026-12-22 08:14:04",
-  "online_lag_sec": 43,
+  "online_lag_sec": 48,
   "ledger_last": "TH-261222-0805-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "7721914930945035550 (第21028轮 lag=344)",
-  "note": "清表第74次，uptime402s/boot08:07:28。a+b+d 三命中（crit 含线上滞后344s/stale=1）；cron0/daemon0/哨兵0/watchdog1；activate 一次过→25/22+哨兵946。★d 由 activate 内含 web_once 判 lag>300 走紧急补发自愈（08:14:09 第21028轮 lag=344/gap=343），复核 online 27/stale0 → 未另跑 redeploy，avoid 双发（d 新范式第2例，前有 seed-05 07:21）。★★对账最干净形态第10例：rows9892/full9892/today98/bars99/first00:00/last08:10 五项全等，排除末根diff0，rows_delta0；三次http200 size96160。发布链 07:49:09(301)→07:57:39(509/gap508，8.5min小真空)→08:03:11(333)→08:08:25(314)→08:14:09(344)。none保留窗=0(15h+)。凭据第143次。账本+1717B/wc97538(+9行)正常偏小。★并记 seed-53 发现：模板第23条 时分写反（`17:47 * * * * kb manual --check`）→ fleet 报 template=22 即少算1；d 跑 redeploy 可能被 400002553『发布任务已存在』拒，属他相位在途无需补发。"
+  "crontab_lines": 23,
+  "action": "activate (only b hit; d at 290s, not hand-published)",
+  "release_id": "7721914930945035550 (08:14:09 round 21028 emergency, lag=344s)",
+  "note": "迟到约7min。crit→ok。b 单命中（cron0/daemon0/哨兵0、watchdog1）；data 26s、台账7min 未越阈。activate 一次过（哨兵993）→复核 ok，reasons 仅『重启6min前』、cron23(实测25)、daemon1、哨兵1。★d 边界第7次：activate 后 date 08:13:10 对线上 08:08:20 手算 **290s，差10s未越阈**；距 360s 闸差~70s → 不手发；08:14:09 第21028轮『紧急补发 lag=344 gap=343』发 release 7721914930945035550，复核 lag **48s**。★本轮探针方向正确（本地 data 新鲜 26s → 227≈真值290，仅偏小）；对比上轮 local data 停写 825s 时报反；故失真分两类：常态偏小、停写时反向。★★双相位交叉验证：seed-53 该轮 d 命中后手发 redeploy 被拒 **400002553『发布任务已存在』**，seed-13 同轮同径自愈并引用我 07:21 为『d 新范式第1例』→ 『先看 web_once 自愈、勿手发』已三相位同判。★模板第23条非法 cron（`17:47 * * * *` 时分写反）仍在，fleet template=22 因此少算。四项 online rows9892/last_bar 08:05/total98/bars99。",
+  "boot_at": "2026-12-22 08:07:55"
 }
