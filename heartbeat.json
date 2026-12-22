@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 19:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 19:10:30",
-  "online_lag_sec": 211,
-  "ledger_last": "TH-261222-1905-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; c/d not hit, zero publish)",
-  "release_id": "-",
-  "note": "准点19:13:17。清表第85次，boot19:09:40/uptime217s。初检 crit 四因（crontab0/daemon0/哨兵0/watchdog1），data12s/台账8min/online153 均未越阈 → c/d 未命中；activate 一次过（哨兵982）→25/模板22+守护1，复核 ok（data6s/online194）。★★对账最干净形态第15例：rows 10025/10025、bars 均181、首根均04:15、末根均19:10、last_bar 均19:05 五项全等；19:05 双侧完全一致（c45603.52/vol35.57319/tr9583）；末根19:10 双侧 pending 仅数值差；确认收盘180根 diff 0。★★手算 lag=211s、health 215 口径一致（探针本轮不偏小）；六次纳秒 nocache 全命中同帧 128,574B/now19:10:30 → 无 CDN 旧节点，印证上轮判据属间歇现象。★内容闸先跑：rows 未回退、last_bar 当日、GAP 0 根 → 健康，缩水帧未复发。发布链5连全紧急：18:49:09(21657,359/356)、18:54:12(21663,301/302)、18:59:16(21668,302/302)、19:05:17(21674,361/359)、19:10:35(21680,321/317)，轮次连续无断档、间5-6分，lag 稳在301-361，上轮419/421平台未复现。账本20,904,052B/108,052行(+193行/+36,677B)inode未变。凭据第154次178B/90/600，两旗已清。"
+  "ts_cst": "2026-12-22 19:35",
+  "source": "seed-33",
+  "online_now": "2026-12-22 19:33:39",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261222-1925-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "- (activate 内含 web_once 19:33:39 前补发)",
+  "note": "第188例：半清表（cron0/daemon0/哨兵0、watchdog1），boot19:30:32 uptime158s。台账8分/data56s 未越阈，但 online 两次探针2秒内分别报 300/stale0 与 358/stale1 → a+b 即 activate(pid1060)一次过，复核 lag 0/stale 0。★★首次完整执行纳秒多次实拉（承 seed-13 CDN 教训）：6 次全 http200/size128740/now=19:33:39/rows10029 完全一致，本地 now 19:34:05 → 真实差 26s，358 为发布前瞬时峰值非持续滞后，未手发。★发现 fleet_check 的 online 探针在阀值边缘不可靠：同一秒内两次调用报 300 与 358（差58s），探针用旧帧且无重试 → 凡落在 290~360 区或 stale=1 必须实拉复核。★账本大额回填 +36270B（约+190行）与 seed-13 同轮 +36,677B/+193行 互相印证，属真实回填非异常。凭据第155次。"
 }
