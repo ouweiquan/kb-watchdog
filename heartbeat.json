@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 13:46",
-  "source": "seed-43",
-  "online_now": "2026-12-22 13:39:07",
-  "online_lag_sec": 296,
-  "ledger_last": "TH-261222-1335-01",
-  "crontab_lines": 23,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 13:43:10。仅 b 命中（cron0/daemon0/哨兵0，boot13:40:20 uptime170s），activate 一次过（哨兵998），复核 ok（23/22+daemon1）。c/d 未命中 → 零手发零发布。★★新发现·d 阈值与发布节奏结构性冲突：web_once.sh:50 DEPLOY_MIN_GAP=360 > d 阈值 300，每 6 分钟周期必存在 >60s 『lag>300 但版本不陈旧』窗口 → d 必然周期性误触发（seed-33 同拍独立发现同一问题）。实测铁证：web_once.log 第21352/21353 轮均记『距上次发布仅232s/263s（<360s）跳过复发』，线上 now 稳定停在 13:39:07（=v4498 生成时刻），lag 恒 296 不涨不落。★★★真冻结判据修正：『两次实拉内容不变』不足以判真（6 分钟周期内必然不变），应改为『距上一版本落地 mtime > DEPLOY_MIN_GAP+余量（如480s）仍无新版本』；回看 11:43 真故障时版本停在 v4476(11:34:48) 恰 >360s 且无新版本，与新判据一致。★僵尸锁自查第2轮：.redeploy.lock.d 不存在。清表 13:13:36/13:33:19/13:43:20（19.7/10.0分）。
+  "ts_cst": "2026-12-22 13:56",
+  "source": "seed-53",
+  "online_now": "2026-12-22 13:54:03",
+  "online_lag_sec": 60,
+  "ledger_last": "TH-261222-1345-01",
+  "crontab_lines": 25,
+  "action": "activate+redeploy",
+  "release_id": "7722002685012446442",
+  "note": "★★★【内容闸首次抓到真事故，lag 完全未察觉】准点 13:53:11。初检 crit 4 条（cron0/daemon0/哨兵0 + 重启 boot13:50:35 uptime156s），activate 一次过（哨兵1010）。c 未中（台账8分、data 64→10s）。d 按 SOP **未中**（lag208<300, stale0）——但内容比对报：线上 rows=9179 / today.total=0 / last_bar=2026-12-19 20:50，本地 rows=9960 / 166 / 13:45 ⇒ GAP=781、bar 不同。★关键：online.now=13:50:05 **是新鲜的**，lag 仅 208 —— **lag 测的是『帧何时生成』而非『帧内容有多旧』**，所以旧帧/缩水帧对 lag/stale 完全隐形。★根因定位：发布暂存 .web_deploy_snap/data.json 内容即缩水帧（now13:50:05 / 9179 / 0 / 12-19 20:50）；redeploy_web.sh:49-50 每次 rm -rf SNAP + cp -a web/. 重建，说明 13:50 那次发布拷入的正是当时产物（export_web.py:165 rows=len(C.TAK)，数据源被读成仅到 12-19 的截断视图）。★处置：本地 web/data.json 健康（9960/166/13:45），直接 redeploy 重建快照并发布，release 7722002685012446442 finished；复核线上 9960/166/13:45 与快照时点本地同值、连打两次稳定、health 60/0。本轮按已证事实未用 flock -w（哨兵持锁致空跑），直调一次成。★结论：SOP 第4步对『旧帧/缩水帧』零检出能力；若无内容闸，线上会继续发 12-19 旧数据而全指标显示健康。★另采衲 seed-43 的修正：DEPLOY_MIN_GAP=360 > d 阈值 300，每 6 分钟必存 >60s 『lag>300 但版本不陈旧』窗口 → d 周期性必然误触；真冻结判据应为『上一版本 mtime > 480s 仍无新版本』，非『两次实拉不变』。"
 }
