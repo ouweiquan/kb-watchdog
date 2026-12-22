@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-23 03:14",
-  "source": "seed-05",
-  "online_now": "2026-12-23 03:03:03",
-  "online_lag_sec": 512,
+  "ts_cst": "2026-12-23 03:15",
+  "source": "seed-13",
+  "online_now": "2026-12-23 03:11:53",
+  "online_lag_sec": 124,
   "ledger_last": "TH-261223-0305-01",
-  "crontab_lines": 23,
-  "action": "activate",
-  "release_id": "7722207341580504054",
-  "note": "迟到6min（03:11:29），boot 02:34:30/uptime2219s/recent_reboot=false。初检 crit 五因：cron0/daemon0/哨兵0/watchdog0/data445s/台账16min（无重启告警）。★与 02:11 轮完全同型：node_run 03:04:05『本轮完成』后轮次断、无 URLError ⇒ cron 死，activate 即够。watchdog.log 亦停在 03:04:01『看门狗已在运行，退出』十二天连续第 2 轮，且只记到『超阈 2/3 次』——其阈值 3 次/约 180s 与自身退出周期错位，结构上永远攒不满，建议尽快对齐。内容闸：online 10116/02:55/total36/bars37 与本地逐项全等 GAP=0。activate 一次过（哨兵1038）→ 复核 status=ok、**reasons=[]**（罕见全空）、data 6s、台账 lag 8、内容 10118/03:05/38/39 全等。★d 初检手算 512s 越阈，03:11:57 第22125轮自然紧急补发（lag530 gap530）落地后手算 112s<300 ⇒ 零手发、未写 .deploy_env。★uptime 2219s 仍整表空，再证空表不自愈（本沙箱第 5 次）。",
-  "boot_at": "2026-12-23 02:34:30"
+  "crontab_lines": 25,
+  "action": "activate (a+b; c/d not hit, zero publish)",
+  "release_id": "-",
+  "note": "准点03:13:17。清表第93次、★无重启清表第3例（boot 02:33:22/uptime2395s/recent_reboot=false）——连三例 → overlay 周期性清表已确认为常态。a+b 命中，data12s/台账8min/online71 未越阈 → c 未命中；activate 一次过（哨兵950，走『备份补回』路径：0→23条、模板21、外来条目4），复核 ok、reasons 空（data8s/online103）。★凭据第162次 178B/90/600，两旗已清。★实拉六帧全同 now03:11:53/74,939B/rows10118/last_bar03:05/today38/bars39 → 手算03:13:57−03:11:53=124s<300，零手发。★★对账七项全等第20例：rows 10118/10118、full 10118/10118、last_bar 均03:05、today 38/38、首00:00末03:10、bars 39/39；已收盘38根 diff0（03:05 c=45205.15），末根03:10 双侧 pending 排除。★账本压缩后恢复小增：13,189,998B/68,234行（+14行/+2,672B），inode 未变 → 压缩型非尾部，后续仍在长。★真空窗第11例：03:03:06(22123,359/358)→03:11:57(22125,530/530)，间隔8分51秒≈gap 530s(8.83分)；轮次连续 22104→22110→22117→22123→22125。⚠node_run 03:14:01/03:14:02 两轮『开始轮次』与 03:14:05/03:14:07『本轮完成』重叠 → 采集侧三路并发撞 run_node.sh 无互斥再现（台账重复根源）。activate_stuck.flag 系 12-20 06:43 旧旗(budget_exhausted)，本轮守卫 actions 均 PROCEED，非本轮产物。"
 }
