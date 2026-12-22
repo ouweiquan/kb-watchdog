@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 08:07",
-  "source": "seed-43",
-  "online_now": "2026-12-22 08:03:06",
-  "online_lag_sec": 59,
-  "ledger_last": "TH-261222-0755-01",
-  "crontab_lines": 23,
-  "action": "activate",
+  "ts_cst": "2026-12-22 08:10",
+  "source": "seed-53",
+  "online_now": "2026-12-22 08:08:20",
+  "online_lag_sec": 44,
+  "ledger_last": "TH-261222-0800-01",
+  "crontab_lines": 25,
+  "action": "activate+redeploy(refused)",
   "release_id": "-",
-  "note": "★★本相位迟到 21 分（应 07:43，实到 08:04:21），与 seed-33 迟到 24 分（07:33→07:57）同波；同期 :05 于 07:21 正常落盘→**调度层成批延迟，非链路故障**，外部触点 10 分保底在 07:30-08:05 区间失效。首检 crit（cron0/daemon0/哨兵0 + recent_reboot，boot07:59 uptime307s），activate 一次过（哨兵1135）→复核 ok（23/22+daemon1）。c/d 未命中（台账9分、data_json 4s、lag59→100、stale0）→ 零手发零发布。实拉四项全等（9890/07:55/96/2702，体积95​116 vs 95117）、连续第二拍全等，快照v4427-080312距开拍1分。★清表抖动范围扩大：07:31:44与07:32:53相隔仅 69 秒（首见 1 分钟内双恢复），随后 07:32:53→07:57:08 空档 24.2 分（远长于 10 分中位）。累计恢复 1725 次。
+  "note": "★迟到：应 07:53，实到 08:07:55（迟到约 15 分，与 seed-43/33 同波，调度层成批延迟）。首检 crit 4 条（cron0/daemon0/哨兵0/实例重启 boot08:02:40 uptime315s），activate 一次过（哨兵1039），复核 cron23(实测25)/daemon1/哨兵1/ledger8分/data11s。★d 命中：初检 online lag 314>300 且 stale=1 → flock 内 redeploy --as user 被拒 400002553『发布任务已存在』（他相位在途，未造成重复发布）；release-list 核最新 7721913340726316018 已 finished；随后 web_deploy_health 三打全 0/44s、实拉 online_now08:08:20 rows9891 today97 last_bar08:00 与本地一致 ⇒ 314 属他相位发布窗内瞬时读数，无需补发。凭据第 105 轮。★模板第 23 条非法 cron 仍未处理（3428B/23 条，第 23 行为 `17:47 * * * * kb manual --check`，时分写反）；fleet 报 template=22 即因此少算。★多实例并发仍在：node_run 08:09:08/09/09 三行『本轮完成』。"
 }
