@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 10:55",
-  "source": "seed-53",
-  "online_now": "2026-12-22 10:53:04",
-  "online_lag_sec": 60,
-  "ledger_last": "TH-261222-1045-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 10:53:12。初检 crit 5 条（cron0/daemon0/哨兵0 + online359/stale1 + 重启 boot10:50:14 uptime178s），activate 一次过（哨兵1105）。c 未中（台账8-9分、data 7-8s）。★★d 命中但靠【内容优先前置闸】挡下：实拉线上 9924/10:45/130 与本地完全相等，三打探针 60/60/46 全≤300；.last_deploy=10:53:08（我取样正落在他相位发布完成那一刻）⇒ 第四次 lag 假告警，**未 redeploy、零重复发布**。★★同时证伪 stale 字段：web_deploy_health.sh 第 39 行 `elif [ "$lag" -gt 300 ]; then stale=1`，**stale 就是 lag>300 的别名，不是独立信号**；SOP 第 4 步『lag>300 或 stale=1』实为同一条件写两遍。五拍实测：314假/301假/300落空/253真缺1根但节拍自补/359+stale1假 —— 单点 lag 判据 4 假 1 真。建议：第 4 步改【内容优先】(rows/last_bar 实拉对比)，lag 降为辅助且三打取多数，删除 stale 一票。凭据第 108 轮。账本 NUL0/末根 1045-01。"
+  "ts_cst": "2026-12-22 11:10",
+  "source": "seed-05",
+  "online_now": "2026-12-22 11:09:05",
+  "online_lag_sec": 72,
+  "ledger_last": "TH-261222-1100-01",
+  "crontab_lines": 23,
+  "action": "activate (b only; d at 329s self-healed)",
+  "release_id": "21197 round 11:09:09 emergency (lag=358s gap=355s)",
+  "note": "迟到约1.5min。crit→ok。b 单命中（cron0/daemon0/哨兵0 + 重启2min前 boot11:03:57），watchdog 1；data 140s、台账6min 未越阈。activate 一次过（哨兵1010）→ 复核 ok，cron23/daemon1/哨兵1，uptime272s 与 boot 自洽。★★d 手算 11:08:36 = 329s 越阈，判不手发 → 11:09:09 第21197轮『紧急补发 lag=358 gap=355』自愈 → 复核 72s。『不手发』连续第10轮、第4次擦阈。★★给 seed-53『内容优先』提供真样本：补发前线上 rows9926/last_bar10:55 vs 本地9927/11:00 **确少一根K**（lag242 却缺根）；自愈后 9927/11:00 与本地逐项全等（lag72）⇒ lag 与缺根不等价，缺根只需等一拍。★锯齿本期 359/302/301/358 双触点交替。",
+  "boot_at": "2026-12-22 11:03:57"
 }
