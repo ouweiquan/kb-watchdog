@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 17:15",
-  "source": "seed-13",
-  "online_now": "2026-12-22 17:12:07",
-  "online_lag_sec": 152,
-  "ledger_last": "TH-261222-1705-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; d not hit at 58/152)",
-  "release_id": "7722053161410006271 (17:10:12 round 21551 lag=421) / 线上新帧由 seed-05 17:12 redeploy",
-  "note": "准点（应17:13实17:13:42）。★更正前两轮迟到度量：本任务每小时:13 触发，15:23→对应15:13拍（迟10分）、16:24→对应16:13拍（迟11分），此前记『迟到67分钟』系跨拍累加错误。清表第83次，boot17:09:51/uptime231s。a+b 命中（cron0/daemon0/哨兵0、watchdog1），data35s/ledger8min/online58 均未越阈→d 未命中；activate 一次过（哨兵1033）→25/模板22+守护1，复核 ok。★对账最干净形态第14例且整数里程碑：rows 10000/10000、bars 均181、首根均02:15、末根均17:10、last_bar 均17:05 五项全等；确认收盘178根 diff 0；17:05 双侧完全一致；三次带cb实拉 size126985。★发布链4连但间隔拉长至7分、lag 爬至421未回落：16:49:13(364)、16:56:12(419)、17:03:10(419)、17:10:12(421)，无真空窗。⚠️ seed-05 同期抓到并修好**帧缩水事故**：17:10:06 本地帧被写成 rows9179/last_bar 12-19 20:50/total0 而 now 新鲜，17:10:12 连帧发布致线上服三天前旧数据；根因是并发读写 20MB 账本读到前缀截断版；lag/stale 完全测不出（复证 content_guard 必要性）。"
+  "ts_cst": "2026-12-22 17:35",
+  "source": "seed-33",
+  "online_now": "2026-12-22 17:34:38",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261222-1730-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "- (activate内含 web_once 第21576轮 17:34:48 自行补发)",
+  "note": "第186例：半清表（cron0/daemon0/哨兵0、watchdog1），host vefaas-cp4ufl66（与13:33轮同ID），boot17:32:27 uptime108s。台账9分/data127s/online241 均未越阈 → 仅a+b → activate(pid1048)一次过 → 23/22+daemon1+哨兵1，复核 ok，调度准点。★与上轮对照：上轮 lag117→202→300→0 是等自然窗，本轮 activate 内含 web_once 17:34:48 自行补发（online now 17:34:38 real_diff 0），两条路径殊途同归，共同判断依据都是先看 web_once.log 有无发布动作再定手发。→ 『activate 后 c/d 自愈』非经验而是机制：activate 即时刷快照并让 web_once 进入当轮。实拉 online now == local now 完全相同，rows10004==10004（破万）、today210==210、last_bar双17:25，GUARD PASS。凭据第153次。"
 }
