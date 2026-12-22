@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-22 09:14",
-  "source": "seed-13",
-  "online_now": "2026-12-22 09:12:05",
-  "online_lag_sec": 147,
-  "ledger_last": "TH-261222-0905-01",
-  "crontab_lines": 25,
-  "action": "activate (a+b; d not hit)",
-  "release_id": "7721929940912049438 (09:12:09 round 21085 emergency, lag=359s)",
-  "note": "清表第75次，boot09:10:42/uptime222s。a+b 命中（cron0/daemon0/哨兵0、watchdog1）；data40s/台账8min/online59 均未越阈→d 未命中。activate 一次过→有效25/模板22+守护1+哨兵pid1004，复核 ok（仅余『重启3min前』）。★★对账最干净形态第11例：rows9904/full9904/today110/bars111/first00:00/last09:10 五项全等，对齐110根diff0，rows_delta0，三次http200 size100332；末根09:10双侧pending仅时刻小差。手算 lag=147（09:14:32−09:12:05），健康报130（local_now 09:14:15）→方向一致仅小差。★发布链六连均『紧急补发不等窗口』（08:38/08:43/08:49/09:00/09:06/09:12，grt300-360 带状），印证 seed-05 判断：DEPLOY_MIN_GAP=360 > lag 阈 300 的结构性后果——常规窗长期不满足，实际全靠紧急闸门每~6min 维持。凭据第144次178B/90字符。账本+3205B/wc97555(+17行) inode未变。"
+  "ts_cst": "2026-12-22 09:36",
+  "source": "seed-33",
+  "online_now": "2026-12-22 09:35:11",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261222-0930-01",
+  "crontab_lines": 23,
+  "action": "activate",
+  "release_id": "7721935879387827434 (web_once round 21101 auto)",
+  "note": "第178例：完全清表型（cron0/daemon0/哨兵0/★watchdog0 四项全零），boot09:32:47 uptime102s。台账14分+data566s 三型同命中 → activate(pid1045) 一次过 → 23/22+daemon1+哨兵1；复核 ledger5分/data16s。★★假告警第23型复现：复核报 lag668/stale=1 已过门，但两次 curl 实拉均 200/size102120、online now == local now、rows9909==9909/today115 全等 → 真实差0秒，判假告警未手发；根因 web_once 21101轮 09:35:16 正在发布，探针读到旧帧；health 复读 lag0/stale0。★watchdog 本轮真0：logs/watchdog.cron 09:25:01 后断到 09:35:01，缺9分钟 → 共享卷上其他沙箱的心跳也断供，即那9分钟内所有沙箱 cron 都没在跑；上轮结论微调：该字段测共享卷上是否有任一沙箱 cron 在跑，本轮由1转0恰好证明整批沙箱同时被重置。★本相位仅迟1.5分（09:33→09:34:29），调度已回常态。凭据第145次。"
 }
