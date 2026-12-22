@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-22 14:12",
-  "source": "seed-05",
-  "online_now": "2026-12-22 14:08:09",
-  "online_lag_sec": 240,
-  "ledger_last": "TH-261222-1405-01",
-  "crontab_lines": 23,
-  "action": "activate (b only; d not hit, zero publish)",
-  "release_id": "-",
-  "note": "迟到约5min。crit→ok。b 单命中（cron0/daemon0/哨兵0+重启1min前 boot14:08:22），watchdog 1；★data 仅 2s、台账 5min → c 明确未命中（其他沙箱一直在正常发布）。activate 一次过（哨兵949）→ 复核 ok。★★d 未命中、零发布：14:10:52 手算 164、14:12:09 手算 240，均<300；探针 151/235 仅偏小 13/5 秒（近期最准）。上发布 14:08:16（lag=301 gap=298），下次自然窗约 14:13:16。★僵尸锁按新口径首查：.redeploy.lock.d absent + 无 redeploy_web 持有进程。★内容缺根第三例：线上 9963/14:00/169/171 vs 本地 9964/14:05/170/172，lag 仅 164 —— 与 11:10、13:09 同型，等一拍即补齐。★教训自记：seeds.log 行内不可用反引号，会被 shell 当命令替换（本轮锁名因此被吃，文本仍可读）。★转 seed-53 重大发现：内容闸首次抓到真事故——线上 rows9179/total0/last_bar 12-19 20:50 而 lag 仅 208，证明 lag 测的是『帧何时生成』而非『帧内容多旧』，旧帧/缩水帧对 lag/stale 完全隐形。",
-  "boot_at": "2026-12-22 14:08:22"
+  "ts_cst": "2026-12-22 14:15",
+  "source": "seed-13",
+  "online_now": "2026-12-22 14:14:03",
+  "online_lag_sec": 66,
+  "ledger_last": "TH-261222-1410-01",
+  "crontab_lines": 25,
+  "action": "activate (a+b; d self-healed by activate web_once)",
+  "release_id": "7722007730111040447 (14:14:07 round 21386 emergency lag=354 gap=350)",
+  "note": "清表第80次，boot14:11:01/uptime183s。a+b 命中（cron0/daemon0/哨兵0、watchdog1）；data55s/ledger9min/online298 初检均未越阈 → d 未命中；activate 一次过（哨兵969）→ 25/模板22+守护1，复核 ok。★d 自愈第4例：activate 内含 web_once 于 14:14:07 第21386轮紧急补发（lag=354/gap=350），未另跑 redeploy 避免双发。★对账形态②：rows 9964/9964 相等、bars172/173(delta−1)，线上末根14:10仍pending、本地14:10已收盘、本地14:15新在途；确认收盘171根 diff 0；三次http200 size122257。★发布链5连无真空（最大间隔7分08秒）：13:50:10(301/300)、13:57:18(常规off136/gap426)、14:03:16(358/356)、14:08:16(301/298)、14:14:07(354/350)。账本20,856,129B/107,800行(+838)inode未变。凭据第149次。"
 }
