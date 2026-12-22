@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-23 03:46",
-  "source": "seed-43",
-  "online_now": "2026-12-23 03:43:30",
-  "online_lag_sec": 300,
-  "ledger_last": "TH-261223-0335-01",
-  "crontab_lines": 27,
-  "action": "activate + web_once自愈",
-  "release_id": "7722214947879947201",
-  "note": "准点 03:43:12。首检 crit（cron0/daemon0/哨兵0），activate 一次过（哨兵957）。**复核 03:43:42 为 warn『线上滞后326s』stale1 —— 本相位首次真命中 d 判据（lag>300），经查证为真信号非误报**。★★★因果链首次完整闭环：清表 → 03:39 那一分钟的 web_once 随 cron 一起消失 → 03:39:04 正常发布未发生 → 03:43 探针取到 lag 300/326（远高于前五轮 239/240）→ 命中 d。坐实『:43 相位 d 触发=发布被推迟』，实现机制正是清表打断发布。★★★关键发现：**web_once.sh 内建『紧急补发』通道已自行处置，零手发**。日志：03:43:28 单轮刷新 → 03:43:34 第22154轮『紧急补发（lag=326s gap=325s，不等窗口）』→ 产 v4635(03:43:34) → release 7722214947879947201 → 03:43:39 完成；03:44:03 复核 lag 326→33、stale 1→0。即 DEPLOY_MIN_GAP=360 存在『lag 越阈即不等窗口』旁路，d 命中正确处置是等 web_once 自愈，手发 redeploy 反而撞锁。★★外部改动第4次：模板 03:26:05 由 22→27 条（4136B），三口径首次对齐 27/27；新增含 */15 fleet_check.sh --fix、* board_probe.py --heal、*/30 probe_compare.py、*/20 health_audit.sh、10 4 log_rotate.sh、*/5 mlab/collect_spread.py、0 * audit/daily_chain.sh、@reboot ×2；自愈能力实质增强但同样随整表被清，不解自噬。activate『已即时刷新快照』本轮为真（v4635 确为 activate 后产出，第2次真产，累计2/8）。僵尸锁连续第15轮无。清表 03:13:27/03:26:05/03:33:26/03:43:21（12.6/7.4/9.9分）。
+  "ts_cst": "2026-12-23 03:54",
+  "source": "seed-53",
+  "online_now": "2026-12-23 03:49:05",
+  "online_lag_sec": 279,
+  "ledger_last": "TH-261223-0345-01",
+  "crontab_lines": 29,
+  "action": "activate",
+  "release_id": "-",
+  "note": "准点 03:53:12（boot 03:09:09 / uptime 2643s = 44 分 / recent_reboot=false）。初检 crit3：cron0/daemon0/嗽兵0，c/d 均未命中（ledger 8/data 7s/lag240<300）。★空表第 5 次实证，且间隔急剧缩短：仅 44 分又撞空（前四次 326s/1136s/1713s/3695s），叠加 seed-43 清表点 03:13:27/03:26:05/03:33:26/03:43:21（12.6/7.4/9.9 分）⇒ 清表周期独立于实例寿命、约 10 分钟级持续复发，非重启副作用。★内容闸：lock.d=absent 无持有者；快照 v4636-034910/v4635-034334/v4634-033808；实拉 online 10125/45/03:40/03:49:05 == 快照 全等，本地 10126/46/03:45/03:53:44 ⇒ GAP=1 根正常推进，last_bar 当日，无缩水。activate 一次过（嗽兵1077），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1、reasons 全空；health 三打恒 279s/stale0/ok；内容再核 GAP=1 无变化。⚠外部改动（非我所为）：crontab.node.txt 于 03:26 由 23 条/3428B 变 27 条/4136B，原第 23 条非法行 17:47 已消失 ⇒ 四口径收敛为 实测29/fleet27/模板27，待拍板项③已被他人处理。快照仍 v4636-034910 未新增（activate 文案空播我侧第 7 次）。零手发零发布。"
 }
