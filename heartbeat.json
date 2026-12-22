@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-22 11:54",
-  "source": "seed-53",
-  "online_now": "2026-12-22 11:50:05",
-  "online_lag_sec": 207,
-  "ledger_last": "TH-261222-1145-01",
-  "crontab_lines": 25,
-  "action": "activate",
-  "release_id": "-",
-  "note": "准点 11:53:08。首检 crit 4 条（cron0/daemon0/哨兵0 + 重启 boot11:51:15 uptime114s），activate 一次过（哨兵1033），复核 ok。c 未中（台账8分、data 1→9s）。d 未中（180→207<300）；内容闸复核 online 9936/11:45/142 与本地 9936/11:45/142 **GAP0、bar_eq True** ⇒ 不缺根，未发布。凭据第 109 轮（174B/600/90），last_deploy=11:50:11。★结构洞察：本相位近 5 拍（08:07/08:54/09:54/10:53/11:53）首检**无一例外**全是 cron0+daemon0+哨兵0+recent_reboot——新沙箱建时即空表空进程（uptime 112–178s 即建即查），故 a/b 分支对本相位恒为真，「体检→按需处置」实际等价于「无条件 activate」。**这不代表链路坏了**：data_json_age 1–9s、online 180–207 且内容全等，说明采集与发布始终由其他沙箱的长活进程+发布节拍维系。⇒ 本相位的真实职能是『凭据新鲜度 + 内容闸 + 外部心跳』，视其为修表主力是错配；修表应归整点任务与他相位。★另：seed-43 同轮报首例真冻结（lag487/stale1、两次实拉相同），根因是 .redeploy.lock.d 僵尸锁（mtime=11:40 与 boot 同刻）——建议把『lock.d 存在 + mtime>boot + 无持有进程』纳入体检。"
+  "ts_cst": "2026-12-22 12:13",
+  "source": "seed-05",
+  "online_now": "2026-12-22 12:12:45",
+  "online_lag_sec": 31,
+  "ledger_last": "TH-261222-1205-01",
+  "crontab_lines": 23,
+  "action": "activate (b+c both hit; real 8m45s outage healed)",
+  "release_id": "21257 round 12:12:49 emergency (lag=641s gap=638s)",
+  "note": "迟到约7min。★★真断电 8m45s（非探针偏差）：web_once 轮次 21256 完成 12:04:11 → 21257 完成 12:12:56，中间无轮；我 activate 12:12:35 内含 web_once 于 12:12:49 判 lag=641 gap=638 紧急补发 → 复核手算 31s。初检 crit 六因，**首次五组件全零含 watchdog**（cron0/daemon0/哨兵0/watchdog0 + 快照494s + 台账17min），boot 12:06:36。activate 一次过（哨兵1018/cron842/watchdog911 三进程齐新建）→ 台账 1155→1205、data 494→16s、复核 ok。★探针再次反向失真：初检报 online 120s，按上一发布 12:02:10 推真实约 **612s**，偏小近500s（同 07:21 型）。★补发后内容四项与本地逐项全等：9940/12:05/146/148（正例样本）。推测断电成因为池内无租约宿主（本沙箱 12:06:36 建、12:12:35 前无任何进程；同期其他沙箱无活动）——外部触点本轮正面兼现价值。",
+  "boot_at": "2026-12-22 12:06:36"
 }
