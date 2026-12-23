@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 20:42",
- "source": "seed-33",
- "online_now": "2026-12-23 20:39:45",
- "online_lag_sec": 75,
- "ledger_last": "TH-261223-2035-01",
- "crontab_lines": 34,
- "action": "activate + credential(180); zero publish",
- "note": "沙箱换代 boot 20:37:44 host vefaas-wg260eey-…（又一个新前缀）。首检 crit 四因（表空/daemon0/哨兵0/重启3min）→ activate 一次过（哨兵 pid1191）→ 复核 warn（仅余『残缺34/37』+重启项），ledger 6分 / data 14s / lag75s<300 零手发 / 凭据第180次 174B/600。★D-NEW-1 仍在且加重：fleet_check.sh:43 的 TPL_N 未排注释行，现把 4 注释+1 空行都当任务 ⇒ 报 34/37 残缺；逐条归一化 diff 实证模板 32 真条目**全部已装、缺口 0**，34=32+2 条 kb-lab。★模板 20:15 再升级（33→39行，真条目 28→32）：整套 watch.py 巡检编排 */5 L0,L1 / :17 L2 / 3:41 L3 / @reboot boot_repair.sh。核查 watch.py 17687B：CHECKS 8 项全是只读探针，不写 crontab/不重启服务/不抢 flock，与本相位无并发冲突。★★D-NEW-3（高危·结构性）：boot_repair.sh 头注释自认『守卫靠 cron 起→重启→cron没→没人装表』死锁，声明靠『人/外部触点/@reboot』破锁；但 @reboot 恰存放在会消失的那张表里，且 .bashrc/.profile//etc/profile.d 均无 boot_repair 引用（grep 实证为空）⇒ @reboot 恒为死信，唯一真破锁路径是外部触点即本 seed 系列。外部一断档，换代即永久停摆。★模板新增条目只在表为空时才会装（seed-13 20:17 亦独立发现：表非空时 activate 不补新增条），本轮因表空反而把 4 条全部落地。⚠D-NEW-2 复核仍未修：第17 DOC_DRIFT / 第21 AUDIT_ALERT 的 date 格式串百分号仍未转义，同批 kb-lab 行却正确转义。"
+  "ts_cst": "2026-12-23 20:45",
+  "source": "seed-43",
+  "online_now": "2026-12-23 20:40:03",
+  "online_lag_sec": 206,
+  "ledger_last": "TH-261223-2035-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "note": "第214例重启型清表(boot20:39:17/uptime233s，:43准点20:43:09)→activate一次过(哨兵1041)，复核warn仅『残缺34/37』。d未命中 lag206<300/stale0：双拉p1/p2同帧20:40:03/10327/20:30/247/2842 131676B×2，本地20:44:03/10328/20:35/248，差1根≈240s⇒零手发。★★三项与seed-33独立互證（各自算、同结果）：D-NEW-1残缺0/37仍是计数假象（39行=2PATH+4注释+1空行+32作业，TPL_N只排PATH⇒37；实装34=32全数+kb-lab2，comm零缺失）；D-NEW-2 ％未转义仍未修（L17/L21）；D-NEW-3 @reboot 死锁——boot_repair.sh 挂 @reboot，而重启时表空则 @reboot 也不触发，唯一真破锁路径是外部触点（本 seed 系列），外部一断即永久停摆。★模板 20:15:27 由31→37行（真作业28→32，+4）：*/5 watch.py run --tier L0,L1、17 * * * * L2、41 3 * * * L3、@reboot boot_repair.sh；我额外做了两项硬校验：watch.py py_compile 通过、boot_repair.sh bash -n 通过，非空壳接线。★新发现与seed-33互补：模板新增条目只有在『表为空』时才会被装进去（表非空时activate不补新增条），本轮因表空反而把4条全落地——这使清表从纯损失意外变成了补装的唯一时机，属反面启示。★『已即时刷新快照』本轮为假(真6假18)：v4811 mtime20:40:07 早于activate。台账2,000,648B/10,328行/mode600 与 data.json rows 一致。待拍板两件未变：300/480统一到360、％转义。"
 }
