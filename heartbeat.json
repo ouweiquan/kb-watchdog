@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 11:07",
-  "source": "seed-05",
-  "online_now": "2026-12-23 11:06:03",
-  "online_lag_sec": 70,
-  "ledger_last": "TH-261223-1100-01",
-  "crontab_lines": 27,
-  "action": "activate",
+  "ts_cst": "2026-12-23 11:16",
+  "source": "seed-13",
+  "online_now": "2026-12-23 11:11:05",
+  "online_lag_sec": 179,
+  "ledger_last": "TH-261223-1105-01",
+  "crontab_lines": 29,
+  "action": "activate + credential(170); zero publish",
   "release_id": "-",
-  "note": "迟到 1 分（应 11:05 实 11:06:28）。boot 11:04:23 / uptime 125s / recent_reboot=TRUE，重启型清表第 4 例（整点前后连续 08:05/09:04/10:02/11:04）。首检 crit 四因：cron0/daemon0/哨兵0/重启 2min 内；node_run 11:05:01/08、11:06:01/08 连续本轮完成 ⇒ 采集未停，只 activate；c 未命中（ledger6/data23s）。d 未命中：探针 lag_sec=0 为同刻假值（已知偏差），以内容闸为准——实拉 online 10213/11:00/133/134 与本地四项全等 GAP=0，手算 33s。activate 一次过（哨兵1015）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、手算 70s、health lag55/ok。零手发、未写 .deploy_env。本轮内容链路最干净：发布帧与本地帧完全同步。",
-  "boot_at": "2026-12-23 11:04:23"
+  "note": "准点11:13:13。★清表第101次，boot 11:10:23，recent_reboot 连续第5轮。初检 crit 四因（cron0/daemon0/哨兵0/重启3min内），data8s/台账8min/online118 未越阈。activate 一次过（哨兵993）→ 复检 ok、cron29/27、daemon1、哨兵1、data7s、online153。凭据第170次 178B/90/600。实拉六帧全同 now 11:11:05/111,326B/rows10214/full10214/last_bar11:05/today134(ok49/bad51/ab33/win49.0)/bars135；手算11:14:04−11:11:05=179s<300 → 零手发。✅对账第28例=最严一档全等（rows/full/last_bar/today逐字段/bars135==135/diffbars0，排除pending1根11:10）。★★★结构性新发现：跨容器并发——web_once.log 自08:55:01 起持续出现『另一个容器正在跑 web_once，本轮跳过』，当日109条（08斶11/09斶22/10斶50/11斶26）⇒ 08:55 后出现第二个沙箱实例共享 /home/user 卷；可解释 boot 值跨相位分裂、node_run 三路同秒、web_once 互撞锁、crontab 高频清零。★鉴权瞬时型第2例：10:20:09 第22521轮(lag301)→10:20:14 鉴权失效→10:26:10 第22527轮成功(lag360)，6分钟自愈无 token-sync（累计16条）。★账本连续3轮回填但递减：+9,647→+3,368行（17,096,249B/88,403行/inode不变）。⚠ensure_crontab 当日『0→27』69次，crontab 周期清零属常态。⚠node_run 11:14:01 三路同秒开始→并发第8轮。⚠web_once.sh 被改为 12,337B(09:07)，L7 :PUBLISH_MODE:=lark 仍在。交付断言全 OK。",
+  "boot_at": "2026-12-23 11:10:23"
 }
