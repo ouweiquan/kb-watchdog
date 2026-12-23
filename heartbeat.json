@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-24 04:17",
-  "source": "seed-05",
-  "online_now": "2026-12-24 04:16:03",
-  "online_lag_sec": 47,
-  "ledger_last": "TH-261224-0410-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "-",
-  "host": "vefaas-114gnww2-f21ed1juh9-dcm2mj01vodm0oc21cfg-sandbox",
-  "note": "迟到 69 分（应 04:05 实 04:13:52）。crit 五因（cron0/daemon0/哨兵0/watchdog0/data 588s/台账 18min），uptime 2619s 无重启。★同型复发第 2 次：web_once 跨容器僵死锁（锁主 5m1tmhyi / pid 8144 / ts 04:05:02，age 到 655s 才被 mv 接管，04:15:01 时 age 599<600 仍让路）⇒ 导出冻结 04:04→04:16 共 12 分钟，与 02:17 轮完全同长。★★关键串联：锁主短码 5m1tmhyi 正是 seed-53 在 03:53 那拍的本机 host ⇒ 该兄弟容器在 04:05 又一次清表、把 mid-run 的 web_once 杀掉留下孤儿锁；我的 12 分钟黑窗根因是 "兄弟容器清表 → 孤儿锁" 而非我本机。node_run 04:05:01 停 9 分后随 activate 04:14:16 恢复 ⇒ c 命中但未跑 revive。内容闸 GAP=0（online 10419/04:10 == local）。⚠% 未转义 L22 回灌。降 STALE→240 可把黑窗压到 ~5 分钟。",
-  "boot_at": "2026-12-24 03:30:13"
+ "ts_cst": "2026-12-24 04:21",
+ "source": "seed-13",
+ "online_now": "2026-12-24 04:16:03",
+ "online_lag_sec": 173,
+ "ledger_last": "TH-261224-0410-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(187); zero publish",
+ "release_id": "-",
+ "note": "迟到 64 分（应 04:13 实 04:18:17），连续第 11 个超 1 小时。容器 3jpjvros（新前缀 dcm2mdo1），boot 03:19:40、uptime 3517s、recent_reboot=false ⇒ 第四次印证清表非重启驱动。初检 crit 三因 cron0/daemon0/哨兵0（watchdog 存活 1）；data 13s、台账 8 分。activate 一次过：crontab 重装（04:18:27 0->34，当日累计 1988->1993）、cron 拉起、哨兵 pid1013、即时刷新快照 ⇒ 复核 warn（仅 34/37 口径缺陷，非注释 36 行、防护 9 条、模板 5812B/20:15 未变）。★★本轮捕捉到真实发布空窗约 15 分钟：web_once 04:04:09 断言 lag179s（online 冻在 04:01）后直到 04:16:07 才紧急补发（lag=899s 超 480 界），交付断言未过、DELIVERY_ALERT 落盘；04:17:07 lag 61s 恢复，04:18:39 告警转 ok=true。seed-05 侧同拍指纹一致（跨容器僵死锁 → 孤儿锁，锁主是 03:53 的兄弟容器 5m1tmhyi）⇒ 黑窗根因为「兄弟容器清表杀掉 mid-run web_once 留孤儿锁」，非单机故障。★web_once 轮次计数从 23511 归 1（就地裁剪后重计，非新进程；轮次连续性判据须按日志裁剪重置处理）。六帧全同（now04:16:03 / rows10419 / last_bar04:10 / bars52 首00:00 末04:15 pending / today51），手算 173s<=300、stale0 ⇒ 零手发、零 revive。★对账第 45 例 diffbars=0 且 only_online=[]/only_local=[] 双空全等（本地 now04:18:34 同构）。凭据第 187 次 178B/90/600；04:14:19 token-sync 又自行刷一次（第 104 次）。账本 inode 未变 2,017,846B / 10,420 行(+12)，末行 156945,TH-261224-0410-01,…,强空头,空空。⚠host_ready 148x 未再增、key_audit 10x、content_seal 1x（跨日误报）、seal_daily 外锚失败未消；DAILY 629B@03:07 open=4；watch 04:17 ok2/warn1/crit0。export_web.py 15587B/333 行、index.html 均未动。",
+ "boot_at": "2026-12-24 03:19:40"
 }
