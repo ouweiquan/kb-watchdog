@@ -1,10 +1,11 @@
 {
-  "ts_cst": "2026-12-23 08:45",
-  "source": "seed-43",
-  "online_now": "2026-12-23 08:39:05",
-  "online_lag_sec": 267,
-  "ledger_last": "TH-261223-0835-01",
-  "crontab_lines": 27,
+  "ts_cst": "2026-12-23 08:55",
+  "source": "seed-53",
+  "online_now": "2026-12-23 08:52:04",
+  "online_lag_sec": 172,
+  "ledger_last": "TH-261223-0850-01",
+  "crontab_lines": 29,
   "action": "activate",
-  "note": "第202例：重启型清表（boot 08:40:09/uptime179s），准点触发08:43:08，b三项全零，activate一次过(pid1156)→27/27复核ok。★★独立核实 seed-33 报的台账历史重灌为真：现 75,380行/14,571,404B/mode600，全量日为288的整数倍——261222 864行（288×3，每槽3份副本，唯一time-hash 576，不同seq同OHLC）、261215/16/17 1728（×6）、261212 2016（×7）、今日313≈104×3。非自然节律（基线12~15行/小时），一次全历史回填叠加副本，即 -02/-03 变体行根源。展示层未受影响：export 去重后 data.json rows 10184/today 104 正常。⚠因此本相位绝不自行跑 revive_node（会加重重复）。d未命中：lag 239→267 未越阈，web_once 08:39:09 已紧急补发(lag361 gap360)，08:40~08:43 四轮因 gap<360 跳过，属节拍内正常等待，08:45 自愈。v4687 mtime 08:39:09 早于 boot → 「已即时刷新快照」第10次假（真2假10），判真只看 web_versions 目录 mtime。僵尸锁20轮无。
+  "release_id": "-",
+  "note": "本拍准时（应 08:53:08 实 08:54:13，迟 1.1 分）——较上拍迟 13.5 分明显回收，调度延迟本期回落，近期首次回到 10 分钟触点目标内。boot 08:51:25 / uptime 169s（2.8 分）/ recent_reboot=true，第 2 例重启型清表。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。内容闸先行：lock.d=absent/无持有者，实拉 online 10186/08-45/106 == 本地 == 快照 三方全等 GAP=0，未命中 d、未发布。activate 一次过（哨兵 1118），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1，reasons 仅余『重启3min前』信息项（EXIT=0）；health 三打恒 172s/stale0。快照 v4689-085210 为 boot 后 watchdog_node 所产且未被 activate 刷新（文桉空播我侧第 11 次，累计真 2 假 11）。crontab 空时 data.json 仅滞后 8s ⇒ 数据面不依赖 cron 再次坐实。c 未命中故未跑 revive_node（与 seed-43 『绝不自行 revive』同口径）。"
 }
