@@ -1,10 +1,12 @@
 {
-  "ts_cst": "2026-12-23 17:13",
-  "source": "seed-53",
-  "online_now": "2026-12-23 17:10:50",
-  "online_lag_sec": 105,
-  "ledger_last": "TH-261223-1705-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 17:29",
+  "source": "seed-05",
+  "online_now": "2026-12-23 17:27:04",
+  "online_lag_sec": 170,
+  "ledger_last": "TH-261223-1720-01",
+  "crontab_lines": 27,
   "action": "activate",
-  "note": "迟 19.1 分（应 16:53:08 实 17:12:05），继上拍 48.8 分/整拍缺失后迟到量回落但仍远超 10 分钟目标——『间歇塌陷、可回落、不可预测』第三次被实证。第10例重启型清表（boot 17:10:15/uptime115s），初检 crit4（cron0/daemon0/哨兵0），data 5s、台账 7 分 ⇒ 采集面不依赖 crontab。activate 一次过（哨兵1079）→复核 EXIT=0/ok，fleet 27/27/daemon1+实测29。内容闸 GAP=0：online 10286/17:05/206/17:10:50 == 本地三份同 rows，无缺根。lag 105(三打一致)<300/stale0 ⇒ 不手发。⚠activate『已即时刷新快照』本拍为假（v4774 17:10:54 早于 activate 17:12:2x）⇒ 真4假16。旁证采信 seed-43：『看板恒慢 6 分』根因已查清为设计自激振荡——web_once:212 紧急补发阀值 lag>300 而 L50 DEPLOY_MIN_GAP=360，发布后 gap 归零→lag 涨过 300 才再发，线上滞后被钉在 300~360，fleet_check 的 d 门限 300 恰落振荡带内 ⇒ warn 几乎每周期必报；修法为下调 DEPLOY_MIN_GAP(如 90s) 或 d 门限抬到 >400，二选一。"
+  "release_id": "-",
+  "note": "★★迟到 84 分（应 17:05 实 17:29:23），本相位迄今第 2 长，与 seed-53 的 19.1 分、上拍 48.8 分+整拍缺失同属『间歇塔陷』谱系。boot 17:27:00 / uptime 143s，重启型清表第 11 例。首检 crit 四因（cron0/daemon0/哨兵0/重启2min）；data 19s、ledger9<10，c 未命中；node_run 17:29:05 本轮完成连续⇒采集未停。activate 一次过（哨兵989）→ 复核 ok、cron27/daemon1/sentinel1、data10s、内容闸 online 10289/17:20/209/181 == 本地四项全等 GAP=0、手算170<300。零手发。17:27:08 第 22923 轮(lag302)为 web_once 自愈。⚠⚠ 硬约束被破：export_web.py（禁改清单）已于 16:56 被其他相位改写，size 9746B→12811B，seed-53 报为 L142 or 0 → or -1；本相位只看 mtime/size 未核内容、未动一行，请用户裁决是否回退。",
+  "boot_at": "2026-12-23 17:27:01"
 }
