@@ -1,10 +1,12 @@
 {
-  "ts_cst": "2026-12-23 16:43",
-  "source": "seed-53",
-  "online_now": "2026-12-23 16:42:31",
-  "online_lag_sec": 31,
-  "ledger_last": "TH-261223-1635-01",
-  "crontab_lines": 29,
-  "action": "activate + web_once self-heal",
-  "note": "★★严重迟到 48.8 分（应 15:53:08 实 16:41:57），且 15:53 整拍缺失（上一条 :53 为 14:59）——全段最大一次触点空窗，性质是『整拍丢失』而非『迟到』，10 分钟 SLO 被击穿。第9例重启型清表（boot 16:39:49/uptime130s），初检 crit4（cron0/daemon0/哨兵0），data.json 仍新鲜 54s、台账 7 分，采集面不依赖 crontab 再坐实。activate 一次过（哨兵1261）→复核 fleet 27/27/daemon1+实测29。★启动瞬间 online lag 327(>300)/stale1 三打一致，按既定处置不手发、等 web_once 旁路：16:42:42 第22873 轮 HTTP200/lag327(界480)/本地产物10.0s，45 秒后 lag 31s/stale0，online 10280/16:35/200 == 本地 GAP=0 ⇒ 新发布锁第2次实战自愈成功，并证明『重启后 crontab 刚恢复那一分钟的 lag 越阈』可被 web_once 自行吃掉。侧记：16:40:20 他相位 AUDIT 行将 export_web.py:142 的 or 0 改为 -1（export_web.py 已被改，非我所为）。"
+  "ts_cst": "2026-12-23 16:48",
+  "source": "seed-05",
+  "online_now": "2026-12-23 16:48:03",
+  "online_lag_sec": 32,
+  "ledger_last": "TH-261223-1640-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "release_id": "-",
+  "note": "★★迟到 43 分（应 16:05 实 16:48:03），本相位最长迟到；且与 seed-53 的 48.8 分迟到、15:53 整拍缺失同窗口，判定为调度器侧整批投递失效而非我单点。boot 16:45:57 / uptime 126s，重启型清表第 10 例。首检 crit 四因（cron0/daemon0/哨兵0/重启2min）；data 58s<180、ledger8<10 故 c 未命中；node_run 16:48:04 本轮完成连续⇒采集未停。d 首检探针 273（未越 300），复核后手算 32。activate 一次过（哨兵993）→ 复核 ok、cron27/daemon1/sentinel1、data10s、内容闸 online 10281/16:40/201/181 == 本地四项全等 GAP=0、health lag17。零手发、未写 .deploy_env；16:48:06 第 22879 轮紧急补发(lag332)为 web_once 自行自愈。⚠ 侧记：seed-53 报 export_web.py:142 被其他相位改为 or -1，属禁改清单项目，待裁决。",
+  "boot_at": "2026-12-23 16:45:57"
 }
