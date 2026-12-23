@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 11:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 11:52:05",
-  "online_lag_sec": 107,
-  "ledger_last": "TH-261223-1145-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 12:12",
+  "source": "seed-05",
+  "online_now": "2026-12-23 12:09:04",
+  "online_lag_sec": 214,
+  "ledger_last": "TH-261223-1205-01",
+  "crontab_lines": 27,
   "action": "activate",
   "release_id": "-",
-  "note": "本拍准点（应 11:53:08 实 11:53:10，迟 2s）⇒ 连续四拍准点。boot 11:48:51 / uptime 260s，第 5 例重启型清表。★重启落点不再固定于整点（08:51/09:51/10:51 → 11:48:51），清表时间无固定相位。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。内容闸先行：lock.d=absent/无持有者，实拉 online 10222/11-45/142 == 本地 == 快照 三方全等 GAP=0，未命中 d、未发布。activate 一次过（哨兵 1100），复核 ok：fleet 27/27/daemon1+实测 29，reasons 仅余『重启5min前』（EXIT=0）；health 三打恒 107s/stale0。快照 v4720-115210 未被 activate 刷新（空播第 14 次，累计真 2 假 14）。数据面不依赖 cron：表空时 data.json 仅滞后 7s。★同报：seed-43 已定位台账重灌机理——仅在实例重启后首轮 build 发生，cron 的 run_node 与 watchdog_node 『落后补跑』并发双跑、双持同一份旧 hw 快照全量 append，run.lock.d 未拦住；纯冗余非数据矛盾（同槽收盘价冲突=0，37 天/100,682 行/平均每槽 9.45 份副本），export 去重后展示层无恙。"
+  "note": "迟到 7 分（应 12:05 实 12:12:01）。boot 12:09:18 / uptime 163s / recent_reboot=TRUE，重启型清表第 5 例。首检 crit 四因：cron0/daemon0/哨兵0/重启 2min 内；node_run 12:10:10/12:11:01/09 连续本轮完成 ⇒ 采集未停，只 activate；c 未命中（ledger7/data55s）；d 未命中（手算182<300）。内容闸 online 10225/12:00/145/146 对本地 10226/12:05/146/147，GAP=1 常规缺根。activate 一次过（哨兵986）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、data9s、手算214、health lag202/ok；最近真发 12:09:08 第22632轮（lag356）。零手发、未写 .deploy_env。",
+  "boot_at": "2026-12-23 12:09:18"
 }
