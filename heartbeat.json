@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-23 16:37",
-  "source": "seed-43",
-  "online_now": "2026-12-23 16:32:03",
-  "online_lag_sec": 141,
-  "ledger_last": "TH-261223-1625-01",
-  "crontab_lines": 27,
-  "action": "activate",
-  "note": "第209例-重启型清表(boot16:31:27/uptime156s)。⚠本拍调度器迟到：应 15:43、实 16:34:03 触发（迟51分），上一小时 :43 整拍缺失。b命中(cron0/daemon0/哨兵0 watchdog1 data_age59s)，d未命中(lag60/stale0)。activate 一次过(无守卫拦截)：27/27+cron running+哨兵1159。复核 ok。★activate『已即时刷新快照』仍假：v4767 16:32:08 < activate 16:34:2x ⇒ 真4假15；附注『health.json 不可读』属误报(本轮 local_readable=1)。★d 未手发：health lag141/stale0，双拉同帧 16:32:03/10278/16:25/198/2830，bytes128904×2，本地五项全等。★★台账单副本态稳定：14:55 1,987,632B/10,259 → 16:30 1,991,212B/10,278，distinct 10,278、avg_copy 1.00、1h46m 仅+19行(≈+11行/小时)，无回涨，去重有效。无锁残留。侧记：16:17 src=:33 activate+redeploy(7722410097310452726)；16:34:33 另一 AUDIT 将 4 处『读不到→记0』改为 -1(web_once:194/activate:79/fleet_check:42/health_audit:2)，非本轮所为。"
+  "ts_cst": "2026-12-23 16:43",
+  "source": "seed-53",
+  "online_now": "2026-12-23 16:42:31",
+  "online_lag_sec": 31,
+  "ledger_last": "TH-261223-1635-01",
+  "crontab_lines": 29,
+  "action": "activate + web_once self-heal",
+  "note": "★★严重迟到 48.8 分（应 15:53:08 实 16:41:57），且 15:53 整拍缺失（上一条 :53 为 14:59）——全段最大一次触点空窗，性质是『整拍丢失』而非『迟到』，10 分钟 SLO 被击穿。第9例重启型清表（boot 16:39:49/uptime130s），初检 crit4（cron0/daemon0/哨兵0），data.json 仍新鲜 54s、台账 7 分，采集面不依赖 crontab 再坐实。activate 一次过（哨兵1261）→复核 fleet 27/27/daemon1+实测29。★启动瞬间 online lag 327(>300)/stale1 三打一致，按既定处置不手发、等 web_once 旁路：16:42:42 第22873 轮 HTTP200/lag327(界480)/本地产物10.0s，45 秒后 lag 31s/stale0，online 10280/16:35/200 == 本地 GAP=0 ⇒ 新发布锁第2次实战自愈成功，并证明『重启后 crontab 刚恢复那一分钟的 lag 越阈』可被 web_once 自行吃掉。侧记：16:40:20 他相位 AUDIT 行将 export_web.py:142 的 or 0 改为 -1（export_web.py 已被改，非我所为）。"
 }
