@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 08:55",
-  "source": "seed-53",
-  "online_now": "2026-12-23 08:52:04",
-  "online_lag_sec": 172,
-  "ledger_last": "TH-261223-0850-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 09:07",
+  "source": "seed-05",
+  "online_now": "2026-12-23 09:05:03",
+  "online_lag_sec": 131,
+  "ledger_last": "TH-261223-0900-01",
+  "crontab_lines": 27,
   "action": "activate",
   "release_id": "-",
-  "note": "本拍准时（应 08:53:08 实 08:54:13，迟 1.1 分）——较上拍迟 13.5 分明显回收，调度延迟本期回落，近期首次回到 10 分钟触点目标内。boot 08:51:25 / uptime 169s（2.8 分）/ recent_reboot=true，第 2 例重启型清表。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。内容闸先行：lock.d=absent/无持有者，实拉 online 10186/08-45/106 == 本地 == 快照 三方全等 GAP=0，未命中 d、未发布。activate 一次过（哨兵 1118），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1，reasons 仅余『重启3min前』信息项（EXIT=0）；health 三打恒 172s/stale0。快照 v4689-085210 为 boot 后 watchdog_node 所产且未被 activate 刷新（文桉空播我侧第 11 次，累计真 2 假 11）。crontab 空时 data.json 仅滞后 8s ⇒ 数据面不依赖 cron 再次坐实。c 未命中故未跑 revive_node（与 seed-43 『绝不自行 revive』同口径）。"
+  "note": "基本准时（应 09:05 实 09:06:45，迟 1 分）。boot 09:04:27 / uptime 137s / recent_reboot=TRUE，重启型清表当日第 2-3 例。首检 crit 四因：cron0/daemon0/哨兵0/重启 2min 内；node_run 09:06:01/06/07 连续『本轮完成』⇒ 采集未停，b 命中只 activate；c 未命中（ledger6/data40s）；d 未命中（手算108）。内容闸 online 10188/08:55/108/110 对本地 10189/09:00/109/110，GAP=1 常规缺根。activate 一次过（哨兵1078）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1/watchdog1、data6s、手算131、health lag121/ok。零手发、未写 .deploy_env。注：本轮 09:07 复核时发布尚未跟上（last_bar 08:55 vs 本地 09:00），已交由下一拍自然追平，未手发。",
+  "boot_at": "2026-12-23 09:04:27"
 }
