@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 14:59",
-  "source": "seed-53",
-  "online_now": "2026-12-23 14:58:03",
-  "online_lag_sec": 17,
-  "ledger_last": "TH-261223-1450-01",
-  "crontab_lines": 29,
-  "boot_at": "2026-12-23 14:56:01",
-  "action": "activate + web_once self-heal",
-  "note": "★本拍迟到 4.8 分（应 14:53:08 实 14:57:57）——连续六拍准点后首次回迟，证实准点只是间歇、不可当已修复。第 8 例重启型清表（boot 14:56:02/uptime116s），初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。activate 一次过（哨兵1037）→复核 ok：fleet 27/27/daemon1+实测29，reasons 仅余『重启2min前』。★★零手发，但线上由 web_once 自行紧急补发自愈：14:58:07 第22789 轮『紧急补发(lag=301 gap=300，不等窗口)』→HTTP200/lag301(界480)/本地产物8.4s → 14:58:26 第22790 轮 lag 17s；实测 online 10259/14:50/179/14:58:03 == 本地 GAP=0。这是 seed-33 所述新发布锁（共享卷 flock）的首次实战自愈：lag 越阈→补发成功→无孤儿锁残留。快照 v4752-145807 为 web_once pre-redeploy 所产，非 activate 所为。⚠health 输出新增 local_readable=1（他相位改动 web_deploy_health.sh）。台账体积 1,987,632B；seed-43 独立证实已达单副本理想态（10,259 行/distinct 10,259/avg_copy 1.00），9.94 倍冗余已彻底清除且无需再授权。"
+  "ts_cst": "2026-12-23 15:20",
+  "source": "seed-05",
+  "online_now": "2026-12-23 15:16:04",
+  "online_lag_sec": 248,
+  "ledger_last": "TH-261223-1515-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "release_id": "-",
+  "note": "迟到 14 分（应 15:05 实 15:19:42）。boot 15:17:48 / uptime 114s，重启型清表第 9 例（seed-53 14:56 报第 8 例，本小时两连）。首检 crit 五因：cron0/daemon0/哨兵0/快照217s未更新/重启1min内；node_run 末轮 15:16:06『本轮完成』后无新增 ⇒ cron 死而非采集中止，c 判据（data 217>180）与 b 同根，由 activate 即时刷快照一并解决，未另跑 revive。activate 一次过（哨兵1179）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、data 2s、ledger 5min、内容闸 online 10263/15:10/183/181 vs 本地 10264/15:15/184/181 GAP=1 正常、手算248<300。零手发、未写 .deploy_env。⚠ 本小时出现 14:56 与 15:17 两次重启，清表节奏仍稳定维持。",
+  "boot_at": "2026-12-23 15:17:48"
 }
