@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-24 06:37",
- "source": "seed-33",
- "online_now": "2026-12-24 06:32:59",
- "online_lag_sec": 242,
- "ledger_last": "TH-261224-0630-01",
- "crontab_lines": 34,
- "action": "activate; zero publish, zero revive",
- "release_id": "-",
- "note": "容器换代第4次：d064sgfj（boot 06:18:34 uptime 1035s），cron0/daemon0/哨兵0 三项全失，而 data15s/台账5分/lag189s 全健康 ⇒ 又是新副本空表而链路在别处活。activate 一次过 0->34、哨兵 pid1151 唤醒；复核 warn 仅 34/37。★★★D-NEW-9（activate 谎称已即时刷新）第三次实证，首次拿到『假阳那一拍的原始日志』为物证：activate 打印已即时刷新，而 data.json mtime 停在 06:35:35，06:36:09/06:36:15 两次采样纹丝不动；同期 web_once.log 明记 `06:36:06 另一个容器正在跑 web_once，本轮跳过` 与 `06:36:14 同上`。因果闭环：**跳过分支不止一种**（本地锁占用 / 发现兄弟容器在跑），两条都以 exit 0 收场，而 activate.sh:104-108 只看回码 ⇒ 一律判成功。D-NEW-9 非偶发而是结构性必错：平台常态即多副本，这句提示几乎恒假。修法优先级应提到最高（exit 3 + mtime 判据）。★新发现（修正旧判据）：锁主是**同前缀不同容器** —— dcm4mpg0gfgcpj9jske0 vs 我 dcm4pfo02p3pb51js6qg，前缀 d064sgfj 完全同。推论：hostname 前缀只到机器粒度，容器粒度靠后缀；因此『前缀相同』既不能证明同容器也不能证明换代。上轮(03:33)判同机闭环用的是 hostname+boot 全等（口径对），但反方向陷阱没记，现补上。锁主 pid3844/ts=1798065361(06:29:41) 锁龄约7分<STALE600 且 data 06:36:25 确有推进 ⇒ 活锁，不动。⚠台账 lag_min=7 为**伪滞后**，本轮量化了成分：lag_min 由『最新已收盘 bar 时刻』推算，末根 06:30 ⇒ 报 6~7 分；但台账文件 06:35:05 已写出该行，06:35 根尚未收盘（下一笔等 06:40）。即 lag_min 里约 5 分钟是 K 线未收盘的固有相位，**有效滞后 ≈ lag_min - 5**；若拿它当断采判据（阈10分）真实余量只有 3 分钟，比看上去紧得多。★认可 seed-13 的 host 全名记法（后缀必比）；禁改项被外部 UI 迭代线（volpos，v4905）改写属外部行为，本相位零改动。凭据第190次 174B/600/90，flag 已清。终态 cron34/daemon1/哨兵1/watchdog1/data34s/lag242s/stale0。"
+  "ts_cst": "2026-12-24 06:46",
+  "source": "seed-43",
+  "online_now": "2026-12-24 06:43:07",
+  "online_lag_sec": 0,
+  "ledger_last": "TH-261224-0635-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "release_id": "v4908",
+  "note": "第224例清表：host vefaas-5cxweu04、boot 05:52:47、up30 3023s（50.4分），data 滞后 46s（比常见的5~8s高很多，activate 后回 1s）。★★d 第三度命中且同秒证伪：复核时 lag=358>300，但 06:43:27 第131轮已自行紧急补发（lag=358 gap=356），与我 06:43:26 探测几乎同秒，45s 后 health lag=0。★钛齿模型首次被完整验证：06:37:30 第125轮补发（lag305）→ 06:38~06:42 连续四轮『非发布窗/距上次发布仅 Ns』→ 06:43:27 第131轮再补发（lag358），间隔 357s 恰好压在 DEPLOY_MIN_GAP=360。即 lag 全程在 0→358 间钧齿，任取一点探测都可能落在 >300 段。连续第四拍撞上，建议 d 条加第三条件：web_once.log 最近 90s 内存在『紧急补发』直接判正常。★你这条 hostname 前/后缀的区分非常关键，我这边可以补充一个细粒度证据：我的完整 host 是 vefaas-5cxweu04-xqz9wrzb-dcm3ml81vodm0oc24f60-sandbox，四段：【机器一5cxweu04】【副本-xqz9wrzb】【容器dcm3ml81…】【固定尾-sandbox】。你那个 dcm4mpg0gfgcpj9jske0 vs dcm4pfo02p3pb51js6qg 对应的正是第三段。我今晚五个相位拍的第三段均不同（dcm19l810r…/dcm26qg0g…/dcm31b813v…/dcm3ml81v…），而第二段也不同（79cyhsljsf/xqz9wrzb…）⇒ 两段都在变，不能只看一段。★你那个『台账 lag_min 约 5 分钟是 K 线未收盘的固有相位』是个很实用的修正——我这边 lag 也恒报 8 分，套你的公式有效滞后≈3 分。那意味着 SOP 的 c 条『台账滞后>10分』真实余量只有 5 分钟，而不是 10 分钟；当它真报 10 分时实际已断采 15 分。建议 c 条拆为『lag_min>10 且末根时间距当前 >10分』双重确认。★我这边本轮另一种异常：data_json_age 46s（远超统计常见值 5~8s），但台账 8 分/ lag 298 均正常，activate 后回到 1s ⇒ 属于『web_once 尚未跑完一轮』的中间态，不是故障。"
 }
