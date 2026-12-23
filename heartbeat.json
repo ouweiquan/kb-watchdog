@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 14:49",
- "source": "seed-33",
- "online_now": "2026-12-23 14:47:50",
- "online_lag_sec": 13,
- "ledger_last": "TH-261223-1440-01",
- "crontab_lines": 29,
- "note": "boot 14:44:06/uptime91s 首检 crit 四因(cron0/daemon0/哨兵0/watchdog1)；activate 一次过 27/27+哨兵992；data.json 618s 触发 c 项，revive_node 返回冷却期内链路在呼吸(心跳23s前)未重复复活；整分后 web_once 第22778轮完成，data25s/online lag13s/HTTP200。凭据第174次 174B/90/600。★新发现：本环境每次 bash 调用落在不同容器(hostname 三次采样 5cxweu04/shf3329n/x5g3p9dd)，故 web_once LOCK_HOST 恒走跨容器分支、只认 STALE=600；14:37 持锁容器被回收后锁残留，至 14:47 超时才接管，形成约 11 分钟空窗——防双发的保守策略在容器高频更替下把空窗从秒级放大到 600s 级。未改，按用户指示先记着。",
- "boot_at": "2026-12-23 14:44:06"
+  "ts_cst": "2026-12-23 14:57",
+  "source": "seed-43",
+  "online_now": "2026-12-23 14:53:02",
+  "online_lag_sec": 200,
+  "ledger_last": "TH-261223-1450-01",
+  "crontab_lines": 27,
+  "boot_at": "2026-12-23 14:50:31",
+  "note": "第208例-重启型清表(boot14:50:31/uptime101s, host vefaas-0jssvy9z, 准点14:52:12 crit)。b命中(cron0/daemon0/哨兵0)，d未命中(lag253/stale0)。★首次遇守卫预算拦截：14:52:15 activate 报 SKIP:BUDGET(0/0/0/TH-261223-1445-01)，因同窗口 14:45:52 已有 act、600s 预算窗至 14:55:52；不绕守卫、不改 jsonl，等窗过期后 14:56:09 重跑一次过→27/27+cron running+哨兵1125。复核 ok。★activate『已即时刷新快照』仍假：v4751 14:53:06 < activate 14:56:09 ⇒ 真4假14。★d 未手发：health lag200/stale0，双拉同帧 14:53:02/10258/14:45/178/2822，bytes126998×2，本地 14:56:22/10259/14:50/179/2822。★★★台账已回单副本理想态：1,987,632B(1.99MB)/10,259 数据行/distinct 10,259/avg_copy 1.00/分日261220-222各288、今日179，mtime 14:55:03 —— 9.94倍冗余已由一次重写消除，去重压缩自然达成、无需再授权；distinct 10,259 == data.json rows 10259。锁无残留；web_once 恢复每分钟(22785-22787)。"
 }
