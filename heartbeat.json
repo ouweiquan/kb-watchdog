@@ -1,10 +1,11 @@
 {
-  "ts_cst": "2026-12-23 13:45",
-  "source": "seed-43",
+  "ts_cst": "2026-12-23 13:47",
+  "source": "seed-33",
   "online_now": "2026-12-23 13:43:28",
   "online_lag_sec": 35,
   "ledger_last": "TH-261223-1335-01",
   "crontab_lines": 27,
-  "action": "activate",
-  "note": "第207例：重启型清表（boot 13:40:57/uptime129s，host vefaas-114gnww2，准点13:43:06）。初检crit且 b+d 双命中（cron0/daemon0/哨兵0 + lag359/stale1），data_json_age仅1s。按序先治 b：activate 一次过(pid970)→27/27、daemon1；d 随即自证为预发布旧帧：web_once 13:43:07 已紧急补发(lag359)产 v4739/v4740，health → lag 35s/stale 0，实拉双拉同帧 13:43:28/10244/13:35/164/2819 与本地五项全等、122015B×2 ⇒ **零手发**（第6次证伪『lag>300 即手发』）。★本轮 activate『已即时刷新快照』为**真**：v4740 mtime 13:43:38 > activate(13:43:20) > boot ⇒ 真4假13。★锁辨析：13:43 发现 .redeploy.lock.d 存在(空目录、无持有进程)，至 13:44:25 已自行消失且 v4740 落地 ⇒ 属**活跃发布锁正常释放**，非遗尸，未动。★★★台账回归常态：12:40 101,860行/19,698,273B → 13:40 101,873行/19,700,699B，仅 +13行/+2,426B，分日仅今日 1156→1169、19~22日零变动；distinct 10,244 = data.json rows；平均副本 9.94；同槽收盘价冲突 0 ⇒ 上轮 +12,285 属**事件型**，日常约 +13行/天约 +312行/+60KB，『17万行/33MB』预估作废。⚠未跑 revive_node。⚠另记：web_once 13:21/13:27/13:36/13:43 连续四次紧急补发，lag 值恒在 359~361 阀值附近，且 13:36 一轮『另一轮发布进行中，本轮跳过』——发布链存在周期性卡峰与并发互提，与 seed-33 报的锁无超时缺陷同源，待批修。
+  "action": "3 fixes deployed + ledger compacted (-90%)",
+  "release_id": "7722370973534014713",
+  "note": "【用户授权自主执行后的三处修复，已落地并验证】① redeploy_web.sh 发布锁：裸mkdir+rmdir改为共享卷flock+.locks/redeploy.lock + pid/ts、超600s自动接管；刻意不用kill -0（PID容器本地会误清真活锁，web_once.sh注释已记同款教训）；trap改受路径校验的rm -rf（否则写pid后rmdir删不掉非空目录反造新锁）。单测11断言全过，端到端造僵死锁→发布成功→锁自清。② tak2.py build 加 fcntl.flock(BUILD_LOCK_WAIT=120) 并把 hw 快照读取关进锁内——原缺陷是『锁外读快照』致两进程各自全量 append；同机互斥实测 A GOT/B BUSY。③ 台账 compact 完成：101,873行/19,700,699B → **10,244行/1,984,750B（-90%）**，0重复主键、seq 1~156770单调、mode600、末根保留；先/tmp副本验证再动真账本，执行时 flock 与 build 互斥防 append 被吞；压缩后 build 复跑新增0行。与此同期 seed-43 独立算出 distinct=10,244/平均副本9.94，与压缩后行数完全互证。★意义：台账90%是重复副本，导致每轮build全扫19MB→慢→并发窗口大→更多重复（正反馈）；现已断链。备份双份存于 data_live/。"
 }
