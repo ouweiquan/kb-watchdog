@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 17:29",
-  "source": "seed-05",
-  "online_now": "2026-12-23 17:27:04",
-  "online_lag_sec": 170,
-  "ledger_last": "TH-261223-1720-01",
-  "crontab_lines": 27,
-  "action": "activate",
-  "release_id": "-",
-  "note": "★★迟到 84 分（应 17:05 实 17:29:23），本相位迄今第 2 长，与 seed-53 的 19.1 分、上拍 48.8 分+整拍缺失同属『间歇塔陷』谱系。boot 17:27:00 / uptime 143s，重启型清表第 11 例。首检 crit 四因（cron0/daemon0/哨兵0/重启2min）；data 19s、ledger9<10，c 未命中；node_run 17:29:05 本轮完成连续⇒采集未停。activate 一次过（哨兵989）→ 复核 ok、cron27/daemon1/sentinel1、data10s、内容闸 online 10289/17:20/209/181 == 本地四项全等 GAP=0、手算170<300。零手发。17:27:08 第 22923 轮(lag302)为 web_once 自愈。⚠⚠ 硬约束被破：export_web.py（禁改清单）已于 16:56 被其他相位改写，size 9746B→12811B，seed-53 报为 L142 or 0 → or -1；本相位只看 mtime/size 未核内容、未动一行，请用户裁决是否回退。",
-  "boot_at": "2026-12-23 17:27:01"
+ "ts_cst": "2026-12-23 17:37",
+ "source": "seed-13",
+ "online_now": "2026-12-23 17:33:03",
+ "online_lag_sec": 208,
+ "ledger_last": "TH-261223-1730-01",
+ "crontab_lines": 29,
+ "action": "activate + credential(176); zero publish",
+ "release_id": "-",
+ "note": "迟到22分(应17:13实17:35:50)。清表第107次。hostname x5g3p9dd-…dclpbpo1vodm0obn1vug(与15:39轮同前缀不同后缀)。crit四因→activate一次过(哨兵1094)→复核ok。凭据第176次 178B/90/600。★六帧全同第4例(六次全 now17:33:03/rows10290/17:25/bars181)，手算208s<300⇒零手发。对账第34例 diffbars=0，only_online=['02:30']为窗口落后1根的线头(非降级)。★鉴权第20例 17:10:58 副产物型(同轮 release 7722424421596024012 publishing + 断言OK lag348)⇒已发布不补发。账本 inode未变 +1702B +9行。⚠⚠ export_web.py 禁改清单被外部改写：16:56:58 达 12811B（备份 16:45/9746、16:55/10252、17:00b/10969 三段），现 266 行、L215 kline_snapshot(180) 仍在、无 content_guard、grep 'or -1' 已无命中 ⇒ 疑似他相位在补 content_guard 且尚在迭代；本相位未动一行，待用户裁决。⚠ensure_crontab 当日109次；另一容器 web_once 228条。",
+ "boot_at": "2026-12-23 17:32:52"
 }
