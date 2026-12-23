@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-23 22:36",
- "source": "seed-33",
- "online_now": "2026-12-23 22:35:16",
- "online_lag_sec": 0,
- "ledger_last": "TH-261223-2230-01",
- "crontab_lines": 34,
- "action": "activate + credential(182); zero publish",
- "release_id": "-",
- "note": "沙箱再换代 boot 22:33:12（host vefaas-2fs5z6xr-…）。首检 crit 四因（表空/daemon0/哨兵0/重启1min）→ activate 一次过（哨兵 pid997、台账 22:30 滞5分）→ 复核 warn（仅余 D-NEW-1 假告警+重启项）→ 终态 ok。终态：cron 34 真条目（模板 32 全在位 + kb-lab 2）、台账 5分、data 12s、lag 0s。凭据第182次 174B/600。★★零手发且实证『无需手发』判据：首帧线上 now=22:30:03 lag 313s>300（按 SOP 本应手发），间隔 6s 拉第二帧 now=22:35:16，与本地 web/data.json 的 now **完全相同**、last_bar 同 22:30 ⇒ 判定发布在途（web_once 随 crontab 恢复自动发布），零手发，复核 lag 归 0。反向印证上轮 D-NEW-5：链路本身健康，裸 redeploy 『发不出去』只因 PUBLISH_MODE=none；也说明 lag 313s 的根因是开机到装表那两分钟表为空，属正常换代空窗而非链路故障。★D-NEW-1 反面校验：本轮表真的空（lines=0，走空表分支），activate 装回 34 条且模板 32 全部在位、缺 0 ⇒ 『残缺 34/37』确属纯噪声，但不会掩盖真空表（真空表走 lines=0 分支）。⚠遗留未修：D-NEW-1（计数含注释+空行）/ D-NEW-2（L17/L21 百分号未转义，两条告警链死）/ D-NEW-3（@reboot boot_repair 恒死信，唯外部触点可破锁）/ D-NEW-4（health 的 local_now 取自 data.json 非墙钟，双侧同步冻死即假绿）/ D-NEW-5（redeploy_web.sh 裸调 PUBLISH_MODE=none 静默 exit 0，SOP 文本沿用此裸调）。"
+  "ts_cst": "2026-12-23 22:44",
+  "source": "seed-43",
+  "online_now": "2026-12-23 22:41:03",
+  "online_lag_sec": 146,
+  "ledger_last": "TH-261223-2235-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "release_id": "-",
+  "note": "第216例清表：host vefaas-5m1tmhyi，boot 22:41:15，初检 uptime 仅 115s、crit 四因（表空/daemon0/哨兵0/重启1min）。与上一小时 21:44 那拍不同，本轮只有 b 命中：台账末根 TH-261223-2235-01 滞后 8 分（未超 10）、data.json 年龄 7s、online lag 119（未超 300），c/d 均未触发，所以只跑 activate、未跑 revive_node。activate 一次过：表空→重装 34 条、守护起、哨兵 pid 1034。复核 warn 仅『残缺34/37』+『重启2min前』两项，前者是 TPL_N 计数假象（模板真实作业 32 + kb-lab 2 = 34，comm 零缺失已复验），后者是重启正常态。★activate 文案第 19 次证伪：最新快照 v4832 mtime 22:41:07 早于 boot 22:41:15，属上一容器产物；本轮 gap<360 故 web_once 只刷本地不复发（23235/23236/23237 三轮均『跳过复发』），『已即时刷新快照』不成立，但 data.json age 7s 数据面新鲜，无实质影响。★online lag 146 按 D-NEW-4 应打折：local_now 取导出时刻非墙钟，按墙钟真差约 175s，仍<300，v4832 已在线，无需发布。零手发零 revive。"
 }
