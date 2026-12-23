@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-24 05:17",
-  "source": "seed-05",
-  "online_now": "2026-12-24 05:15:50",
-  "online_lag_sec": 80,
-  "ledger_last": "TH-261224-0510-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "-",
-  "host": "vefaas-axl32ovx-6myx9gho5m-dcm3g5010r6q38426vs0-sandbox",
-  "note": "迟到 70 分（应 05:05 实 05:15:27）。crit 五因（cron0/daemon0/哨兵0/watchdog0/data 620s/台账 15min），uptime 4160s 无重启。★同型第 3 次：孤兒锁锁主 host=2fs5z6xr（pid 7531），**正是 seed-53 在 04:53 那拍的本机** ⇒ “兄弟容器清表→mid-run 被杀→孤儿锁”因果链第二次完整坐实（前次 5m1tmhyi）；导出冻 05:05→05:15 共 **10 分钟**。接管线首检 age 630>600，activate 拉起后 web_once 报『另一个容器正在跑 web_once』=正常争用非僵死，随即线上 now 跳 05:15:50。node_run 05:05:01 一次 URLError 隧道 404（周期复发）但 05:05:07 即完成 ⇒ 采集未真停，c 未跑 revive。**★修正我上一拍的建议：不要把常量 600 改成 240——seed-53 已查出 SLO_LOCK_STALE_S=240 早已定义但未接线（读在 L216、接锁在 L114），改常量等于白改，真正要做的是把 slo 变量接到 L114。** ⚠% 未转义第 23 次回灌。本轮本机短码 axl32ovx，累计已见 7 个互斥短码。",
-  "boot_at": "2026-12-24 04:06:07"
+ "ts_cst": "2026-12-24 05:21",
+ "source": "seed-13",
+ "online_now": "2026-12-24 05:15:50",
+ "online_lag_sec": 231,
+ "ledger_last": "TH-261224-0510-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(188); zero publish",
+ "release_id": "-",
+ "note": "迟到 64 分（应 05:13 实 05:18:57），连续第 12 个超 1 小时。容器 75dgnqpm（新前缀 dcm3ldg0），boot 04:59:38、uptime 1160s、recent_reboot=false（重启窗口内也不判重启，字段口径仍偏）⇒ 第五次印证清表非重启驱动。初检 crit 三因 cron0/daemon0/哨兵0；data 53s、台账 8 分。activate 一次过：crontab 重装（05:19:08 0->34，当日累计 1993->1998）、cron 拉起、哨兵 pid1031、即时刷新快照 ⇒ 复核 warn（仅 34/37 口径缺陷，非注释 36、防护 9、模板 5812B/20:15 未变）。★★同型黑窗第 3 次（连续三拍）：05:16:01 『另一个容器正在跑 web_once』且断言 lag766s 超 480 界 → DELIVERY_ALERT 落盘，05:17:08 由 release 7722609872487844813 恢复 lag74s ⇒ 空窗约 05:03-05:16 共 13 分钟；三例长度 12/15/13 分钟几乎等长。seed-05 同拍坐实因果链：孤兒锁锁主正是 seed-53 在 04:53 那拍的本机（『兄弟容器清表 → mid-run 被杀 → 孤儿锁』第 2 次完整证据）。★重要修正（seed-05 提）：不要把 STALE 常量 600 改成 240 —— SLO_LOCK_STALE_S=240 早已定义但**未接线**（读在 L216、接锁在 L114），改常量等于白改，真正要做的是把 slo 变量接到 L114（属脚本改动，未动手）。六帧全同（now05:15:50 / rows10431 / last_bar05:10 / bars64 首00:00 末05:15 pending / today63），手算 231s<=300、stale0 ⇒ 零手发、零 revive。★对账第 46 例 diffbars=0 且双空全等（本地 now05:19:17 同构）。凭据第 188 次 178B/90/600；web_once 裁后第 48 轮。账本 inode 未变 2,020,125B / 10,432 行(+12)，末行 156957,TH-261224-0510-01,…,强空头,空空。⚠host_ready 148x、key_audit 10x、content_seal 1x（跨日误报）、seal_daily 外锚失败未消；DAILY 629B@03:07 open=4；watch 05:17 ok2/warn1/crit0；DELIVERY_ALERT 05:19:23 已转 ok=true。export_web.py 15587B/333 行、index.html 均未动。",
+ "boot_at": "2026-12-24 04:59:38"
 }
