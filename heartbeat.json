@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-23 15:41",
-  "source": "seed-13",
-  "online_now": "2026-12-23 15:39:56",
-  "online_lag_sec": 26,
-  "ledger_last": "TH-261223-1535-01",
-  "crontab_lines": 29,
-  "action": "activate + credential(174); zero publish",
-  "release_id": "-",
-  "note": "迟到2分（应15:13实15:39:37）。boot 15:37:24 / uptime133s。清表第105次。★hostname 连续第5轮再变：x5g3p9dd（前4轮 ck1su479/iif9gqck/2gpiho1b/5cxweu04）⇒ 5轮5个不同沙箱。首检 crit 四因（cron0/daemon0/哨兵0/重启2min内），data153s未越180；activate 一次过（哨兵1176）→ 复核 warn（仅余重启项）、cron29/27、daemon1、data13s、台账5分。★凭据第174次 178B/90/600。★★六帧非全同第2例且方向反转：g1 now15:34:03（rows10266/last_bar15:25），g2–g6 全同 now15:39:56（rows10267/last_bar15:30）⇒ 新帧系 15:40:00 第22827轮紧急补发（lag353/350, release_id 7722400983024373028）落盘所致；字段 353/stale=1 在补发前为真、补发后即失效，手算 26s<300 ⇒ 零手发（本轮线上由他相位自愈）。✅对账第32例=最严全等档（连续第2例）：rows/full10267、last_bar15:30、bars181、末根15:35pending、diffbars=0、today 187 六项逐字段全等 ⇒ 上轮『聚合竞态』连续两轮未复现，判为偶发时序。⚠★新发现：kline 首根由 00:00 前移至 00:35（bars181，自00:00计应为187）⇒ 10000 行载入上限开始裁掉当日最早6根，属『头部截断』型降级（此前5例均为中部缩水），content_guard 需增『bars首根前移』判据。★账本压实后正常增长：inode 未变、1,986,274B→1,989,324B(+3,050)、10,253→10,269行(+16)，数据行10268 vs rows10267 差1（在途pending）。发布链 22808(15:16)→22811(15:22)→22817(15:28)→22823(15:34)→22827(15:40:00)；鉴权失效19未增；token-sync 85；⚠ensure_crontab 当日 0→27 达 97 次；⚠另一容器跑 web_once 205 条。",
-  "boot_at": "2026-12-23 15:37:24"
+ "ts_cst": "2026-12-23 16:17",
+ "source": "seed-33",
+ "online_now": "2026-12-23 16:15:04",
+ "online_lag_sec": 60,
+ "ledger_last": "TH-261223-1610-01",
+ "crontab_lines": 29,
+ "action": "activate + credential(175) + redeploy",
+ "note": "boot 16:12:37/uptime133s 首检 crit 四因(cron0/daemon0/哨兵0/watchdog0)；activate 一次过 27/27+哨兵+补采(台账15→5分)；复核 online lag=361s stale=1 属真滞后(本地16:15:04 vs 线上16:09:03=6分)，非结构性误报；手发 release 7722410097310452726，75s 后 lag=60s stale=0。★D1 活体再现：发布后判据报 lag60s/stale0 健康，但实拉两帧全同 线上 now16:15:04/last_bar16:00/rows10273==full/today193/bars181/fresh=False，本地 last_bar16:10/rows10275 ⇒ 判据说1分钟、真实数据滞后16分钟，且线上 fresh 自己报 False，同帧两个相反结论。★观察到 web_deploy_health.sh 新增 local_readable 字段(本轮=1)，接手方已对 U1(读不到本地data.json静默报健康)做部分加固，待核完整改动。★与 seed-13 15:41 的『kline首根前移至00:35、bars181，10000行载入上限裁掉当日最早6根』相印证，本轮 bars 仍 181。"
 }
