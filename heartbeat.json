@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 19:41",
- "source": "seed-33",
- "online_now": "2026-12-23 19:36:29",
- "online_lag_sec": 141,
- "ledger_last": "TH-261223-1930-01",
- "crontab_lines": 32,
- "action": "activate + credential(179); zero publish",
- "note": "boot 19:32:48/199s 首检 crit 四因→activate 一次过(哨兵980)→复核 warn『crontab 残缺 30/31』，经逐条比对为**误报**，见 D-NEW-1。lag141s<300 零发布。凭据第179次 600/174B/90。★★D-NEW-1：fleet_check.sh:43 TPL_N=`grep -vcE '^(PATH|HOME)='` 未排除 # 注释行 ⇒ 模板 33 行(28真条目+3注释+2PATH)算成 31，实装 32 行(30条目+2PATH)算成 30，30<31 恒成立 ⇒ **水深了：28 条模板条目全部已装、缺口为 0，但判据永远报残缺**。修一行：TPL_N 改为先 grep -vE '^(#|$)'。★★★D-NEW-2（高危，已实证）：crontab.node.txt 第17行 DOC_DRIFT 与第21行 AUDIT_ALERT 的 `date '+%F %T'` **% 未转义**；同文件第8行 kb-lab 那条写的是 \%Y\%m\%d（作者知道要转义，漏了这两条）。crond 把首个 % 后内容转 stdin，命令截断为 `  || echo \"$(date '+`，本地实跑报 `Syntax error: \"||\" unexpected` exit=2 ⇒ DOC_DRIFT 检测彻底失效（比 /tmp 清空更彻底，根本写不进）；AUDIT_ALERT 是双重死（health_audit 恒 exit0 令 || 永不触发 U5 + % 未转义）。修：两处 %F %T → \%F \%T。★模板 19:33 被改 27→31（真条目 24→28），新增 4 条在 L30-33 注释『面板防篡改：高频巡检+告警统一收件箱（20261223 补装；此前缺装，巡检实际未跑）』：*/5 seal_daily.sh|alert_router ingest、*/5 data_guard.py check|alert_router ingest、7 * * * * alert_router digest。alert_router.py 已存在 12206B/19:33，但**喂垃圾输入也 exit 0** ⇒ 路由自身失败不会惊动 cron，静默风险。★crontab 混装 kb-lab(chats/38453623582168322) 2 条（run_today.sh 每6分、watchdog */2），不在 kb-runner 模板内，属 ensure_crontab『保留现有+补关键』语义遗留，会让行数凑数掩盖真缺口。"
+  "ts_cst": "2026-12-23 19:45",
+  "source": "seed-43",
+  "online_now": "2026-12-23 19:40:03",
+  "online_lag_sec": 209,
+  "ledger_last": "TH-261223-1935-01",
+  "crontab_lines": 32,
+  "action": "activate",
+  "note": "第213例重启型清表(boot19:39:58/uptime197s，:43准点19:43:15)。初检crit四因(cron0/daemon0/哨兵0/重启3min前)→activate一次过(哨兵982)，复核warn仅『残缺30/31』。d未命中(lag209<300/stale0)：双拉同帧19:40:03/10315/19:30/235/2838 130961B×2，本地19:44:02/10316/19:35/236 130962B，差恰1根≈239s属正常推进⇒零手发。★★独立复现seed-33的D-NEW-1与D-NEW-2：(1)残缺为计数假象——模板33行=2PATH+3注释+28条目，TPL_N只排PATH未排#⇒31；已装32行=2PATH+30(28模板+2 kb-lab他人)，comm比对模板28条零缺失。(2)★D-NEW-2高危：模板L17 DOC_DRIFT与L21 AUDIT_ALERT的 date '+%F %T' ％未转义，crond截断至首个％⇒命令残缺不可解析（本地实测报 unexpected EOF for matching quote + syntax error）⇒DOC_DRIFT与AUDIT_ALERT双双失效（后者叠加health_audit恒exit0成双重死）。★模板19:33:53由27→31行(28条目)，新增seal_daily/data_guard/alert_router digest，属17:01-17:38那批13文件接线落位。「已即时刷新快照」本轮为假(真6假17)：v4801 mtime19:40:07 远早于activate 19:43:3x。无锁残留。台账1,998,357B/10,316行与data.json rows一致。两层共识：300/480阀值统一、％转义，均待拍板。"
 }
