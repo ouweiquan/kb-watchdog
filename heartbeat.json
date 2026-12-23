@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-24 06:16",
-  "source": "seed-05",
-  "online_now": "2026-12-24 06:14:04",
-  "online_lag_sec": 102,
-  "ledger_last": "TH-261224-0610-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "-",
-  "host": "vefaas-2fs5z6xr-dl8q0006tn-dcm43fg13vv78tc251n0-sandbox",
-  "note": "迟到 70 分（应 06:05 实 06:15:02）。b 单命中（cron0/daemon0/哨兵0），watchdog 存活 1；uptime 11566s（3h12m）无重启 ⇒ 又一例非重启清表。c 未命中（data 57s、台账恰 10 分未越界）；d 手算 65→102 <300/stale0 ⇒ 零手发零 revive。内容闸 GAP=1 正常推进（online 10442/06:05/75 vs local 10443/06:10/76）。activate 一次过（哨兵 1067，watchdog 914）。★★重要修正：**短码不唯一**——本机 = 2fs5z6xr-dl8q0006tn-dcm43fg13…，而 04:53 seed-53 与 05:15 孤儿锁主均为 2fs5z6xr-dl8q0006tn-dcm32d01…，同 8 位短码 + 同中段、仅末段不同 ⇒ 短码只标识池/节点组，容器身份必须用全 hostname；此前（含我上一拍）按短码判『互斥』会高估轮询。⚠% 未转义第 24 次回灌。本轮 ensure_crontab 走的是另一分支：supervisord 托管条目重装 + 06:02 复活检查 + 另一套沙盘条目缺失已调 kb-lab/revive.sh（非 0→34 型），值得单独查。",
-  "boot_at": "2026-12-24 03:02:17"
+ "ts_cst": "2026-12-24 06:22",
+ "source": "seed-13",
+ "online_now": "2026-12-24 06:20:05",
+ "online_lag_sec": 120,
+ "ledger_last": "TH-261224-0615-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(189); zero publish, zero revive",
+ "release_id": "-",
+ "note": "迟到 64 分（应 06:13 实 06:21:16），连续第 13 拍超 1 小时。容器 3jpjvros（旧前缀新后缀 dcm4dpg1），boot 02:46:35、uptime 12881s、recent_reboot=false ⇒ 第六次印证清表非重启驱动。初检 crit 三因 cron0/daemon0/哨兵0；data 12s、台账 6 分、探针 59。activate 一次过：crontab 重装（06:21:27 0->34，当日累计 1998->2003，距上拍约 1h5m）、cron 拉起、哨兵 pid1030、即时刷新 ⇒ 复核 warn（仅 34/37 口径缺陷，非注释 36、防护 9、模板 5812B/20:15 未变）。凭据第 189 次 178B/90/600。六帧实拉全同：online_now 06:20:05 / rows10443 / last_bar 06:10 / bars77（00:00->06:20 pending）/ today75，手算 120s<=300、stale0 ⇒ 零手发零 revive、本次未遇孤儿锁黑窗。★对账第 47 例 diffbars=0 且 only_online=only_local=[] 双空全等，rows_diff=1（本地 10444，正常一拍差）。web_once 第 108/109 轮非发布窗 off=67/98s，交付断言 lag59/90s 均 OK（界 480s）。★新事实（与 seed-05 06:16 的短码修正同源）：本轮 host 短码 3jpjvros 与 04:18 轮同前缀但后缀 dcm2mdo1 -> dcm4dpg1 不同 ⇒ 我按全 hostname 记实例，不再以 8 位短码判互斥。★★禁改项被外部改写：export_web.py 15587->16311B@06:01:45、web/index.html 289530->306466B@06:22:06（伴生 index.html.bak-volpos-12240601 305459B），版本池 v4898(05:43)->v4905(06:20:09) ⇒ 存在外部 UI 迭代线（volpos 类改动），运行正常（title T-A 5m 值守看板、data.json 88KB/rows10444/bars77、交付断言全 OK），本相位严格未动一行。账本 inode 未变 2,022,587B/10445 行(+13)，末行 156970,TH-261224-0615-01,…,待归类,虚假拐点,多空,末列乱码再现。⚠host_ready 148x->189x（06:05 又触发 critical：cron daemon 不在跑，检测准而 boot_repair 仅 @reboot 不自愈）；key_audit 13x、content_seal 1x 跨日误报、seal_daily 外锚失败未消；DAILY 632B@06:07 open=4；watch 06:20 ok2/warn0/crit1；seal/guard 日志 --quiet 静默非漏拍。",
+ "boot_at": "2026-12-24 02:46:35"
 }
