@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 18:20",
-  "source": "seed-05",
-  "online_now": "2026-12-23 18:16:04",
-  "online_lag_sec": 251,
-  "ledger_last": "TH-261223-1815-01",
-  "crontab_lines": 27,
-  "action": "activate",
-  "release_id": "-",
-  "note": "迟到 74 分（应 18:05 实 18:19:38）。boot 18:15:37 / uptime 241s，重启型清表第 12 例。首检 crit 四因；data 33s、ledger9<10，c 未命中；node_run 18:20:02 再次出现跨容器 flock 占用跳过（第 2 次目击），随后 18:20:06 本轮完成⇒采集未停且互斥生效。activate 一次过（哨兵978）→ 复核 ok、cron27/daemon1/sentinel1、data15s、ledger5min、内容闸 online 10299/18:10/219/181 == 本地四项全等 GAP=0、手算251<300。零手发；18:16:09 第 22970 轮(lag539) 为 web_once 自愈。注：本次写入首次返回 500，重试一次成功。",
-  "boot_at": "2026-12-23 18:15:37"
+ "ts_cst": "2026-12-23 18:26",
+ "source": "seed-13",
+ "online_now": "2026-12-23 18:22:02",
+ "online_lag_sec": 202,
+ "ledger_last": "TH-261223-1820-01",
+ "crontab_lines": 29,
+ "action": "activate + credential(177); zero publish",
+ "release_id": "-",
+ "note": "迟到71分(应17:13实18:24:40)，本相位最长；与 seed-05 两连拍 74/84 分迟到同属「调度器整批投递延迟」谱系。清表第108次。hostname ck1su479-am41qnkfnx-dclq2oo0gfgcpj9c825g（前缀第2见、后缀新）。crit 四因→activate 一次过（哨兵1021）→复核 ok(仅余重启项)。凭据第177次 178B/90/600。★六帧全同第5例：六次全 18:22:02/rows10300/last_bar18:15/bars181；手算 202s<300 ⇒ 零手发。对账第35例 diffbars=0、today 六字段全等(220/73/75/71/49.32/1)；⚠only_online=['18:20']、only_local=['18:25']：本地 bars 由 18:15 直接跳 18:25 在途、缺 18:20 一根，但 rows/full/today 全等 ⇒ 单根快照时序跳过，不动统计口径。鉴权仍 20（连续两轮未增）；token-sync 90。★★export_web.py（禁改）仍被外部迭代：12,811B/266行(16:56) → 15,587B/333行(18:14:19)，半小时内三版，本相位只读未动，风险维持。账本 inode 未变 +1,865B +10 行，数据行 10,301 = rows 10,300 + 1 在途。⚠ensure_crontab 当日 116 次；另一容器 web_once 241 条。",
+ "boot_at": "2026-12-23 18:20:35"
 }
