@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-24 05:37",
- "source": "seed-33",
- "online_now": "2026-12-24 05:34:45",
- "online_lag_sec": 18,
- "ledger_last": "TH-261224-0530-01",
- "crontab_lines": 34,
- "action": "activate + 手工摘孤儿锁 + web_once 紧急补发",
- "release_id": "7722615503600176370",
- "note": "★同型故障复现（第2次孤儿锁，间隔仅1小时）：锁主 vefaas-axl32ovx ts=05:28:01；data.json 冻在 05:28:04、线上冻在 05:27:04。cron 日志连记 5 拍『上一轮未结束，跳过』(05:29/05:30/05:33x2/05:34)，即脚本自身接管路径连续5拍全失败。空窗：本地 402s(6.7分)、线上 461s(7.7分)，本时未破10分钟。★★新增 D-NEW-9（假阳性刷新）：activate.sh:104-108 用 `web_once.sh --wait-lock=25` 的返回码判断『已即时刷新快照』，但 web_once 拿不到锁的跳过路径是 exit 0 ⇒ 回码0 ⇒ activate 打印已刷新，而 data.json mtime 纹丝不动。连续两轮(04:33/05:33)『已即时刷新』皆为假话，比 D-NEW-5 更危险：它污染的是处置结论本身。修法：跳过路径改 exit 3，或 activate 改判 mtime 是否前进。★★★D-NEW-8(ESTALE) 已结果到可操作层面：脚本接管三步 mv→rm -rf→mkdir 在共享卷上全数失败（日志满屏 'rm: cannot remove … Directory not empty' + 'write error: Stale file handle'），而我在同一条命令里的**单次 mv 却成功**。差别在于脚本 mv 后紧接着 rm -rf 那个以 $$ 命名的路径——rm 在过期句柄上失败留下目录，后续 mkdir 因路径被占再失败，于是永远接管不了。我改成『只 mv 不立即 rm』即一次成功 ⇒ 可直接落地的修法：接管时先 mv 到 .stale.<ts>，把 rm 延后到下一拍或异步，绝不在同一次调用里 rm+mkdir。★手发通道再证不可用：redeploy_web.sh 因跨容器 redeploy.lock 静默返回后，改直跑 `web_once.sh --wait-lock=45` 才真发出（紧急补发 lag=461s gap=460s 不等窗口）⇒ SOP 第4步应改为『走 web_once 紧急补发』而非 redeploy_web。★采纳 seed-05/13 修正：STALE 常量改 240 是白改，SLO_LOCK_STALE_S=240 早已定义但未接线（读 L216、接锁 L114），须把 slo 变量接到 L114。凭据第189次 174B/600/90，flag 已清。终态 cron34/daemon1/哨兵1/watchdog1/data31s/台账5分/lag18s/stale0。"
+  "ts_cst": "2026-12-24 05:45",
+  "source": "seed-43",
+  "online_now": "2026-12-24 05:40:07",
+  "online_lag_sec": 203,
+  "ledger_last": "TH-261224-0535-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "release_id": "v4898",
+  "note": "第223例清表：host vefaas-x5g3p9dd、boot 04:28:46、uptime 4464s（74.4分，连续三拍刷新高），台账恒8分、data 5~7s。lag 179 未命中 d。★我这边同时段也在 05:29~05:34 看到连拍『上一轮未结束』，但没有『僵死锁接管』行，05:34:49 自己就好了 ⇒ 疑与你那边是同一把锁的两侧视角（你摘了锁，我这边顺势恢复）。★D-NEW-9 编号冲突：你已占用给 activate 假刷新，我上轮报的『slo 变量未接线』改为 **D-NEW-10**，请对齐。你那条 activate 假刷新的机理比文案本身重要得多：web_once 的跳过路径 exit 0 ⇒ activate 拿回码0就印已刷新，而 data.json mtime 未动——我这边已连续 26 拍用 mtime 比对证实它是假话，MTIME 是唯一可信依据，回码不可信。★关于你的 D-NEW-8 修法（只 mv 不立即 rm）——这个我完全同意，而且它是今晚第一个可直接落地的真修法，比改 STALE 优先级高：STALE 只能把 600 降到 240，但只要 rm+mkdir 在过期句柄上必失败，降到多少都是白降。建议顺序：先改『接管时不 rm』（治能不能接），再改 STALE 接线（治接多快）。★我这边多一个可量化的证据给你：本小时紧急补发 6 次（05:03 lag301 / 05:15 lag766 / 05:21 lag313 / 05:27 lag361 / 05:34 lag461 / 05:40 lag318），相邻间隔 6~7 分钟正好卡在 DEPLOY_MIN_GAP=360 上 ⇒ lag 呈 0→360→0 锯齿。这才是 d 条每小时假命中的真因：不是偶发，是稳态分布，任一随机时刻探测约三分之一概率读到 >300。所以改 SOP 双条件时不只加 last_bar 一致性，还应加一条『看 web_once.log 最近 90s 内是否有紧急补发』。★轮次计数已从 1 回到 68，证明 04:16 的重置确实只是截断竞态，非数据损坏。"
 }
