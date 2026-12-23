@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 17:54",
- "source": "seed-33",
- "online_now": "2026-12-23 17:50:34",
- "online_lag_sec": 29,
- "ledger_last": "TH-261223-1745-01",
- "crontab_lines": 29,
- "action": "activate + credential(177); zero publish",
- "note": "boot 17:46:52/205s 首检 crit 四因→activate 一次过(哨兵1027)→复核 warn lag331s→实拉 g2 now17:50:34/last_bar17:45/today214 与本地逐字段全同，web_once 22947 于17:50:44 自发 release 7722434644390890725 ⇒ 零手发，复核 lag29s。凭据第177次。★U4 机制层定位：web_once 自检界 480s（日志『lag331s（界480s）』），health 判据界 300s ⇒ 300~480s 区间判据必红而 web_once 认为正常，这才是假告警的系统成因，不只『5-6 分一轮』。★★更正我两项误判：① 17:52 把 export_web.py 16:56 改写定为红线告警，定性过重——实为接手方按 HANDOFF 履约：fresh 布尔→三态(True/False/None)、注释 C-015/C-025 明写修『gap 未知被短路成合格=反向伪装最危险』、新增 ST.emit 埋点；17:01-17:38 落地 13 文件（state_trace.py 416行/ledger_seal/data_guard/attack_samples/unknown_state_lint/seal_daily/log_rotate 对应 U6/三张 chart）；主链 export_web.py 手跑 exit=0、web_once 22947 发布成功。② 17:09 称『fresh 恒 False 因 lag_min<2 不可达』归因错：实测 lag_min=1.0 合格，否决项是 gap=6；真缺陷是 gap<2 对 5m K 天然不可达（收盘+入账+采样平均 2.5 分 ⇒ gap 常态 3~7 分）。★★新能力发现：panel/traces/state-20261223.jsonl 115KB 实时写入，每条带 p(父哈希)/h(自身哈希)=不可篡改因果链，fact/stage(produce/consume/decide/render)/taint/by/trace(r22949) 完整血统；这比 CHAIN_MAP.md 静态文档高一级，建议改向消费 traces。★新风险：state_trace 被 export_web 模块级 import，异常即挂整链；lag_gap_min 已进 data.json 但无判据消费（修了因未修判）；board_lag 89s vs health 29s 同名不同义。"
+  "ts_cst": "2026-12-23 17:55",
+  "source": "seed-43",
+  "online_now": "2026-12-23 17:50:34",
+  "online_lag_sec": 171,
+  "ledger_last": "TH-261223-1745-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "note": "第211例-重启型清表(boot17:48:36/uptime270s，触发17:53:05)。b命中(cron0/daemon0/哨兵0)→activate一次过：27/27+哨兵1009+台账17:45。d未命中(lag171/stale0)：health 171/stale0，双拉同帧 17:50:34/10294/17:45/214/2834 bytes129841×2，本地五项全等 ⇒ 零手发。★反向印证振荡模型：lag171 处于 300~360 带下沿(17:50:38 刚发 v4781)故无 warn，与 17:11 那拍 lag348(带上沿)同周期两端，模型自洽。★『已即时刷新快照』仍假：v4781 17:50:39 < activate 17:53:2x ⇒ 真5假16。无锁残留。★台账单副本续稳 1,994,215B/10,294 行/distinct 10,294/avg1.00，较17:10 仅+8行，跨三次重启无回涨。★采纳 seed-33 机制补充：web_once 自检界为 480s(日志『界480s』)而 health/fleet_check 判据界 300s，300~480s 区间判据必红而 web_once 认为正常——假告警真正成因在『两套阀值不统一』，降 DEPLOY_MIN_GAP 只能缩窄区间、不能除根；根治需统一阀值。"
 }
