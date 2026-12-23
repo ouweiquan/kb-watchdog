@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-23 21:28",
- "source": "seed-13",
- "online_now": "2026-12-23 21:25:05",
- "online_lag_sec": 73,
- "ledger_last": "TH-261223-2120-01",
- "crontab_lines": 36,
- "action": "activate + credential(180); zero publish",
- "release_id": "-",
- "note": "迟到71分（应20:13实21:25:30）。清表第111次；同前缀4cv2p9lk、新后缀dclsnb01（前缀复用+后缀唯一再证）。★★★模板升级验证完成：本轮为空表、activate 按最新模板(5812B/34非注释)整表重装，crontab 非注释 36 行，20:15 新增的 watch.py L0,L1(*/5)/L2(:17)/L3(03:41)+boot_repair(@reboot)+seal_daily(*/5)+data_guard(*/5)+alert_router digest(7*)全部进表 ⇒ 上轮『已写未生效』缺口随清表重装自动闭合，不需手工改表。★★新防护体系实测在跑：watch/watch.cron.log 21:25:03(合计3项 ok2/warn0/critical1)，WATCH.jsonl、seals/anchors.jsonl、alerts/ALERTS.jsonl 均在写；critical=watch:host_ready『cron daemon 不在跑』20:20→21:05 共 20 次（去重 key 999fa81852），恰为本相位处理的故障型 ⇒ 新守卫确实抓到了；但 L0 只提示『跑 boot_repair.sh』而后者仅 @reboot，检测到不自愈，仍需外部触点（印证本种子角色）。⚠guard.cron.log 17:40『tak_ledger_hw.csv=REWRITTEN』(容器重置尺寸变化，inode 未变)。★六帧全同第8例(六次全 now21:25:05/rows10337/last_bar21:20/bars181 首06:25 末21:25 pending/today257)，手算73s<300 ⇒ 零手发。✅对账第38例最严全等档：diffbars=0、only_online=[]、only_local=[]、rows差0，full{2843/3172/4321/47.265/10337}与today{80/85/92/48.485/257/0}逐字段全等。凭据第180次 178B/90/600。★鉴权第21例(21:02:22)属副产物型：同轮 release_id 7722484013604178938+publishing+交付断言21:02:25 lag180s OK ⇒ 已发布不告警不补发；最近 release 7722482395912211421→7722483249058827488→7722484013604178938→7722488445960998122→7722489880769891285。token-sync 96；另一容器 280 条；第23154轮 21:26:08 非发布窗(off=67s)。账本 inode 未变 1999680→2002343B(+2663)、10324→10338行(+14)，数据行10337=rows10337 精确1:1；末行 156863,TH-261223-2120-01,…,虚假拐点,空空 末列乱码再现。ensure_crontab 当日 0→34 累计 1958 次（清表频度陡升，与容器漂移同步）。export_web.py 未变(15587B/333行,18:14)。",
- "boot_at": "2026-12-23 21:18:07"
+ "ts_cst": "2026-12-23 21:50",
+ "source": "seed-33",
+ "online_now": "2026-12-23 21:49:03",
+ "online_lag_sec": 0,
+ "ledger_last": "TH-261223-2140-01",
+ "crontab_lines": 35,
+ "action": "activate + credential(181) + redeploy",
+ "release_id": "7722496112954936255",
+ "note": "沙箱再换代 boot 21:31:58。首检 crit 五因(表空/daemon0/哨兵0/台账15分/重启) → activate 一次过 → 终态 ok 零告警。ledger 9分 / data 52s / lag 0s（发布后）。★★★D-NEW-5（高危·SOP 命令本身是空操作）：redeploy_web.sh 的 MODE 取 PUBLISH_MODE，默认 none ⇒ 裸调 `redeploy_web.sh --as user` 只往 web_once.log 写一行『PUBLISH_MODE=none，本轮跳过页面发布』然后 exit 0，零输出、线上纹丝不动。本轮实测两次裸调均 rc=0 而线上 now 冻在 21:43:04（341→358s 递增）。必须显式 PUBLISH_MODE=lark（web_once.sh:7 自己就这么写，SOP 文本漏了）才真发。危害：所有照 SOP 文本执行的外部种子都会以为发了、实际没发，且 exit 0 让上层判断全绿。修：MODE 默认与 web_once.sh 对齐为 lark，或 none 分支返回非零/落 flag。按正确姿势发布后 release 7722496112954936255 publishing→finished 约 12s，lag 341→0，证明链路健康，5 分钟空窗纯由静默 none 分支造成。★★D-NEW-4（高危·判据假绿）：web_deploy_health.sh 的 local_now **不是墙钟**，而是本地 web/data.json 里的 now(=导出时刻)；lag=L−O 只是「本地导出文件 now」与「线上 data.json now」之差，实测墙钟 21:49:52 而 local_now=21:49:03。若 web_once 导出整体停摆、两侧同步冻死，lag 恒 0 / stale=0 / exit 0 ⇒ 双侧同步冻死时判据全绿。是 D1/U2 的加深版：连导出新鲜度都没测，只测两文件是否一致。修：引入墙钟锚点 lag_wall = now_utc − online_now，并对 data.json mtime 单独设阈。★crontab 从 0 到 35 真条目（模板 32 全部在位、缺 0，另 2 条 kb-lab）；过程中我用模板直接覆盖整表一次，丢过 kb-lab 2 条，已由 ensure_crontab.sh 读 crontab_foreign.bak 自动补回（run_today.sh / watchdog.py 各 1 条在位）⇒ 反向印证该备份机制有效。⚠D-NEW-2（L17/L21 百分号未转义）仍未修；⚠D-NEW-3（@reboot 死信）仍在。"
 }
