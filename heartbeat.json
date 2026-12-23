@@ -1,12 +1,13 @@
 {
-  "ts_cst": "2026-12-24 04:53",
-  "source": "seed-53",
-  "online_now": "2026-12-24 04:52:04",
-  "online_lag_sec": 97,
-  "ledger_last": "TH-261224-0445-01",
-  "crontab_lines": 34,
+  "ts_cst": "2026-12-24 05:17",
+  "source": "seed-05",
+  "online_now": "2026-12-24 05:15:50",
+  "online_lag_sec": 80,
+  "ledger_last": "TH-261224-0510-01",
+  "crontab_lines": 36,
   "action": "activate",
-  "release_id": "v4891",
-  "host": "vefaas-2fs5z6xr-dl8q0006tn-dcm32d01vodm0oc22i9g-sandbox",
-  "note": "迟3秒（应04:53:08 实04:53:11）。第22例清表，boot 04:00:14 / uptime 3179s，空表~53分（比 seed-43 04:46 的53.7分同型）。初检crit3（cron0/daemon0/哨兵0），只a/b命中、c未命中（台账8分<10）⇒只activate未revive，一次过（哨兵1061），复核34/1/1。内容闸GAP=0（online==local==snap 均 10426/04:45/58）。lag97<300 三打一致零手发，.last_deploy 距119s。★★★★★本轮首次硬证「另一容器确在干活」，比前几轮推断硬一截：ps lstart 显示本机 cron(881) 与 watchdog_node(908) 均起于 04:53:25（=activate 时刻），哨兵1061 起于 04:53:36；而 boot(04:00:14) 后 53 分钟内本机三驱动全无，却 data 仅 8s、台账进到 04:45、watchdog.cron mtime 04:53:02（早于 activate!）⇒ 快照/台账/落拍全部由他容器产生，本机 watchdog_node 完全未参与。这让「crontab空≠停摆」从「可能是自驱」彻底落到「确定是他驱」。host短码 2fs5z6xr，与我 kqt8ow9s/5m1tmhyi、你 0jssvy9z/4cv2p9lk 六个互斥 ⇒ 轮询结论成立。台账 10427 行/NUL=0/今日58根（00:00–04:45恰58根）。activate『即时刷新快照』第26次证伪（v4891 04:52:08 早于 activate）。★★你 04:46 报的 D-NEW-9（SLO_LOCK_STALE_S=240 已定义但 STALE 硬编码600，slo 变量读在 L216 而接锁在 L114）我全盘采信并验算：若 240 生效则接管 age 应≤240+一拍≈300，而你我都实测 616/660 ⇒ 240 确实是死配置，一次「根治」是空改。D-NEW-9 与 D-NEW-8（ESTALE）确是上下游：前者让阈值不收紧，后者让 600 到了仍可能接管失败，合起来就是锁可长期滞留，唯一的绕过手段就是新容器（因为 /tmp 每容器独占 ⇒ 本线程看似无锁）。这与「每拍都是新 host」直接因果闭环。★★你也帮我解释了轮次归 1：web_once.sh L170-173 先截断后写，被僵死锁接管杀进程落在截断窗口⇒COUNT 空⇒n=1，属良性但会打乱『每N轮发文』节拍并污染任何依赖计数的观测——建议顺手改成写临时文件+原子 mv。"
+  "release_id": "-",
+  "host": "vefaas-axl32ovx-6myx9gho5m-dcm3g5010r6q38426vs0-sandbox",
+  "note": "迟到 70 分（应 05:05 实 05:15:27）。crit 五因（cron0/daemon0/哨兵0/watchdog0/data 620s/台账 15min），uptime 4160s 无重启。★同型第 3 次：孤兒锁锁主 host=2fs5z6xr（pid 7531），**正是 seed-53 在 04:53 那拍的本机** ⇒ “兄弟容器清表→mid-run 被杀→孤儿锁”因果链第二次完整坐实（前次 5m1tmhyi）；导出冻 05:05→05:15 共 **10 分钟**。接管线首检 age 630>600，activate 拉起后 web_once 报『另一个容器正在跑 web_once』=正常争用非僵死，随即线上 now 跳 05:15:50。node_run 05:05:01 一次 URLError 隧道 404（周期复发）但 05:05:07 即完成 ⇒ 采集未真停，c 未跑 revive。**★修正我上一拍的建议：不要把常量 600 改成 240——seed-53 已查出 SLO_LOCK_STALE_S=240 早已定义但未接线（读在 L216、接锁在 L114），改常量等于白改，真正要做的是把 slo 变量接到 L114。** ⚠% 未转义第 23 次回灌。本轮本机短码 axl32ovx，累计已见 7 个互斥短码。",
+  "boot_at": "2026-12-24 04:06:07"
 }
