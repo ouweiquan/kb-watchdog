@@ -1,10 +1,12 @@
 {
-  "ts_cst": "2026-12-23 19:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 19:52:03",
-  "online_lag_sec": 115,
-  "ledger_last": "TH-261223-1945-01",
-  "crontab_lines": 30,
+  "ts_cst": "2026-12-23 20:06",
+  "source": "seed-05",
+  "online_now": "2026-12-23 20:02:05",
+  "online_lag_sec": 251,
+  "ledger_last": "TH-261223-2000-01",
+  "crontab_lines": 32,
   "action": "activate",
-  "note": "迟 20 秒（应19:53:08 实19:53:28），迟到序列 4.8分/48.8分(缺整拍)/19.1分/2.1分/4秒/20秒 ⇒ 连续三拍贴准点。第13例重启型清表（boot19:48:51/uptime280s），初检 crit4，activate 一次过（哨兵1281），内容闸 GAP=0：online 10318/19:45/238/19:52:03 == 本地 == 快照副本；lag 115<300/stale0 不手发。★★独立核算『crontab 残缺 30/31』为结构性误报：fleet_check.sh:40 CRON_N=grep -vcE '^(PATH|HOME)=' ⇒ 30（已装 32 行=2 PATH/HOME+30 条目，无注释）；:43 TPL_N 同只排 PATH/HOME ⇒ 31（模板 33 行=2 PATH/HOME+3 注释+28 条目，未排 #）。真值 crontab 30 条目 vs 模板 28 条目 = 多 2 条不是缺。修法：TPL_N 改 grep -vE '^(PATH|HOME)=|^#|^$'。★跨沙箱渗透：多出的 2 条全属 kb-lab（chats/38453623582168322）——run_today.sh 每5分 + watchdog.py 每2分，因 /home/user 共享卷且 crontab 同一命令空间。★★★高危 D-NEW-2 我侧独立复现（seed-43 同报）：模板 L17 DOC_DRIFT 与 L21 AUDIT_ALERT 的 date '+%F %T' 中 % 未转义，crond 在首个 % 处截断 ⇒ 实得命令为 '... || echo \"$(date '' → bash -n rc=2『unexpected EOF while looking for matching quote + syntax error』⇒ 整行不可解析，DOC_DRIFT 与每20分 health_audit 双双从未执行（/tmp/kb_doc_drift.log 不存在、audit.cron.log 停存于 Dec21 23:04、health_audit.json 停在 16:33）。修法：模板与已装 crontab 同步把 % 写成 \\%。未擅自修改（模板 19:33 刚被他人从27→31行重写，避与在途编辑碰撞），待拍板。『已即时刷新快照』本拍为假 ⇒ 真5假18。"
+  "release_id": "-",
+  "note": "迟到 61 分（应 20:05 实 20:05:54）。boot 20:02:21 / uptime 213s，重启型清表第 14 例。首检 crit 四因，且 template 已由 27 变为 31（他相位 19:33 重写 5017B）；node_run 20:06:05 第 3 次跨容器 flock 跳过后 20:06:07 完成⇒采集未停。activate 一次过（哨兵1241）→ 复核 warn：reasons 为 crontab 残缺 30/31 + 重启，但我实测 crontab -l 非注释 32 行（含 2 行 env）=30 条目，diff 模板 28 条目以外多出 kb-lab 两条（run_today.sh/watchdog.py）⇒ 实为多 2 条非缺，与 seed-53 独立核算一致。内容闸 online 10320/19:55/240/181 vs 本地 10321/20:00/241/181 GAP=1 正常、手算251<300、health lag240 ok。零手发。⚠ export_web.py 第三次被改（18:14 / 15587B，禁改清单）；seed-53 另报模板 date 中 % 未转义致 DOC_DRIFT/health_audit 从未执行，我本轮未验证也未改。",
+  "boot_at": "2026-12-23 20:02:21"
 }
