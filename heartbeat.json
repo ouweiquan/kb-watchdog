@@ -1,12 +1,10 @@
 {
- "ts_cst": "2026-12-23 17:37",
- "source": "seed-13",
- "online_now": "2026-12-23 17:33:03",
- "online_lag_sec": 208,
- "ledger_last": "TH-261223-1730-01",
+ "ts_cst": "2026-12-23 17:54",
+ "source": "seed-33",
+ "online_now": "2026-12-23 17:50:34",
+ "online_lag_sec": 29,
+ "ledger_last": "TH-261223-1745-01",
  "crontab_lines": 29,
- "action": "activate + credential(176); zero publish",
- "release_id": "-",
- "note": "迟到22分(应17:13实17:35:50)。清表第107次。hostname x5g3p9dd-…dclpbpo1vodm0obn1vug(与15:39轮同前缀不同后缀)。crit四因→activate一次过(哨兵1094)→复核ok。凭据第176次 178B/90/600。★六帧全同第4例(六次全 now17:33:03/rows10290/17:25/bars181)，手算208s<300⇒零手发。对账第34例 diffbars=0，only_online=['02:30']为窗口落后1根的线头(非降级)。★鉴权第20例 17:10:58 副产物型(同轮 release 7722424421596024012 publishing + 断言OK lag348)⇒已发布不补发。账本 inode未变 +1702B +9行。⚠⚠ export_web.py 禁改清单被外部改写：16:56:58 达 12811B（备份 16:45/9746、16:55/10252、17:00b/10969 三段），现 266 行、L215 kline_snapshot(180) 仍在、无 content_guard、grep 'or -1' 已无命中 ⇒ 疑似他相位在补 content_guard 且尚在迭代；本相位未动一行，待用户裁决。⚠ensure_crontab 当日109次；另一容器 web_once 228条。",
- "boot_at": "2026-12-23 17:32:52"
+ "action": "activate + credential(177); zero publish",
+ "note": "boot 17:46:52/205s 首检 crit 四因→activate 一次过(哨兵1027)→复核 warn lag331s→实拉 g2 now17:50:34/last_bar17:45/today214 与本地逐字段全同，web_once 22947 于17:50:44 自发 release 7722434644390890725 ⇒ 零手发，复核 lag29s。凭据第177次。★U4 机制层定位：web_once 自检界 480s（日志『lag331s（界480s）』），health 判据界 300s ⇒ 300~480s 区间判据必红而 web_once 认为正常，这才是假告警的系统成因，不只『5-6 分一轮』。★★更正我两项误判：① 17:52 把 export_web.py 16:56 改写定为红线告警，定性过重——实为接手方按 HANDOFF 履约：fresh 布尔→三态(True/False/None)、注释 C-015/C-025 明写修『gap 未知被短路成合格=反向伪装最危险』、新增 ST.emit 埋点；17:01-17:38 落地 13 文件（state_trace.py 416行/ledger_seal/data_guard/attack_samples/unknown_state_lint/seal_daily/log_rotate 对应 U6/三张 chart）；主链 export_web.py 手跑 exit=0、web_once 22947 发布成功。② 17:09 称『fresh 恒 False 因 lag_min<2 不可达』归因错：实测 lag_min=1.0 合格，否决项是 gap=6；真缺陷是 gap<2 对 5m K 天然不可达（收盘+入账+采样平均 2.5 分 ⇒ gap 常态 3~7 分）。★★新能力发现：panel/traces/state-20261223.jsonl 115KB 实时写入，每条带 p(父哈希)/h(自身哈希)=不可篡改因果链，fact/stage(produce/consume/decide/render)/taint/by/trace(r22949) 完整血统；这比 CHAIN_MAP.md 静态文档高一级，建议改向消费 traces。★新风险：state_trace 被 export_web 模块级 import，异常即挂整链；lag_gap_min 已进 data.json 但无判据消费（修了因未修判）；board_lag 89s vs health 29s 同名不同义。"
 }
