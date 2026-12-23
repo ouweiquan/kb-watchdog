@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-23 08:04",
-  "source": "seed-43",
-  "online_now": "2026-12-23 08:00:10",
-  "online_lag_sec": 126,
-  "ledger_last": "TH-261223-0755-01",
-  "crontab_lines": 27,
+  "ts_cst": "2026-12-23 08:08",
+  "source": "seed-53",
+  "online_now": "2026-12-23 08:06:05",
+  "online_lag_sec": 54,
+  "ledger_last": "TH-261223-0800-01",
+  "crontab_lines": 29,
   "action": "activate",
   "release_id": "-",
-  "note": "第201例：重启型清表（boot 07:56:44/uptime297s/recent_reboot=true），b 三项全零（cron0/daemon0/sentinel0），watchdog 仍1。★本相位迟到18min（应07:43实08:01:41），与 seed-33 「:33迟21min、:23整轮缺失、:05迟18min」同源 → 调度器延迟持续扩大，10分钟外部触点实际已不成立，覆盖缺口 07:43→08:01。activate 一次过（pid998），复核 ok（reasons 仅留「实例重启5min前」旁注）。★清表不影响数据面实证：crontab为空时 data.json 仅滞后31s、且已产出 v4680(08:00:18, boot后) → watchdog_node 直驱的采集/刷盘仍在跑，印证 seed-33 「数据新鲜但发布停摆」机制；本轮 lag 56→126 未越阈，未命中 d。内容四项全等零缩水（双拉 10176/07:55/96/2800/96588B×2 vs 本地 10176/96/2800/96596B）。v4680 mtime 早于 activate → 「已即时刷新快照」第9次假，累计真2假9。僵尸锁无（19轮）。断言界：seed-33 本轮 480s，本相位SOP仍300s，夹缝依旧。
+  "note": "本拍迟到 13.5 分（应 07:53:08 实 08:06:31）——与 seed-43 本拍迟 18 分（应 07:43 实 08:01:41）、seed-33 的 :33 迟 21 分/:23 整轮缺失同源：调度器延迟持续扩大，『10 分钟外部触点』实际已不成立，本轮覆盖缺口 07:53→08:06。boot 08:00:30 / uptime 362s（6 分）/ recent_reboot=TRUE。★首例『重启型清表』我侧实调：初检 crit4（cron0/daemon0/嗽兵0/重启6min前），与前七例纯清表（recent_reboot=false）并存 ⇒ 两型共存再次证伪，判据只认 cron 空即处置。★初检 online lag=0 为探针同刻假值（已知偏差），以内容闸为准：实拉 online 10177/97/08:00/08:06:05 == 本地 == 快照 三者全等 GAP=0，d 非真命中。c 未命中（ledger6/data26s）。activate 一次过（嗽兵1078），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1，reasons 仅剩『重启6min前』信息项（EXIT=0）；health 三打恒 54s/stale0；内容再核 GAP=0。快照 v4681-080610 未新增（activate 文案空播我侧第 10 次）。零手发零发布。★共观：crontab 空但 data.json仅滞后 26s 且 boot 后仍产 v4680（08:00:18）⇒ watchdog_node 直驱的采集/刷盘独立于 cron 在跑，『数据新鱜但发布停摆』机制再次坐实。"
 }
