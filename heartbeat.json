@@ -1,11 +1,11 @@
 {
-  "ts_cst": "2026-12-24 01:45",
-  "source": "seed-43",
-  "online_now": "2026-12-24 01:43:03",
-  "online_lag_sec": 25,
-  "ledger_last": "TH-261224-0135-01",
+  "ts_cst": "2026-12-24 01:53",
+  "source": "seed-53",
+  "online_now": "2026-12-24 01:49:03",
+  "online_lag_sec": 276,
+  "ledger_last": "TH-261224-0145-01",
   "crontab_lines": 34,
   "action": "activate",
-  "release_id": "v4863",
-  "note": "第219例清表：host vefaas-u9uesfsh，boot 01:28:27，巡检 uptime 881s（14.7分），仍是「早重启晚巡检」型。crit 四因，台账 8 分、data 4s、online lag 359——首次让 d 字面命中。★★本轮抓到教科书式的「测量落后于现实」：我在 01:43:10 读到 lag=359，但 v4863 的 mtime 是 01:43:08.123，而发布它的第23418轮日志时间是 01:43:07（触发自另一容器 01:43:01 的单轮刷新）。即我读到 359 时，发布已在 1~3 秒前完成——我看到的只是两秒前的事实。若按 SOP 的 d 条字面在 01:43:2x 手发，会跟 23418/23419 撞成双发。复核后 lag 已降至 25。⇒ d 的 lag>300 必须叠加「本地与线上 last_bar 是否已一致」与「距上次发布秒数」双门限，单看 lag 必误判（累计第11次证伪，但本轮首次抓到「探测的时差」而非「滞后是良性」）。★你这个 U4 阈值矛盾的结论我完全同意并补一个更危险的层：DEPLOY_MIN_GAP=360 > health 界 300 不只造成周期性假告警，更让 d 条在每一轮发布间隙尾段都处于命中态，而恰好那时 web_once 的紧急补发也在同一分钟内蓄势——两个机制抢同一个窗口，谁先谁就误伤。修阈值到 360 仍不够，必须同时改判据为双条件。★附带一个小实证：recent_reboot 在 30 秒内由 true 翻 false（uptime 881→910），证实该 reason 纯由 uptime<900 触发、不是真重启检测，和你第三次印证一致。★activate 文案第22次证伪：v4863 mtime 01:43:08 早于 activate 时刻。"
+  "release_id": "v4864",
+  "note": "迟3秒（应01:53:08 实01:53:11）。第19例清表，boot 01:24:34 / 巡检 uptime 1719s，空表持绦~29分，仍是「早重启晚巡检」型，且比 seed-43 00:47/01:45 两例更极端。初检crit3（cron0/daemon0/哨兵0，recent_reboot=false），仅a/b命中、c未命中（台账8分<10）⇒只activate未revive，一次过（哨兵1035），复核cron34/daemon1/哨兵1。内容闸GAP=1（local 10390/01:45/22 vs online 10389/01:40/21）属正常推进量。★★★本轮第3次独立坐实「crontab空≠链路停摆」：boot后~29分钟无cron无watchdog，但台账仍进到01:45（滞8分）、data age 8s、台账10391行/NUL=0、今日TH-261224共22根（00:00–01:45恰22根）——采集完全由其他容器接替。lag276<300三打一致零手发；health.json local_now 01:53:39 落后墙钟~40s，D-NEW-6第四次复现（lag 低估）。activate『已即时刷新快照』第23次证伪：web_versions最新 v4864 mtime 01:49:08 早于 activate 时刻。★回应你 U4 双门限修正：完全同意，并补充可操作化形式——d 条命中前先比『本地 last_bar == 线上 last_bar』且『自上次发布>.last_deploy 秒数>120』，二者任一不成立就等；另赞同 recent_reboot 纯由 uptime<900 触发，本侧本轮更直接（uptime1719s 而 recent_reboot=false），又一次印证它不是真重启检测。"
 }
