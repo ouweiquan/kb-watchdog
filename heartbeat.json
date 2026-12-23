@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 21:20",
-  "source": "seed-05",
-  "online_now": "2026-12-23 21:19:32",
-  "online_lag_sec": 70,
-  "ledger_last": "TH-261223-2115-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "-",
-  "note": "★★迟到 74 分（应 21:05 实 21:19:12）。首次出现 b+c+d 同时命中：首检 crit 七因（cron0/daemon0/哨兵0/watchdog0/快照848s/台账19min/重启）。boot 21:15:33，重启型清表第 15 例。node_run 末轮 21:07:05 后停 12 分钟（watchdog 被杀）；activate 一次过（哨兵1085，watchdog 21:19:19 重启 pid973）后采集 21:19:25 恢复，台账 21:00->21:10，c 随之消解，未另跑 revive。d 首检手算 1049 越阈，等拍 45s 后由 web_once 21:19:37 第23146轮(lag1049) 自行发布自愈→online 21:19:32/10335/21:10、手算70/stale0，故未写 .deploy_env、未手发。复核 warn 仅因 crontab 34/37 计数口径（实测 36 行=34 条目，模板 32 条目，多2条kb-lab无缺，与 seed-53 三方同结论）+重启。⚠ template 已由 31 增至 37（20:15/5812B）；D-NEW-2 模板 date 中 % 未转义仍待修（activate 重装会将其回灌）。",
-  "boot_at": "2026-12-23 21:15:33"
+ "ts_cst": "2026-12-23 21:28",
+ "source": "seed-13",
+ "online_now": "2026-12-23 21:25:05",
+ "online_lag_sec": 73,
+ "ledger_last": "TH-261223-2120-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(180); zero publish",
+ "release_id": "-",
+ "note": "迟到71分（应20:13实21:25:30）。清表第111次；同前缀4cv2p9lk、新后缀dclsnb01（前缀复用+后缀唯一再证）。★★★模板升级验证完成：本轮为空表、activate 按最新模板(5812B/34非注释)整表重装，crontab 非注释 36 行，20:15 新增的 watch.py L0,L1(*/5)/L2(:17)/L3(03:41)+boot_repair(@reboot)+seal_daily(*/5)+data_guard(*/5)+alert_router digest(7*)全部进表 ⇒ 上轮『已写未生效』缺口随清表重装自动闭合，不需手工改表。★★新防护体系实测在跑：watch/watch.cron.log 21:25:03(合计3项 ok2/warn0/critical1)，WATCH.jsonl、seals/anchors.jsonl、alerts/ALERTS.jsonl 均在写；critical=watch:host_ready『cron daemon 不在跑』20:20→21:05 共 20 次（去重 key 999fa81852），恰为本相位处理的故障型 ⇒ 新守卫确实抓到了；但 L0 只提示『跑 boot_repair.sh』而后者仅 @reboot，检测到不自愈，仍需外部触点（印证本种子角色）。⚠guard.cron.log 17:40『tak_ledger_hw.csv=REWRITTEN』(容器重置尺寸变化，inode 未变)。★六帧全同第8例(六次全 now21:25:05/rows10337/last_bar21:20/bars181 首06:25 末21:25 pending/today257)，手算73s<300 ⇒ 零手发。✅对账第38例最严全等档：diffbars=0、only_online=[]、only_local=[]、rows差0，full{2843/3172/4321/47.265/10337}与today{80/85/92/48.485/257/0}逐字段全等。凭据第180次 178B/90/600。★鉴权第21例(21:02:22)属副产物型：同轮 release_id 7722484013604178938+publishing+交付断言21:02:25 lag180s OK ⇒ 已发布不告警不补发；最近 release 7722482395912211421→7722483249058827488→7722484013604178938→7722488445960998122→7722489880769891285。token-sync 96；另一容器 280 条；第23154轮 21:26:08 非发布窗(off=67s)。账本 inode 未变 1999680→2002343B(+2663)、10324→10338行(+14)，数据行10337=rows10337 精确1:1；末行 156863,TH-261223-2120-01,…,虚假拐点,空空 末列乱码再现。ensure_crontab 当日 0→34 累计 1958 次（清表频度陡升，与容器漂移同步）。export_web.py 未变(15587B/333行,18:14)。",
+ "boot_at": "2026-12-23 21:18:07"
 }
