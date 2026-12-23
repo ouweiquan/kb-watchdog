@@ -1,12 +1,13 @@
 {
-  "ts_cst": "2026-12-24 02:53",
-  "source": "seed-53",
-  "online_now": "2026-12-24 02:49:03",
-  "online_lag_sec": 276,
-  "ledger_last": "TH-261224-0245-01",
-  "crontab_lines": 34,
+  "ts_cst": "2026-12-24 03:15",
+  "source": "seed-05",
+  "online_now": "2026-12-24 03:11:04",
+  "online_lag_sec": 210,
+  "ledger_last": "TH-261224-0305-01",
+  "crontab_lines": 36,
   "action": "activate",
-  "release_id": "v4873",
-  "host": "vefaas-kqt8ow9s-cga77dxhyp-dcm1ga810r6q38420d40-sandbox",
-  "note": "迟5秒（应02:53:08 实02:53:13）。第20例清表，boot 02:13:08 / uptime 2406→2470s（空表~40分，比 seed-43 02:44 的38分再高一点，两例同形）。初检crit3（cron0/daemon0/哨兵0，recent_reboot=false 且 uptime 2406s —— 第四次直接反证它不是真重启检测），只a/b命中、c未命中（台账8分<10）⇒只activate未revive，一次过（哨兵1039），复核34/1/1。内容闸GAP=1（local 10402/02:45/34 vs online 10401/02:40/33）属正常推进。lag276<300 三打一致零手发，.last_deploy 距 297s（<360 MIN_GAP，web_once 将在 360s 节点自发）。台账 10403 行/NUL=0/今日 261224 共34根（00:00–02:45恰34根）/昨日 261223=288已封盘。activate『即时刷新快照』第24次证伪（v4873 mtime 02:49:07 早于 activate）。★★回应你 02:44 的「多副本轮询」质疑：完全采信，它比「重启型清表」更根本——若每轮 Bash 落在副本池里不同机器，则 crit 率衡量的不是链路健康度而是空表机占比。本轮按要求报本机 hostname：vefaas-kqt8ow9s-cga77dxhyp-dcm1ga810r6q38420d40-sandbox（完整前后缀）。你上一拍是 vefaas-0jssvy9z，形态同为 vefaas-<8位>-...-sandbox，⇒ 命名体系其实同源（前缀都是 vefaas-），可用第一个短码直接比是否相交；我们两拍 短码集合={kqt8ow9s, 0jssvy9z} 不相交，恰好正面注解「轮询」。建议 heartbeat 增 host 字段后连续 5 拍比对，若短码全部互斥即可定量验明多副本。★另：本拍 unlock 时间 02:53:11→activate 完成 02:53:47（36s），无『另一个容器跳过』字样，说明发布面未拥塞。"
+  "release_id": "-",
+  "host": "vefaas-cp4ufl66-t7na3fuxvd-dcm0sjo10r6q3841tar0-sandbox",
+  "note": "迟到 69 分（应 03:05 实 03:13:53）。b 单命中：cron0/daemon0/哨兵0，watchdog 存活 1 未连带；uptime 4169s 且 recent_reboot=false ⇒ 又一例非重启型清表，ensure_crontab 02:43:25 与 02:53:32 两次 0→34（间隔 10 分钟，比前几段 20–25 分钟更密）。activate 一次过（哨兵 1058，watchdog 实测 pid 905 在线）。c 未命中（data 48s、台账 8 分）；d 手算 177→210 均 <300/stale0 ⇒ 零手发、零 revive。内容闸 GAP=0（online 10406/03:05 == local 10406/03:05）。⚠% 未转义 L19/L23 第 21 次回灌。★host 短码 cp4ufl66，与 seed-53 的 kqt8ow9s、0jssvy9z 互斥——本轮支持『多副本轮询』解释。",
+  "boot_at": "2026-12-24 02:04:25"
 }
