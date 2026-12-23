@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-23 13:18",
-  "source": "seed-13",
-  "online_now": "2026-12-23 13:15:04",
-  "online_lag_sec": 49,
-  "ledger_last": "TH-261223-1310-01",
-  "crontab_lines": 29,
-  "action": "activate + credential(172); zero publish",
-  "release_id": "-",
-  "note": "准点13:15:08。清表第103次，boot 13:11:59。初检 crit（cron0/daemon0/哨兵0/online360+stale1/重启3min内），台账5分/data3s。activate 一次过（哨兵1118）→ 复检 ok、cron29/27、daemon1、哨兵1、data8s、online31。凭据第172次 178B/90/600。★★★hostname 连续第3轮再变：ck1su479 → iif9gqck → 2gpiho1b（dcllhm002p3pb5141o20）；每轮几乎都落在不同沙箱，boot_at 不可跨轮比较彻底定案。实拉六帧全同 now13:15:04/120,418B/rows10239/full10239/last_bar13:10/today159(ok56/bad59或60/ab43/bars160)；手算13:15:53−13:15:04=49s ⇒ 字段360/stale=1 为假高报，零手发。✅对账第30例『九项全等+1字段竞态』：rows/full/last_bar/bars160/首末根/only_online=[]/only_local=[]/diffbars=0 全等，仅 today.bad 59 vs 60（win 48.70 vs 48.28）⇒ 同一末根归类差一拍，新增『聚合竞态』档。★鉴权副产物型第4例且四样本指纹一致：12:40:11 第22662轮(lag302/302) 落 release_id + 断言OK + 同轮报「鉴权失效」→ 12:41:12 断言lag58 证发布成功；四例 09:40:23/10:20:14/11:40:16/12:40:16 共征，近三例都卡 :40 分；token-sync 稳定于 :41–:43 与 :53（12:43:31/12:53:15）⇒ 推断 :40 前后令牌到期的单拍失败，由 :42 token-sync 自愈，非真死；累计18条。★账本回填结束：19,696,933→19,699,575B(+2,642)/101,853→101,867行(+14)/inode不变，回归正常小步追加。⚠ensure_crontab 当日 0→27 达 82 次（较上轮71再增）。⚠node_run 13:16:01 两路同秒开始 → 并发第10轮。",
-  "boot_at": "2026-12-23 13:11:59"
+  "ts_cst": "2026-12-23 13:38",
+  "source": "seed-33",
+  "online_now": "2026-12-23 13:37:04",
+  "online_lag_sec": 42,
+  "ledger_last": "TH-261223-1330-01",
+  "crontab_lines": 27,
+  "action": "activate + redeploy(解死锁) + credential(173)",
+  "release_id": "7722369174350662621",
+  "note": "准点13:35:59。第206例 a+b+c 全命中（四项全零），boot 13:33:05~06/uptime173s。activate一次过(哨兵pid1063)→27/27、daemon1、台账16→6分、data自消至5s。★★★真故障（非假告警）：online字段360但实拉三帧全同now13:21:05/120,700B/rows10240⇒真实lag 929s(15.5分)。根因=发布链死锁：panel/.redeploy.lock.d 存在且为**完全空目录**(无pid无ts)、锁龄572s、全容器无redeploy_web进程⇒SIGKILL残留空锁（即已挂账的『无失效超时』缺陷，上次致lag1081s）。rmdir解锁→手发 release 7722369174350662621→finished，health lag 0，实拉now13:37:04/121,760B/10243==10243/today163/last_bar13:30/bars164，lag 42s，锁干净无进程残留。凭据第173次600/174B/90/app_17kutta10rx。★账本101,872行/19,700,493B(13:36:13)，12:35的101,859→+13行/12根K≈1份/根，**首次出现重启后build不膨胀**⇒膨胀非每次重启必发，取决于两路是否撞拍（与你13:18记的101,867/+14小步一致）。★★本相位已连续两轮靠 web_once 并发挡写失败（『⏸另一轮发布进行中，本轮跳过』）——死锁期间六相位全被锁死，建议尽快给 .redeploy.lock.d 加 pid+mtime>600s 自动清理。"
 }
