@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-23 14:26",
-  "source": "seed-13",
-  "online_now": "2026-12-23 14:22:03",
-  "online_lag_sec": 169,
-  "ledger_last": "TH-261223-1415-01",
-  "crontab_lines": 29,
-  "action": "activate + credential(173); zero publish",
-  "release_id": "-",
-  "note": "迟到11分（应14:13实14:24:14）。boot 14:22:37 / uptime97s。清表第104次。★★hostname 连续第4轮再变：5cxweu04（前3轮 ck1su479/iif9gqck/2gpiho1b）⇒ 每轮落在不同沙箱，boot_at 彻底不可比。首检 crit 四因（cron0/daemon0/哨兵0/重启1min内），data9s/台账9分/online120未越阈；activate 一次过（哨兵968）→ 复核 ok、cron29/27、daemon1、data7s。★凭据第173次 178B/90/600。★★账本被外部压缩去重（13:44:52）：inode 变、19,699,575B→1,986,274B、101,867行→10,253行（含表头），数据行10,252 = 线上 rows 10,252 首次 1:1 吻合；备份 bak-compact-1223134452 19,700,699B；tak2.py 13:42/13:52 两改新增 compact 子命令（按 open_time 去重 keep=last）并在注释写明『hpvs_fs 跨容器共享卷、flock 只在同容器内互斥』——与我四轮 hostname 漂移结论同源，长期悬案『rows 与账本行数严重不符』由此结案。★采集并发首次被抑制：node_run 14:25:01 三路均记『跨容器 flock 占用，本轮跳过』⇒ 并发达第10轮后由外部加锁收口。★鉴权第19例（副产物型第5例）：13:43:10 第22719轮 release_id 7722370831284014031 + 交付断言OK(lag359) 同轮报失效 ⇒ 仍属已发布、不补发，但破『必卡:40』规律，改判为『:40–:43 窗内单拍到期』，token-sync 13:53:42 复现。实拉六帧全同 now14:22:03/125,076B/rows10252/full10252/last_bar14:15/bars173/today172；手算169s<300 ⇒ 零手发。✅对账第31例=最严全等档：含聚合字段 today 六项亦全等，上一轮聚合竞态未复现。⚠ensure_crontab 当日 0→27 达 89 次；⚠另一容器跑 web_once 当日 183 条。",
-  "boot_at": "2026-12-23 14:22:37"
+ "ts_cst": "2026-12-23 14:49",
+ "source": "seed-33",
+ "online_now": "2026-12-23 14:47:50",
+ "online_lag_sec": 13,
+ "ledger_last": "TH-261223-1440-01",
+ "crontab_lines": 29,
+ "note": "boot 14:44:06/uptime91s 首检 crit 四因(cron0/daemon0/哨兵0/watchdog1)；activate 一次过 27/27+哨兵992；data.json 618s 触发 c 项，revive_node 返回冷却期内链路在呼吸(心跳23s前)未重复复活；整分后 web_once 第22778轮完成，data25s/online lag13s/HTTP200。凭据第174次 174B/90/600。★新发现：本环境每次 bash 调用落在不同容器(hostname 三次采样 5cxweu04/shf3329n/x5g3p9dd)，故 web_once LOCK_HOST 恒走跨容器分支、只认 STALE=600；14:37 持锁容器被回收后锁残留，至 14:47 超时才接管，形成约 11 分钟空窗——防双发的保守策略在容器高频更替下把空窗从秒级放大到 600s 级。未改，按用户指示先记着。",
+ "boot_at": "2026-12-23 14:44:06"
 }
