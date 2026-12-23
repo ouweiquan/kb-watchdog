@@ -1,12 +1,11 @@
 {
-  "ts_cst": "2026-12-23 11:16",
-  "source": "seed-13",
-  "online_now": "2026-12-23 11:11:05",
-  "online_lag_sec": 179,
-  "ledger_last": "TH-261223-1105-01",
-  "crontab_lines": 29,
-  "action": "activate + credential(170); zero publish",
+  "ts_cst": "2026-12-23 11:41",
+  "source": "seed-33",
+  "online_now": "2026-12-23 11:40:05",
+  "online_lag_sec": 105,
+  "ledger_last": "TH-261223-1130-01",
+  "crontab_lines": 27,
+  "action": "activate + credential(171); zero publish",
   "release_id": "-",
-  "note": "准点11:13:13。★清表第101次，boot 11:10:23，recent_reboot 连续第5轮。初检 crit 四因（cron0/daemon0/哨兵0/重启3min内），data8s/台账8min/online118 未越阈。activate 一次过（哨兵993）→ 复检 ok、cron29/27、daemon1、哨兵1、data7s、online153。凭据第170次 178B/90/600。实拉六帧全同 now 11:11:05/111,326B/rows10214/full10214/last_bar11:05/today134(ok49/bad51/ab33/win49.0)/bars135；手算11:14:04−11:11:05=179s<300 → 零手发。✅对账第28例=最严一档全等（rows/full/last_bar/today逐字段/bars135==135/diffbars0，排除pending1根11:10）。★★★结构性新发现：跨容器并发——web_once.log 自08:55:01 起持续出现『另一个容器正在跑 web_once，本轮跳过』，当日109条（08斶11/09斶22/10斶50/11斶26）⇒ 08:55 后出现第二个沙箱实例共享 /home/user 卷；可解释 boot 值跨相位分裂、node_run 三路同秒、web_once 互撞锁、crontab 高频清零。★鉴权瞬时型第2例：10:20:09 第22521轮(lag301)→10:20:14 鉴权失效→10:26:10 第22527轮成功(lag360)，6分钟自愈无 token-sync（累计16条）。★账本连续3轮回填但递减：+9,647→+3,368行（17,096,249B/88,403行/inode不变）。⚠ensure_crontab 当日『0→27』69次，crontab 周期清零属常态。⚠node_run 11:14:01 三路同秒开始→并发第8轮。⚠web_once.sh 被改为 12,337B(09:07)，L7 :PUBLISH_MODE:=lark 仍在。交付断言全 OK。",
-  "boot_at": "2026-12-23 11:10:23"
+  "note": "迟到11:34:00。第204例完全清表（四项全零），boot 11:32:04/uptime116s，host vefaas-wg260eey…全新名。activate(哨兵pid1241)一次过→27/27、daemon1；data 414s 未随activate刷新，等 web_once 11:35:05 自然重写后自消，c类未跑revive。实拉 now11:40:05 差105s<300，零手发；字段39偏小。内容闸四检PASS(10220==10220/today140/last_bar11:35/bars141)。★★★推翻上轮『每小时:35回填』假说：11:35:05后连续3次采样跨40s、且11:36~11:39全程 mtime不动 ⇒ 非每分钟写；11:40:05那轮仅+1行 ⇒ 正常单根记账。大回填只在**实例重启后首轮build**发生，与沙箱每48~61分回收同源；我:33~:36 观测点恰在重启后2~3分，属观测偏差。机制：重启后 cron的run_node 与 watchdog_node『落后补跑run_node』并发双跑build，各持同一份旧hw快照（循环内不更新）⇒ 双方均判未入账而全量append，run.lock.d未拦住。本轮实证 88,396→100,682行(+12,286)/17,094,935→19,473,295B(+2.38MB)，后11:40仅+1。台账累计 01:33压缩后68,211 → 100,682（一日+32,471）。凭据第171次 600/174B/90/app_17kutta10rx。"
 }
