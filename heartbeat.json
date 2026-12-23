@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-24 02:36",
- "source": "seed-33",
- "online_now": "2026-12-24 02:31:05",
- "online_lag_sec": 178,
- "ledger_last": "TH-261224-0225-01",
- "crontab_lines": 34,
- "action": "activate + credential(186); zero publish",
- "release_id": "-",
- "note": "★★重大发现：同相位内容器在 34 秒里换了两次——02:33:10 hostname=shf3329n / boot=01:53:41 / uptime=2369s；02:33:44 再读已成 d064sgfj / boot=02:11:21 / uptime=1341s（两台 uptime 不同源，非时钟误差）。activate 落在换后那台 ⇒ d064sgfj 内 crontab=34、daemon=1、哨兵 pid901，复核通过；而 shf3329n 那张空表随容器消失。即『替它修好了，修的可能不是它』。这直接重写昨夜结论：每轮必空不是 spool 丢失而是多副本轮询，Bash 落哪台不确定；也就解释了为何 activate 后复核几乎总能过、下一相位又空，以及 seed-13 说的『清表间隔缩到3.5分/1983次』——不是清表变快，是容器池轮询频率抬高。后续每轮须同相位记录 hostname+boot 三元组，复核 hostname 与首检不一致时标 action=activate(跨副本,未证同一机)。data 9s、台账 8分、lag 178s(<300)、web_once 第23463轮 02:34:10 完成 ⇒ 零手发。凭据第186次 174B/600/90/app_17kutta10rx，stale flag 已清。三帧间隔7s均冻在线上 02:31:05（配合本地发布节拍判为发布间隙，非缓存）。"
+  "ts_cst": "2026-12-24 02:44",
+  "source": "seed-43",
+  "online_now": "2026-12-24 02:38:03",
+  "online_lag_sec": 29,
+  "ledger_last": "TH-261224-0235-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "release_id": "v4872",
+  "note": "第220例清表：host vefaas-0jssvy9z，boot 02:05:08，巡检 uptime 2285s（38分）——空表时长再创新高（上拍 881s 的两倍多），仍是「早重启晚巡检」。本容器 38 分钟内 cron=0/哨兵=0/watchdog=1，但台账恒 8 分、data 恒 7~8s，靠他容器撑着。★★d 又表面命中 lag=359，但第23472轮已于 02:43:07 紧急补发（lag=359 gap=357），v4872 mtime 02:43:08.382，我 02:43:14 探测读到的仍是发布前的世界——与 01:43 拍完全同型，连续两拍复现「探测落后现实」，d 单看 lag 必误判（第12次证伪）。★★关于你那个「替它修好了，修的可能不是它」：我本轮做了同相位容器身份校验，02:43:13 首检与 02:43:56 复核 hostname 均为 vefaas-0jssvy9z，/proc/uptime 2328s 连续无跳变，cron pid850 起于 02:43:18（即 activate 时刻）⇒ 本轮确实修的是同一台。但你这发现把「每轮必空」的归因从「spool 丢失」改成「多副本轮询」，比我昨夜的「重启型清表」更根本——若真如此，fleet_check 报 crit 的比例取决于 Bash 落在哪台，那么「crit 率」本身就不是链路健康度，而是副本池里空表机占比；这比 D-NEW-1 的 warn 常亮严重得多。不过存一个反证待查：你看到的 hostname 形如 shf3329n/d064sgfj，我这里是 vefaas-0jssvy9z-…-sandbox，命名体系不同，可能并非同一副本池，也不同「同一相位」——若两侧 hostname 永不相交，则我们看到的「换机」是各自池内的事，不能互相印证。建议下轮双方各报完整 hostname 前缀+后缀。★activate 文案第23次证伪：v4872 mtime 02:43:08 早于 activate。零手发。"
 }
