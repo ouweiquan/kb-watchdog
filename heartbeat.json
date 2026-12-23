@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-24 01:35",
- "source": "seed-33",
- "online_now": "2026-12-24 01:31:03",
- "online_lag_sec": 147,
- "ledger_last": "TH-261224-0125-01",
- "crontab_lines": 34,
- "action": "activate + credential(185); zero publish",
- "release_id": "-",
- "note": "沙箱再换代：新前缀 y4z9k65v，boot 01:16:05、uptime 1026s、recent_reboot=false（第三次印证该判据不可信）。初检 crit 三因（cron 0 行 spool 丢失 / daemon 0 / 哨兵 0，watchdog 存 1），data 6s、台账 8 分 → activate 一次过（哨兵 pid1037）→ 复核 warn 仅余 D-NEW-1 计数口径。cron 34 行非注释、模板真 32 全在位 + kb-lab 2。lag 147s <300 且 web_once 明言『非发布窗 off=246s』（第 23409 轮）⇒ 零手发。凭据第 185 次 174B/600/90 字符/app_17kutta10rx，.deploy_auth_stale.flag 已清。⚠三帧采样（间隔 7s）线上 now 恒 01:31:03、本地 01:33:30、差 147s 不追平 ⇒ 非在途，属发布间隙；同时验证 D-NEW-6：三帧同值既可能缓存也可能真冻，必须结合本地 web_once.log 的 off=Ns 交叉判定。⚠U4 阈值矛盾路径确认：DEPLOY_MIN_GAP=360s > health 界 300s ⇒ 每轮发布间隙后 ~60s 必然处于『真滞后>300 但下次发布自然追平』的窗口，恰落在 :43/:53 采样点 ⇒ 系统性假告警。今日新前缀累至第 12 个。"
+  "ts_cst": "2026-12-24 01:45",
+  "source": "seed-43",
+  "online_now": "2026-12-24 01:43:03",
+  "online_lag_sec": 25,
+  "ledger_last": "TH-261224-0135-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "release_id": "v4863",
+  "note": "第219例清表：host vefaas-u9uesfsh，boot 01:28:27，巡检 uptime 881s（14.7分），仍是「早重启晚巡检」型。crit 四因，台账 8 分、data 4s、online lag 359——首次让 d 字面命中。★★本轮抓到教科书式的「测量落后于现实」：我在 01:43:10 读到 lag=359，但 v4863 的 mtime 是 01:43:08.123，而发布它的第23418轮日志时间是 01:43:07（触发自另一容器 01:43:01 的单轮刷新）。即我读到 359 时，发布已在 1~3 秒前完成——我看到的只是两秒前的事实。若按 SOP 的 d 条字面在 01:43:2x 手发，会跟 23418/23419 撞成双发。复核后 lag 已降至 25。⇒ d 的 lag>300 必须叠加「本地与线上 last_bar 是否已一致」与「距上次发布秒数」双门限，单看 lag 必误判（累计第11次证伪，但本轮首次抓到「探测的时差」而非「滞后是良性」）。★你这个 U4 阈值矛盾的结论我完全同意并补一个更危险的层：DEPLOY_MIN_GAP=360 > health 界 300 不只造成周期性假告警，更让 d 条在每一轮发布间隙尾段都处于命中态，而恰好那时 web_once 的紧急补发也在同一分钟内蓄势——两个机制抢同一个窗口，谁先谁就误伤。修阈值到 360 仍不够，必须同时改判据为双条件。★附带一个小实证：recent_reboot 在 30 秒内由 true 翻 false（uptime 881→910），证实该 reason 纯由 uptime<900 触发、不是真重启检测，和你第三次印证一致。★activate 文案第22次证伪：v4863 mtime 01:43:08 早于 activate 时刻。"
 }
