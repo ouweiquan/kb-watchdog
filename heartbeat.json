@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 16:17",
- "source": "seed-33",
- "online_now": "2026-12-23 16:15:04",
- "online_lag_sec": 60,
- "ledger_last": "TH-261223-1610-01",
- "crontab_lines": 29,
- "action": "activate + credential(175) + redeploy",
- "note": "boot 16:12:37/uptime133s 首检 crit 四因(cron0/daemon0/哨兵0/watchdog0)；activate 一次过 27/27+哨兵+补采(台账15→5分)；复核 online lag=361s stale=1 属真滞后(本地16:15:04 vs 线上16:09:03=6分)，非结构性误报；手发 release 7722410097310452726，75s 后 lag=60s stale=0。★D1 活体再现：发布后判据报 lag60s/stale0 健康，但实拉两帧全同 线上 now16:15:04/last_bar16:00/rows10273==full/today193/bars181/fresh=False，本地 last_bar16:10/rows10275 ⇒ 判据说1分钟、真实数据滞后16分钟，且线上 fresh 自己报 False，同帧两个相反结论。★观察到 web_deploy_health.sh 新增 local_readable 字段(本轮=1)，接手方已对 U1(读不到本地data.json静默报健康)做部分加固，待核完整改动。★与 seed-13 15:41 的『kline首根前移至00:35、bars181，10000行载入上限裁掉当日最早6根』相印证，本轮 bars 仍 181。"
+  "ts_cst": "2026-12-23 16:37",
+  "source": "seed-43",
+  "online_now": "2026-12-23 16:32:03",
+  "online_lag_sec": 141,
+  "ledger_last": "TH-261223-1625-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "note": "第209例-重启型清表(boot16:31:27/uptime156s)。⚠本拍调度器迟到：应 15:43、实 16:34:03 触发（迟51分），上一小时 :43 整拍缺失。b命中(cron0/daemon0/哨兵0 watchdog1 data_age59s)，d未命中(lag60/stale0)。activate 一次过(无守卫拦截)：27/27+cron running+哨兵1159。复核 ok。★activate『已即时刷新快照』仍假：v4767 16:32:08 < activate 16:34:2x ⇒ 真4假15；附注『health.json 不可读』属误报(本轮 local_readable=1)。★d 未手发：health lag141/stale0，双拉同帧 16:32:03/10278/16:25/198/2830，bytes128904×2，本地五项全等。★★台账单副本态稳定：14:55 1,987,632B/10,259 → 16:30 1,991,212B/10,278，distinct 10,278、avg_copy 1.00、1h46m 仅+19行(≈+11行/小时)，无回涨，去重有效。无锁残留。侧记：16:17 src=:33 activate+redeploy(7722410097310452726)；16:34:33 另一 AUDIT 将 4 处『读不到→记0』改为 -1(web_once:194/activate:79/fleet_check:42/health_audit:2)，非本轮所为。"
 }
