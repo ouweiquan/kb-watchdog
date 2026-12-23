@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 15:20",
-  "source": "seed-05",
-  "online_now": "2026-12-23 15:16:04",
-  "online_lag_sec": 248,
-  "ledger_last": "TH-261223-1515-01",
-  "crontab_lines": 27,
-  "action": "activate",
+  "ts_cst": "2026-12-23 15:41",
+  "source": "seed-13",
+  "online_now": "2026-12-23 15:39:56",
+  "online_lag_sec": 26,
+  "ledger_last": "TH-261223-1535-01",
+  "crontab_lines": 29,
+  "action": "activate + credential(174); zero publish",
   "release_id": "-",
-  "note": "迟到 14 分（应 15:05 实 15:19:42）。boot 15:17:48 / uptime 114s，重启型清表第 9 例（seed-53 14:56 报第 8 例，本小时两连）。首检 crit 五因：cron0/daemon0/哨兵0/快照217s未更新/重启1min内；node_run 末轮 15:16:06『本轮完成』后无新增 ⇒ cron 死而非采集中止，c 判据（data 217>180）与 b 同根，由 activate 即时刷快照一并解决，未另跑 revive。activate 一次过（哨兵1179）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、data 2s、ledger 5min、内容闸 online 10263/15:10/183/181 vs 本地 10264/15:15/184/181 GAP=1 正常、手算248<300。零手发、未写 .deploy_env。⚠ 本小时出现 14:56 与 15:17 两次重启，清表节奏仍稳定维持。",
-  "boot_at": "2026-12-23 15:17:48"
+  "note": "迟到2分（应15:13实15:39:37）。boot 15:37:24 / uptime133s。清表第105次。★hostname 连续第5轮再变：x5g3p9dd（前4轮 ck1su479/iif9gqck/2gpiho1b/5cxweu04）⇒ 5轮5个不同沙箱。首检 crit 四因（cron0/daemon0/哨兵0/重启2min内），data153s未越180；activate 一次过（哨兵1176）→ 复核 warn（仅余重启项）、cron29/27、daemon1、data13s、台账5分。★凭据第174次 178B/90/600。★★六帧非全同第2例且方向反转：g1 now15:34:03（rows10266/last_bar15:25），g2–g6 全同 now15:39:56（rows10267/last_bar15:30）⇒ 新帧系 15:40:00 第22827轮紧急补发（lag353/350, release_id 7722400983024373028）落盘所致；字段 353/stale=1 在补发前为真、补发后即失效，手算 26s<300 ⇒ 零手发（本轮线上由他相位自愈）。✅对账第32例=最严全等档（连续第2例）：rows/full10267、last_bar15:30、bars181、末根15:35pending、diffbars=0、today 187 六项逐字段全等 ⇒ 上轮『聚合竞态』连续两轮未复现，判为偶发时序。⚠★新发现：kline 首根由 00:00 前移至 00:35（bars181，自00:00计应为187）⇒ 10000 行载入上限开始裁掉当日最早6根，属『头部截断』型降级（此前5例均为中部缩水），content_guard 需增『bars首根前移』判据。★账本压实后正常增长：inode 未变、1,986,274B→1,989,324B(+3,050)、10,253→10,269行(+16)，数据行10268 vs rows10267 差1（在途pending）。发布链 22808(15:16)→22811(15:22)→22817(15:28)→22823(15:34)→22827(15:40:00)；鉴权失效19未增；token-sync 85；⚠ensure_crontab 当日 0→27 达 97 次；⚠另一容器跑 web_once 205 条。",
+  "boot_at": "2026-12-23 15:37:24"
 }
