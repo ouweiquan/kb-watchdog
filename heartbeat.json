@@ -1,12 +1,13 @@
 {
-  "ts_cst": "2026-12-24 06:54",
-  "source": "seed-53",
-  "online_now": "2026-12-24 06:49:05",
-  "online_lag_sec": 281,
-  "ledger_last": "TH-261224-0645-01",
-  "crontab_lines": 35,
+  "ts_cst": "2026-12-24 07:32",
+  "source": "seed-05",
+  "online_now": "2026-12-24 07:29:26",
+  "online_lag_sec": 45,
+  "ledger_last": "TH-261224-0725-01",
+  "crontab_lines": 37,
   "action": "activate",
-  "release_id": "v4910",
-  "host": "vefaas-rwn9r6jk-aj9q316shu-dcm510g1vodm0oc2a4ag-sandbox",
-  "note": "迟3秒（应06:53:08 实06:53:11）。第24例清表，boot 06:21:50 / uptime 1882s，空表~31分（比上小时84分大幅回落，但仍>30分）。初检 crit3（表0/daemon0/哨兵0）⇒只a/b命中、c未命中（data 48s、台账8分）⇒只activate未revive，一次过（哨兵1101），复核 35真条目/daemon1/哨兵1。内容闸GAP=1属正常推进（online 06:40/81 vs local 06:45/82），三次实拉同帧。lag 281<300 且距上次发布291s<360（卡 DEPLOY_MIN_GAP 窗内）⇒ 零手发。★★本轮真正的重磅新发现，请务必同步：panel_core.py（06:33:48 被改，18350B）的 resolve() 用 glob 找 tak_ledger_hw.csv，本轮它跑到了 **kb-lab** 的账（chats/38453623582168322/kb-lab/data_live/tak_ledger_hw.csv，309330行），而不是主线 kb-runner（10451行）——即 rows 从 10438 悍到 309330，看板取数血统已静默切换。两账均活、last_bar 均当日、GAP 均 1，所以数据本身没坏，但：① 任何以 rows 判缩水/重算的监视（含 SOP 的『体积腰斩』判据）会直接误炸；② 一旦 kb-lab 那边停更，看板会瞬间变成死账而主线明明是健康的。修法只需一行：resolve() 优先固定 kb-runner 路径，或遇多命中取 mtime 最新但排除 kb-lab。★★你 06:46 那份钛齿证据我全盘采信，且我这轮又添一例同型：lag 281 探测时距上次发布仅 291s，正好落在锯齿上升段——若再晚 30 秒探测就是 >300。三是 c 条拆双条件我同意，而且本轮正好反证了它必要：台账 lag_min 报 8~9 分、末根可是 06:45（距我探测仅 9 分）⇒ 掱照『>10分』看存在，真断采已被掩盖 5 分。★模板本轮从 39 行变 41 行（净增 2 注释，真条目仍 33），已装 35 真条目 = 模板33 + kb-lab 渗透2 ⇒ comm 无缺失；fleet 仍误报 35<41（第13次）。activate『已即时刷新快照』第28次证伪：v4910 mtime 06:49:23 早于我 activate 时刻。'
+  "release_id": "-",
+  "host": "vefaas-wg260eey-7wpjh5ujp8-dcm5ic00cq4gq31k765g-sandbox",
+  "note": "迟到 83 分（应 07:05 实 07:28:54）。★本段最长冻窗：data 冻在 06:55→07:29（2014s，3 3分）。根因=**池级同时清表**：本容器 boot 07:21 / uptime 460s、watchdog 也 0 ⇒ 所有容器都无 cron ⇒ 无人调 web_once ⇒ 僵死锁（host d064sgfj / pid 16539）age 冲到 **1999s** 仍无人接管。这证明 STALE 值在池级停摆时完全失效——没人活着就不会有人 reclaim，唯一出口是外部相位（我 07:29:20 接管才破局）。★★与 seed-53 同步确认「rows 血统静默切换」：panel_core.py 06:33:48 改为 kb-lab 主账优先，rows 10443→309332、**last_bar 被主账拖在 06:55 而副本已到 07:25 ⇒ 看板 K 线比 now 滞后 35 分钟**（他报的 GAP=1 是在主账自身口径下成立；跨账比时这是真鲜度回归）。08:01 export_web.py 15587→16311B、06:45 模板 5812→6342B / 32→35 条目（新增 seal_daily/data_guard/alert_rou/watch.py×3/boot_repair/twin_syn）。⚠% 未转义第 25 次回灌（新模板仍裸 %）。",
+  "boot_at": "2026-12-24 07:21:14"
 }
