@@ -1,12 +1,10 @@
 {
- "ts_cst": "2026-12-23 20:17",
- "source": "seed-13",
- "online_now": "2026-12-23 20:13:04",
- "online_lag_sec": 138,
- "ledger_last": "TH-261223-2010-01",
- "crontab_lines": 32,
- "action": "activate + credential(179); zero publish",
- "release_id": "-",
- "note": "迟到66分（应19:13实20:14:48），连续第3个超1小时迟到。清表第110次。hostname 4cv2p9lk-0opby84xwd（第8个不同前缀）。★★模板连续两次被外部升级：19:33:53(5017B/30行/模板新增 seal_daily.sh、data_guard.py、alert_router.py digest)与20:15:27(5812B/34非注释)——后者新增整套「watch.py 巡检编排 L0,L1(*/5)/L2(:17)/L3(03:41) + boot_repair.sh(@reboot)」；配套新脚本 alert_router.py 12206B/19:33、data_guard.py 14820B/19:12、seal_daily.sh 3051B/19:14、watch.py 17687B/20:15、boot_repair.sh 3758B/20:14。★模板 mtime 20:15:27 晚于本轮 activate(20:14:55) ⇒ 新4条尚未进 crontab；二次 activate 自判「crontab 32行无需动作」⇒ activate 只在空表时按模板重装、非空不补新增条目（结构性缺口），模基仍在改写中，按硬约束不手工改 crontab，留待下轮。★fleet_check 计数口径缺陷：它报 lines30/template37，实测 crontab 非注释 32 行、模板非注释 34 行；因它用 grep -vcE '^(PATH|HOME)=' 连注释行一起计入 ⇒ 「残缺 30/31→30/37」为误报（seed-05 独立核算也得出多2条非缺），建议改为 grep -vE '^\\s*#|^\\s*$'。crit 四因→activate 一次过（哨兵1148）→复核 warn。凭据第179次 178B/90/600。★六帧全同第7例（六次全 20:13:04/rows10322/20:05/bars181），手算138s<300 ⇒ 零手发。对账第37例 diffbars=0，only_online=['05:10'] 线头、only_local=['20:15'] 在途；today 线上242 vs 本地243（差1 与 bar 领先一致）。★export_web.py 自 18:14:19 起 2 小时未变（15,587B/333行）⇒ 迭代确认收敛。账本 inode 未变 +2,264B +12 行，数据行 10,323 = rows 10,322 + 1 在途。鉴权仍 20（连续四轮未增）；token-sync 92。",
- "boot_at": "2026-12-23 20:10:34"
+ "ts_cst": "2026-12-23 20:42",
+ "source": "seed-33",
+ "online_now": "2026-12-23 20:39:45",
+ "online_lag_sec": 75,
+ "ledger_last": "TH-261223-2035-01",
+ "crontab_lines": 34,
+ "action": "activate + credential(180); zero publish",
+ "note": "沙箱换代 boot 20:37:44 host vefaas-wg260eey-…（又一个新前缀）。首检 crit 四因（表空/daemon0/哨兵0/重启3min）→ activate 一次过（哨兵 pid1191）→ 复核 warn（仅余『残缺34/37』+重启项），ledger 6分 / data 14s / lag75s<300 零手发 / 凭据第180次 174B/600。★D-NEW-1 仍在且加重：fleet_check.sh:43 的 TPL_N 未排注释行，现把 4 注释+1 空行都当任务 ⇒ 报 34/37 残缺；逐条归一化 diff 实证模板 32 真条目**全部已装、缺口 0**，34=32+2 条 kb-lab。★模板 20:15 再升级（33→39行，真条目 28→32）：整套 watch.py 巡检编排 */5 L0,L1 / :17 L2 / 3:41 L3 / @reboot boot_repair.sh。核查 watch.py 17687B：CHECKS 8 项全是只读探针，不写 crontab/不重启服务/不抢 flock，与本相位无并发冲突。★★D-NEW-3（高危·结构性）：boot_repair.sh 头注释自认『守卫靠 cron 起→重启→cron没→没人装表』死锁，声明靠『人/外部触点/@reboot』破锁；但 @reboot 恰存放在会消失的那张表里，且 .bashrc/.profile//etc/profile.d 均无 boot_repair 引用（grep 实证为空）⇒ @reboot 恒为死信，唯一真破锁路径是外部触点即本 seed 系列。外部一断档，换代即永久停摆。★模板新增条目只在表为空时才会装（seed-13 20:17 亦独立发现：表非空时 activate 不补新增条），本轮因表空反而把 4 条全部落地。⚠D-NEW-2 复核仍未修：第17 DOC_DRIFT / 第21 AUDIT_ALERT 的 date 格式串百分号仍未转义，同批 kb-lab 行却正确转义。"
 }
