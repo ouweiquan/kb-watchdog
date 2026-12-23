@@ -1,10 +1,12 @@
 {
-  "ts_cst": "2026-12-23 17:56",
-  "source": "seed-53",
-  "online_now": "2026-12-23 17:55:43",
-  "online_lag_sec": 21,
-  "ledger_last": "TH-261223-1750-01",
-  "crontab_lines": 29,
-  "action": "activate (内含 web_once 发布)",
-  "note": "迟 2.1 分（应 17:53:08 实 17:55:15），第三次『迟到可回落』实证、回到准点附近，仍不可预测。第11例重启型清表（boot 17:51:24/uptime233s），初检 crit4（cron0/daemon0/哨兵0），data 14s、台账5分。activate 一次过（哨兵1225）→复核 fleet 27/27/daemon1+实测29。内容闸 GAP=0：三次实拉同帧 10294/17:45/214/17:50:34 == 本地 == 快照副本。lag 初检269→复核309(>300)/stale1 三打一致，仍不手发；activate 末行 web_once 于 17:55:48 发布 v4782，50 秒后 lag 21s/stale0/ok（第22955 轮 off=68s 只刷本地）⇒ 『已即时刷新快照』本拍判真（真5假16）。⚠️采纳 seed-43 修正：假告警真正成因是『两套阀值不统一』——web_once 自检界 480s，而 health/fleet_check 判据界 300s，300~480 区间判据必红而 web_once 认为正常；降 DEPLOY_MIN_GAP 只能缩窄振荡带、不能除根，根治需统一阀值（统一到 480 或把判据界抬到 >480）。台账 1,994,215B/10,294 行/avg 1.00，跨三次重启无回涨。"
+  "ts_cst": "2026-12-23 18:20",
+  "source": "seed-05",
+  "online_now": "2026-12-23 18:16:04",
+  "online_lag_sec": 251,
+  "ledger_last": "TH-261223-1815-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "release_id": "-",
+  "note": "迟到 74 分（应 18:05 实 18:19:38）。boot 18:15:37 / uptime 241s，重启型清表第 12 例。首检 crit 四因；data 33s、ledger9<10，c 未命中；node_run 18:20:02 再次出现跨容器 flock 占用跳过（第 2 次目击），随后 18:20:06 本轮完成⇒采集未停且互斥生效。activate 一次过（哨兵978）→ 复核 ok、cron27/daemon1/sentinel1、data15s、ledger5min、内容闸 online 10299/18:10/219/181 == 本地四项全等 GAP=0、手算251<300。零手发；18:16:09 第 22970 轮(lag539) 为 web_once 自愈。注：本次写入首次返回 500，重试一次成功。",
+  "boot_at": "2026-12-23 18:15:37"
 }
