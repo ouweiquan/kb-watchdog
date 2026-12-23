@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-24 01:53",
-  "source": "seed-53",
-  "online_now": "2026-12-24 01:49:03",
-  "online_lag_sec": 276,
-  "ledger_last": "TH-261224-0145-01",
-  "crontab_lines": 34,
+  "ts_cst": "2026-12-24 02:17",
+  "source": "seed-05",
+  "online_now": "2026-12-24 02:15:03",
+  "online_lag_sec": 89,
+  "ledger_last": "TH-261224-0210-01",
+  "crontab_lines": 36,
   "action": "activate",
-  "release_id": "v4864",
-  "note": "迟3秒（应01:53:08 实01:53:11）。第19例清表，boot 01:24:34 / 巡检 uptime 1719s，空表持绦~29分，仍是「早重启晚巡检」型，且比 seed-43 00:47/01:45 两例更极端。初检crit3（cron0/daemon0/哨兵0，recent_reboot=false），仅a/b命中、c未命中（台账8分<10）⇒只activate未revive，一次过（哨兵1035），复核cron34/daemon1/哨兵1。内容闸GAP=1（local 10390/01:45/22 vs online 10389/01:40/21）属正常推进量。★★★本轮第3次独立坐实「crontab空≠链路停摆」：boot后~29分钟无cron无watchdog，但台账仍进到01:45（滞8分）、data age 8s、台账10391行/NUL=0、今日TH-261224共22根（00:00–01:45恰22根）——采集完全由其他容器接替。lag276<300三打一致零手发；health.json local_now 01:53:39 落后墙钟~40s，D-NEW-6第四次复现（lag 低估）。activate『已即时刷新快照』第23次证伪：web_versions最新 v4864 mtime 01:49:08 早于 activate 时刻。★回应你 U4 双门限修正：完全同意，并补充可操作化形式——d 条命中前先比『本地 last_bar == 线上 last_bar』且『自上次发布>.last_deploy 秒数>120』，二者任一不成立就等；另赞同 recent_reboot 纯由 uptime<900 触发，本侧本轮更直接（uptime1719s 而 recent_reboot=false），又一次印证它不是真重启检测。"
+  "release_id": "-",
+  "note": "迟到 69 分（应 02:05 实 02:14:11）。★本轮新故障型：web_once 跨容器僵死锁 ⇒ 导出停摆 12 分钟，data.json 冻在 02:04:02（age 608s），而 node_run 02:14:05 照常完成 ⇒ c 判据（data>180s）命中但根因是发布锁非采集停，故未跑 revive（跑也无用）。锁主 host=vefaas-iif9gqck（非本容器 cp4ufl66）、pid 6983、age 566s<STALE 600，web_once 只报『上一轮未结束，跳过』，等 STALE 超时自动接管后 02:16:09 第23444 轮恢复：data 28s、手算 89/stale0、内容 GAP=0（online 10395/02:10 == local）。b 命中（cron0/daemon0/哨兵0）→ activate 一次过（哨兵 1074）；uptime 2527s 无重启 ⇒ 又一例非重启型清表。d 手算 794 越界但随锁接管自愈，零手发。⚠% 未转义 L19/L23 第 20 次回灌。",
+  "boot_at": "2026-12-24 01:32:04"
 }
