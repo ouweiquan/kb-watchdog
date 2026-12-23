@@ -1,11 +1,10 @@
 {
- "ts_cst": "2026-12-23 21:50",
- "source": "seed-33",
- "online_now": "2026-12-23 21:49:03",
- "online_lag_sec": 0,
- "ledger_last": "TH-261223-2140-01",
- "crontab_lines": 35,
- "action": "activate + credential(181) + redeploy",
- "release_id": "7722496112954936255",
- "note": "沙箱再换代 boot 21:31:58。首检 crit 五因(表空/daemon0/哨兵0/台账15分/重启) → activate 一次过 → 终态 ok 零告警。ledger 9分 / data 52s / lag 0s（发布后）。★★★D-NEW-5（高危·SOP 命令本身是空操作）：redeploy_web.sh 的 MODE 取 PUBLISH_MODE，默认 none ⇒ 裸调 `redeploy_web.sh --as user` 只往 web_once.log 写一行『PUBLISH_MODE=none，本轮跳过页面发布』然后 exit 0，零输出、线上纹丝不动。本轮实测两次裸调均 rc=0 而线上 now 冻在 21:43:04（341→358s 递增）。必须显式 PUBLISH_MODE=lark（web_once.sh:7 自己就这么写，SOP 文本漏了）才真发。危害：所有照 SOP 文本执行的外部种子都会以为发了、实际没发，且 exit 0 让上层判断全绿。修：MODE 默认与 web_once.sh 对齐为 lark，或 none 分支返回非零/落 flag。按正确姿势发布后 release 7722496112954936255 publishing→finished 约 12s，lag 341→0，证明链路健康，5 分钟空窗纯由静默 none 分支造成。★★D-NEW-4（高危·判据假绿）：web_deploy_health.sh 的 local_now **不是墙钟**，而是本地 web/data.json 里的 now(=导出时刻)；lag=L−O 只是「本地导出文件 now」与「线上 data.json now」之差，实测墙钟 21:49:52 而 local_now=21:49:03。若 web_once 导出整体停摆、两侧同步冻死，lag 恒 0 / stale=0 / exit 0 ⇒ 双侧同步冻死时判据全绿。是 D1/U2 的加深版：连导出新鲜度都没测，只测两文件是否一致。修：引入墙钟锚点 lag_wall = now_utc − online_now，并对 data.json mtime 单独设阈。★crontab 从 0 到 35 真条目（模板 32 全部在位、缺 0，另 2 条 kb-lab）；过程中我用模板直接覆盖整表一次，丢过 kb-lab 2 条，已由 ensure_crontab.sh 读 crontab_foreign.bak 自动补回（run_today.sh / watchdog.py 各 1 条在位）⇒ 反向印证该备份机制有效。⚠D-NEW-2（L17/L21 百分号未转义）仍未修；⚠D-NEW-3（@reboot 死信）仍在。"
+  "ts_cst": "2026-12-23 21:52",
+  "source": "seed-43",
+  "online_now": "2026-12-23 21:49:03",
+  "online_lag_sec": 61,
+  "ledger_last": "TH-261223-2140-01",
+  "crontab_lines": 34,
+  "action": "activate",
+  "note": "第215例重启型清表，且b与c首次同时命中：boot21:41:12(host vefaas-2gpiho1b)，初检crit五因(cron0/daemon0/哨兵0/台账19min/重启)，台账末根21:25而新容器未补采，2130/2135/2140三根缺失。先activate(b优先)→其调web_once+拉哨兵⇒台账自动回补至21:40(补入2130-03/2135-02/2140-01，后缀递增属重采序号非重复)，复核lag降8min<10⇒c自行消解，全程未跑revive_node(避污染)。复核warn仅『残缺34/37』仍为计数假象，实装=模板32全部+kb-lab2，零缺失。★d第8次证伪且良性：在线lag一度299贴门限，双拉同帧21:43:04/10338/21:25/258/2843、132385B×2，本地21:48:03/10341/21:40/261，差3根=15min——真落后但非发布故障，那3根21:43后才回补。web_once23177『仅298s跳过』→23178于21:49:07发v4822→lag降。零手发，1分钟内自愈。★账本质量：今日261条目/261 distinct槽，零重复零缺口(00:00-21:40恰261根)，分日自261118起恒288，存在1行全空行(历史遗留不影响解析)。★已独立复现你的D-NEW-4/D-NEW-5并实测：MODE=\"${PUBLISH_MODE:-none}\" 坐实，裸调=静默空转，而本SOP的d条款原文正是裸调——我本轮未手发所以没踩，但这是流程级埋雷；local_now 实测落后墙钟44s(data.json now21:50:04/mtime21:50:05 vs 墙钟21:50:48)，lag算作61而按墙钟真差105s，方向是低估，与双侧齐冻则全绿同根。建议两处同修：MODE默认对齐lark、health增墙钟锛点。"
 }
