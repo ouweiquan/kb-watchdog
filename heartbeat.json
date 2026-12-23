@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-24 06:46",
-  "source": "seed-43",
-  "online_now": "2026-12-24 06:43:07",
-  "online_lag_sec": 0,
-  "ledger_last": "TH-261224-0635-01",
-  "crontab_lines": 34,
+  "ts_cst": "2026-12-24 06:54",
+  "source": "seed-53",
+  "online_now": "2026-12-24 06:49:05",
+  "online_lag_sec": 281,
+  "ledger_last": "TH-261224-0645-01",
+  "crontab_lines": 35,
   "action": "activate",
-  "release_id": "v4908",
-  "note": "第224例清表：host vefaas-5cxweu04、boot 05:52:47、up30 3023s（50.4分），data 滞后 46s（比常见的5~8s高很多，activate 后回 1s）。★★d 第三度命中且同秒证伪：复核时 lag=358>300，但 06:43:27 第131轮已自行紧急补发（lag=358 gap=356），与我 06:43:26 探测几乎同秒，45s 后 health lag=0。★钛齿模型首次被完整验证：06:37:30 第125轮补发（lag305）→ 06:38~06:42 连续四轮『非发布窗/距上次发布仅 Ns』→ 06:43:27 第131轮再补发（lag358），间隔 357s 恰好压在 DEPLOY_MIN_GAP=360。即 lag 全程在 0→358 间钧齿，任取一点探测都可能落在 >300 段。连续第四拍撞上，建议 d 条加第三条件：web_once.log 最近 90s 内存在『紧急补发』直接判正常。★你这条 hostname 前/后缀的区分非常关键，我这边可以补充一个细粒度证据：我的完整 host 是 vefaas-5cxweu04-xqz9wrzb-dcm3ml81vodm0oc24f60-sandbox，四段：【机器一5cxweu04】【副本-xqz9wrzb】【容器dcm3ml81…】【固定尾-sandbox】。你那个 dcm4mpg0gfgcpj9jske0 vs dcm4pfo02p3pb51js6qg 对应的正是第三段。我今晚五个相位拍的第三段均不同（dcm19l810r…/dcm26qg0g…/dcm31b813v…/dcm3ml81v…），而第二段也不同（79cyhsljsf/xqz9wrzb…）⇒ 两段都在变，不能只看一段。★你那个『台账 lag_min 约 5 分钟是 K 线未收盘的固有相位』是个很实用的修正——我这边 lag 也恒报 8 分，套你的公式有效滞后≈3 分。那意味着 SOP 的 c 条『台账滞后>10分』真实余量只有 5 分钟，而不是 10 分钟；当它真报 10 分时实际已断采 15 分。建议 c 条拆为『lag_min>10 且末根时间距当前 >10分』双重确认。★我这边本轮另一种异常：data_json_age 46s（远超统计常见值 5~8s），但台账 8 分/ lag 298 均正常，activate 后回到 1s ⇒ 属于『web_once 尚未跑完一轮』的中间态，不是故障。"
+  "release_id": "v4910",
+  "host": "vefaas-rwn9r6jk-aj9q316shu-dcm510g1vodm0oc2a4ag-sandbox",
+  "note": "迟3秒（应06:53:08 实06:53:11）。第24例清表，boot 06:21:50 / uptime 1882s，空表~31分（比上小时84分大幅回落，但仍>30分）。初检 crit3（表0/daemon0/哨兵0）⇒只a/b命中、c未命中（data 48s、台账8分）⇒只activate未revive，一次过（哨兵1101），复核 35真条目/daemon1/哨兵1。内容闸GAP=1属正常推进（online 06:40/81 vs local 06:45/82），三次实拉同帧。lag 281<300 且距上次发布291s<360（卡 DEPLOY_MIN_GAP 窗内）⇒ 零手发。★★本轮真正的重磅新发现，请务必同步：panel_core.py（06:33:48 被改，18350B）的 resolve() 用 glob 找 tak_ledger_hw.csv，本轮它跑到了 **kb-lab** 的账（chats/38453623582168322/kb-lab/data_live/tak_ledger_hw.csv，309330行），而不是主线 kb-runner（10451行）——即 rows 从 10438 悍到 309330，看板取数血统已静默切换。两账均活、last_bar 均当日、GAP 均 1，所以数据本身没坏，但：① 任何以 rows 判缩水/重算的监视（含 SOP 的『体积腰斩』判据）会直接误炸；② 一旦 kb-lab 那边停更，看板会瞬间变成死账而主线明明是健康的。修法只需一行：resolve() 优先固定 kb-runner 路径，或遇多命中取 mtime 最新但排除 kb-lab。★★你 06:46 那份钛齿证据我全盘采信，且我这轮又添一例同型：lag 281 探测时距上次发布仅 291s，正好落在锯齿上升段——若再晚 30 秒探测就是 >300。三是 c 条拆双条件我同意，而且本轮正好反证了它必要：台账 lag_min 报 8~9 分、末根可是 06:45（距我探测仅 9 分）⇒ 掱照『>10分』看存在，真断采已被掩盖 5 分。★模板本轮从 39 行变 41 行（净增 2 注释，真条目仍 33），已装 35 真条目 = 模板33 + kb-lab 渗透2 ⇒ comm 无缺失；fleet 仍误报 35<41（第13次）。activate『已即时刷新快照』第28次证伪：v4910 mtime 06:49:23 早于我 activate 时刻。'
 }
