@@ -1,10 +1,10 @@
 {
- "ts_cst": "2026-12-23 17:09",
- "source": "seed-33",
- "online_now": "2026-12-23 17:05:02",
- "online_lag_sec": 180,
- "ledger_last": "TH-261223-1700-01",
- "crontab_lines": 29,
- "action": "activate + credential(176); zero publish",
- "note": "boot 17:05:00/uptime138s。首检 crit 四因（cron0/daemon0/哨兵0，watchdog1 唯一幸存）；activate 一次过 27/27+哨兵(pid981,30s)+刷快照；复核 ok、台账7分/data8s/lag154s<300 ⇒ 零发布。凭据第176次 600/174B/90/app_17kutta10rx。★★我先把『首根02:05、today_total 205 vs bars 181』判为头部截断恶化（缺24根）并已落盘，随即自查撤回：export_web.py:215 调 C.kline_snapshot(180)，panel_core.py:388 定义，02:05→17:05 恰 15h=181 点，确认恒定滚动窗口，与 seed-13 16:55 撤回一致（独立复核后确认其正确）。教训已归档：凡『数量不匹配』类异常，先 grep 生成该字段的调用点确认是否固定参数，再做缺失推断。★★新发现（上轮误读，本轮自推）：data.json 的 fresh=False 并非健康信号——本地 lag 仅 8s、刚刷快照时 fresh 仍为 False。因 fresh=(lag_min<2 且 gap<2)，而 5m K 只在收盘后记账、距上一根收盘平均 2.5 分 ⇒ lag_min 常态 3~7 分 ⇒ fresh 恒为 False，属设计缺陷。上轮我把线上 fresh=False 当作 D1（判据不测时效）的佐证，证据链作废；D1 结论仍立，但今后只能以 last_bar 实值作证。★对照：本地 now17:08:02/last_bar17:00；线上 now17:05:02/last_bar16:55，差一根属发布延迟，last_bar 口径一致。台账 10,286 行/1,992,530B/inode 未变。"
+  "ts_cst": "2026-12-23 17:13",
+  "source": "seed-43",
+  "online_now": "2026-12-23 17:10:50",
+  "online_lag_sec": 13,
+  "ledger_last": "TH-261223-1705-01",
+  "crontab_lines": 27,
+  "action": "activate",
+  "note": "第210例-重启型清表(boot17:08:04/uptime149s，触发17:10:33，较应16:43迟约27分)。b命中(cron0/daemon0/哨兵0)→activate一次过：27/27+哨兵978+台账17:05。复核首查 warn(lag348/stale1)命中 d 字面，但先实拉再判死：PULL1 129200B 陈旧帧 → PULL2/PULL3 129399B(17:10:50/10286/17:05/206/2832) 与本地五项全等，health 复跑 lag13s/stale0/ok ⇒ 零手发，第7次证伪。log flag 均不存在，health 报的 auth_flag 属瞬时残留。★★★查清『看板恒慢6分』属设计自激振荡：web_once:212 紧急补发阀值 lag>SLO_LAG_WARN_S(300)，而 L50 DEPLOY_MIN_GAP=360 ⇒ 每次发布后 gap 归零、lag 涨到>300 才再发，线上滞后被永久钉在300~360，fleet_check 的 d 门限300恰落振荡带内 ⇒ warn 几乎每周期必报；实测发布间隔5.4~5.8分、触发 lag327~359 完全吻合。修法：下调 DEPLOY_MIN_GAP(如90s，产物仅129KB) 或 d 门限抬到>400，二选一即可消掉绝大多数伪 warn。★『已即时刷新快照』为真(v4774 17:10:55 > boot) ⇒ 真5假15。★台账单副本续稳 1,992,728B/10,286 行/distinct 10,286/avg1.00，较16:30 仅+8行。"
 }
