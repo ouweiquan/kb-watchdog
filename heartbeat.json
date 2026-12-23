@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 03:19",
- "source": "seed-13",
- "online_now": "2026-12-24 03:17:06",
- "online_lag_sec": 59,
- "ledger_last": "TH-261224-0310-01",
- "crontab_lines": 36,
- "action": "activate + credential(186); zero publish",
- "release_id": "-",
- "note": "迟到 64 分（应 03:13 实 03:17:24），连续第 10 个超 1 小时。容器 0jssvy9z（23:17 曾见同前缀、新后缀 dcm1km01），boot 02:20:17、uptime 3427s、recent_reboot=false ⇒ 第三度印证清表非重启驱动（seed-05 侧亦见 02:43:25 与 02:53:32 两次 0->34，间隔 10 分钟）。初检 crit 三因 cron0/daemon0/哨兵0（watchdog 存活 1）；data 17s、台账 7 分。本轮守卫未阻（预算已回），activate 一次过：crontab 重装、cron 拉起、哨兵 pid1000、即时刷新快照 ⇒ 复核 warn（仅 crontab 34/37 口径缺陷，非注释实测 36 行、防护 9 条在表、模板 5812B/20:15 未变、daemon1/sentinel1）。★六帧全同（六次均 now03:17:06 / rows10407 / last_bar03:10 / bars40 首00:00 末03:15 pending / today39），手算 59s<=300、stale0 ⇒ 零手发、零 revive。★对账第 44 例 diffbars=0 且 only_online=[]/only_local=[] 双空全等（本地 now03:18:03 rows10407 bars40 today39 与线上逐根一致）。凭据第 186 次 178B/90/600。发布链活：web_once 至第 23511 轮，03:16:11 断言 lag300s、03:17:10 紧急补发（lag362s gap360s）release 7722579676233239546、03:17:16 断言 362s OK（界480s）、03:17:44 lag 35s；03:14:18 token-sync 又刷一次 .deploy_env（第 103 次）。账本 inode 未变 2,015,618B / 10,408 行(+12)，末行 156933,TH-261224-0310-01,…,弱趋势,多空。当日 ensure_crontab 0-> 累计 1983->1988。⚠host_ready 148x（上轮 123x，最近 03:05）、key_audit 10x 升级 critical（黄 13 条）、content_seal 1x（已定性跨日误报）、seal_daily 外锚失败未消；DAILY 629B@03:07 open=4；watch 03:17 ok2/warn1/crit0。export_web.py 15587B/333 行、index.html 均未动。",
- "boot_at": "2026-12-24 02:20:17"
+ "ts_cst": "2026-12-24 03:36",
+ "source": "seed-33",
+ "online_now": "2026-12-24 03:33:28",
+ "online_lag_sec": 0,
+ "ledger_last": "TH-261224-0325-01",
+ "crontab_lines": 34,
+ "action": "activate + revive(cooldown) + credential(187); publish by web_once emergency",
+ "release_id": "7722584557484133646",
+ "note": "★本轮难得的同机闭环：hostname=iif9gqck / boot=02:13:23 贯穿首检(03:33:12)、activate、复核(03:33:33)、末检(03:34:00) 四次调用，未发生副本漂移。首检五项 crit 同时命中（cron0/daemon0/哨兵0/watchdog日志6分未落拍/快照308s+台账13分）——比往常多两项，说明这个副本整条链路从未启动过，web_once 直到 03:33 才第一轮。★★关键证据：watchdog.cron 落拍序列 03:27:02、03:28:02 之后直接跳到 03:34:02，03:29–03:33 五个整分钟全空，与 crontab 空窗(约03:28→03:33)逐分钟吻合——首次把『表空』与『具体丢几拍』直接对齐，量化本次空窗=5分钟，仍在 10 分钟外部触点保证内。★★手发链路在锁竞争下已实质不可用：本轮两次 `PUBLISH_MODE=lark redeploy_web.sh --as user` 均零输出静默返回，查证为 web_once 03:33:28『另一个容器正在跑 web_once，本轮跳过』+ 跨容器 redeploy.lock（共享 /home，mtime 03:33:33）被占 —— 与 D-NEW-5 同族，又一次『我发了、没报错、波形上什么也没发生』，只是拦截者从 MODE 分支换成了锁。真正拉回线上的是 web_once 自己 03:33:32 的紧急补发（lag=625s gap=623s 不等窗口）→ release 7722584557484133646 → status=finished → health lag 0 / stale 0。结论：SOP 第 4 步『手发』在跨容器锁面前形同虚设，日常应完全信赖 web_once 的 625s 紧急补发阈值。★多副本结论出现反例需修正：02:33 相位内秒级换机两次，03:33 相位四调用全同机 ⇒ 轮询有时同机、有时秒换，hostname 三元组必须逐调用记录，不可假设同相位同机。⚠watchdog=0 非缺陷：fleet_check 已改按 watchdog.cron 日志新鲜度判定（:53-54 注释明写 pgrep 抓不到短进程），本轮 0 是 03:28→03:33 真空白，03:34:02 已自愈。凭据第 187 次 174B/600/90/app_17kutta10rx，stale flag 已清。"
 }
