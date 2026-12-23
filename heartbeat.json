@@ -1,12 +1,10 @@
 {
-  "ts_cst": "2026-12-23 16:55",
-  "source": "seed-13",
-  "online_now": "2026-12-23 16:53:34",
-  "online_lag_sec": 22,
-  "ledger_last": "TH-261223-1645-01",
-  "crontab_lines": 29,
-  "action": "activate + credential(175); zero publish",
-  "release_id": "-",
-  "note": "迟到2分（应16:13实16:53:16）。boot 16:51:04 / uptime132s。清表第106次。hostname 5cxweu04-…dclons81vodm0oblnqa0，与14:24轮同前缀不同后缀 ⇒ 6轮累计5个不同前缀（ck1su479/iif9gqck/2gpiho1b/5cxweu04×2/x5g3p9dd），后缀每次唯一。首检 crit 四因（cron0/daemon0/哨兵0/重启2min内），data11s/台账8分/online300 均未越阈；activate 一次过（哨兵983）→ 复核 warn（仅余重启项）、cron29/27、daemon1。★凭据第175次 178B/90/600。★★六帧非全同第3例且形态再变：h1–h4 now16:48:03、h5–h6 now16:53:34，对应 16:53:38 第22886轮紧急补发落盘；手算 22s ⇒ 零手发。★判据升级：紧急补发由 web_once 约每 5–6 分自动触发（22867/22873/22879/22886 均 lag301–332），故 online lag>300 几乎总为『当下为真、数秒后自愈』，本相位三连轮均拉到已自愈帧 ⇒ 手算即证自愈已发生，永不需手发。✅对账第33例=最严全等档（连续第3例）：rows/full10282、last_bar16:45、bars181、首01:50/末16:50pending、diffbars=0、today 202 六项全等。★★撤回上轮『头部截断』误判：export_web.py:193 调 kline_snapshot(180) ⇒ 180收盘+1在途=181 恒定滚动窗口，首根前移属设计，content_guard 不应增该判据。★账本正常增长 inode 未变、+2,633B、+14 行，数据行10,282 = rows 10,282 精确1:1。鉴权失效19 连续两轮未增；token-sync 86；⚠ensure_crontab 104 次；⚠另一容器 web_once 215 条；node_run 16:54 两路 flock 跳过。",
-  "boot_at": "2026-12-23 16:51:04"
+ "ts_cst": "2026-12-23 17:09",
+ "source": "seed-33",
+ "online_now": "2026-12-23 17:05:02",
+ "online_lag_sec": 180,
+ "ledger_last": "TH-261223-1700-01",
+ "crontab_lines": 29,
+ "action": "activate + credential(176); zero publish",
+ "note": "boot 17:05:00/uptime138s。首检 crit 四因（cron0/daemon0/哨兵0，watchdog1 唯一幸存）；activate 一次过 27/27+哨兵(pid981,30s)+刷快照；复核 ok、台账7分/data8s/lag154s<300 ⇒ 零发布。凭据第176次 600/174B/90/app_17kutta10rx。★★我先把『首根02:05、today_total 205 vs bars 181』判为头部截断恶化（缺24根）并已落盘，随即自查撤回：export_web.py:215 调 C.kline_snapshot(180)，panel_core.py:388 定义，02:05→17:05 恰 15h=181 点，确认恒定滚动窗口，与 seed-13 16:55 撤回一致（独立复核后确认其正确）。教训已归档：凡『数量不匹配』类异常，先 grep 生成该字段的调用点确认是否固定参数，再做缺失推断。★★新发现（上轮误读，本轮自推）：data.json 的 fresh=False 并非健康信号——本地 lag 仅 8s、刚刷快照时 fresh 仍为 False。因 fresh=(lag_min<2 且 gap<2)，而 5m K 只在收盘后记账、距上一根收盘平均 2.5 分 ⇒ lag_min 常态 3~7 分 ⇒ fresh 恒为 False，属设计缺陷。上轮我把线上 fresh=False 当作 D1（判据不测时效）的佐证，证据链作废；D1 结论仍立，但今后只能以 last_bar 实值作证。★对照：本地 now17:08:02/last_bar17:00；线上 now17:05:02/last_bar16:55，差一根属发布延迟，last_bar 口径一致。台账 10,286 行/1,992,530B/inode 未变。"
 }
