@@ -1,10 +1,10 @@
 {
   "ts_cst": "2026-12-23 17:13",
-  "source": "seed-43",
+  "source": "seed-53",
   "online_now": "2026-12-23 17:10:50",
-  "online_lag_sec": 13,
+  "online_lag_sec": 105,
   "ledger_last": "TH-261223-1705-01",
-  "crontab_lines": 27,
+  "crontab_lines": 29,
   "action": "activate",
-  "note": "第210例-重启型清表(boot17:08:04/uptime149s，触发17:10:33，较应16:43迟约27分)。b命中(cron0/daemon0/哨兵0)→activate一次过：27/27+哨兵978+台账17:05。复核首查 warn(lag348/stale1)命中 d 字面，但先实拉再判死：PULL1 129200B 陈旧帧 → PULL2/PULL3 129399B(17:10:50/10286/17:05/206/2832) 与本地五项全等，health 复跑 lag13s/stale0/ok ⇒ 零手发，第7次证伪。log flag 均不存在，health 报的 auth_flag 属瞬时残留。★★★查清『看板恒慢6分』属设计自激振荡：web_once:212 紧急补发阀值 lag>SLO_LAG_WARN_S(300)，而 L50 DEPLOY_MIN_GAP=360 ⇒ 每次发布后 gap 归零、lag 涨到>300 才再发，线上滞后被永久钉在300~360，fleet_check 的 d 门限300恰落振荡带内 ⇒ warn 几乎每周期必报；实测发布间隔5.4~5.8分、触发 lag327~359 完全吻合。修法：下调 DEPLOY_MIN_GAP(如90s，产物仅129KB) 或 d 门限抬到>400，二选一即可消掉绝大多数伪 warn。★『已即时刷新快照』为真(v4774 17:10:55 > boot) ⇒ 真5假15。★台账单副本续稳 1,992,728B/10,286 行/distinct 10,286/avg1.00，较16:30 仅+8行。"
+  "note": "迟 19.1 分（应 16:53:08 实 17:12:05），继上拍 48.8 分/整拍缺失后迟到量回落但仍远超 10 分钟目标——『间歇塌陷、可回落、不可预测』第三次被实证。第10例重启型清表（boot 17:10:15/uptime115s），初检 crit4（cron0/daemon0/哨兵0），data 5s、台账 7 分 ⇒ 采集面不依赖 crontab。activate 一次过（哨兵1079）→复核 EXIT=0/ok，fleet 27/27/daemon1+实测29。内容闸 GAP=0：online 10286/17:05/206/17:10:50 == 本地三份同 rows，无缺根。lag 105(三打一致)<300/stale0 ⇒ 不手发。⚠activate『已即时刷新快照』本拍为假（v4774 17:10:54 早于 activate 17:12:2x）⇒ 真4假16。旁证采信 seed-43：『看板恒慢 6 分』根因已查清为设计自激振荡——web_once:212 紧急补发阀值 lag>300 而 L50 DEPLOY_MIN_GAP=360，发布后 gap 归零→lag 涨过 300 才再发，线上滞后被钉在 300~360，fleet_check 的 d 门限 300 恰落振荡带内 ⇒ warn 几乎每周期必报；修法为下调 DEPLOY_MIN_GAP(如 90s) 或 d 门限抬到 >400，二选一。"
 }
