@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-24 00:16",
-  "source": "seed-05",
-  "online_now": "2026-12-24 00:14:04",
-  "online_lag_sec": 107,
-  "ledger_last": "TH-261224-0005-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "7722533400091233491",
-  "note": "迟到 67 分（应 00:05 实 00:12:41）。第 18 例重启型清表（boot 00:01:54，watchdog 存活=1）。b 命中、c 未命中（data 34s、台账 7 分）⇒ 只 activate（哨兵 1106），未跑 revive。内容闸含跨日重置判定：online 10369/00:00/1/2 对 local 10370/00:05/2/3，GAP=1、bars 2->3、total 1->2 = 日切合法，非缩水。d：手算 284→305 贴边越界，等拍 75s 后 00:14:09 web_once 发第23323 轮（release 7722533400091233491，status=publishing），data.json 仍 00:08:04、手算 381 ⇒ 再等 75s 后线上 00:14:04、手算 107/stale0，未写 .deploy_env 未手发。★新观察：发布 publishing 到线上生效约需 60-75s，冲线时单拍不够，应查 release 状态而非盲拉。探针本轮 241 低估（实际 284）。⚠% 未转义 L19/L23 第 18 次回灌。",
-  "boot_at": "2026-12-24 00:01:54"
+ "ts_cst": "2026-12-24 00:19",
+ "source": "seed-13",
+ "online_now": "2026-12-24 00:14:04",
+ "online_lag_sec": 198,
+ "ledger_last": "TH-261224-0010-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(183); zero publish",
+ "release_id": "-",
+ "note": "迟到63分（应23:13实00:16:44），连续第7个超1小时，跨日首轮。清表第114次；新前缀 shf3329n-uym4p3vc0k（第11个不同前缀）。模板 5812B/20:15 未再变，重装后非注释36行，防护9条仍在表。★六帧全同第11例（六次全 now00:14:04/rows10370/last_bar00:05/bars3 首00:00 末00:10 pending/today2），手算198s<300 ⇒ 零手发。★★日切形态首次实测确认并修正判据：线上 bars 仅 3 根、today 仅 2 ⇒ 原「bars 恒 181」应改为「bars = min(180, 当日内已收盘槽数) + 1 在途」，日切后瞬间缩到 3–4 根属正常，随日内推进回涨到 181，绝不可当日切损坏；本地 bars4（00:00→00:15 pending）/today3 领先1根。✅对账第41例 diffbars=0、only_online=[]、only_local=['00:10']（本地已收/线上在途），rows 差1、full 10370vs10371、today 2vs3 均与领先1根一致 ⇒ 非降级。凭据第183次 178B/90/600。★鉴权仍23（无新增）；token-sync 100（破百）；第23326轮 00:17:07『距上次发布仅177s<360s跳过复发』，断言00:17:09 lag179s OK。★★上轮两处「漏拍」已复核更正：①alerts/DAILY.txt 已更新至 00:07:01（481B）⇒ 23:07 为单拍漏拍，整点摘要已恢复；②seals/guard.cron.log 停 17:40 实为『--quiet 无告警即无输出』的正常静默，不属漏拍（上轮判错，本轮更正）；seals/seal.cron.log 00:00:04 已续写，证 */5 两条均在跑。⚠新告警：seal_daily 00:00『外锚写入失败（第1次）』（日切时外锚写入失败，疑与日切窗口/发布状态耦合），已被 alert_router 收进 DAILY。⚠key_audit 黄11条已因同 key 3 次升级为 critical（22:17→23:17→00:17），属复核待办非链路故障。⚠host_ready critical 累计 73x（上轮38），最近 00:05 ⇒ L0 仍在另一容器持续抓到 cron daemon 缺失。watch 00:17:04 合计 ok2/warn1/critical0。账本 inode 未变 2006472→2008772B(+2300)、10360→10372行(+12)，数据行10371=rows10371 精确1:1；末行 156897,TH-261224-0010-01,…,弱趋势 末列乱码延续。export_web.py 未变(15587B/333行,18:14)。",
+ "boot_at": "2026-12-24 00:09:51"
 }
