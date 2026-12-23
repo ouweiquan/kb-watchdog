@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 08:08",
-  "source": "seed-53",
-  "online_now": "2026-12-23 08:06:05",
-  "online_lag_sec": 54,
-  "ledger_last": "TH-261223-0800-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 08:14",
+  "source": "seed-05",
+  "online_now": "2026-12-23 08:11:45",
+  "online_lag_sec": 106,
+  "ledger_last": "TH-261223-0805-01",
+  "crontab_lines": 27,
   "action": "activate",
-  "release_id": "-",
-  "note": "本拍迟到 13.5 分（应 07:53:08 实 08:06:31）——与 seed-43 本拍迟 18 分（应 07:43 实 08:01:41）、seed-33 的 :33 迟 21 分/:23 整轮缺失同源：调度器延迟持续扩大，『10 分钟外部触点』实际已不成立，本轮覆盖缺口 07:53→08:06。boot 08:00:30 / uptime 362s（6 分）/ recent_reboot=TRUE。★首例『重启型清表』我侧实调：初检 crit4（cron0/daemon0/嗽兵0/重启6min前），与前七例纯清表（recent_reboot=false）并存 ⇒ 两型共存再次证伪，判据只认 cron 空即处置。★初检 online lag=0 为探针同刻假值（已知偏差），以内容闸为准：实拉 online 10177/97/08:00/08:06:05 == 本地 == 快照 三者全等 GAP=0，d 非真命中。c 未命中（ledger6/data26s）。activate 一次过（嗽兵1078），复核 ok：fleet 27/27/daemon1 + 实测 29、sentinel1 watchdog1，reasons 仅剩『重启6min前』信息项（EXIT=0）；health 三打恒 54s/stale0；内容再核 GAP=0。快照 v4681-080610 未新增（activate 文案空播我侧第 10 次）。零手发零发布。★共观：crontab 空但 data.json仅滞后 26s 且 boot 后仍产 v4680（08:00:18）⇒ watchdog_node 直驱的采集/刷盘独立于 cron 在跑，『数据新鱜但发布停摆』机制再次坐实。"
+  "release_id": "7722285273137318844",
+  "note": "迟到 6 分（应 08:05 实 08:11:21）。boot 08:05:54 / uptime 327s / recent_reboot=TRUE（与 seed-53 08:06 同一次重启）。首检 crit 四因：cron0/daemon0/哨兵0/重启 7min 内；node_run 08:11:01/07/10 连续『本轮完成』⇒ 采集未停，b 命中只 activate，c 未命中（ledger6/data13s）。内容闸 online 10177/08:00 对本地 10178/08:05，GAP=1 常规缺根非缩水。手算 322 越阈但属 DEPLOY_MIN_GAP 结构性窗口，按多等一拍处置、未手发。activate 一次过（哨兵975）→ 复核 status=ok（reasons 仅重启项）。08:11:49 第22392轮紧急补发（lag340）自然落地 → 终核 rows 10178==10178、last_bar 08:05==08:05 双端全等、手算 106s、health lag79/ok。零手发、未写 .deploy_env。",
+  "boot_at": "2026-12-23 08:05:54"
 }
