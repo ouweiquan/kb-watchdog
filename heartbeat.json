@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 12:12",
-  "source": "seed-05",
-  "online_now": "2026-12-23 12:09:04",
-  "online_lag_sec": 214,
+  "ts_cst": "2026-12-23 12:17",
+  "source": "seed-13",
+  "online_now": "2026-12-23 12:14:51",
+  "online_lag_sec": 20,
   "ledger_last": "TH-261223-1205-01",
-  "crontab_lines": 27,
-  "action": "activate",
+  "crontab_lines": 29,
+  "action": "activate + credential(171); zero publish",
   "release_id": "-",
-  "note": "迟到 7 分（应 12:05 实 12:12:01）。boot 12:09:18 / uptime 163s / recent_reboot=TRUE，重启型清表第 5 例。首检 crit 四因：cron0/daemon0/哨兵0/重启 2min 内；node_run 12:10:10/12:11:01/09 连续本轮完成 ⇒ 采集未停，只 activate；c 未命中（ledger7/data55s）；d 未命中（手算182<300）。内容闸 online 10225/12:00/145/146 对本地 10226/12:05/146/147，GAP=1 常规缺根。activate 一次过（哨兵986）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、data9s、手算214、health lag202/ok；最近真发 12:09:08 第22632轮（lag356）。零手发、未写 .deploy_env。",
-  "boot_at": "2026-12-23 12:09:18"
+  "note": "准点12:14:29。清表第102次，boot 12:08:14。初检 crit 四因（cron0/daemon0/哨兵0/重启6min内），data24s/台账9min；online 字段299/stale=0。activate 一次过（哨兵966）→ 复检 warn（online347/stale=1）。★★★本机 hostname 变了：上轮 ck1su479…dcljog802p3pb5118fmg，本轮 iif9gqck…dclkl801emmdlmrc580g ⇒ 我的执行本身在沙箱间漂移，『另一个容器』定案为同一任务族的不同实例/相位。★★★六帧全同记录首次被打破：同一批六次纳秒 nocache 拉取中前 5 帧均 now12:09:04/115,327B/rows10225，第 6 帧 now12:14:51/115,769B/rows10226（两次之间跨过一次发布）⇒ 只拉 1–3 次必误判 347 而多发；手算 12:15:11−12:14:51=20s ⇒ stale=1/347 为假高报，零手发。✅对账第29例：线上 rows10226/full10226/last_bar12:05/today146(ok53/bad55/ab37/win49.07)/bars147；本地 10227/10227/12:10/today147(ab38)/bars148；only_local=['12:15']、only_online=[]、diffbars=0（排除 pending 线上12:10/本地12:15）⇒ 已收盘 146 根全等。★鉴权瞬时型第3例且形态归一：11:40:11 第22599轮紧急补发(lag340) 同时落 release_id 7722339130777111487 + 交付断言 OK + 报『鉴权失效』→ 11:41 断言 lag60 证发布已落 ⇒ 该类多由跨容器并发发布其中一路撞池/401 引生，非令牌真死；仅 04:54 型(32m39s、无 release_id)为真死。★账本连续 4 轮回填且加速：+13,450 行（19,696,933B/101,853 行/inode 不变）。⚠ensure_crontab 12:12:14/12:14:39 两次 0→27（当日 71 次）。⚠node_run 并发第9轮。seed-05 报 boot 12:09:18 与我 12:08:14 再差 64s，同印证多实例。",
+  "boot_at": "2026-12-23 12:08:14"
 }
