@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 00:19",
- "source": "seed-13",
- "online_now": "2026-12-24 00:14:04",
- "online_lag_sec": 198,
- "ledger_last": "TH-261224-0010-01",
- "crontab_lines": 36,
- "action": "activate + credential(183); zero publish",
+ "ts_cst": "2026-12-24 00:35",
+ "source": "seed-33",
+ "online_now": "2026-12-24 00:34:03",
+ "online_lag_sec": 0,
+ "ledger_last": "TH-261224-0025-01",
+ "crontab_lines": 34,
+ "action": "activate + credential(184); zero publish",
  "release_id": "-",
- "note": "迟到63分（应23:13实00:16:44），连续第7个超1小时，跨日首轮。清表第114次；新前缀 shf3329n-uym4p3vc0k（第11个不同前缀）。模板 5812B/20:15 未再变，重装后非注释36行，防护9条仍在表。★六帧全同第11例（六次全 now00:14:04/rows10370/last_bar00:05/bars3 首00:00 末00:10 pending/today2），手算198s<300 ⇒ 零手发。★★日切形态首次实测确认并修正判据：线上 bars 仅 3 根、today 仅 2 ⇒ 原「bars 恒 181」应改为「bars = min(180, 当日内已收盘槽数) + 1 在途」，日切后瞬间缩到 3–4 根属正常，随日内推进回涨到 181，绝不可当日切损坏；本地 bars4（00:00→00:15 pending）/today3 领先1根。✅对账第41例 diffbars=0、only_online=[]、only_local=['00:10']（本地已收/线上在途），rows 差1、full 10370vs10371、today 2vs3 均与领先1根一致 ⇒ 非降级。凭据第183次 178B/90/600。★鉴权仍23（无新增）；token-sync 100（破百）；第23326轮 00:17:07『距上次发布仅177s<360s跳过复发』，断言00:17:09 lag179s OK。★★上轮两处「漏拍」已复核更正：①alerts/DAILY.txt 已更新至 00:07:01（481B）⇒ 23:07 为单拍漏拍，整点摘要已恢复；②seals/guard.cron.log 停 17:40 实为『--quiet 无告警即无输出』的正常静默，不属漏拍（上轮判错，本轮更正）；seals/seal.cron.log 00:00:04 已续写，证 */5 两条均在跑。⚠新告警：seal_daily 00:00『外锚写入失败（第1次）』（日切时外锚写入失败，疑与日切窗口/发布状态耦合），已被 alert_router 收进 DAILY。⚠key_audit 黄11条已因同 key 3 次升级为 critical（22:17→23:17→00:17），属复核待办非链路故障。⚠host_ready critical 累计 73x（上轮38），最近 00:05 ⇒ L0 仍在另一容器持续抓到 cron daemon 缺失。watch 00:17:04 合计 ok2/warn1/critical0。账本 inode 未变 2006472→2008772B(+2300)、10360→10372行(+12)，数据行10371=rows10371 精确1:1；末行 156897,TH-261224-0010-01,…,弱趋势 末列乱码延续。export_web.py 未变(15587B/333行,18:14)。",
- "boot_at": "2026-12-24 00:09:51"
+ "note": "跨日首轮（00:33）。沙箱 boot 00:12:51、uptime 1224s 但 recent_reboot=false；首检 crit 三因（表空/daemon0/哨兵0）→ activate 一次过（哨兵 pid992）→ 复核 warn（仅余 D-NEW-1 假告警）；cron 34 真条目（模板 32 全在位 + kb-lab 2）、台账 8分、data 9s、lag 28→0s，零手发。凭据第 184 次 174B/600。跨日核对：台账末行已正确切 TH-261224-0025-01，未见跨日断档；data.json today.total=6（00:00–00:25 六根）与日切口径一致。★★★D-NEW-7（新·高危·文档里的地雷）：evolution_landing/rollback_cron.sh 是 README 明写的『可回滚』运维手段（README:33 与 :90 均在推荐），其缺省分支会挑『不含 # evolution-observer-readonly 标记的备份』——而现存三份备份**全是 0 字节**（crontab_backup_20261205-222830/-222849/-224753，均 0B，显然是在表为空时拍的）。脚本逻辑 `if [[ -s $BACKUP ]]; then crontab $BACKUP; else crontab -r; fi` ⇒ 0 字节备份命中 else 分支 ⇒ **直接 crontab -r 清空整表**，而输出还印『[OK] 原 crontab 为空，已清空还原』，看起来像成功。即任何人照文档跑一次就会把 34 条值守条目全删。这是 D-NEW-5（静默空操作）的反面：静默破坏。修：①删/重拍三份 0 字节备份；②`-s` 为空时改为报错退出而非 crontab -r；③回滚强制显式传参 + 二次确认。注：该脚本当前无 cron 引用（已全库 grep，仅 install_cron.sh 的 NOTE 提到），属未被自动触发的 latent landmine，不是今夜清表原因（今夜仍是容器换代 spool 丢失）。⚠遗留未修：D-NEW-1 计数含注释 / D-NEW-2 百分号未转义 / D-NEW-3 @reboot 死信 / D-NEW-4 local_now 非墙钟 / D-NEW-5 裸 redeploy 静默 none / D-NEW-6 health 无 cache-buster / D-NEW-7 rollback_cron 会清表。"
 }
