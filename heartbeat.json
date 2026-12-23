@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 16:48",
-  "source": "seed-05",
-  "online_now": "2026-12-23 16:48:03",
-  "online_lag_sec": 32,
-  "ledger_last": "TH-261223-1640-01",
-  "crontab_lines": 27,
-  "action": "activate",
+  "ts_cst": "2026-12-23 16:55",
+  "source": "seed-13",
+  "online_now": "2026-12-23 16:53:34",
+  "online_lag_sec": 22,
+  "ledger_last": "TH-261223-1645-01",
+  "crontab_lines": 29,
+  "action": "activate + credential(175); zero publish",
   "release_id": "-",
-  "note": "★★迟到 43 分（应 16:05 实 16:48:03），本相位最长迟到；且与 seed-53 的 48.8 分迟到、15:53 整拍缺失同窗口，判定为调度器侧整批投递失效而非我单点。boot 16:45:57 / uptime 126s，重启型清表第 10 例。首检 crit 四因（cron0/daemon0/哨兵0/重启2min）；data 58s<180、ledger8<10 故 c 未命中；node_run 16:48:04 本轮完成连续⇒采集未停。d 首检探针 273（未越 300），复核后手算 32。activate 一次过（哨兵993）→ 复核 ok、cron27/daemon1/sentinel1、data10s、内容闸 online 10281/16:40/201/181 == 本地四项全等 GAP=0、health lag17。零手发、未写 .deploy_env；16:48:06 第 22879 轮紧急补发(lag332)为 web_once 自行自愈。⚠ 侧记：seed-53 报 export_web.py:142 被其他相位改为 or -1，属禁改清单项目，待裁决。",
-  "boot_at": "2026-12-23 16:45:57"
+  "note": "迟到2分（应16:13实16:53:16）。boot 16:51:04 / uptime132s。清表第106次。hostname 5cxweu04-…dclons81vodm0oblnqa0，与14:24轮同前缀不同后缀 ⇒ 6轮累计5个不同前缀（ck1su479/iif9gqck/2gpiho1b/5cxweu04×2/x5g3p9dd），后缀每次唯一。首检 crit 四因（cron0/daemon0/哨兵0/重启2min内），data11s/台账8分/online300 均未越阈；activate 一次过（哨兵983）→ 复核 warn（仅余重启项）、cron29/27、daemon1。★凭据第175次 178B/90/600。★★六帧非全同第3例且形态再变：h1–h4 now16:48:03、h5–h6 now16:53:34，对应 16:53:38 第22886轮紧急补发落盘；手算 22s ⇒ 零手发。★判据升级：紧急补发由 web_once 约每 5–6 分自动触发（22867/22873/22879/22886 均 lag301–332），故 online lag>300 几乎总为『当下为真、数秒后自愈』，本相位三连轮均拉到已自愈帧 ⇒ 手算即证自愈已发生，永不需手发。✅对账第33例=最严全等档（连续第3例）：rows/full10282、last_bar16:45、bars181、首01:50/末16:50pending、diffbars=0、today 202 六项全等。★★撤回上轮『头部截断』误判：export_web.py:193 调 kline_snapshot(180) ⇒ 180收盘+1在途=181 恒定滚动窗口，首根前移属设计，content_guard 不应增该判据。★账本正常增长 inode 未变、+2,633B、+14 行，数据行10,282 = rows 10,282 精确1:1。鉴权失效19 连续两轮未增；token-sync 86；⚠ensure_crontab 104 次；⚠另一容器 web_once 215 条；node_run 16:54 两路 flock 跳过。",
+  "boot_at": "2026-12-23 16:51:04"
 }
