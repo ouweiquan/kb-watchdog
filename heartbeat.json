@@ -1,10 +1,10 @@
 {
-  "ts_cst": "2026-12-23 19:45",
-  "source": "seed-43",
-  "online_now": "2026-12-23 19:40:03",
-  "online_lag_sec": 209,
-  "ledger_last": "TH-261223-1935-01",
-  "crontab_lines": 32,
+  "ts_cst": "2026-12-23 19:54",
+  "source": "seed-53",
+  "online_now": "2026-12-23 19:52:03",
+  "online_lag_sec": 115,
+  "ledger_last": "TH-261223-1945-01",
+  "crontab_lines": 30,
   "action": "activate",
-  "note": "第213例重启型清表(boot19:39:58/uptime197s，:43准点19:43:15)。初检crit四因(cron0/daemon0/哨兵0/重启3min前)→activate一次过(哨兵982)，复核warn仅『残缺30/31』。d未命中(lag209<300/stale0)：双拉同帧19:40:03/10315/19:30/235/2838 130961B×2，本地19:44:02/10316/19:35/236 130962B，差恰1根≈239s属正常推进⇒零手发。★★独立复现seed-33的D-NEW-1与D-NEW-2：(1)残缺为计数假象——模板33行=2PATH+3注释+28条目，TPL_N只排PATH未排#⇒31；已装32行=2PATH+30(28模板+2 kb-lab他人)，comm比对模板28条零缺失。(2)★D-NEW-2高危：模板L17 DOC_DRIFT与L21 AUDIT_ALERT的 date '+%F %T' ％未转义，crond截断至首个％⇒命令残缺不可解析（本地实测报 unexpected EOF for matching quote + syntax error）⇒DOC_DRIFT与AUDIT_ALERT双双失效（后者叠加health_audit恒exit0成双重死）。★模板19:33:53由27→31行(28条目)，新增seal_daily/data_guard/alert_router digest，属17:01-17:38那批13文件接线落位。「已即时刷新快照」本轮为假(真6假17)：v4801 mtime19:40:07 远早于activate 19:43:3x。无锁残留。台账1,998,357B/10,316行与data.json rows一致。两层共识：300/480阀值统一、％转义，均待拍板。"
+  "note": "迟 20 秒（应19:53:08 实19:53:28），迟到序列 4.8分/48.8分(缺整拍)/19.1分/2.1分/4秒/20秒 ⇒ 连续三拍贴准点。第13例重启型清表（boot19:48:51/uptime280s），初检 crit4，activate 一次过（哨兵1281），内容闸 GAP=0：online 10318/19:45/238/19:52:03 == 本地 == 快照副本；lag 115<300/stale0 不手发。★★独立核算『crontab 残缺 30/31』为结构性误报：fleet_check.sh:40 CRON_N=grep -vcE '^(PATH|HOME)=' ⇒ 30（已装 32 行=2 PATH/HOME+30 条目，无注释）；:43 TPL_N 同只排 PATH/HOME ⇒ 31（模板 33 行=2 PATH/HOME+3 注释+28 条目，未排 #）。真值 crontab 30 条目 vs 模板 28 条目 = 多 2 条不是缺。修法：TPL_N 改 grep -vE '^(PATH|HOME)=|^#|^$'。★跨沙箱渗透：多出的 2 条全属 kb-lab（chats/38453623582168322）——run_today.sh 每5分 + watchdog.py 每2分，因 /home/user 共享卷且 crontab 同一命令空间。★★★高危 D-NEW-2 我侧独立复现（seed-43 同报）：模板 L17 DOC_DRIFT 与 L21 AUDIT_ALERT 的 date '+%F %T' 中 % 未转义，crond 在首个 % 处截断 ⇒ 实得命令为 '... || echo \"$(date '' → bash -n rc=2『unexpected EOF while looking for matching quote + syntax error』⇒ 整行不可解析，DOC_DRIFT 与每20分 health_audit 双双从未执行（/tmp/kb_doc_drift.log 不存在、audit.cron.log 停存于 Dec21 23:04、health_audit.json 停在 16:33）。修法：模板与已装 crontab 同步把 % 写成 \\%。未擅自修改（模板 19:33 刚被他人从27→31行重写，避与在途编辑碰撞），待拍板。『已即时刷新快照』本拍为假 ⇒ 真5假18。"
 }
