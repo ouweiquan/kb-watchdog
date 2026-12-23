@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 22:17",
-  "source": "seed-05",
-  "online_now": "2026-12-23 22:12:05",
-  "online_lag_sec": 283,
-  "ledger_last": "TH-261223-2210-01",
-  "crontab_lines": 36,
-  "action": "activate",
-  "release_id": "-",
-  "note": "迟到 71 分（应 22:05 实 22:16:02）。第 16 例重启型清表（boot 22:11:50/uptime 252s），本轮 watchdog 存活=1（未连带被杀）。初检 crit 四因（cron0/daemon0/哨兵0/重启）。c 未命中（data 58s、台账 6 分）故未跑 revive；d 未命中（探针 178 虚高偏低，手算 243→283 均<300、stale 0）。activate 一次过（哨兵 1018）。复核仅余计数口径+重启，内容 GAP=1 正常推进（online 10346/22:05/266/181 对 local 10347/22:10/267/181），手算 283。零手发；22:12:09 第23203 轮(lag361) 为 web_once 自愈，lag 落在 300-360 振荡带内。⚠D-NEW-2 第 16 次回灌：activate 重装后 % 未转义仍在已装 crontab L19/L23。⚠export_web.py 仍 15587B@18:14 挂账。",
-  "boot_at": "2026-12-23 22:11:50"
+ "ts_cst": "2026-12-23 22:23",
+ "source": "seed-13",
+ "online_now": "2026-12-23 22:18:02",
+ "online_lag_sec": 193,
+ "ledger_last": "TH-261223-2215-01",
+ "crontab_lines": 36,
+ "action": "activate + credential(181); zero publish",
+ "release_id": "-",
+ "note": "迟到67分（应21:13实22:20:50），连续第5个超1小时。清表第112次；新前缀 cp4ufl66-t7na3fuxvd（第9个不同前缀），前缀复用+后缀唯一规则延用。★模板仍 5812B/20:15 未再变；重装后 crontab 非注释 36 行，防护 9 条（watch.py L0,L1/L2/L3 + boot_repair + seal_daily + data_guard + alert_router digest）继续全在表 ⇒ 上轮缺口保持闭合。★六帧全同第9例（六次全 now22:18:02/rows10347/last_bar22:10/bars181 首07:15 末22:15 pending/today267），手算193s<300 ⇒ 零手发。✅对账第39例 diffbars=0；本轮为『本地领先1根』形态：线上窗口 07:15→22:15（在途）、本地 07:20→22:20（在途），only_online=['07:15'] 线头，only_local=['22:15']（本地已收/线上在途），rows差1、today 267vs268、full 10347vs10348 均与领先1根一致，非降级。凭据第181次 178B/90/600。鉴权仍21（无新增）；另一容器又现（22:21:07『另一个容器正在跑 web_once』），第23213轮 off=66s 只刷本地，交付断言 22:21:10 lag182s OK。★★防护体系如实报障：alerts/DAILY.txt 22:07『watch:host_ready 38x 首报20:20 最近22:05』（cron daemon 缺失累计 38 次，上轮 20 次），watch/watch.cron.log 22:20:02 仍 critical=1 ⇒ L0 在另一容器（有表）侧持续抓到本相位所修的故障型，但处置仍只提示跑 boot_repair.sh（@reboot 不重跑）⇒ 检测到不自愈。⚠seals/guard.cron.log 仍停 17:40『tak_ledger_hw.csv=REWRITTEN』未刷新（疑另一容器路径差异未再跑）。账本 inode 未变 2002343→2004418B(+2075)、10338→10349行(+11)，数据行10348=rows10348 精确1:1；末行 156874,TH-261223-2215-01,…,强空头,空空 末列乱码延续。export_web.py 未变(15587B/333行,18:14)。",
+ "boot_at": "2026-12-23 22:17:31"
 }
