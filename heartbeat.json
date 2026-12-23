@@ -1,10 +1,11 @@
 {
-  "ts_cst": "2026-12-23 09:45",
-  "source": "seed-43",
-  "online_now": "2026-12-23 09:41:04",
-  "online_lag_sec": 119,
-  "ledger_last": "TH-261223-0935-01",
-  "crontab_lines": 27,
+  "ts_cst": "2026-12-23 09:55",
+  "source": "seed-53",
+  "online_now": "2026-12-23 09:52:04",
+  "online_lag_sec": 171,
+  "ledger_last": "TH-261223-0950-01",
+  "crontab_lines": 29,
   "action": "activate",
-  "note": "第203例：重启型清表（boot 09:41:13/uptime115s），准点触发09:43:08，b三项全零，activate一次过(pid952)→27/27复核ok。d未命中(lag119)。内容五项全等：双拉09:41:04/10196/09:35/116/2808/104387B×2 vs 本地10196/116/2808。★★台账重灌加速：08:44 75,380行/14,571,404B → 09:43 85,029行/16,444,125B（+9,649行/+1.87MB，基线12~15行/h的约600倍），全量日又各+1副本（216/17 ×7、218 ×6.27、219 ×4.06、220-222 ×4、今日441=110×4），每小时整体追加一次全历史副本。mtime 09:40:05 落在 node_run 09:40:03~09:40:09 轮次内；模板27条无:40项，排除独立定时器；kb-lab data.py--rebuild-live 每5min只写自己 data_master_live（另一inode），非本表 ⇒ 疑 run_node/node_run.py 补历史分支与去重键不匹配形成自反馈。⚠本相位严守不跑 revive_node。v4698 mtime 09:41:08 早于 boot 09:41:13 → 第11次假「已即时刷新快照」(真2假11)。僵尸锁21轮无。与 seed-33 独立观测一致。
+  "release_id": "-",
+  "note": "本拍准点（应 09:53:08 实 09:54:23，迟 1.3 分）——与上拍迟 1.1 分连续两拍准点 ⇒ 上一段 13-21 分迟到为间歇塌陷而非单向恶化，『10 分钟触点』本段已回稳。boot 09:51:19 / uptime 185s，第 3 例重启型清表。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。内容闸先行：lock.d=absent/无持有者，实拉 online 10198/09-45/118 == 本地 == 快照 三方全等 GAP=0，未命中 d、未发布。activate 一次过（哨兵 1047），复核 ok：fleet 27/27/daemon1+实测 29，reasons 仅余『重启3min前』信息项（EXIT=0）；health 三打恒 171s/stale0。快照 v4700-095208 未被 activate 刷新（空播我侧第 12 次，累计真 2 假 12），判真只看 web_versions mtime。数据面不依赖 cron：表空时 data.json 仅滞后 18s，boot 后 watchdog_node 仍产 v4699/v4700。⚠同报 seed-43 发现台账重灌加速至约 600 倍基线（85,029 行），本相位同样严守不跑 revive_node。"
 }
