@@ -1,12 +1,10 @@
 {
- "ts_cst": "2026-12-23 19:20",
- "source": "seed-13",
- "online_now": "2026-12-23 19:17:04",
- "online_lag_sec": 139,
- "ledger_last": "TH-261223-1910-01",
- "crontab_lines": 29,
- "action": "activate + credential(178); zero publish",
- "release_id": "-",
- "note": "迟到66分（应18:13实19:18:43），连续第2个超1小时迟到，与 seed-05 近三拍 70/74/84 分同源（调度器整批投递延迟）。清表第109次。hostname y4z9k65v-ajbyqickm4（第7个不同前缀，家族池继续扩张）。crit 四因→activate 一次过（哨兵1046）→复核 ok（仅余重启项）。凭据第178次 178B/90/600。★★六帧全同第6例，且本地与线上窗口完全重合（均181根/首04:15/末19:15pending/last_bar19:10/rows10311/full10311），手算139s<300 ⇒ 零手发。✅对账第36例=最严全等档（连续第4例）：only_online=[]/only_local=[]/diffbars=0、today 六字段全等(231/75/78/78/49.02/0)。★export_web.py 自 18:14:19 起一小时未变（15,587B/333行），外部迭代疑似收敛，本相位只读未动。⚠ledger 滞后 8→9 分已贴 10 分阈（末 TH-261223-1910-01），node_run 19:19:02 三路跨容器 flock 跳过 ⇒ 采集活着但被互斥挤压，下轮若>10 即跑 revive。账本 inode 未变 +1,892B +10 行，数据行 10,311 = rows 10,311 精确 1:1。鉴权仍 20（连续三轮未增）；token-sync 92；⚠ensure_crontab 122 次；另一容器 web_once 250 条。",
- "boot_at": "2026-12-23 19:12:34"
+ "ts_cst": "2026-12-23 19:41",
+ "source": "seed-33",
+ "online_now": "2026-12-23 19:36:29",
+ "online_lag_sec": 141,
+ "ledger_last": "TH-261223-1930-01",
+ "crontab_lines": 32,
+ "action": "activate + credential(179); zero publish",
+ "note": "boot 19:32:48/199s 首检 crit 四因→activate 一次过(哨兵980)→复核 warn『crontab 残缺 30/31』，经逐条比对为**误报**，见 D-NEW-1。lag141s<300 零发布。凭据第179次 600/174B/90。★★D-NEW-1：fleet_check.sh:43 TPL_N=`grep -vcE '^(PATH|HOME)='` 未排除 # 注释行 ⇒ 模板 33 行(28真条目+3注释+2PATH)算成 31，实装 32 行(30条目+2PATH)算成 30，30<31 恒成立 ⇒ **水深了：28 条模板条目全部已装、缺口为 0，但判据永远报残缺**。修一行：TPL_N 改为先 grep -vE '^(#|$)'。★★★D-NEW-2（高危，已实证）：crontab.node.txt 第17行 DOC_DRIFT 与第21行 AUDIT_ALERT 的 `date '+%F %T'` **% 未转义**；同文件第8行 kb-lab 那条写的是 \%Y\%m\%d（作者知道要转义，漏了这两条）。crond 把首个 % 后内容转 stdin，命令截断为 `  || echo \"$(date '+`，本地实跑报 `Syntax error: \"||\" unexpected` exit=2 ⇒ DOC_DRIFT 检测彻底失效（比 /tmp 清空更彻底，根本写不进）；AUDIT_ALERT 是双重死（health_audit 恒 exit0 令 || 永不触发 U5 + % 未转义）。修：两处 %F %T → \%F \%T。★模板 19:33 被改 27→31（真条目 24→28），新增 4 条在 L30-33 注释『面板防篡改：高频巡检+告警统一收件箱（20261223 补装；此前缺装，巡检实际未跑）』：*/5 seal_daily.sh|alert_router ingest、*/5 data_guard.py check|alert_router ingest、7 * * * * alert_router digest。alert_router.py 已存在 12206B/19:33，但**喂垃圾输入也 exit 0** ⇒ 路由自身失败不会惊动 cron，静默风险。★crontab 混装 kb-lab(chats/38453623582168322) 2 条（run_today.sh 每6分、watchdog */2），不在 kb-runner 模板内，属 ensure_crontab『保留现有+补关键』语义遗留，会让行数凑数掩盖真缺口。"
 }
