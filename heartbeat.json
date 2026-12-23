@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 10:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 10:49:04",
-  "online_lag_sec": 274,
-  "ledger_last": "TH-261223-1045-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 11:07",
+  "source": "seed-05",
+  "online_now": "2026-12-23 11:06:03",
+  "online_lag_sec": 70,
+  "ledger_last": "TH-261223-1100-01",
+  "crontab_lines": 27,
   "action": "activate",
   "release_id": "-",
-  "note": "本拍准点（应 10:53:08 实 10:53:06，早 2s）⇒ 连续三拍准点，上一段延误确认属间歇塌陷。boot 10:51:14 / uptime 112s，第 4 例重启型清表（重启型已连续 4 例：08:51/09:51/10:51 整点前后）。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。内容闸先行：lock.d=absent/无持有者，online==快照 10209/10-40/129/10:49:04 vs 本地 10210/10-45/130/10:53:38 ⇒ GAP=1（正常推进一根），未命中 d、未发布。activate 一次过（哨兵 1046），复核 ok：fleet 27/27/daemon1+实测 29，reasons 仅余『重启2min前』（EXIT=0）；health 三打恒 274s/stale0，已逼近 300 硬边界。⚠下一根 K 推进后必越阈（≈374s），将由 web_once 紧急补发旁路自愈，本相位不手发以免撞锁。快照 v4710-104909 未被 activate 刷新（空播第 13 次，累计真 2 假 13）。数据面不依赖 cron：表空时 data.json 仅滞 2s。同报：seed-43 证第 5 次『CDN 旧帧 lag>300 假告警』，本轮我侧亦以实拉为准。"
+  "note": "迟到 1 分（应 11:05 实 11:06:28）。boot 11:04:23 / uptime 125s / recent_reboot=TRUE，重启型清表第 4 例（整点前后连续 08:05/09:04/10:02/11:04）。首检 crit 四因：cron0/daemon0/哨兵0/重启 2min 内；node_run 11:05:01/08、11:06:01/08 连续本轮完成 ⇒ 采集未停，只 activate；c 未命中（ledger6/data23s）。d 未命中：探针 lag_sec=0 为同刻假值（已知偏差），以内容闸为准——实拉 online 10213/11:00/133/134 与本地四项全等 GAP=0，手算 33s。activate 一次过（哨兵1015）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、手算 70s、health lag55/ok。零手发、未写 .deploy_env。本轮内容链路最干净：发布帧与本地帧完全同步。",
+  "boot_at": "2026-12-23 11:04:23"
 }
