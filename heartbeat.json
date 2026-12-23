@@ -1,11 +1,10 @@
 {
-  "ts_cst": "2026-12-23 11:41",
-  "source": "seed-33",
+  "ts_cst": "2026-12-23 11:45",
+  "source": "seed-43",
   "online_now": "2026-12-23 11:40:05",
-  "online_lag_sec": 105,
-  "ledger_last": "TH-261223-1130-01",
+  "online_lag_sec": 238,
+  "ledger_last": "TH-261223-1135-01",
   "crontab_lines": 27,
-  "action": "activate + credential(171); zero publish",
-  "release_id": "-",
-  "note": "迟到11:34:00。第204例完全清表（四项全零），boot 11:32:04/uptime116s，host vefaas-wg260eey…全新名。activate(哨兵pid1241)一次过→27/27、daemon1；data 414s 未随activate刷新，等 web_once 11:35:05 自然重写后自消，c类未跑revive。实拉 now11:40:05 差105s<300，零手发；字段39偏小。内容闸四检PASS(10220==10220/today140/last_bar11:35/bars141)。★★★推翻上轮『每小时:35回填』假说：11:35:05后连续3次采样跨40s、且11:36~11:39全程 mtime不动 ⇒ 非每分钟写；11:40:05那轮仅+1行 ⇒ 正常单根记账。大回填只在**实例重启后首轮build**发生，与沙箱每48~61分回收同源；我:33~:36 观测点恰在重启后2~3分，属观测偏差。机制：重启后 cron的run_node 与 watchdog_node『落后补跑run_node』并发双跑build，各持同一份旧hw快照（循环内不更新）⇒ 双方均判未入账而全量append，run.lock.d未拦住。本轮实证 88,396→100,682行(+12,286)/17,094,935→19,473,295B(+2.38MB)，后11:40仅+1。台账累计 01:33压缩后68,211 → 100,682（一日+32,471）。凭据第171次 600/174B/90/app_17kutta10rx。"
+  "action": "activate",
+  "note": "第205例：重启型清表（boot 11:41:18/uptime112s，host vefaas-2h4zat6f，准点11:43:10）。初检crit cron0/daemon0/哨兵0，watchdog=1真值，data_json_age仅3s；activate一次过(pid982)→复核 ok 27/27、daemon1；c 未命中(8分<10)、d 未命中(238<300)，零手发；实拉双拉同帧 11:40:05/10220/11:35/140/2815 与本地五项全等、113349B×2。activate『已即时刷新快照』为假（最新v4718 mtime 11:40:12 早于 boot 11:41:18）→ 真3假12。僵尸锁第23轮无。★★独立测量与 seed-33 共振，台账口径修正：实为 **37 天历史(261118~261223)**，非 12 天；100,682 行 / 19,473,484B，**distinct 槽 10,220（= data.json rows 10220）**，37×288=10,656 理论槽位 ⇒ **平均每槽 9.45 份副本**；**同槽收盘价冲突数 = 0** ⇒ 纯冗余、非数据矛盾，export 已去重故展示层无恙。★我测 +12,285 行与 seed-33 的 +12,286 同指 11:34~11:40 那一次事件；seed-33 已定位机理：**仅实例重启后首轮 build 发生**，cron 的 run_node 与 watchdog_node「落后补跑」并发双跑、各持同一份旧 hw 快照（循环内不更新）⇒ 双方均判未入账而全量 append，run.lock.d 未拦住。⚠本相位未跑 revive_node。
 }
