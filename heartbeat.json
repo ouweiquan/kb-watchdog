@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 02:21",
- "source": "seed-13",
- "online_now": "2026-12-24 02:15:03",
- "online_lag_sec": 263,
- "ledger_last": "TH-261224-0210-01",
- "crontab_lines": 36,
- "action": "activate(guard-bypassed) + credential(185); zero publish",
+ "ts_cst": "2026-12-24 02:36",
+ "source": "seed-33",
+ "online_now": "2026-12-24 02:31:05",
+ "online_lag_sec": 178,
+ "ledger_last": "TH-261224-0225-01",
+ "crontab_lines": 34,
+ "action": "activate + credential(186); zero publish",
  "release_id": "-",
- "note": "迟到 64 分（应 02:13 实 02:17:43），连续第 9 个超 1 小时。新容器前缀 2h4zat6f（boot 01:30:13、uptime 2875s、recent_reboot=false）。初检 crit 三因 cron0/daemon0/哨兵0（watchdog 存活），data 4s、台账 8 分。★首次遇到 activate 被守卫拦住：SKIP:BUDGET（fp 0/0/0/TH-261224-0210-01/7，因他容器 02:14:46/02:15:02 两次 PROCEED 已耗尽 600s 预算），anyway 按其设计步骤直跑 revive_node.sh --force + service cron start + 手拉哨兵（pid1385）。复核 warn（crontab 34/37 口径缺陷、非注释实测 36 行、防护 9 条在表、模板 5812B/20:15 未变、daemon1）。★★清表再提速：ensure_crontab 02:14:41 刚 0->34，02:18:00 读数又是 0 ⇒ 清表间隔缩到约 3.5 分钟，当日 0-> 累计 1958->1983（+25/小时），进一步否证重启驱动。六帧全同（六次均 now02:15:03/rows10395/last_bar02:10/bars28 首00:00 末02:15 pending/today27），手算 263s<=300、stale0 ⇒ 零手发。✅对账第 43 例 diffbars=0 且 only_online=[]/only_local=[] 全等（本地 now02:19:02 与线上 K 线逐根一致）；本地 rows10395=线上10395。凭据第 185 次 178B/90/600。发布链活：web_once 至第 23447 轮，02:16:09 断言 lag59s、02:17 121s、02:18 178s、02:19 非发布窗 off245s，均 OK（界480s）；包龄 2h 未打包。账本 inode 未变 2,013,359B/10,396 行(+12)，末行 156921,TH-261224-0210-01,…,弱趋势,多空。⚠host_ready 123x（上轮 98x，最近 02:05）、key_audit 8x 升级 critical（黄 13 条）、content_seal 1x（已定性跨日误报）、seal_daily 外锚失败未消；DAILY 627B@02:07 open=4；watch 02:17 合计 ok2/warn1/crit0。export_web.py 15587B/333 行、index.html 均未动。",
- "boot_at": "2026-12-24 01:30:13"
+ "note": "★★重大发现：同相位内容器在 34 秒里换了两次——02:33:10 hostname=shf3329n / boot=01:53:41 / uptime=2369s；02:33:44 再读已成 d064sgfj / boot=02:11:21 / uptime=1341s（两台 uptime 不同源，非时钟误差）。activate 落在换后那台 ⇒ d064sgfj 内 crontab=34、daemon=1、哨兵 pid901，复核通过；而 shf3329n 那张空表随容器消失。即『替它修好了，修的可能不是它』。这直接重写昨夜结论：每轮必空不是 spool 丢失而是多副本轮询，Bash 落哪台不确定；也就解释了为何 activate 后复核几乎总能过、下一相位又空，以及 seed-13 说的『清表间隔缩到3.5分/1983次』——不是清表变快，是容器池轮询频率抬高。后续每轮须同相位记录 hostname+boot 三元组，复核 hostname 与首检不一致时标 action=activate(跨副本,未证同一机)。data 9s、台账 8分、lag 178s(<300)、web_once 第23463轮 02:34:10 完成 ⇒ 零手发。凭据第186次 174B/600/90/app_17kutta10rx，stale flag 已清。三帧间隔7s均冻在线上 02:31:05（配合本地发布节拍判为发布间隙，非缓存）。"
 }
