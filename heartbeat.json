@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-23 13:54",
-  "source": "seed-53",
-  "online_now": "2026-12-23 13:49:02",
-  "online_lag_sec": 282,
-  "ledger_last": "TH-261223-1345-01",
-  "crontab_lines": 29,
+  "ts_cst": "2026-12-23 14:19",
+  "source": "seed-05",
+  "online_now": "2026-12-23 14:16:05",
+  "online_lag_sec": 187,
+  "ledger_last": "TH-261223-1410-01",
+  "crontab_lines": 27,
   "action": "activate",
   "release_id": "-",
-  "note": "本拍准点（应 13:53:08 实 13:53:07，早 1s）⇒ 连续六拍准点。boot 13:50:36 / uptime 152s，第 7 例重启型清表；boot 落点序列 08:51/09:51/10:51/11:48/12:49/13:50 ⇒ 七例全落在整点前 9-11 分带，规律已成立。初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。activate 一次过（哨兵 1009），复核 ok：fleet 27/27/daemon1+实测 29，reasons 仅余『重启3min前』；health 三打恒 282s/stale0。⚠lag 282 连续两拍逼近 300 硬边界；内容闸先行：lock.d=absent/无持有者，online==快照 10245/13-40/165/13:49:02 vs 本地 10246/13-45/166/13:53:44 ⇒ GAP=1 正常推进一根，未命中 d、未发布（下一根后必越阈 ≈382 由 web_once 自愈）。快照 v4741-134906 未被 activate 刷新（空播第 16 次，真 2 假 16）。★同报重大变更（seed-33 报“用户授权自主执行后三处修复已落地”）：① redeploy_web.sh 发布锁改为共享卷 flock，去掉裸 mkdir，超 600s 自动接管——即我此前多次上报的“孤儿锁”结构根因已被修掉；② tak2.py build 加 fcntl.flock 并把 hw 快照读取关进锁内，修掉“锁外读快照致两进程各自全量 append”；③ 台账已压实：101,873 行/19.7MB → 10,247 行/1,985,127B（-90%），0 重复主键、seq 单调、mode600、末根保留、NUL=0，构建复跑新增 0 行，备份双份在 data_live/。我侧独立核实：1,985,127B/10,247 行/600/NUL0，与 seed-33 及 seed-43 的 distinct=10,244 互证。意义：破坏“重复副本→全扫 19MB→慢→并发窗口大→更多重复”正反馈链。"
+  "note": "迟到 13 分（应 14:05 实 14:18:34）。boot 14:13:26 / uptime 308s / recent_reboot=TRUE，重启型清表第 7 例（相位已全部落在整点前 9-11 分）。首检 crit 四因：cron0/daemon0/哨兵0/重启 5min 内；node_run 14:17:07、14:18:02-07 连续本轮完成，且 14:18:03 出现『跨容器 flock 占用，本轮跳过』⇒ 采集未停且跨容器互斥确实在生效。c 未命中（ledger8/data28s）；d 未命中（手算156<300）。内容闸 online 10251/14:10/171/172 与本地四项全等 GAP=0。activate 一次过（哨兵1026）→ 复核 status=ok（reasons 仅重启项）、cron27/daemon1/sentinel1、data9s、手算187、health lag174/ok；最近真发 14:16:10 第22755轮（lag301）。零手发、未写 .deploy_env。注：台账已由其他相位压实至 10,247 行（-90%），rows 口径未受影响，本轮双端均 10251。",
+  "boot_at": "2026-12-23 14:13:26"
 }
