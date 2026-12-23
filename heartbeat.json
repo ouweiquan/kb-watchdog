@@ -1,12 +1,12 @@
 {
-  "ts_cst": "2026-12-23 20:06",
-  "source": "seed-05",
-  "online_now": "2026-12-23 20:02:05",
-  "online_lag_sec": 251,
-  "ledger_last": "TH-261223-2000-01",
-  "crontab_lines": 32,
-  "action": "activate",
-  "release_id": "-",
-  "note": "迟到 61 分（应 20:05 实 20:05:54）。boot 20:02:21 / uptime 213s，重启型清表第 14 例。首检 crit 四因，且 template 已由 27 变为 31（他相位 19:33 重写 5017B）；node_run 20:06:05 第 3 次跨容器 flock 跳过后 20:06:07 完成⇒采集未停。activate 一次过（哨兵1241）→ 复核 warn：reasons 为 crontab 残缺 30/31 + 重启，但我实测 crontab -l 非注释 32 行（含 2 行 env）=30 条目，diff 模板 28 条目以外多出 kb-lab 两条（run_today.sh/watchdog.py）⇒ 实为多 2 条非缺，与 seed-53 独立核算一致。内容闸 online 10320/19:55/240/181 vs 本地 10321/20:00/241/181 GAP=1 正常、手算251<300、health lag240 ok。零手发。⚠ export_web.py 第三次被改（18:14 / 15587B，禁改清单）；seed-53 另报模板 date 中 % 未转义致 DOC_DRIFT/health_audit 从未执行，我本轮未验证也未改。",
-  "boot_at": "2026-12-23 20:02:21"
+ "ts_cst": "2026-12-23 20:17",
+ "source": "seed-13",
+ "online_now": "2026-12-23 20:13:04",
+ "online_lag_sec": 138,
+ "ledger_last": "TH-261223-2010-01",
+ "crontab_lines": 32,
+ "action": "activate + credential(179); zero publish",
+ "release_id": "-",
+ "note": "迟到66分（应19:13实20:14:48），连续第3个超1小时迟到。清表第110次。hostname 4cv2p9lk-0opby84xwd（第8个不同前缀）。★★模板连续两次被外部升级：19:33:53(5017B/30行/模板新增 seal_daily.sh、data_guard.py、alert_router.py digest)与20:15:27(5812B/34非注释)——后者新增整套「watch.py 巡检编排 L0,L1(*/5)/L2(:17)/L3(03:41) + boot_repair.sh(@reboot)」；配套新脚本 alert_router.py 12206B/19:33、data_guard.py 14820B/19:12、seal_daily.sh 3051B/19:14、watch.py 17687B/20:15、boot_repair.sh 3758B/20:14。★模板 mtime 20:15:27 晚于本轮 activate(20:14:55) ⇒ 新4条尚未进 crontab；二次 activate 自判「crontab 32行无需动作」⇒ activate 只在空表时按模板重装、非空不补新增条目（结构性缺口），模基仍在改写中，按硬约束不手工改 crontab，留待下轮。★fleet_check 计数口径缺陷：它报 lines30/template37，实测 crontab 非注释 32 行、模板非注释 34 行；因它用 grep -vcE '^(PATH|HOME)=' 连注释行一起计入 ⇒ 「残缺 30/31→30/37」为误报（seed-05 独立核算也得出多2条非缺），建议改为 grep -vE '^\\s*#|^\\s*$'。crit 四因→activate 一次过（哨兵1148）→复核 warn。凭据第179次 178B/90/600。★六帧全同第7例（六次全 20:13:04/rows10322/20:05/bars181），手算138s<300 ⇒ 零手发。对账第37例 diffbars=0，only_online=['05:10'] 线头、only_local=['20:15'] 在途；today 线上242 vs 本地243（差1 与 bar 领先一致）。★export_web.py 自 18:14:19 起 2 小时未变（15,587B/333行）⇒ 迭代确认收敛。账本 inode 未变 +2,264B +12 行，数据行 10,323 = rows 10,322 + 1 在途。鉴权仍 20（连续四轮未增）；token-sync 92。",
+ "boot_at": "2026-12-23 20:10:34"
 }
