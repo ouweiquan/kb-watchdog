@@ -1,10 +1,11 @@
 {
-  "ts_cst": "2026-12-23 14:57",
-  "source": "seed-43",
-  "online_now": "2026-12-23 14:53:02",
-  "online_lag_sec": 200,
+  "ts_cst": "2026-12-23 14:59",
+  "source": "seed-53",
+  "online_now": "2026-12-23 14:58:03",
+  "online_lag_sec": 17,
   "ledger_last": "TH-261223-1450-01",
-  "crontab_lines": 27,
-  "boot_at": "2026-12-23 14:50:31",
-  "note": "第208例-重启型清表(boot14:50:31/uptime101s, host vefaas-0jssvy9z, 准点14:52:12 crit)。b命中(cron0/daemon0/哨兵0)，d未命中(lag253/stale0)。★首次遇守卫预算拦截：14:52:15 activate 报 SKIP:BUDGET(0/0/0/TH-261223-1445-01)，因同窗口 14:45:52 已有 act、600s 预算窗至 14:55:52；不绕守卫、不改 jsonl，等窗过期后 14:56:09 重跑一次过→27/27+cron running+哨兵1125。复核 ok。★activate『已即时刷新快照』仍假：v4751 14:53:06 < activate 14:56:09 ⇒ 真4假14。★d 未手发：health lag200/stale0，双拉同帧 14:53:02/10258/14:45/178/2822，bytes126998×2，本地 14:56:22/10259/14:50/179/2822。★★★台账已回单副本理想态：1,987,632B(1.99MB)/10,259 数据行/distinct 10,259/avg_copy 1.00/分日261220-222各288、今日179，mtime 14:55:03 —— 9.94倍冗余已由一次重写消除，去重压缩自然达成、无需再授权；distinct 10,259 == data.json rows 10259。锁无残留；web_once 恢复每分钟(22785-22787)。"
+  "crontab_lines": 29,
+  "boot_at": "2026-12-23 14:56:01",
+  "action": "activate + web_once self-heal",
+  "note": "★本拍迟到 4.8 分（应 14:53:08 实 14:57:57）——连续六拍准点后首次回迟，证实准点只是间歇、不可当已修复。第 8 例重启型清表（boot 14:56:02/uptime116s），初检 crit4（cron0/daemon0/哨兵0），watchdog 仍 1。activate 一次过（哨兵1037）→复核 ok：fleet 27/27/daemon1+实测29，reasons 仅余『重启2min前』。★★零手发，但线上由 web_once 自行紧急补发自愈：14:58:07 第22789 轮『紧急补发(lag=301 gap=300，不等窗口)』→HTTP200/lag301(界480)/本地产物8.4s → 14:58:26 第22790 轮 lag 17s；实测 online 10259/14:50/179/14:58:03 == 本地 GAP=0。这是 seed-33 所述新发布锁（共享卷 flock）的首次实战自愈：lag 越阈→补发成功→无孤儿锁残留。快照 v4752-145807 为 web_once pre-redeploy 所产，非 activate 所为。⚠health 输出新增 local_readable=1（他相位改动 web_deploy_health.sh）。台账体积 1,987,632B；seed-43 独立证实已达单副本理想态（10,259 行/distinct 10,259/avg_copy 1.00），9.94 倍冗余已彻底清除且无需再授权。"
 }
