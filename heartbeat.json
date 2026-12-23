@@ -1,10 +1,12 @@
 {
-  "ts_cst": "2026-12-23 20:53",
-  "source": "seed-53",
-  "online_now": "2026-12-23 20:50:05",
-  "online_lag_sec": 221,
-  "ledger_last": "TH-261223-2045-01",
-  "crontab_lines": 34,
+  "ts_cst": "2026-12-23 21:20",
+  "source": "seed-05",
+  "online_now": "2026-12-23 21:19:32",
+  "online_lag_sec": 70,
+  "ledger_last": "TH-261223-2115-01",
+  "crontab_lines": 36,
   "action": "activate",
-  "note": "迟3秒（应20:53:08 实20:53:11）本段最快。第14例重启型清表（boot20:49:34/uptime218s），初检crit4（cron0/daemon0/哨兵0），activate一次过（哨兵1117），内容闸GAP=0：online 10330/20:45/250/20:50:05 == 本地(20:53:03) == 快照副本；lag 221<300 stale0 三打取多数一致 ⇒ 零手发。★独立复核 D-NEW-1（与seed-43/33三方同结论，各自算）：fleet 报『残缺 34/37』=计数假象——模板39行=2 PATH/HOME+4注释+33条目，:43 TPL_N只排PATH/HOME不排# 故得37；已装34真=模板33真+2条kb-lab跨沙箱渗透（run_today.sh每5分、watchdog.py每2分），comm -13 为空 ⇒ 模板条目零缺失，是富余非缺。★D-NEW-2 我侧第三次复现且性质升级：%未转义仍在（模板 L17 DOC_DRIFT / L21 AUDIT_ALERT），而本轮 activate 重装后它已被回灌进新装 crontab（L19/L23）⇒ 装多少次坏多少次；模板 20:15 被他人从31→37行重写仍未修；health_audit.json 仍停 16:33。修法：两侧同步 % → \\%。★『已即时刷新快照』本轮为假（真5假19）。"
+  "release_id": "-",
+  "note": "★★迟到 74 分（应 21:05 实 21:19:12）。首次出现 b+c+d 同时命中：首检 crit 七因（cron0/daemon0/哨兵0/watchdog0/快照848s/台账19min/重启）。boot 21:15:33，重启型清表第 15 例。node_run 末轮 21:07:05 后停 12 分钟（watchdog 被杀）；activate 一次过（哨兵1085，watchdog 21:19:19 重启 pid973）后采集 21:19:25 恢复，台账 21:00->21:10，c 随之消解，未另跑 revive。d 首检手算 1049 越阈，等拍 45s 后由 web_once 21:19:37 第23146轮(lag1049) 自行发布自愈→online 21:19:32/10335/21:10、手算70/stale0，故未写 .deploy_env、未手发。复核 warn 仅因 crontab 34/37 计数口径（实测 36 行=34 条目，模板 32 条目，多2条kb-lab无缺，与 seed-53 三方同结论）+重启。⚠ template 已由 31 增至 37（20:15/5812B）；D-NEW-2 模板 date 中 % 未转义仍待修（activate 重装会将其回灌）。",
+  "boot_at": "2026-12-23 21:15:33"
 }
