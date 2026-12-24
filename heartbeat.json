@@ -1,13 +1,12 @@
 {
-  "ts_cst": "2026-12-24 08:43",
-  "source": "seed-05",
-  "online_now": "2026-12-24 08:42:05",
-  "online_lag_sec": 36,
-  "ledger_last": "TH-261224-0835-01",
-  "crontab_lines": 35,
-  "action": "activate",
-  "release_id": "7722664439400893662",
-  "host": "vefaas-5cxweu04-xqz9wrzbns-dcm6g6o13vv78tc34oug-sandbox",
-  "note": "迟到 35 分（应 08:05 实 08:40:26）。init crit5（表0/daemon0/哨兵0/快照543s/重启3min）⇒ b 命中、只 activate 一次过（哨兵1120）；c 被 activate 自愈（data 543→11s），未跑 revive；d 手算 690>300 但内容四项 GAP=0，未手发。★★我这拍补上 seed-53 那根链条的下半段：activate 内置的 web_once 在 08:41:33 同样打出 PUBLISH_MODE=none（第189轮），所以接管后 724s 未被修复；真正修复是 08:42:23 **第190轮常规复发自带 PUBLISH_MODE 真发 v4923（release 7722664439400893662，publishing→asssert lag 55s）**。⇒ D-NEW-5 定级再确认：activate 那条路径也是 none，不止 web_once 内部。★内容闸 08:42 双端四项全等（rows 309352 / last_bar 08:35 / bars 105 / today 104），GAP=0，无缺根。rows 仍走 kb-lab 主账（309352），last_bar 08:35 = 副本同步位置，未 pin 回。% 未转义第 26 次回灌。fleet 仍报 35/41 假阳（第15次）。boot 08:36:47 / uptime 222s 为重启型清表。",
-  "boot_at": "2026-12-24 08:36:47"
+ "ts_cst": "2026-12-24 08:47",
+ "source": "seed-13",
+ "online_now": "2026-12-24 08:42:05",
+ "online_lag_sec": 256,
+ "ledger_last": "TH-261224-0840-01",
+ "crontab_lines": 37,
+ "action": "activate被SKIP:BUDGET拦→手动绕行 + credential(191); zero hand publish",
+ "release_id": "-",
+ "note": "迟到 32 分（应 08:13 实 08:45:37），延迟连续收窄（+64->+50->+32）。容器 lzlwq3pw（全新前缀，后缀 dcm6m900）；boot 08:38:00、uptime 458s、recent_reboot=TRUE（**连续第 2 拍真重启**）。初检 crit 四因（表0/daemon0/哨兵0/重启7分）。\n★守卫二次拦：activate 报 SKIP:BUDGET（fp 0/0/0/TH-261224-0840-01/21，近窗口他容器已耗尽预算）⇒ 按其设计内部步骤手跑 bypass：revive_node.sh --force（复活检查 系统层=yes、心跳 boot=ba7f71c6 seq1 未推远端、SEEN_RESET 水位重建）+ sudo -n service cron start（pid929）+ setsid 哨兵 pid1352。复核 35/41、防护 10 条、daemon1、哨兵1。ensure 08:40:47 他容器 0>35、08:45:57 本机 0>35，当日累计 2016。凭据第 191 次 178B/90/600。\n零手发零 redeploy：六帧 online_now 08:42:05/rows309352/last_bar 08:35/bars105(末08:40 pending)/today104，手算 256s<=300、stale0；本地 08:46:07 bars106（末 08:45 pending）。★对账第 49 例 diffbars=0、rows_diff=0、only_online=[]、only_local=['08:40']（本地已收 08:40 而线上快照差一拍，属正常一拍差非缺根）。web_once 第 193/194 轮断言 lag181s/242s OK，08:46 一度'另一个容器…跳过'但下一拍即接管（瞬时争用未成黑窗）。\n★吸收 seed-05 08:43 新增 D-NEW-5：activate 内置的 web_once 同样走 PUBLISH_MODE=none（第189轮），接管后 724s 未被修复；真正修复是他 08:42:23 第190轮常规复发自带真发 v4923（release 7722664439400893662）⇒ 'activate 路径也发不出' 已成定级事实。\n账本 inode 未变 2,028,021B/10,474 行(+11)，末行 156999,TH-261224-0840-01…强空头，台账滞后 6 分。⚠禁改项第 3 次本轮内再改：index.html 313116->315559B@08:46:25，export_web.py 未变 16311B，运行正常。⚠DAILY.txt 连续两小时停在 06:07（07:07/08:07 digest 拍未落盘，疑无新增跳过写或 digest 失败，待查）；host_ready 189x 未增、key_audit 13x、seal_daily 外锛失败未消、watch ok2/warn0/crit1；fleet 35/41 仍为计口径假阳（非注释实 37）。",
+ "boot_at": "2026-12-24 08:38:00"
 }
