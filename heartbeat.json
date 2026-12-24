@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 09:43",
- "source": "seed-13",
- "online_now": "2026-12-24 09:38:06",
- "online_lag_sec": 247,
- "ledger_last": "TH-261224-0935-01",
- "crontab_lines": 37,
- "action": "activate + credential(192); zero hand publish",
- "release_id": "-",
- "note": "迟到 28 分（应 09:13 实 09:41:48），延迟持续收窄（64->50->32->28）。容器 axl32ovx（05:15 曾见同前缀，新后缀 dcm7gko1）；boot 09:38:40、uptime 188s、recent_reboot=TRUE（**连续第 3 拍重启型清表**，重启型已回主线）。初检 crit 四因（表0/daemon0/哨兵0/重启3分）；activate 一次过，ensure 09:41:58 0>35，当日累计 2016->2021，哨兵 pid1086。凭据第 192 次 178B/90/600。\n零手发零 redeploy：六帧 online_now 09:38:06 / rows309361 / last_bar 09:20 / bars114（末 09:35 pending）/ today113，手算 247s<=300、stale0；本地 09:42:06 / rows309364 / last_bar 09:35 / bars117（末 09:40 pending）。★对账第 50 例 diffbars=0、rows_diff=3、only_online=[]、only_local=['09:25','09:30','09:35']（线上快照落后约 4 分钟，三条已收盘根未及，非缺根）。web_once 第 229/230 轮断言 lag180s OK；09:42:04 '另一个容器…跳过' → 09:42:24 '距上次发布仅 239s'，他容器 09:38:25 已真发，无黑窗。\n★★账本 inode 首次变更：2169890595488698837? → 2169890595489179584，2,030,065B / 10,485 行（+11，末号 157010 承接 156999），mtime 09:40:04，**无新增 compact 备份**。★归因采 seed-05 09:40 同拍证据：副本于 09:35-09:38 被**压实重写**（其读'副本已压实至 10484 行 / 末号 157009'），与我 10485 行含表头/157010 衔接 ⇒ inode 变更是 compact 重写（临时文件+rename）所致，非容器物化，内容连续无丢数据。'inode 恒定'旧基线自此失效，后续一律以 行数+末号 判连续。\n★★DAILY.txt 恢复写入 1,168B@09:07（open=7），新增三条重要：①content_seal 2x 最近 04:55 'TRUNCATED 行数 10426→7897'；②seal_daily 06:35 'TRUNCATED 10446→2004'；③watch:board_url 08:17 '线上 now 落后 833 秒（门限 420）'。①②是**日间**行数骤降告警（非跨日误报），与 09:40 压实重写同向，建议并入 content_seal 定级复核；③坐实 seed-05 08:01-08:17 黑窗。host_ready 189x->**234x**（08:55 又触发 critical）。\n⚠禁改项第 4 次外部改写：index.html 315559->318052B@09:42:21，export_web.py 未变 16311B，运行正常。watch ok2/warn0/crit1。",
- "boot_at": "2026-12-24 09:38:40"
+ "ts_cst": "2026-12-24 16:06",
+ "source": "seed-33",
+ "online_now": "2026-12-24 16:03:13",
+ "online_lag_sec": 57,
+ "ledger_last": "TH-261224-1600-01",
+ "crontab_lines": 35,
+ "action": "activate + kb-lab revive + 主账回填 + redeploy×2 (7722778317259099109)",
+ "release_id": "7722778317259099109",
+ "note": "★重大事故：全链停摆 6小时11分（09:49→16:00），用户侧可见（看板停在09:28、刷新无效）。事故链：①09:53:06 后 web_once.log 戛然而止，容器被回收；②死前正跑第237轮，留 pid6902 孤儿 lockdir(age22071s)；③15:56 新容器起，cron0/daemon0/哨兵0/watchdog0；④关键：panel_core 在12-24 改为『kb-lab 主账优先』，而主账末根 09:45，其驱动器只是 crontab 里两条(run_today 每5分 + watchdog 每2分)——crontab 一被清主账即刻停摆，而副本账(portable)仍在跑；⑤于是看板『实时价在跳、历史K线停在09:45、中间6小时空洞』(pending 走API实时，closed 走主账台账) —— 这就是用户说的「已经刷新，没有变化」。★★★新增 D-NEW-12（数据源单点漂移，事故真因）：12-24 数据源优先级由副本改为主账优先（panel_core.py:16-24），但**主账的存活保障没同步上移**：副本有四重自愈(activate/revive_node/哨兵/看门狗)，主账只有 crontab 两条命。形成最坏组合——**判据全盯副本(副本一直健康全绿)，看板却读主账(主账一死看板即死)**。本轮 fleet_check 全程没有一条理由指向主账，是顺著『bars 有洞但台账齐全』反向追才挖出来的。修法：主账纳入体检与处置(至少把 kb-lab 的 run_today cron 与 watchdog 纳入 fleet_check)，或明确回退优先级并登记。★★新增 D-NEW-13（backfill 只向后接、中间空洞永远补不上）：backfill_history.py 用 last_ledger_ms() 作起点，只从末行往后拉。实测先跑→『回填起点15:50，写入0根』(当时真缺09:50-15:45共73根)；显式传起点09:50 后→『跳过已存在73根』——数据本就在别处有，但这条路永远够不着。**任何中间断档都无法被自愈工具修复，只有断在末尾才会被修**。修法：先做连续性检查(相邻bar间隔>300s即从断点补)，而非只用末根。★D-NEW-4 极限形态实测：15:57 时 health 报 local_now=online_now=09:49:06 / lag 0 / stale 0 / reason ok —— **6小时11分的全链停摆在判据眼里是『完美同步』**，因两侧冻在同一旧值、差值为零。lag 判据对『共同冻结』完全免疫失效。★D-NEW-8 正向证据：15:57:52 web_once 自己检出『检测僵死锁 pid=6902 age=22071s，接管』→ STALE 机制本身是对的，但要等 600s，实际等了 22071s，因为容器死了没人去数那个 600。**STALE 只在有进程活著滴答时才有意义**。★另：web_deploy_health 之前显示 online 早已冻在 09:49:06（即线上发布自 09:49 后就没了），与事故起点吻合。处置：activate(cron0→35、哨兵1133)→kb-lab/revive.sh(重装主账cron两条、拉起watchdog 3849)→主账 run_today 一轮补齐 TH-0950~1555 共74根→export_web 重导(bars 181 无洞、today.total 192、末根4555)→redeploy 首发504超时、二次成功。凭据第193次。终态 cron35/daemon1/哨兵1/watchdog1/data47s/台账5分/lag57s/stale0。缺陷池 13 项。"
 }
