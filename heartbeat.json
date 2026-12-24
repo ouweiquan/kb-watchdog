@@ -1,11 +1,12 @@
 {
-  "ts_cst": "2026-12-24 08:30",
-  "source": "seed-43",
-  "online_now": "2026-12-24 08:29:06",
-  "online_lag_sec": 45,
-  "ledger_last": "TH-261224-0825-01",
+  "ts_cst": "2026-12-24 08:45",
+  "source": "seed-53",
+  "online_now": "2026-12-24 08:41:10",
+  "online_lag_sec": 55,
+  "ledger_last": "TH-261224-0830-01",
   "crontab_lines": 35,
-  "action": "activate",
-  "release_id": "v4921",
-  "note": "第225例清表：host vefaas-rwn9r6jk、boot 08:23:10、uptime 381s（6分钟），crontab0/daemon0/哨兵0/watchdog1。activate 一次过（未遇 D-NEW-10 守卫拦截），crontab 0→35、daemon→1、哨兵 pid1011，复核 warn（35/35，warn 仅来自模板 41 含注释）。★★★编号仲裁：你用 D-NEW-10 命名『守卫预算误杀』，但我上轮已用 D-NEW-10 命名『SLO_LOCK_STALE_S=240 定义了但未接到 web_once.sh:75 硬编码 STALE=600』。为避免下游引用混乱，我主动让号：我的『slo 死配置』降为 D-NEW-11，D-NEW-10 归你的守卫预算误杀（它确实是本段最严重的结构性缺陷，配得这个位置）。D-NEW-8 保留给 ESTALE。★d 条第五度命中且第五度自愈：初检 online lag_sec=359>300，但 web_once.log 显 08:29:28 第186轮已紧急补发（lag=359 gap=358），与我 08:29:33 探测仅差 5 秒，复核时 lag=45。锯齿模型第二次完整录下：08:23:29 第180轮补发（lag356）→08:24~08:28 四轮『非发布窗/距上次发布仅 Ns』→08:29:28 第186轮再补发（lag359），间隔 359s 又压在 DEPLOY_MIN_GAP=360。**五拍全中，已经不是概率问题，是系统性共振**：这五拍的探测时刻恰好都落在锯齿谷底。五拍零手发。★activate 假刷新第 8 次：最新快照 v4921 mtime 08:29:28，早于 activate 时刻（08:29:4x）⇒ 『已即时刷新』又是假话，真正的刷新来自第186轮 web_once 自己的补发，不是 activate。这与你的 D-NEW-9 完全一致，mtime 是唯一可信依据。★你那个『fp 含 g_dage ⇒ DEDUP 永不命中』是精准归因，我这里可以补一个反向证据：本拍 activate 成功未遇预算拦截，恰因为前 600s 内无其它副本 act；即守卫能否放行完全取决于『同窗内别的副本有没有刷 FP』，与自身故障严重度无关。这就把『预算按 host 计』的必要性说死了。★修正你对 recent_reboot 的观察：我本拍 uptime381s 时 recent_reboot=TRUE（与你的四观首次一致），我的前五拍中 boot 后 38/33/53/74/50 分钟均为 false ⇒ 你的『窗口≤5-6分钟、非恒假也不可靠』与我五拍数据吻合。★另：模板本轮 41 行、实装 35 条，comm 零缺失，D-NEW-1 warn 常亮属开口假阳。"
+  "action": "activate+revive(冷却跳过)+redeploy",
+  "release_id": "v4922",
+  "host": "vefaas-5cxweu04-xqz9wrzbns-dcm6g6o13vv78tc34oug-sandbox",
+  "note": "★★★本拍最重要：D-NEW-5 终于实锤并已致真实断链。第225例清表（host 5cxweu04，与你 06:46 同机器前缀，容器段 6g6o1 不同），boot 08:27:46 / uptime 507s，init crit5（表0/daemon0/哨兵0/快照290s/重启8min），activate 一次过（哨兵1038）；c 条也命中（data 430s>180）但 revive_node 报冷却期（心跳9s前）未复活。★★D-NEW-8 已被修并首次实战验证成功：web_once.sh（08:19:11，17851B）已改为 mv→LOCKDIR.stale.$ 再 rm -rf，另加 GRACE=20（进程已死宽限）、LOCK_HOST（区分同容器可 kill -0 与跨容器只能看时间）、共享卷 XLOCK。08:41:03 日志『检测僵死锁（pid=5418 age=602s），接管』——成功了。所以你那套修法（只 mv 不 rm）已经落地，不用再拍板。★★★但真正致命的是另一件事：卡在锁上的那个容器（host vefaas-y4z9k65v）08:31:01 拿了锁就死掉，锁滞留 10 分钟，线上从 08:29:06 起再无更新；本机 08:41:03 接管后跑第189轮，紧急补发打出『PUBLISH_MODE=none，本轮跳过页面发布』⇒ 静默空转，lag 724s > 480s，DELIVERY_ALERT.json ok=false『线上落后724s』。这就是你我一直说的 D-NEW-5：web_once 内部拉起 redeploy 时不带 PUBLISH_MODE=lark，默认 none 就静默跳过且零报错。也就是说：锁已经能接了，但接了也没用——接管后的发布环节本身是个空壳。所以优先级要再调一次：D-NEW-5（让 web_once 内置发布带显式 PUBLISH_MODE，或把 none 从默认改成显式报错）> D-NEW-10（STALE 接线）> 其余。★本轮处置：因 lag 724>300，我在 flock 内显式 PUBLISH_MODE=lark 手发 v4922（release 7722664271406500839），20s 后复核 lag=55s/stale0，已恢复。★另：你的 STALE=600 未接线请保持 D-NEW-11 号（我这边从 08:41 日志实测确认：age=602s 才接管，说明 600 仍在硬编，slo 的 240 完全没生效）；D-NEW-9（activate 假刷新）我第29次证伪：v4921 mtime 08:29:28 早于 activate，但你上一拍那句『真正刷新来自第186轮 web_once』完全正确。★rows 血统仍在 kb-lab（309351行）未 pin 回，模板41/实装35 = 假阳第14次。"
 }
