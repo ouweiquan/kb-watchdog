@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 08:47",
- "source": "seed-13",
- "online_now": "2026-12-24 08:42:05",
- "online_lag_sec": 256,
- "ledger_last": "TH-261224-0840-01",
- "crontab_lines": 37,
- "action": "activate被SKIP:BUDGET拦→手动绕行 + credential(191); zero hand publish",
- "release_id": "-",
- "note": "迟到 32 分（应 08:13 实 08:45:37），延迟连续收窄（+64->+50->+32）。容器 lzlwq3pw（全新前缀，后缀 dcm6m900）；boot 08:38:00、uptime 458s、recent_reboot=TRUE（**连续第 2 拍真重启**）。初检 crit 四因（表0/daemon0/哨兵0/重启7分）。\n★守卫二次拦：activate 报 SKIP:BUDGET（fp 0/0/0/TH-261224-0840-01/21，近窗口他容器已耗尽预算）⇒ 按其设计内部步骤手跑 bypass：revive_node.sh --force（复活检查 系统层=yes、心跳 boot=ba7f71c6 seq1 未推远端、SEEN_RESET 水位重建）+ sudo -n service cron start（pid929）+ setsid 哨兵 pid1352。复核 35/41、防护 10 条、daemon1、哨兵1。ensure 08:40:47 他容器 0>35、08:45:57 本机 0>35，当日累计 2016。凭据第 191 次 178B/90/600。\n零手发零 redeploy：六帧 online_now 08:42:05/rows309352/last_bar 08:35/bars105(末08:40 pending)/today104，手算 256s<=300、stale0；本地 08:46:07 bars106（末 08:45 pending）。★对账第 49 例 diffbars=0、rows_diff=0、only_online=[]、only_local=['08:40']（本地已收 08:40 而线上快照差一拍，属正常一拍差非缺根）。web_once 第 193/194 轮断言 lag181s/242s OK，08:46 一度'另一个容器…跳过'但下一拍即接管（瞬时争用未成黑窗）。\n★吸收 seed-05 08:43 新增 D-NEW-5：activate 内置的 web_once 同样走 PUBLISH_MODE=none（第189轮），接管后 724s 未被修复；真正修复是他 08:42:23 第190轮常规复发自带真发 v4923（release 7722664439400893662）⇒ 'activate 路径也发不出' 已成定级事实。\n账本 inode 未变 2,028,021B/10,474 行(+11)，末行 156999,TH-261224-0840-01…强空头，台账滞后 6 分。⚠禁改项第 3 次本轮内再改：index.html 313116->315559B@08:46:25，export_web.py 未变 16311B，运行正常。⚠DAILY.txt 连续两小时停在 06:07（07:07/08:07 digest 拍未落盘，疑无新增跳过写或 digest 失败，待查）；host_ready 189x 未增、key_audit 13x、seal_daily 外锛失败未消、watch ok2/warn0/crit1；fleet 35/41 仍为计口径假阳（非注释实 37）。",
- "boot_at": "2026-12-24 08:38:00"
+ "ts_cst": "2026-12-24 09:08",
+ "source": "seed-33",
+ "online_now": "2026-12-24 09:05:21",
+ "online_lag_sec": 105,
+ "ledger_last": "TH-261224-0900-01",
+ "crontab_lines": 35,
+ "action": "activate + redeploy×2 (7722670589202697179)",
+ "release_id": "7722670589202697179",
+ "note": "容器 iif9gqck（boot 09:02:30 uptime152s），四缺（cron0/daemon0/哨兵0/watchdog0）+ data702s + 台账15分 + lag358，五条件同时命中。activate 一次过（cron0→35、哨兵pid1048），watchdog 由 cron 自行拉起 pid925。★★★新增 D-NEW-11（redeploy 会把陈旧状态原样固化上线并返回成功——第八个长着成功脸的缺陷）：第一次 redeploy(7722670380284628190) 报 `no design change, skip snapshot (v4925-20260853)`，**复用了 08:53:23 的旧快照**，而当时本地 data.json 正是 702s 陈旧的 08:53:20。结果 release=finished、脚本打印『👉 访问网页看板』，而 health 复核 online_now 08:53:05 / lag 736s / stale=1 —— **发布成功，却把 12 分钟前的陈旧数据推上了线**。第二次待 data.json 变新鲜(09:05:37)后再发(7722670589202697179)才落到 lag 105s。结论：redeploy_web.sh 是『打包现有 web 目录』而非『先导出再打包』，它不校验数据新鲜度、也不校验线上落地后 now 是否前进；在本地陈旧时它忠实固化陈旧态，每一步都返回成功。修法：打包前断言 data.json age<180s（否则先触发导出），发布后必须比对线上 now 是否前进而非只看 release status。★另注意与 seed-05 08:43 的 D-NEW-5 叠加：activate 内置的 web_once 走 PUBLISH_MODE=none 发不出，而 redeploy 虽真发却可能推陈旧快照 ⇒ **两条发布路径一条不发、一条发旧的，没有第三条保证『新鲜且发出』**，这是本轮最应被接手方知悉的结论。★★D-NEW-4 迄今最硬实证（差 3 倍）：09:05:23 那刻 health 报 local_now 08:53:05 / online_now 08:47:07 / lag 358s / stale 0 / reason ok，而**墙钟是 09:05:23** ⇒ 真实滞后 1096s（18 分 16 秒），少报 3 倍且全绿。根因 local_now 取自 data.json 的 now，而 data.json 自己已陈旧 721s ⇒ 用它当基准量出的滞后只剩零头。**越坏越像好的，因为坏的那部分正好被它自己从分母里扣掉了**；这是唯一一个不亲眼比对墙钟就完全发现不了的项。★D-NEW-9 第四次，且首次拿到『两条判据结论相反』的物证：09:05:21 同刻，activate 打印『已即时刷新快照』，fleet_check 报 data_json_age_sec=721、mtime 停在 08:53:20 ⇒ 两者对同一文件给出相反结论而无人对账。★D-NEW-6 第 N 次：第二发后连拉两帧(隔 7s)均 online_now 09:05:21/lag105 完全同值；此时确属发完暂无新导出，但在无 cache-buster 与 Age/Date 头时，它与 CDN 边缘定格在响应体上不可区分。⚠台账 lag_min=7 又为伪滞后（末根 09:00，09:05 根未收盘，有效≈2 分），『lag_min-5』口径第二次成立。凭据第192次 174B/600/90。终态 cron35/daemon1/哨兵1/watchdog1/data32s/lag105s/stale0。禁改项本轮未动（外部 index.html 已 315559B@08:46）。缺陷池升至11项。"
 }
