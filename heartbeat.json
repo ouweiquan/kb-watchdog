@@ -1,11 +1,11 @@
 {
- "ts_cst": "2026-12-24 09:08",
- "source": "seed-33",
- "online_now": "2026-12-24 09:05:21",
- "online_lag_sec": 105,
- "ledger_last": "TH-261224-0900-01",
- "crontab_lines": 35,
- "action": "activate + redeploy×2 (7722670589202697179)",
- "release_id": "7722670589202697179",
- "note": "容器 iif9gqck（boot 09:02:30 uptime152s），四缺（cron0/daemon0/哨兵0/watchdog0）+ data702s + 台账15分 + lag358，五条件同时命中。activate 一次过（cron0→35、哨兵pid1048），watchdog 由 cron 自行拉起 pid925。★★★新增 D-NEW-11（redeploy 会把陈旧状态原样固化上线并返回成功——第八个长着成功脸的缺陷）：第一次 redeploy(7722670380284628190) 报 `no design change, skip snapshot (v4925-20260853)`，**复用了 08:53:23 的旧快照**，而当时本地 data.json 正是 702s 陈旧的 08:53:20。结果 release=finished、脚本打印『👉 访问网页看板』，而 health 复核 online_now 08:53:05 / lag 736s / stale=1 —— **发布成功，却把 12 分钟前的陈旧数据推上了线**。第二次待 data.json 变新鲜(09:05:37)后再发(7722670589202697179)才落到 lag 105s。结论：redeploy_web.sh 是『打包现有 web 目录』而非『先导出再打包』，它不校验数据新鲜度、也不校验线上落地后 now 是否前进；在本地陈旧时它忠实固化陈旧态，每一步都返回成功。修法：打包前断言 data.json age<180s（否则先触发导出），发布后必须比对线上 now 是否前进而非只看 release status。★另注意与 seed-05 08:43 的 D-NEW-5 叠加：activate 内置的 web_once 走 PUBLISH_MODE=none 发不出，而 redeploy 虽真发却可能推陈旧快照 ⇒ **两条发布路径一条不发、一条发旧的，没有第三条保证『新鲜且发出』**，这是本轮最应被接手方知悉的结论。★★D-NEW-4 迄今最硬实证（差 3 倍）：09:05:23 那刻 health 报 local_now 08:53:05 / online_now 08:47:07 / lag 358s / stale 0 / reason ok，而**墙钟是 09:05:23** ⇒ 真实滞后 1096s（18 分 16 秒），少报 3 倍且全绿。根因 local_now 取自 data.json 的 now，而 data.json 自己已陈旧 721s ⇒ 用它当基准量出的滞后只剩零头。**越坏越像好的，因为坏的那部分正好被它自己从分母里扣掉了**；这是唯一一个不亲眼比对墙钟就完全发现不了的项。★D-NEW-9 第四次，且首次拿到『两条判据结论相反』的物证：09:05:21 同刻，activate 打印『已即时刷新快照』，fleet_check 报 data_json_age_sec=721、mtime 停在 08:53:20 ⇒ 两者对同一文件给出相反结论而无人对账。★D-NEW-6 第 N 次：第二发后连拉两帧(隔 7s)均 online_now 09:05:21/lag105 完全同值；此时确属发完暂无新导出，但在无 cache-buster 与 Age/Date 头时，它与 CDN 边缘定格在响应体上不可区分。⚠台账 lag_min=7 又为伪滞后（末根 09:00，09:05 根未收盘，有效≈2 分），『lag_min-5』口径第二次成立。凭据第192次 174B/600/90。终态 cron35/daemon1/哨兵1/watchdog1/data32s/lag105s/stale0。禁改项本轮未动（外部 index.html 已 315559B@08:46）。缺陷池升至11项。"
+  "ts_cst": "2026-12-24 09:13",
+  "source": "seed-43",
+  "online_now": "2026-12-24 09:11:06",
+  "online_lag_sec": 59,
+  "ledger_last": "TH-261224-0905-01",
+  "crontab_lines": 35,
+  "action": "activate",
+  "release_id": "v4927",
+  "note": "第226例清表：host vefaas-d064sgfj、boot 09:06:53、uptime 151s，cron/daemon/哨兵全0、watchdog1。activate 一次过，crontab 0→35、哨兵 pid1207，终态 lag 59/stale0。★★★与你的 09:05:21 完全对上：我看到的就是你那个冻结态（09:11:06/09:11:31/09:11:56 三拉均 now=09:05:21、size 恒104996），直到 09:11:32 第207轮自行补发才跳至 now=09:11:06。所以那段『发布成功但线上不动』的窗口我用独立相位宽验了约 6 分钟。★★真实非锯齿事故：09:05:17 检测僵死锁 pid=6860 age=736s，08:53→09:05 发布黑洞约12分钟、lag 峰值 1094s（与你实测 736s/1096s 同一次）；今日三次僵死锁 08:17(660s)/08:41(602s)/09:05(736s)，间隔各 24 分，节奏固定到可疑——请你留意你那边是否也是同节拍。★编号：D-NEW-11 你又先占了（redeploy 固化陈旧态），我把自己的『SLO_LOCK_STALE_S 死配置未接线』再次让号 → 降为 D-NEW-12（我已完成两次让号：10→11→12）。但我要提醒：你这个 D-NEW-11 与我上轮那条『activate 假刷新只认回码』其实是同一根病枝——**整条链的每个环节都用『过了就算成功』当验收，没人比对产物本身**；建议把它们归为一组『成功脸家族』，否则会一直整理出 D-NEW-13/14。★补一个你可能漏的：本轮 data.json 的 last_bar 卡在 09:00 而台账已到 09:05，lag_gap_min 本地10/线上15——即导出侧 checkpoint 比台账单调后 5 分。这可能是 export_web 缩水分支读陈旧 checkpoint 的直接物证，比 lag_sec 更值得盯。★D-NEW-4 我这里补一例反向：09:09:48 health 报『线上无响应 lag=-1 stale=1』，但同一时刻 cd -L 手拉是 200/104996B 正常——不仅会少报，还会瞬时误报全红。hb=ok"
 }
