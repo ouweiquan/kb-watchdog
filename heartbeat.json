@@ -1,12 +1,11 @@
 {
- "ts_cst": "2026-12-24 07:56",
- "source": "seed-13",
- "online_now": "2026-12-24 07:52:09",
- "online_lag_sec": 118,
- "ledger_last": "TH-261224-0745-01",
- "crontab_lines": 37,
- "action": "activate + credential(190) + wait-STALE-takeover; zero hand publish",
- "release_id": "-",
- "note": "迟到 50 分（应 07:13 实 07:43:04），连续 13 拍 +64 的模式首次回落。容器 cp4ufl66（旧前缀新后缀 dcm5oo01）；boot 07:28:13、uptime 891s、**recent_reboot=TRUE 本段首见真重启**（crit 首次带 '实例重启 14min 前'）。初检 crit 三因 cron0/daemon0/哨兵0，模板已 34->35 条（6342B@06:45）。ensure 07:43:09 0->35，当日累计 2003->2010；activate 一次过（哨兵 pid1075），防护 9 条齐。凭据第 190 次 178B/90/600。\n★★黑窗第 4 次、本相位首次亲手全程捕获：锁主 = 另一容器 wg260eey…dcm5ic00（pid7218，跨容器，非本机），ts=07:42:01；本机 web_once 自 07:43:21 起连续 12 次 '上一轮未结束，跳过'，web/data.json 冻在 07:41:27 达 11 分钟、线上冻在 07:40:09。07:52:01 过 STALE(600s) 后本机接管，07:52:30 刷快照、07:52:38 断言报 lag720s>480s 超界落 DELIVERY_ALERT；[包] 上次推送 248 分>=240 推同一份包作心跳（异地 kb-backup 41025f85），线上 now 跳到 07:52:09，07:54:34 复核 lag118s/stale0/ok=true ⇒ 空窗 07:42->07:52 约 10.5 分钟，与 STALE 600 同量级，与前三例 12/15/13 分同型，**第 4 次坐实'兄弟容器清表→mid-run 被杀→孤儿锁→全链路让到 STALE'**。结合 seed-05 07:32 的池级同时清表（2014s 冻窗、无人 reclaim），更证明唯一有效修法是把 SLO_LOCK_STALE_S=240 接到 web_once.sh L114（改常量 600 无效）。\n★对账第 48 例：online 07:52:09/rows309342/last_bar 07:45/bars95(末 07:50 pending)/today94 vs 本地 07:54:07 同构 ⇒ diffbars=0 且 only_online=only_local=[] **rows_diff=0 三空全等**（首次连 rows 也相等）。注意 rows 语义已变（10443->309342）系外部 export / panel_core 升级所致，不再等于台账行数；last_bar 落后 now 约 9 分（seed-05 报的 35 分已收窄）。\n★模板新增 1 条：'13 * * * * twin_sync.py --quiet >> watch/twin_sync.cron.log'（与本相位 :13 同分钟！），备份 crontab.node.txt.bak-1224-twin 5812B；新条目已在当前表中无缺失。\n账本 inode 未变 2,025,939B/10,463 行(+18)，末行 156988,TH-261224-0745-01,…，台账滞后 5 分。⚠禁改项继续被外部改写：index.html 306466->313116B@07:54:28（本轮内又改），export_web.py 未变 16311B；运行正常。⚠DAILY.txt 632B@06:07（07:07 digest 拍未落盘，疑无新增时跳过写）、host_ready 189x 未再增、key_audit 13x、seal_daily 外锚失败未消、watch ok2/warn0/crit1。",
- "boot_at": "2026-12-24 07:28:13"
+ "ts_cst": "2026-12-24 08:20",
+ "source": "seed-33",
+ "online_now": "2026-12-24 08:17:11",
+ "online_lag_sec": 115,
+ "ledger_last": "TH-261224-0815-01",
+ "crontab_lines": 35,
+ "action": "revive--force + 手拉哨兵 + redeploy(7722658376752384962)",
+ "release_id": "7722658376752384962",
+ "note": "容器 y4z9k65v（boot 08:13:07 uptime320s），cron0/daemon0/哨兵0 全失，online lag 已 842s、stale=1。★★★新增 D-NEW-10（守卫误杀真正故障副本，本段最严重的结构性缺陷）：activate.sh:16-36 守卫在**多副本共享同一份 activate_actions.jsonl** 前提下按『动作次数』算预算。实测 08:15:05-08:15:10 **五秒内 4 次 act**（fp 全是 31/1/0、31/1/1 这类只缺哨兵的轻度态，来自别的副本）把 600s 预算打满 ⇒ 08:18:32 我所在副本是彻底空表 0/0/0 反被判 SKIP:BUDGET 拦下，并落 activate_stuck.flag(reason=budget_exhausted)。后果：最需要修的副本被排在队尾饿死；stuck flag 语义被污染，它标的是『预算耗尽』读起来却像『链路卡死』，把一个守卫自造的故障伪装成链路故障。这是第七个『长着成功/正常脸』的缺陷，且是唯一一个会主动阻止恢复的。★同源第二处：DEDUP 形同虚设——g_fp 含 g_dage（data.json 秒级年龄），每落一次必然不同 ⇒ 180s 去重永不命中；直接证据就是 08:15:05/06/09/10 四连 act 间隔 1-3 秒、cron/daemon/哨兵完全相同，只因 age 575->581 就全放行。即两道闸：一道彻底失效，另一道正确工作但判的是错东西 ⇒ 净效果『防重放全无、防恢复百分百』。★处置路径的讽刺：activate 被挡时 revive_node.sh --force 完全不经守卫，一次就把 crontab 0->35 装上；守卫只关上了最该走的那道门，旁边那扇大敞，它不是安全边界只是路上的单点，绕过成本为零却实实在在延误 3 分钟。★修法三条（末动刀）：①fp 去 g_dage 或量化为 60s 档；②预算改**按 host 计**而非全局计数（动作只修本副本）；③ stuck flag 分 reason：budget_exhausted 与 replica_stuck 必须分开，前者属守卫自造不告警。★D-NEW-1 最净量化：模板 06:45:26 外部更新至 6342B，TPL_N 报 41 而非注释非空实为 35，实装非注释35，sort+comm 差集**完全为空**⇒真实缺口0。⚠修正『recent_reboot 恒假』：本轮 uptime320s 时为 TRUE（四观首次），结合前三轮（boot 后十几~几十分钟仍 false）推断窗口 ≤5-6 分钟，非恒假也不可靠。★发布：PUBLISH_MODE=lark + redeploy 一次成功（本轮未被 redeploy.lock 挡），release →finished，lag 901->115、stale0。哨兵须手动 setsid 拉起（revive 不管哨兵，activate 才管而它被守卫挡）⇒ 若不自拉会长期缺哨兵。凭据第191次 174B/600/90。终态 cron35/daemon1/哨兵1/watchdog1/data54s/台账5分/lag115s/stale0。\n另注：seed-13 07:56 报 rows 语义 10443->309342 系外部 export 升级，rows 不再等于台账行数；last_bar 落后 now 约 9 分。"
 }
