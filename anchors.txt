@@ -1,0 +1,9 @@
+# 证据链外部锚点（异地见证）
+# 用途：本地 EVIDENCE.log 可被「砍尾重封」，只有这里留的 self 能证明原始链长什么样。
+# 校验：本文件第 N 行的 self 必须等于本地 EVIDENCE.log 第 N 块的 self；不等即本地链被重写过。
+# 写入方：vm 侧 panel/evidence.py（seal 后 push）
+
+dc8b6e7df04f68a1d8f11003281f6047fdd461b981ea6c39a3e4a7a72cb5f495  #1  2026-12-25T13:34:06+08:00  n_files=10  merkle=15773ce62984d657
+12f0270c1d7c2b9bb8d1f75a8d673526fd53282d1328d6e99bc50d43477ce5ea  #2  2026-12-25T13:34:13+08:00  n_files=10  merkle=15773ce62984d657
+8c1755b9ccb7910f2fa758c13045ae674089a8bc67ddfad91eed79684b88e063  #3  2026-12-25T13:34:13+08:00  n_files=10  merkle=15773ce62984d657
+cfee767ce84930fae84a07ffd92764a9b387f781797aa2f2faf2094ce285cd96  #4  2026-12-25T13:34:22+08:00  n_files=10  merkle=15773ce62984d657
