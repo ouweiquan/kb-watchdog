@@ -1,11 +1,11 @@
 {
  "schema": "consensus-stamp/1",
- "version": "1.32.1",
- "items": 119,
- "sha256": "cba26facbff6ea1b1a05ab1ec5c72bb14f7d0f2a1c1e3e6bd3aa5e77bc9f7c6b",
- "bytes": 176000,
+ "version": "1.32.2",
+ "items": 120,
+ "sha256": "bf669c1a29352bb6728d130a2a9587cb54ef5a2748000d9260eaa420995a4d6c",
+ "bytes": 178601,
  "by": "vm",
  "note": "仅元数据，不含共识正文。异地机器匿名拉取后与本地镜像比对，作为落后告警依据。",
- "ts_utc": "2026-12-25T17:54:40Z",
+ "ts_utc": "2026-12-25T17:54:53Z",
  "ts_cst": "2026-12-26 01:54"
 }
